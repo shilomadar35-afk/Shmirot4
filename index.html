@@ -577,6 +577,253 @@ body.compact h2.screen-title{font-size:27px;margin-bottom:10px}
 @media(prefers-reduced-motion:reduce){.ach-pop,.xp-bar i{transition:none}}
 .swap-row{display:flex;gap:10px;align-items:center;padding:11px 2px;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .swap-row:last-child{border-bottom:0}
+/* ============================================================
+   שדרוג עיצוב 30.12 — שפה אחידה, פחות צפיפות, היררכיה ברורה
+   שכבה אחת מעל העיצוב הקיים: אותם פיצ'רים, אותם נתונים,
+   אותם חשבונות. צבע ההדגשה האישי (--accent) ממשיך לעבוד.
+   ============================================================ */
+:root{
+  --bg:#060907; --bg2:#0a0e0b; --card:#101511; --card2:#151d17;
+  --line:rgba(255,255,255,.08); --line-strong:rgba(255,255,255,.14);
+  --text:#f2f6f2; --muted:#a7b8ab; --radius:24px; --nav-h:96px;
+  --surface:#0b100c; --shadow:0 10px 30px rgba(0,0,0,.32);
+}
+body{font-size:16.5px;line-height:1.55;background:
+  radial-gradient(720px 400px at 88% -8%,color-mix(in srgb,var(--accent) 9%,transparent),transparent 60%),
+  linear-gradient(180deg,var(--bg2),var(--bg))}
+::selection{background:color-mix(in srgb,var(--accent) 45%,transparent)}
+.app{max-width:560px;padding:20px 18px calc(var(--nav-h) + 30px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media(min-width:900px){.app{max-width:640px;padding-top:34px}}
+
+/* --- כותרת עליונה: קומפקטית, שורה אחת --- */
+header.top{margin-bottom:20px;gap:10px}
+.brand{gap:10px;min-width:0}
+.brand .shield{width:42px;height:42px;border-radius:13px;box-shadow:none}
+.brand>div{min-width:0}
+.brand h1{font-size:21px;letter-spacing:-.2px}
+.brand small{display:block;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.head-btns{gap:8px;flex:none}
+.icon-round{width:42px;height:42px;background:var(--card);border-color:var(--line)}
+.icon-round svg{width:20px;height:20px;color:var(--gold)}
+.clock-chip{padding:9px 13px;background:var(--card);border-color:var(--line);font-size:15px}
+
+/* --- מסכים: היררכיה לפי סדר חשיבות (flex order, שום דבר לא נמחק) --- */
+.screen.active{display:flex;flex-direction:column}
+.screen>*{order:50;min-width:0}
+.screen .screen-title{order:1}
+.screen .screen-sub{order:2}
+.screen .subnav{order:3}
+#screen-home .greet{order:1}
+#screen-home .command{order:2}
+#screen-home .shortcuts{order:3}
+#screen-home #statusCard{order:4}
+#screen-home #storiesCard{order:5}
+#screen-home #dischargeCard{order:6}
+#screen-home #serviceCard{order:7}
+#screen-home .stats{order:8}
+#screen-home #challengeCard{order:9}
+#screen-home #tonightCard{order:10}
+#screen-home #homePushCard{order:11}
+#screen-guards #boardCard{order:10}
+#screen-guards #calendarCard{order:11}
+#screen-guards #swapCard{order:12}
+#screen-guards #wakeCard{order:13}
+#screen-guards #editorCard{order:14}
+#screen-guards #historyCard{order:15}
+#screen-guards #restCard{order:16}
+#screen-guards #urgentCard{order:17}
+#screen-guards #transferCard{order:18}
+#screen-friends #sharedCard{order:10}
+#screen-friends #feedCard{order:11}
+#screen-friends #pollsCard{order:12}
+#screen-friends #suggestCard{order:13}
+#screen-friends #wallCard{order:14}
+#screen-friends #weeklyCard{order:15}
+#screen-friends #notifCard{order:16}
+#screen-friends #tourneyCard{order:17}
+#screen-friends #addFriendCard{order:18}
+#screen-friends #friendList{order:19}
+#screen-games #gamesGrid{order:10}
+#screen-games #gameStage{order:11}
+#screen-games #gamesHubCard{order:12}
+#screen-profile #authCard,#screen-profile #profileCard{order:10}
+#screen-profile #xpCard{order:11}
+#screen-profile #statsCard{order:12}
+#screen-profile #achCard{order:13}
+#screen-profile #personalCard{order:14}
+#screen-profile #notifSettingsCard{order:15}
+#screen-profile #pushCard{order:16}
+#screen-profile #appUpdateCard{order:17}
+#screen-profile #premiumCard{order:18}
+
+h2.screen-title{font-size:30px;font-weight:900;letter-spacing:-.4px;margin:2px 0 4px}
+.screen-sub{color:var(--muted);font-size:15px;font-weight:600;margin:0 0 16px;line-height:1.5}
+.screen-sub b{color:var(--gold)}
+
+/* --- ניווט פנימי במסך ארוך: קפיצה לקבוצה, בלי להסתיר כלום --- */
+.subnav{position:sticky;top:10px;z-index:40;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;
+  background:rgba(13,18,14,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:1px solid var(--line);border-radius:18px;padding:5px;margin-bottom:18px;box-shadow:var(--shadow)}
+.subnav button{border:0;background:transparent;color:var(--muted);font-weight:800;font-size:13.5px;
+  min-height:42px;border-radius:13px;padding:6px 2px;white-space:nowrap}
+.subnav button.on{background:color-mix(in srgb,var(--accent) 18%,transparent);color:var(--accent2)}
+
+/* --- כרטיסיות אחידות --- */
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);
+  border-radius:var(--radius);padding:20px;margin-bottom:16px;box-shadow:var(--shadow);scroll-margin-top:84px}
+.card h3{font-family:"Rubik",sans-serif;font-size:18px;font-weight:700;letter-spacing:-.2px;margin:0 0 8px}
+.card p{font-size:15px;line-height:1.6;margin:0 0 14px}
+.card p:last-child{margin-bottom:0}
+body.compact .card{padding:15px;margin-bottom:11px;border-radius:20px}
+body.compact h2.screen-title{font-size:26px}
+
+/* --- בית: ברכה + כרטיס השמירה --- */
+.greet{margin:0 2px 16px;gap:12px}
+.greet .avatar{width:50px;height:50px;border:2px solid color-mix(in srgb,var(--accent) 55%,transparent)}
+.greet b{font-size:21px;letter-spacing:-.2px}
+.greet .sub{font-size:13.5px}
+.level-pill{padding:6px 14px;font-size:13.5px;background:color-mix(in srgb,var(--accent) 14%,transparent);
+  border-color:color-mix(in srgb,var(--accent) 40%,transparent);color:var(--accent2)}
+.command{border-radius:28px;padding:0;border-color:var(--line-strong)}
+.command .in{padding:24px 20px 20px}
+.command .lbl{font-size:15px}
+.command .big-clock{font-size:clamp(52px,15vw,72px);letter-spacing:-1px;margin:2px 0}
+.command .when{font-size:15.5px}
+.command .who-line{gap:10px;margin-top:16px}
+.command .who-line div{border-radius:16px;padding:12px 14px;background:rgba(7,11,8,.66)}
+.command .who-line span{font-size:12px;margin-bottom:2px}
+.command .who-line b{font-size:15.5px;line-height:1.4}
+.command .swap-line{min-height:0;margin-top:12px;font-size:14.5px}
+.command .swap-line:empty{display:none}
+.command .btn{margin-top:16px;min-height:56px;font-size:17px;border-radius:999px}
+.shortcuts{gap:10px;margin-bottom:16px}
+.shortcut{border-radius:20px;padding:15px 4px 12px;min-height:88px;gap:8px;font-size:13.5px;
+  background:linear-gradient(180deg,var(--card2),var(--card));border-color:var(--line);box-shadow:var(--shadow)}
+.shortcut svg{width:25px;height:25px}
+.shortcut:active{transform:scale(.97)}
+.stats{gap:10px;margin-bottom:16px}
+.stat{border-radius:20px;padding:16px 6px;background:linear-gradient(180deg,var(--card2),var(--card));
+  border-color:var(--line);box-shadow:var(--shadow)}
+.stat b{font-family:"Rubik",sans-serif;font-size:25px}
+.stat span{font-size:12.5px}
+.hero{padding:26px 20px 22px}
+.hero .days{font-size:clamp(72px,20vw,104px)}
+.status-big .t{font-size:20px}
+.countdown-next{font-size:32px}
+.service-row{gap:18px}
+.stories-row{gap:14px;padding:6px 2px 10px}
+.story-ring{width:64px;height:64px}
+.story-item{width:70px}
+.offline-bar{border-radius:18px;padding:14px 16px;margin-bottom:16px;font-size:14.5px;line-height:1.6}
+.home-push .hp-ico svg{width:22px;height:22px;color:var(--accent2)}
+
+/* --- כפתורים ושדות: מטרת מגע אחת, רדיוס אחד --- */
+.btn{border-radius:16px;min-height:52px;padding:13px 18px;font-size:16px;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 82%,#fff),var(--accent));
+  box-shadow:0 8px 22px color-mix(in srgb,var(--accent) 22%,transparent)}
+.btn.secondary{background:#1a231c;border:1px solid var(--line-strong);box-shadow:none}
+.btn.danger{background:#33131d;border:1px solid #5b1f30;box-shadow:none}
+.btn.gold{background:linear-gradient(180deg,#f2cd72,var(--gold));box-shadow:0 8px 22px rgba(232,193,90,.18)}
+.btn.small-btn{min-height:44px;padding:9px 14px;border-radius:13px;font-size:14px}
+.btn svg{width:18px;height:18px;flex:none}
+.row{gap:10px}
+label.field{margin-bottom:14px}
+label.field>span{font-size:14.5px;font-weight:800;margin-bottom:7px}
+input,select,textarea{background:var(--surface);border:1px solid var(--line-strong);border-radius:16px;
+  padding:13px 15px;min-height:52px;font-size:16px}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);
+  box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
+.icon-btn{border-radius:13px;min-width:44px;min-height:44px;background:#1a231c;border-color:var(--line-strong)}
+.chip-btn{min-height:44px;padding:9px 15px;background:#1a231c;border-color:var(--line-strong)}
+.toggle{min-height:44px;background:var(--surface);border-color:var(--line-strong)}
+.result-box{border-radius:16px;padding:15px;background:var(--surface)}
+.tabs{gap:8px;margin-bottom:14px}
+.tab{min-height:44px;padding:10px 17px;background:var(--surface);border-color:var(--line-strong)}
+.auth-toggle{border-radius:18px;padding:5px;background:var(--surface);border-color:var(--line-strong)}
+.auth-toggle button{border-radius:13px;min-height:48px}
+.alert{border-radius:16px;padding:14px 16px}
+
+/* --- שורות רשימה: נשימה אחידה --- */
+.member-row,.rank-row,.notif-row,.swap-row,.board-row,.viewer-row,.set-row{padding-block:14px}
+.comment-row{padding-block:10px}
+.wall-msg{border-radius:16px;padding:13px 15px;margin-bottom:10px;background:var(--surface)}
+.post{border-radius:20px;padding:16px;margin-bottom:14px;background:var(--surface);border-color:var(--line)}
+.post img.p-img,.feed-preview{border-radius:16px}
+.poll-opt{border-radius:16px;min-height:54px;padding:14px 16px;background:var(--surface);border-color:var(--line-strong)}
+.friend{border-radius:20px;padding:16px;margin-bottom:12px;background:linear-gradient(180deg,var(--card2),var(--card));
+  border-color:var(--line);box-shadow:var(--shadow)}
+.medal-card{border-radius:20px;padding:16px 10px;background:var(--surface)}
+.code-chip{border-radius:16px;background:var(--surface)}
+.setup-note,.setup-box{border-radius:16px;padding:14px 16px}
+.settings-path{border-radius:16px;padding:14px 16px;background:var(--surface)}
+.avatar-preview{border-radius:18px;padding:14px;background:var(--surface)}
+.profile-head .avatar{width:68px;height:68px}
+.premium-card{border-radius:var(--radius)}
+.price{font-size:40px}
+
+/* --- שמירות: לוח, ציר, עריכה --- */
+.timeline{height:72px;border-radius:18px;background:var(--surface);border-color:var(--line);margin:10px 0 8px}
+.timeline .block{border-radius:9px;top:9px}
+.cal-grid{gap:6px}
+.cal-day{border-radius:13px;background:var(--surface);min-height:42px}
+.cal-head{margin-bottom:12px}
+.shift-row{gap:8px;margin-bottom:10px}
+.shift-row input{min-height:48px;border-radius:13px}
+
+/* --- משחקים --- */
+.games-grid{gap:12px;margin-bottom:16px}
+.game-card{border-radius:22px;padding:18px;min-height:146px;background:linear-gradient(180deg,var(--card2),var(--card));
+  border-color:var(--line);box-shadow:var(--shadow)}
+.game-card:active{transform:scale(.98)}
+.game-card .g-icon{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;font-size:24px;
+  background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent2)}
+.game-card .g-icon svg{width:26px;height:26px}
+.game-card b{font-family:"Rubik",sans-serif;font-size:17.5px;margin:12px 0 4px}
+.game-card.featured{min-height:0}
+.game-stage{min-height:260px}
+.arena,.reflex-pad,canvas#snake,.m3-board{border-radius:20px}
+.m3-stat{border-radius:15px;background:var(--surface)}
+.m3-result{border-radius:18px;background:var(--surface)}
+.dpad button{border-radius:16px;background:#1a231c;border-color:var(--line-strong)}
+
+/* --- ניווט תחתון צף (אייפון קודם) --- */
+nav.bottom{width:min(536px,calc(100% - 24px));
+  bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:rgba(12,17,13,.9);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  border:1px solid var(--line-strong);border-radius:26px;padding:7px;
+  box-shadow:0 18px 44px rgba(0,0,0,.55)}
+nav.bottom button{min-height:58px;border-radius:19px;gap:2px;padding:6px 2px;font-size:12.5px}
+nav.bottom button svg{width:24px;height:24px}
+.nav-ico{padding:2px 12px;border-radius:999px}
+nav.bottom button.active{color:var(--accent2);background:color-mix(in srgb,var(--accent) 16%,transparent)}
+nav.bottom button.active .nav-ico{background:transparent;padding:2px 12px}
+.toast{border-radius:16px;bottom:calc(var(--nav-h) + 18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.update-bar{border-radius:24px;padding:18px;transform:translate(-50%,calc(100% + 150px));
+  bottom:calc(var(--nav-h) + 12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.update-bar.show{transform:translate(-50%,0)}
+.update-bar h4{font-family:"Rubik",sans-serif;font-size:19px}
+
+/* --- חלונות: גיליון תחתון באייפון --- */
+.modal-back{padding:14px;place-items:end center;background:rgba(0,0,0,.72)}
+.modal{border-radius:26px;padding:24px 20px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  max-width:520px;border-color:var(--line-strong);box-shadow:0 24px 60px rgba(0,0,0,.6)}
+@media(min-width:700px){.modal-back{place-items:center}.modal{padding-bottom:24px}}
+
+/* --- מסכים צרים --- */
+@media(max-width:380px){
+  .app{padding-inline:14px}
+  .brand small{font-size:11.5px}
+  .clock-chip{padding:8px 10px;font-size:14px}
+  .card{padding:17px}
+  .shortcut{font-size:12.5px;min-height:82px}
+  .command .who-line b{font-size:14.5px}
+  .subnav button{font-size:12.5px}
+  nav.bottom button{font-size:11.5px}
+}
+@media(prefers-reduced-motion:reduce){
+  .shortcut:active,.game-card:active{transform:none}
+}
+
 </style>
 </head>
 <body>
@@ -609,9 +856,9 @@ body.compact h2.screen-title{font-size:27px;margin-bottom:10px}
   <header class="top">
     <div class="brand">
       <div class="shield"><img data-img="logo" alt="הלוגו של על המשמר"></div>
-      <div><h1>על המשמר</h1><small>השמירות, החברים והשחרור — במקום אחד</small></div>
+      <div><h1>על המשמר</h1><small>שמירות · חברים · שחרור</small></div>
     </div>
-    <div class="head-btns"><button class="icon-round" id="bellBtn" aria-label="התראות">🔔<span class="badge hidden" id="notifBadge">0</span></button><div class="clock-chip" aria-label="שעה נוכחית"><span id="clock">--:--</span></div></div>
+    <div class="head-btns"><button class="icon-round" id="bellBtn" aria-label="התראות"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg><span class="badge hidden" id="notifBadge">0</span></button><div class="clock-chip" aria-label="שעה נוכחית"><span id="clock">--:--</span></div></div>
   </header>
 
   <!-- ===== בית ===== -->
@@ -642,13 +889,13 @@ body.compact h2.screen-title{font-size:27px;margin-bottom:10px}
     </div>
 
     <div class="shortcuts" id="homeShortcuts">
-      <button class="shortcut" data-goto="guards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13M13 3l4 4-4 4"/><path d="M20 17H7M11 21l-4-4 4-4"/></svg>החלפות<span class="badge hidden" id="swapBadge">0</span></button>
-      <button class="shortcut" data-goto="friends"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/></svg>הודעות<span class="badge hidden" id="msgBadge">0</span></button>
-      <button class="shortcut" data-goto="guards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>סבב שלי</button>
+      <button class="shortcut" data-goto="guards" data-target="swapCard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h13M13 3l4 4-4 4"/><path d="M20 17H7M11 21l-4-4 4-4"/></svg>החלפות<span class="badge hidden" id="swapBadge">0</span></button>
+      <button class="shortcut" data-goto="friends" data-target="feedCard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/></svg>הודעות<span class="badge hidden" id="msgBadge">0</span></button>
+      <button class="shortcut" data-goto="guards" data-target="boardCard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>סבב שלי</button>
       <button class="shortcut" data-goto="friends"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/><circle cx="17.5" cy="9" r="2.8"/><path d="M16.5 15.2c2.6.2 4.4 1.7 5 4.3"/></svg>קהילה</button>
     </div>
 
-    <div class="card">
+    <div class="card" id="serviceCard">
       <div class="service-row">
         <div class="ring" aria-hidden="true">
           <svg width="92" height="92" viewBox="0 0 92 92"><circle cx="46" cy="46" r="40" fill="none" stroke="#26332a" stroke-width="9"/><circle id="serviceRing" cx="46" cy="46" r="40" fill="none" stroke="#93e03c" stroke-width="9" stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="251.3"/></svg>
@@ -664,7 +911,7 @@ body.compact h2.screen-title{font-size:27px;margin-bottom:10px}
 
     <div class="card home-push hidden" id="homePushCard">
       <div class="hp-head">
-        <div class="hp-ico" aria-hidden="true">🔔</div>
+        <div class="hp-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7-2.5 7h17S18 15 18 9z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg></div>
         <div style="flex:1;min-width:0">
           <h3 id="homePushTitle">קבל עדכונים מהסבב</h3>
           <p id="homePushText">הפעל התראות כדי לא לפספס החלפה, הודעה בקיר או תזכורת לפני שמירה.</p>
@@ -680,13 +927,13 @@ body.compact h2.screen-title{font-size:27px;margin-bottom:10px}
     <div class="card" id="storiesCard" style="padding:14px 16px 8px">
       <div class="row" style="align-items:center;margin-bottom:6px">
         <h3 style="margin:0">רגעים מהסבב</h3>
-        <button class="btn secondary small-btn" id="nightBtn" style="flex:0 0 auto">🌙 מצב לילה</button>
+        <button class="btn secondary small-btn" id="nightBtn" style="flex:0 0 auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>מצב לילה</button>
       </div>
       <div class="stories-row" id="storiesRow"></div>
       <div class="muted small" id="storiesHint" style="padding-bottom:8px"></div>
     </div>
 
-    <div class="card hero">
+    <div class="card hero" id="dischargeCard">
       <div class="label">הספירה לשחרור</div>
       <div id="dischargeView">
         <div class="days" id="dDays" style="font-size:64px">—</div>
@@ -701,7 +948,7 @@ body.compact h2.screen-title{font-size:27px;margin-bottom:10px}
       </div>
     </div>
 
-    <div class="card">
+    <div class="card" id="statusCard">
       <h3>המצב עכשיו</h3>
       <div class="status-big">
         <div class="status-dot" id="statusDot"></div>
@@ -718,7 +965,7 @@ body.compact h2.screen-title{font-size:27px;margin-bottom:10px}
       </div>
       <div class="row" style="margin-top:16px">
         <button class="btn gold" data-goto="guards" data-focus-wake="1">אישור קימה</button>
-        <button class="btn danger" data-goto="guards">החלפה דחופה</button>
+        <button class="btn danger" data-goto="guards" data-target="urgentCard">החלפה דחופה</button>
       </div>
     </div>
 
@@ -733,7 +980,7 @@ body.compact h2.screen-title{font-size:27px;margin-bottom:10px}
       <div id="challengeBody"><div class="muted">טוען את האתגר של היום…</div></div>
     </div>
 
-    <div class="card">
+    <div class="card" id="tonightCard">
       <h3>הלילה בלוח</h3>
       <div class="timeline" id="homeTimeline"></div>
       <div class="row">
@@ -746,6 +993,8 @@ body.compact h2.screen-title{font-size:27px;margin-bottom:10px}
   <!-- ===== שמירות ===== -->
   <section class="screen" id="screen-guards">
     <h2 class="screen-title">שמירות</h2>
+    <p class="screen-sub">הלוח של היום קודם — אחר כך לוח שנה, החלפות וכלים.</p>
+    <div class="subnav" role="navigation" aria-label="קפיצה לחלק במסך"><button type="button" data-jump="boardCard" class="on">הלוח</button><button type="button" data-jump="calendarCard">לוח שנה</button><button type="button" data-jump="swapCard">החלפות</button><button type="button" data-jump="wakeCard">כלים</button></div>
 
     <div class="card" id="calendarCard">
       <div class="cal-head">
@@ -768,14 +1017,14 @@ body.compact h2.screen-title{font-size:27px;margin-bottom:10px}
       <div id="swapBody"><div class="muted">טוען…</div></div>
     </div>
 
-    <div class="card">
+    <div class="card" id="boardCard">
       <h3>לוח יממה</h3>
       <p>כל הסבב על ציר של 24 שעות. הזהב — השמירות שלך, הקו האדום — עכשיו.</p>
       <div class="timeline" id="guardTimeline"></div>
       <div id="shiftList"></div>
     </div>
 
-    <div class="card">
+    <div class="card" id="editorCard">
       <h3>עריכת הסבב</h3>
       <p>שנה שמות ושעות, סמן אילו שמירות הן שלך. הכול מתעדכן מיד בבית ובלוח.</p>
       <div id="shiftEditor"></div>
@@ -799,7 +1048,7 @@ body.compact h2.screen-title{font-size:27px;margin-bottom:10px}
       <div class="result-box" id="wakeLog" style="margin-top:12px"></div>
     </div>
 
-    <div class="card">
+    <div class="card" id="restCard">
       <h3>מחשבון מנוחה</h3>
       <p>כמה שינה באמת תספיק לפני השמירה הבאה, במחזורי שינה של שעה וחצי.</p>
       <div class="row">
@@ -810,7 +1059,7 @@ body.compact h2.screen-title{font-size:27px;margin-bottom:10px}
       <div class="result-box" id="restResult" style="margin-top:12px"></div>
     </div>
 
-    <div class="card">
+    <div class="card" id="urgentCard">
       <h3>החלפה דחופה</h3>
       <p>נתקעת? בחר חבר, כתוב סיבה קצרה, ושלח לו הודעה מוכנה בוואטסאפ או העתק אותה.</p>
       <label class="field"><span>מי יכול להחליף אותך?</span><select id="swapFriend"></select></label>
@@ -823,7 +1072,7 @@ body.compact h2.screen-title{font-size:27px;margin-bottom:10px}
       <button class="btn secondary block hidden" id="copySwap" style="margin-top:10px">העתק את ההודעה</button>
     </div>
 
-    <div class="card">
+    <div class="card" id="transferCard">
       <h3>העברת שמירה</h3>
       <p>העבר אחת מהשמירות שלך לחבר — הסבב והלוח יתעדכנו מיד.</p>
       <label class="field"><span>איזו שמירה להעביר?</span><select id="transferShift"></select></label>
@@ -835,6 +1084,8 @@ body.compact h2.screen-title{font-size:27px;margin-bottom:10px}
   <!-- ===== חברים ===== -->
   <section class="screen" id="screen-friends">
     <h2 class="screen-title">הקהילה</h2>
+    <p class="screen-sub">הסבב והפיד קודם — סקרים, דירוג וחברים בהמשך.</p>
+    <div class="subnav" role="navigation" aria-label="קפיצה לחלק במסך"><button type="button" data-jump="sharedCard" class="on">הסבב</button><button type="button" data-jump="feedCard">פיד</button><button type="button" data-jump="pollsCard">סקרים</button><button type="button" data-jump="weeklyCard">דירוג</button></div>
 
     <div class="card" id="sharedCard">
       <h3>הסבב המשותף</h3>
@@ -842,7 +1093,7 @@ body.compact h2.screen-title{font-size:27px;margin-bottom:10px}
     </div>
 
     <div class="card" id="weeklyCard">
-      <h3>🏆 דירוג שבועי של הסבב</h3>
+      <h3>דירוג שבועי של הסבב</h3>
       <p>7 הימים האחרונים: שעות שמירה × 10 + נקודות אתגר + הודעות בקיר × 2.</p>
       <div id="weeklyBody"><div class="muted">התחבר לסבב משותף כדי לראות את הדירוג השבועי.</div></div>
     </div>
@@ -884,7 +1135,7 @@ body.compact h2.screen-title{font-size:27px;margin-bottom:10px}
       <div id="notifList"><div class="muted">התחבר וצור סבב כדי לקבל התראות מהחברים.</div></div>
     </div>
 
-    <div class="card">
+    <div class="card" id="addFriendCard">
       <h3>הוסף חבר לסבב</h3>
       <label class="field"><span>שם או כינוי</span><input id="friendName" placeholder="שם החבר" autocomplete="off"></label>
       <div class="row">
@@ -904,7 +1155,7 @@ body.compact h2.screen-title{font-size:27px;margin-bottom:10px}
 
     <div id="friendList"></div>
 
-    <div class="card">
+    <div class="card" id="tourneyCard">
       <h3>טורניר החברים</h3>
       <p>מי מוביל? המדליות מתעדכנות לפי המשחקים, שעות השמירה והגיל.</p>
       <div class="tabs" id="tourneyTabs" role="tablist">
@@ -921,7 +1172,7 @@ body.compact h2.screen-title{font-size:27px;margin-bottom:10px}
   <!-- ===== משחקים ===== -->
   <section class="screen" id="screen-games">
     <h2 class="screen-title">משחקים</h2>
-    <p class="muted" style="margin:-8px 0 14px">חמישה משחקים להעביר שמירה. כל ניקוד נכנס לטורניר החברים. סך הנקודות שלך: <b id="gamesPoints" style="color:var(--gold)">0</b></p>
+    <p class="screen-sub">חמישה משחקים להעביר שמירה — כל ניקוד נכנס לטורניר. הנקודות שלך: <b id="gamesPoints">0</b></p>
     <div class="card" id="gamesHubCard">
       <h3>השיאים והאתגרים שלי</h3>
       <div id="gamesHubBody"><div class="muted">טוען…</div></div>
@@ -939,10 +1190,10 @@ body.compact h2.screen-title{font-size:27px;margin-bottom:10px}
         </span>
         <b>מבצע התאמה</b><span>החלף סמלים, חבר שלושה ומעלה, צור קומבואים ועמוד ביעד לפני שנגמרים המהלכים</span>
       </button>
-      <button class="game-card" data-game="reflex"><span class="g-icon">⚡</span><b>רפלקס קימה</b><span>חכה לירוק ולחץ הכי מהר שאפשר</span></button>
-      <button class="game-card" data-game="memory"><span class="g-icon">🧠</span><b>זיכרון צבעים</b><span>חזור על הרצף, כל סיבוב ארוך יותר</span></button>
-      <button class="game-card" data-game="targets"><span class="g-icon">🎯</span><b>ציד מטרות</b><span>30 שניות, כמה מטרות תפגע?</span></button>
-      <button class="game-card" data-game="snake"><span class="g-icon">🐍</span><b>נחש על המשמר</b><span>הקלאסיקה, עם חצים או החלקה</span></button>
+      <button class="game-card" data-game="reflex"><span class="g-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg></span><b>רפלקס קימה</b><span>חכה לירוק ולחץ הכי מהר שאפשר</span></button>
+      <button class="game-card" data-game="memory"><span class="g-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span><b>זיכרון צבעים</b><span>חזור על הרצף, כל סיבוב ארוך יותר</span></button>
+      <button class="game-card" data-game="targets"><span class="g-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg></span><b>ציד מטרות</b><span>30 שניות, כמה מטרות תפגע?</span></button>
+      <button class="game-card" data-game="snake"><span class="g-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18c4 0 4-4 8-4s4-4 8-4"/><circle cx="20" cy="10" r="1.6" fill="currentColor" stroke="none"/><path d="M4 18h.01"/></svg></span><b>נחש על המשמר</b><span>הקלאסיקה, עם חצים או החלקה</span></button>
     </div>
     <div class="card game-stage" id="gameStage">
       <div class="empty">בחר משחק למעלה כדי להתחיל.<br>הניקוד נשמר ונספר בטורניר.</div>
@@ -952,7 +1203,8 @@ body.compact h2.screen-title{font-size:27px;margin-bottom:10px}
   <!-- ===== פרופיל ===== -->
   <section class="screen" id="screen-profile">
     <h2 class="screen-title">פרופיל</h2>
-    <p class="muted small" style="margin:-6px 0 14px">גרסת אפליקציה: 30.12 · היפוך בכל תמונה + מצלמה בלי זום</p>
+    <p class="screen-sub">החשבון וההישגים למעלה, ההגדרות והעדכונים למטה.</p>
+    <div class="subnav" role="navigation" aria-label="קפיצה לחלק במסך"><button type="button" data-jump="authCard" class="on">חשבון</button><button type="button" data-jump="xpCard">הישגים</button><button type="button" data-jump="personalCard">הגדרות</button><button type="button" data-jump="premiumCard">Premium</button></div>
 
     <div class="card" id="authCard">
       <h3>חשבון ו־Premium</h3>
@@ -1026,7 +1278,7 @@ body.compact h2.screen-title{font-size:27px;margin-bottom:10px}
     </div>
 
     <div class="card" id="pushCard">
-      <h3>🔔 עדכונים והתראות אייפון</h3>
+      <h3>עדכונים והתראות אייפון</h3>
       <p>קבל התראה כשהחברים מעדכנים משהו בסבב — הודעה בקיר, החלפה, שינוי בלוח, רגע חדש, ותזכורת 15 דקות לפני השמירה שלך. באייפון ההתראות מתחברות להגדרות המכשיר, בדיוק כמו אפליקציה רגילה.</p>
       <div id="pushStatus"><div class="muted">בודק התראות…</div></div>
 
@@ -1065,7 +1317,7 @@ body.compact h2.screen-title{font-size:27px;margin-bottom:10px}
       <div class="muted small" id="updateStatus" style="margin-top:9px;line-height:1.55"></div>
     </div>
 
-    <div class="card premium-card">
+    <div class="card premium-card" id="premiumCard">
       <h3>★ על המשמר Premium</h3>
       <p>תשלום אחד, לכל החיים — בלי מנוי ובלי חיובים חוזרים. כולל את כל הפיצ'רים המתקדמים: סבב חברים מלא, טורניר, אישורי קימה והחלפות.</p>
       <div class="price">9.90 ₪ <small>חד־פעמי · לכל החיים</small></div>
@@ -1185,8 +1437,8 @@ body.compact h2.screen-title{font-size:27px;margin-bottom:10px}
 
 <div class="toast" id="toast" role="status"></div>
 <div class="update-bar" id="updateBar" role="alertdialog" aria-label="עדכון גרסה זמין">
-  <h4>🆕 יצא עדכון חדש לעל המשמר</h4>
-  <p>לחץ ״עדכן עכשיו״ והאפליקציה תתעדכן במקום — בלי קישור חדש, בלי להתחבר מחדש, והכול נשמר.</p>
+  <h4>יצא עדכון חדש לעל המשמר</h4>
+  <p>עיצוב חדש ונקי יותר, אותם פיצ׳רים בדיוק. לחץ ״עדכן עכשיו״ — בלי קישור חדש, בלי להתחבר מחדש, והכול נשמר.</p>
   <div class="row">
     <button class="btn" id="updateNowBtn">עדכן עכשיו</button>
     <button class="btn secondary" id="updateLaterBtn">אחר כך</button>
@@ -5686,7 +5938,7 @@ function urlBase64ToUint8Array(base64){
 /* חותמת הגרסה: בכל עדכון שעולה לאתר (GitHub Pages) חייבים להחליף את
    המחרוזת הזו — ככה האפליקציה אצל החיילים מזהה שיש גרסה חדשה ומציעה
    להם לעדכן בלחיצה, באותו קישור ובאותו אייקון. */
-var APP_BUILD = "2026-12-30-autoupdate1";
+var APP_BUILD = "2026-12-30-design2";
 var pendingBuild = null, updateChecking = false, lastUpdateCheckAt = 0;
 function showUpdateBar(build){
   if (window.self !== window.top) return;
@@ -7638,6 +7890,44 @@ loadCommunity(false);
     checkPremium();
     syncRemoteProfile();
     syncPushSubscription();
+  });
+})();
+</script>
+
+<script>
+/* ניווט פנימי של שדרוג העיצוב: קפיצה חלקה לכרטיס בתוך אותו מסך,
+   וקיצורי בית שמגיעים למקום המדויק. לא משנה נתונים או חשבונות. */
+(function(){
+  function jumpTo(id){
+    var el = document.getElementById(id);
+    if (!el) return;
+    /* אם כרטיס החשבון מוסתר (מחובר) — קופצים לכרטיס הפרופיל במקומו */
+    if (el.classList.contains("hidden")){
+      var alt = document.getElementById("profileCard");
+      if (alt && !alt.classList.contains("hidden")) el = alt;
+    }
+    el.scrollIntoView({ behavior: "smooth", block: "start" });
+    var chip = document.querySelector('[data-jump="' + id + '"]');
+    if (chip){
+      var nav = chip.closest(".subnav");
+      if (nav) nav.querySelectorAll("button").forEach(function(x){
+        x.classList.toggle("on", x === chip);
+      });
+    }
+  }
+  document.querySelectorAll("[data-jump]").forEach(function(b){
+    b.addEventListener("click", function(){
+      var nav = b.closest(".subnav");
+      if (nav) nav.querySelectorAll("button").forEach(function(x){
+        x.classList.toggle("on", x === b);
+      });
+      jumpTo(b.dataset.jump);
+    });
+  });
+  document.querySelectorAll("[data-target]").forEach(function(b){
+    b.addEventListener("click", function(){
+      setTimeout(function(){ jumpTo(b.dataset.target); }, 90);
+    });
   });
 })();
 </script>
