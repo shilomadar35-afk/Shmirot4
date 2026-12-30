@@ -828,7 +828,6 @@ nav.bottom button.active .nav-ico{background:transparent;padding:2px 12px}
 @media(prefers-reduced-motion:reduce){
   .shortcut:active,.game-card:active{transform:none}
 }
-
 </style>
 </head>
 <body>
@@ -903,7 +902,7 @@ nav.bottom button.active .nav-ico{background:transparent;padding:2px 12px}
     <div class="card" id="serviceCard">
       <div class="service-row">
         <div class="ring" aria-hidden="true">
-          <svg width="92" height="92" viewBox="0 0 92 92"><circle cx="46" cy="46" r="40" fill="none" stroke="#26332a" stroke-width="9"/><circle id="serviceRing" cx="46" cy="46" r="40" fill="none" stroke="#93e03c" stroke-width="9" stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="251.3"/></svg>
+          <svg width="92" height="92" viewBox="0 0 92 92"><circle cx="46" cy="46" r="40" fill="none" stroke="#e2e7ef" stroke-width="9"/><circle id="serviceRing" cx="46" cy="46" r="40" fill="none" stroke="#4c9a16" stroke-width="9" stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="251.3"/></svg>
           <b id="servicePct">—</b>
         </div>
         <div style="flex:1;min-width:0">
@@ -1444,7 +1443,7 @@ nav.bottom button.active .nav-ico{background:transparent;padding:2px 12px}
 <div class="toast" id="toast" role="status"></div>
 <div class="update-bar" id="updateBar" role="alertdialog" aria-label="עדכון גרסה זמין">
   <h4>יצא עדכון חדש לעל המשמר</h4>
-  <p>עיצוב חדש ונקי יותר, אותם פיצ׳רים בדיוק. לחץ ״עדכן עכשיו״ — בלי קישור חדש, בלי להתחבר מחדש, והכול נשמר.</p>
+  <p>חזרנו לעיצוב הכהה, וכפתור הפעלת העדכונים נעלם אחרי ההפעלה. אותם פיצ׳רים בדיוק. לחץ ״עדכן עכשיו״ — בלי קישור חדש, בלי להתחבר מחדש, והכול נשמר.</p>
   <div class="row">
     <button class="btn" id="updateNowBtn">עדכן עכשיו</button>
     <button class="btn secondary" id="updateLaterBtn">אחר כך</button>
@@ -5944,7 +5943,7 @@ function urlBase64ToUint8Array(base64){
 /* חותמת הגרסה: בכל עדכון שעולה לאתר (GitHub Pages) חייבים להחליף את
    המחרוזת הזו — ככה האפליקציה אצל החיילים מזהה שיש גרסה חדשה ומציעה
    להם לעדכן בלחיצה, באותו קישור ובאותו אייקון. */
-var APP_BUILD = "2026-12-30-updatebar-top";
+var APP_BUILD = "2026-12-30-dark-back-hide-push";
 var pendingBuild = null, updateChecking = false, lastUpdateCheckAt = 0;
 function showUpdateBar(build){
   if (window.self !== window.top) return;
@@ -6212,8 +6211,7 @@ function renderPushStatus(){
   else if (pushSub)
     line += statusLine("ok", "המכשיר הזה רשום לקבלת עדכונים מהסבב ✓");
   else if (perm === "granted")
-    line += statusLine("warn",
-      "ההרשאה אושרה — נשאר ללחוץ ״חבר את המכשיר לעדכונים״ כדי לרשום את המכשיר, ואז עדכונים יגיעו גם כשהאפליקציה סגורה");
+    line += statusLine("ok", "העדכונים פעילים במכשיר הזה ✓");
   else if (!sup.secure || !sup.sw || !sup.push)
     line += statusLine("warn", "התראות לא זמינות בדפדפן הזה כרגע");
   else
@@ -6228,27 +6226,74 @@ function renderPushStatus(){
   $("#iosSettingsPath").classList.toggle("hidden", !sup.ios && perm !== "denied");
   $("#pushDisable").classList.toggle("hidden", !pushSub);
   $("#pushTest").classList.toggle("hidden", perm !== "granted");
+  /* מי שכבר מקבל עדכונים לא צריך כפתור הפעלה: ברגע שההרשאה אושרה
+     (או שיש מנוי Push) הכפתור נעלם, גם אם רישום המנוי עוד לא הושלם —
+     הרישום ממשיך בשקט ברקע ב-autoConnectPush. */
+  var updatesOn = perm === "granted" || !!pushSub;
   var enableBtn = $("#pushEnable");
-  enableBtn.classList.toggle("hidden", !!pushSub);
+  enableBtn.classList.toggle("hidden", updatesOn);
   enableBtn.textContent = iosSafari ? "איך מוסיפים למסך הבית?" :
-    (perm === "denied" ? "איך משחררים את החסימה?" :
-    (perm === "granted" ? "חבר את המכשיר לעדכונים" : "הפעל עדכונים"));
-  hint.textContent = pushSub
+    (perm === "denied" ? "איך משחררים את החסימה?" : "הפעל עדכונים");
+  hint.textContent = updatesOn
     ? "תקבל התראה על הודעות, החלפות, שינויים בלוח, ותזכורת 15 דקות לפני השמירה שלך. אפשר לשנות צליל ובאנרים בהגדרות האייפון."
     : "הפעל כדי לא לפספס הודעות, החלפות ורגעים מהחברים, ולקבל תזכורת 15 דקות לפני שמירה.";
   renderHomePush(sup, perm);
   probePushServer();
+  if (perm === "granted" && !pushSub) autoConnectPush();
+}
+/* ההרשאה כבר אושרה אבל אין מנוי Push (למשל sw.js עוד לא עלה לאתר,
+   או הרישום נכשל פעם אחת): משלימים את הרישום בשקט ברקע, בלי כפתור
+   ובלי להציק. ניסיון אחד בכל פתיחה של האפליקציה; אם נכשל, מנסים
+   שוב בפתיחה הבאה. */
+var autoPushTried = false, autoPushFlight = false;
+function autoConnectPush(){
+  if (autoPushTried || autoPushFlight || !session || !pushChecked || pushSub) return;
+  var s = pushSupport();
+  if (!s.secure || !s.sw || !s.push || !s.notif) return;
+  if (s.ios && !s.standalone) return;
+  if (Notification.permission !== "granted") return;
+  autoPushTried = true;
+  autoPushFlight = true;
+  tryRegisterSW().then(function(reg){
+    if (!reg) return null;
+    return navigator.serviceWorker.ready;
+  }).then(function(reg){
+    if (!reg) return null;
+    pushReg = reg;
+    return fetchVapidKey().then(function(key){
+      var wanted = urlBase64ToUint8Array(key);
+      return reg.pushManager.getSubscription().then(function(existing){
+        if (!existing) return null;
+        var current = existing.options && existing.options.applicationServerKey;
+        var same = !!current && current.byteLength === wanted.byteLength &&
+          Array.prototype.every.call(new Uint8Array(current), function(b, i){
+            return b === wanted[i];
+          });
+        return same ? existing : existing.unsubscribe().then(function(){ return null; });
+      }).then(function(reusable){
+        return reusable || reg.pushManager.subscribe({
+          userVisibleOnly: true,
+          applicationServerKey: wanted
+        });
+      });
+    });
+  }).then(function(sub){
+    autoPushFlight = false;
+    if (!sub) return;
+    pushSub = sub;
+    renderPushStatus();
+    if (session) savePushSubscription(sub).catch(function(){});
+  }).catch(function(){ autoPushFlight = false; });
 }
 function renderSystemStatus(){ /* אין סטטוס מנהל בקובץ המשותף */ }
 function renderHomePush(sup, perm){
   var card = $("#homePushCard");
   if (!card) return;
   var iosSafari = sup.ios && !sup.standalone;
-  /* הרשאה בלי מנוי Push = המכשיר עדיין לא רשום בשרת; מציעים לחבר אותו
-     (רק אחרי שבדקנו מנוי קיים, כדי לא להציע למי שכבר מחובר) */
-  var needsConnect = perm === "granted" && !pushSub && pushChecked && !!session;
-  var show = !homePushDismissed && !pushSub &&
-    (iosSafari || perm === "default" || perm === "denied" || needsConnect);
+  /* מי שכבר אישר עדכונים לא רואה את הכרטיס יותר — גם אם מנוי ה-Push
+     עוד לא נרשם; הרישום מושלם בשקט ברקע (autoConnectPush) */
+  var show = !homePushDismissed && !pushSub && perm !== "granted" &&
+    (iosSafari || perm === "default" || perm === "denied");
   card.classList.toggle("hidden", !show);
   if (!show) return;
   $("#homePushTitle").textContent = iosSafari
@@ -6257,12 +6302,9 @@ function renderHomePush(sup, perm){
     ? "באייפון מוסיפים את ״על המשמר״ למסך הבית, פותחים מהאייקון ומפעילים עדכונים — ואז ההתראות מגיעות למסך הנעילה ומופיעות בהגדרות האייפון."
     : (perm === "denied"
       ? "ההתראות חסומות בהגדרות המכשיר. שחרר אותן: הגדרות ← התראות ← על המשמר ← אפשר התראות."
-      : (needsConnect
-        ? "ההרשאה כבר אושרה — נשאר לחבר את המכשיר כדי שעדכונים יגיעו גם כשהאפליקציה סגורה."
-        : "הפעל התראות כדי לא לפספס החלפה, הודעה בקיר או תזכורת לפני שמירה."));
+      : "הפעל התראות כדי לא לפספס החלפה, הודעה בקיר או תזכורת לפני שמירה.");
   $("#homePushEnable").textContent = iosSafari ? "הראה לי איך" :
-    (perm === "denied" ? "איך משחררים?" :
-    (needsConnect ? "חבר את המכשיר" : "הפעל עדכונים"));
+    (perm === "denied" ? "איך משחררים?" : "הפעל עדכונים");
 }
 function goToPushCard(){
   gotoScreen("profile");
@@ -6793,10 +6835,10 @@ function pullPrefsFromAccount(){
   applyPrefs();
 }
 var ACCENTS = {
-  lime:{ a:"#93e03c", a2:"#c8f169", olive:"#5b7a3a", label:"ניאון" },
-  olive:{ a:"#a3b86b", a2:"#d3e2a8", olive:"#66793f", label:"זית" },
-  gold:{ a:"#e8c15a", a2:"#f7e3ac", olive:"#8a6d2f", label:"זהב" },
-  cyan:{ a:"#2dd4bf", a2:"#99f6e4", olive:"#1f6f63", label:"טורקיז" }
+  lime:{ a:"#4c9a16", a2:"#356b0a", olive:"#5b7a3a", label:"ניאון" },
+  olive:{ a:"#7a9448", a2:"#4e6626", olive:"#66793f", label:"זית" },
+  gold:{ a:"#c99a2e", a2:"#8a6410", olive:"#a87b12", label:"זהב" },
+  cyan:{ a:"#0e9c8c", a2:"#0b6e62", olive:"#1f6f63", label:"טורקיז" }
 };
 function applyPrefs(){
   var ac = ACCENTS[prefs.accent] || ACCENTS.lime;
