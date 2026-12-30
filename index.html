@@ -1033,6 +1033,17 @@ body.arena-battling #gamesGrid{opacity:.42;pointer-events:none;filter:saturate(.
   .live-dot{animation:none}
   .arena-pad,.arena-progress i{transition:none}
 }
+
+/* ===== חברים (לא קשור לסבב): לשונית שישית בסרגל ===== */
+nav.bottom{grid-template-columns:repeat(6,1fr)}
+nav.bottom button{font-size:12px;padding-inline:1px;min-width:0}
+nav.bottom .nav-ico{padding:2px 8px}
+nav.bottom .people-nav-badge{top:1px;inset-inline-start:auto;inset-inline-end:5px}
+@media(max-width:380px){nav.bottom button{font-size:11px}nav.bottom button svg{width:22px;height:22px}}
+#screen-people .people-actions{display:flex;gap:8px;flex:none;align-items:center}
+#screen-people .code-chip{margin:6px 0 12px}
+#screen-people .people-msg{min-height:22px;margin-top:10px;font-weight:700;color:var(--accent2)}
+#screen-people .member-row .info div:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -1378,6 +1389,43 @@ body.arena-battling #gamesGrid{opacity:.42;pointer-events:none;filter:saturate(.
     </div>
   </section>
 
+  <!-- ===== חברים (עצמאי מהסבב) ===== -->
+  <section class="screen" id="screen-people">
+    <h2 class="screen-title">חברים</h2>
+    <p class="screen-sub">החברים שלך — בלי קשר לסבב. רואים מי מחובר עכשיו ומי לא.</p>
+
+    <div class="card" id="myFriendCodeCard">
+      <h3>קוד החבר שלי</h3>
+      <div id="myFriendCodeBody"><div class="muted">טוען…</div></div>
+    </div>
+
+    <div class="card" id="addPeopleCard">
+      <h3>הוסף חבר</h3>
+      <p>בקש מהחבר את קוד החבר שלו (מופיע אצלו כאן, במסך חברים), הכנס אותו ושלח בקשה. כשהוא יאשר — תראו אחד את השני ברשימה.</p>
+      <div class="row">
+        <input id="friendCodeInput" placeholder="קוד חבר" dir="ltr" autocomplete="off" autocapitalize="characters" maxlength="12" style="text-align:center;letter-spacing:3px;font-weight:900;text-transform:uppercase">
+        <button class="btn" id="sendFriendReq" style="flex:0 0 auto">שלח בקשה</button>
+      </div>
+      <div class="people-msg" id="peopleMsg" role="status"></div>
+    </div>
+
+    <div class="card hidden" id="peopleReqCard">
+      <h3>בקשות חברות</h3>
+      <div id="peopleReqBody"></div>
+    </div>
+
+    <div class="card" id="peopleListCard">
+      <h3>החברים שלי <span class="pill online hidden" id="peopleOnlinePill"></span></h3>
+      <div id="peopleListBody"><div class="muted">טוען…</div></div>
+    </div>
+
+    <div class="card hidden" id="peopleRotCard">
+      <h3>מהסבב שלך</h3>
+      <p>חברים מהסבב המשותף שעוד לא ברשימת החברים. אם תוסיף אותם כאן, הם יישארו חברים שלך גם בלי הסבב.</p>
+      <div id="peopleRotBody"></div>
+    </div>
+  </section>
+
   <!-- ===== זירת הקרבות ומשחקים ===== -->
   <section class="screen" id="screen-games">
     <h2 class="screen-title">זירת הקרבות</h2>
@@ -1617,6 +1665,7 @@ body.arena-battling #gamesGrid{opacity:.42;pointer-events:none;filter:saturate(.
   <button data-nav="guards"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l7 2.5V11c0 5-3 8.4-7 10-4-1.6-7-5-7-10V5.5z"/><path d="M9 12l2 2 4-4.5" stroke-linecap="round"/></svg></span>שמירות</button>
   <button data-nav="games"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9h12a4 4 0 0 1 4 4v2a3 3 0 0 1-5.4 1.8L15 15H9l-1.6 1.8A3 3 0 0 1 2 15v-2a4 4 0 0 1 4-4z"/><path d="M7 12v3M5.5 13.5h3"/><circle cx="16.5" cy="12" r=".6" fill="currentColor"/><circle cx="18.5" cy="14" r=".6" fill="currentColor"/></svg></span>זירה<span class="badge arena-nav-badge hidden" id="arenaBadge">0</span></button>
   <button data-nav="friends"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/><circle cx="17.5" cy="9" r="2.8"/><path d="M16.5 15.2c2.6.2 4.4 1.7 5 4.3"/></svg></span>קהילה</button>
+  <button data-nav="people"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c.7-3.2 3.1-4.8 6-4.8 1.7 0 3.2.5 4.3 1.6"/><path d="M18.5 14v6M15.5 17h6"/></svg></span>חברים<span class="badge people-nav-badge hidden" id="peopleBadge">0</span></button>
   <button data-nav="profile"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.2-6 8-6s7 2 8 6"/></svg></span>פרופיל</button>
 </nav>
 
@@ -9692,6 +9741,319 @@ setTimeout(function(){ loadArena(true); }, 350);
       setTimeout(function(){ jumpTo(b.dataset.target); }, 90);
     });
   });
+})();
+</script>
+<script>
+/* ===== חברים (עצמאי מהסבב) =====
+   חברות אמיתית בין חשבונות: בקשה לפי קוד חבר, אישור של הצד השני,
+   ומצב מחובר/לא מחובר לפי last_seen_at בפרופיל (heartbeat כל ~45 שניות,
+   גם בלי סבב משותף). עד שהטבלה והפונקציות מופעלות בשרת, המסך מציג
+   הודעת "יידלק אחרי הפעלה בשרת" כמו הזירה — בלי קודי הגדרה לחיילים. */
+(function(){
+  var people = { rows: [], code: null, missing: false, loadedFor: "", loading: false, error: "" };
+  var lastTouch = 0, lastMissingRetry = 0;
+
+  function isMissingErr(err){
+    if (!err) return false;
+    if (err.tablesMissing) return true;
+    var msg = String(err.message || "");
+    return err.code === "PGRST202" || err.code === "PGRST205" ||
+      err.code === "42P01" || err.code === "42703" ||
+      msg.indexOf("Could not find the function") > -1 ||
+      msg.indexOf("Could not find the table") > -1 ||
+      msg.indexOf("friendships") > -1 || msg.indexOf("friend_code") > -1 ||
+      msg.indexOf("list_my_friends") > -1 || msg.indexOf("ensure_my_friend_code") > -1;
+  }
+  function onlineOf(row){
+    var seen = row && row.last_seen_at ? Date.parse(row.last_seen_at) : 0;
+    return !!(seen && Date.now() - seen < 150000); /* כמו presenceOf של הסבב */
+  }
+  function avatarOf(name, url){
+    var av = safeImgUrl(url);
+    return '<div class="avatar" style="width:44px;height:44px;font-size:18px">' +
+      (av ? '<img alt="" src="' + esc(av) + '">' : esc(String(name || "?").charAt(0))) + '</div>';
+  }
+  function setBadge(){
+    var n = people.rows.filter(function(r){ return r.status === "pending" && r.incoming; }).length;
+    var b = $("#peopleBadge");
+    if (b){ b.textContent = n; b.classList.toggle("hidden", !n); }
+  }
+  function msg(t){ var el = $("#peopleMsg"); if (el) el.textContent = t || ""; }
+
+  function renderPeople(){
+    var codeBody = $("#myFriendCodeBody"), listBody = $("#peopleListBody"),
+        reqCard = $("#peopleReqCard"), reqBody = $("#peopleReqBody"),
+        rotCard = $("#peopleRotCard"), rotBody = $("#peopleRotBody"),
+        pill = $("#peopleOnlinePill");
+    if (!codeBody || !listBody) return;
+    setBadge();
+
+    if (!session){
+      codeBody.innerHTML = '<p>התחבר לחשבון שלך כדי להוסיף חברים ולראות מי מחובר.</p>' +
+        '<button class="btn block" data-people-action="login">התחברות בפרופיל</button>';
+      listBody.innerHTML = '<div class="empty">אחרי ההתחברות החברים שלך יופיעו כאן,<br>עם נקודה ירוקה למי שמחובר עכשיו.</div>';
+      reqCard.classList.add("hidden"); rotCard.classList.add("hidden");
+      pill.classList.add("hidden");
+      bindPeople(codeBody); return;
+    }
+    if (people.missing){
+      codeBody.innerHTML = '<div class="setup-box" style="margin:0">החברים יידלקו אחרי הפעלת החברים בשרת. ' +
+        'בינתיים הסבב, הקהילה והזירה עובדים כרגיל.</div>';
+      listBody.innerHTML = '<div class="empty">כאן תופיע רשימת החברים שלך —<br>מי מחובר עכשיו ומי לא, בלי קשר לסבב.</div>';
+      reqCard.classList.add("hidden"); rotCard.classList.add("hidden");
+      pill.classList.add("hidden");
+      return;
+    }
+    if (people.error && !people.rows.length){
+      codeBody.innerHTML = '<div class="muted">' + esc(people.error) + '</div>' +
+        '<button class="btn secondary block" data-people-action="retry" style="margin-top:10px">נסה שוב</button>';
+      listBody.innerHTML = '<div class="empty">לא הצלחנו לטעון את החברים כרגע.</div>';
+      bindPeople(codeBody); return;
+    }
+
+    /* קוד החבר שלי */
+    if (people.code){
+      codeBody.innerHTML =
+        '<p style="margin-top:0">שלח את הקוד לחבר — הוא מכניס אותו אצלו במסך חברים ושולח לך בקשה.</p>' +
+        '<div class="code-chip">' + esc(people.code) + '</div>' +
+        '<button class="btn secondary block" data-people-action="copy-code">העתק קוד לשליחה לחבר</button>';
+    } else {
+      codeBody.innerHTML = '<div class="muted">טוען את הקוד שלך…</div>';
+    }
+    bindPeople(codeBody);
+
+    /* בקשות: נכנסות (לאישור) ויוצאות (ממתינות) */
+    var incoming = people.rows.filter(function(r){ return r.status === "pending" && r.incoming; });
+    var outgoing = people.rows.filter(function(r){ return r.status === "pending" && !r.incoming; });
+    if (incoming.length || outgoing.length){
+      reqCard.classList.remove("hidden");
+      reqBody.innerHTML =
+        incoming.map(function(r){
+          return '<div class="member-row">' + avatarOf(r.display_name, r.avatar_url) +
+            '<div class="info"><div style="font-weight:800">' + esc(r.display_name || "חבר") + '</div>' +
+            '<div class="muted small">רוצה להיות חבר שלך</div></div>' +
+            '<div class="people-actions">' +
+            '<button class="btn small-btn" data-people-accept="' + esc(r.friendship_id) + '">אשר ✓</button>' +
+            '<button class="btn secondary small-btn" data-people-remove="' + esc(r.friendship_id) + '">דחה</button>' +
+            '</div></div>';
+        }).join("") +
+        outgoing.map(function(r){
+          return '<div class="member-row">' + avatarOf(r.display_name, r.avatar_url) +
+            '<div class="info"><div style="font-weight:800">' + esc(r.display_name || "חבר") + '</div>' +
+            '<div class="muted small">הבקשה נשלחה — ממתין לאישור שלו</div></div>' +
+            '<div class="people-actions">' +
+            '<button class="btn secondary small-btn" data-people-remove="' + esc(r.friendship_id) + '">בטל</button>' +
+            '</div></div>';
+        }).join("");
+      bindPeople(reqBody);
+    } else {
+      reqCard.classList.add("hidden"); reqBody.innerHTML = "";
+    }
+
+    /* רשימת החברים: מחוברים קודם, אחר כך לפי מי שנראה לאחרונה */
+    var friends = people.rows.filter(function(r){ return r.status === "accepted"; })
+      .sort(function(a, b){
+        var oa = onlineOf(a), ob = onlineOf(b);
+        if (oa !== ob) return oa ? -1 : 1;
+        return (Date.parse(b.last_seen_at) || 0) - (Date.parse(a.last_seen_at) || 0) ||
+          String(a.display_name || "").localeCompare(String(b.display_name || ""), "he");
+      });
+    var onlineCount = friends.filter(onlineOf).length;
+    pill.textContent = "🟢 " + onlineCount + " מחוברים עכשיו";
+    pill.classList.toggle("hidden", !friends.length);
+    if (!friends.length){
+      listBody.innerHTML = '<div class="empty">עוד אין חברים ברשימה.<br>שלח לחבר את קוד החבר שלך, או הכנס את הקוד שלו למעלה.</div>';
+    } else {
+      listBody.innerHTML = friends.map(function(r){
+        var on = onlineOf(r);
+        return '<div class="member-row"><span class="presence ' + (on ? "online" : "off") + '"></span>' +
+          avatarOf(r.display_name, r.avatar_url) +
+          '<div class="info"><div style="font-weight:800">' + esc(r.display_name || "חבר") + ' ' +
+          (on ? '<span class="pill online">מחובר עכשיו</span>' : '<span class="pill off">לא מחובר</span>') + '</div>' +
+          '<div class="muted small">' + (on ? "מחובר עכשיו באפליקציה"
+            : (r.last_seen_at ? "נראה " + relTime(r.last_seen_at) : "עוד לא נכנס לאפליקציה")) + '</div></div>' +
+          '<button class="icon-btn" data-people-unfriend="' + esc(r.friendship_id) +
+          '" aria-label="הסר את ' + esc(r.display_name || "החבר") + ' מהחברים">🗑</button></div>';
+      }).join("");
+      bindPeople(listBody);
+    }
+
+    /* מהסבב שלך: מי שעוד לא חבר/בבקשה — הוספה בלחיצה */
+    var known = {};
+    people.rows.forEach(function(r){ known[r.friend_id] = 1; });
+    var rotOthers = (bundle && bundle.rotation && Array.isArray(bundle.members) ? bundle.members : [])
+      .filter(function(m){ return m.user_id && m.user_id !== myId() && !known[m.user_id]; });
+    if (rotOthers.length){
+      rotCard.classList.remove("hidden");
+      rotBody.innerHTML = rotOthers.map(function(m){
+        var p = (typeof presenceOf === "function") ? presenceOf(m) : { cls: "off", label: "" };
+        return '<div class="member-row"><span class="presence ' + p.cls + '"></span>' +
+          avatarOf(m.display_name, m.avatar_url) +
+          '<div class="info"><div style="font-weight:800">' + esc(m.display_name || "חבר") + '</div>' +
+          '<div class="muted small">' + esc(p.label) + '</div></div>' +
+          '<button class="btn secondary small-btn" data-people-add-id="' + esc(m.user_id) +
+          '" data-people-add-name="' + esc(m.display_name || "החבר") + '">+ הוסף לחברים</button></div>';
+      }).join("");
+      bindPeople(rotBody);
+    } else {
+      rotCard.classList.add("hidden"); rotBody.innerHTML = "";
+    }
+  }
+
+  function loadPeople(force){
+    if (!session){ people.rows = []; people.code = null; people.loadedFor = ""; renderPeople(); return Promise.resolve(); }
+    if (people.loading) return Promise.resolve();
+    if (people.missing && !force && Date.now() - lastMissingRetry < 300000) return Promise.resolve();
+    people.loading = true;
+    var me = myId();
+    return Promise.all([
+      rpc("ensure_my_friend_code", {}),
+      rpc("list_my_friends", {})
+    ]).then(function(res){
+      if (myId() !== me) return;
+      people.missing = false; people.error = ""; people.loadedFor = me;
+      people.code = (typeof res[0] === "string" && res[0]) ? res[0] : people.code;
+      people.rows = Array.isArray(res[1]) ? res[1] : [];
+      renderPeople();
+    }).catch(function(err){
+      if (myId() !== me) return;
+      if (isMissingErr(err)){ people.missing = true; lastMissingRetry = Date.now(); people.error = ""; }
+      else if (!people.rows.length) people.error = (err && err.message) || "טעינת החברים נכשלה";
+      renderPeople();
+    }).then(function(){ people.loading = false; });
+  }
+
+  /* נוכחות בלי סבב: מעדכן last_seen_at בפרופיל, כדי שחברים יראו "מחובר" */
+  function touchPresence(force){
+    if (!session) return;
+    if (!force && Date.now() - lastTouch < 40000) return;
+    if (people.missing && Date.now() - lastMissingRetry < 300000) return;
+    lastTouch = Date.now();
+    rpc("touch_presence", {}).catch(function(err){
+      if (isMissingErr(err)){ people.missing = true; lastMissingRetry = Date.now(); }
+    });
+  }
+
+  function sendRequestTo(friendId, friendName, btn){
+    var existing = people.rows.filter(function(r){ return r.friend_id === friendId; })[0];
+    if (existing){
+      msg(existing.status === "accepted" ? "אתם כבר חברים ✓"
+        : existing.incoming ? "יש לך בקשת חברות מ" + (friendName || "החבר") + " — אשר אותה למעלה"
+        : "כבר שלחת בקשה ל" + (friendName || "החבר") + " — ממתין לאישור שלו");
+      return Promise.resolve();
+    }
+    var done = busyBtn(btn, "שולח…");
+    return rest("friendships", "POST", "", {
+      requester_id: myId(), addressee_id: friendId, status: "pending"
+    }).then(function(){
+      msg("הבקשה נשלחה ל" + (friendName || "החבר") + " ✓ כשהוא יאשר, תראו אחד את השני.");
+      toast("בקשת החברות נשלחה ✓");
+      return loadPeople(true);
+    }).catch(function(err){
+      if (err && err.code === "23505"){ msg("כבר יש בקשה או חברות ביניכם."); return loadPeople(true); }
+      if (isMissingErr(err)){ people.missing = true; lastMissingRetry = Date.now(); renderPeople(); return; }
+      msg((err && err.message) || "שליחת הבקשה נכשלה — נסה שוב");
+    }).then(function(){ if (done) done(); });
+  }
+
+  function bindPeople(root){
+    if (!root) return;
+    $$("[data-people-action]", root).forEach(function(b){
+      b.addEventListener("click", function(){
+        var a = b.dataset.peopleAction;
+        if (a === "login") gotoScreen("profile");
+        else if (a === "retry") loadPeople(true);
+        else if (a === "copy-code" && people.code){
+          var text = "הוסף אותי לחברים ב״על המשמר״ — קוד החבר שלי: " + people.code;
+          if (navigator.clipboard && navigator.clipboard.writeText)
+            navigator.clipboard.writeText(text)
+              .then(function(){ toast("הקוד הועתק — שלח לחבר"); })
+              .catch(function(){ toast("קוד החבר שלך: " + people.code); });
+          else toast("קוד החבר שלך: " + people.code);
+        }
+      });
+    });
+    $$("[data-people-accept]", root).forEach(function(b){
+      b.addEventListener("click", function(){
+        var done = busyBtn(b, "מאשר…");
+        rest("friendships", "PATCH", "id=eq." + encodeURIComponent(b.dataset.peopleAccept),
+          { status: "accepted" })
+        .then(function(rows){
+          if (!rows || !rows.length) throw new Error("הבקשה כבר לא קיימת");
+          toast("עכשיו אתם חברים ✓");
+          return loadPeople(true);
+        })
+        .catch(function(err){ toast((err && err.message) || "האישור נכשל — נסה שוב"); })
+        .then(function(){ if (done) done(); });
+      });
+    });
+    $$("[data-people-remove]", root).forEach(function(b){
+      b.addEventListener("click", function(){
+        var done = busyBtn(b, "…");
+        rest("friendships", "DELETE", "id=eq." + encodeURIComponent(b.dataset.peopleRemove))
+        .then(function(){ return loadPeople(true); })
+        .catch(function(err){ toast((err && err.message) || "הפעולה נכשלה — נסה שוב"); })
+        .then(function(){ if (done) done(); });
+      });
+    });
+    $$("[data-people-unfriend]", root).forEach(function(b){
+      b.addEventListener("click", function(){
+        if (!armConfirm(b, "בטוח?")) return;
+        rest("friendships", "DELETE", "id=eq." + encodeURIComponent(b.dataset.peopleUnfriend))
+        .then(function(){ toast("החבר הוסר מהרשימה"); return loadPeople(true); })
+        .catch(function(err){ toast((err && err.message) || "ההסרה נכשלה — נסה שוב"); });
+      });
+    });
+    $$("[data-people-add-id]", root).forEach(function(b){
+      b.addEventListener("click", function(){
+        sendRequestTo(b.dataset.peopleAddId, b.dataset.peopleAddName, b);
+      });
+    });
+  }
+
+  var sendBtn = $("#sendFriendReq"), codeInput = $("#friendCodeInput");
+  function submitCode(){
+    if (!session){ toast("התחבר קודם בפרופיל"); gotoScreen("profile"); return; }
+    var code = String(codeInput.value || "").toUpperCase().replace(/[\s-]/g, "");
+    if (code.length < 4){ msg("הכנס את קוד החבר שקיבלת מהחבר."); return; }
+    if (people.code && code === people.code){ msg("זה הקוד שלך 🙂 שלח אותו לחבר, או הכנס את הקוד שלו."); return; }
+    var done = busyBtn(sendBtn, "מחפש…");
+    rpc("find_friend_by_code", { p_code: code }).then(function(rows){
+      var found = Array.isArray(rows) ? rows[0] : null;
+      if (!found){ msg("לא נמצא חבר עם הקוד הזה. בדוק את הקוד ונסה שוב."); return; }
+      if (found.id === myId()){ msg("זה הקוד שלך 🙂 שלח אותו לחבר, או הכנס את הקוד שלו."); return; }
+      codeInput.value = "";
+      return sendRequestTo(found.id, found.display_name, null);
+    }).catch(function(err){
+      if (isMissingErr(err)){ people.missing = true; lastMissingRetry = Date.now(); renderPeople(); return; }
+      msg((err && err.message) || "החיפוש נכשל — נסה שוב");
+    }).then(function(){ if (done) done(); });
+  }
+  if (sendBtn) sendBtn.addEventListener("click", submitCode);
+  if (codeInput) codeInput.addEventListener("keydown", function(e){ if (e.key === "Enter") submitCode(); });
+
+  /* כניסה למסך חברים טוענת מחדש; heartbeat קיים גם מעדכן נוכחות לחברים */
+  var _gotoPeople = gotoScreen;
+  gotoScreen = function(name){
+    _gotoPeople(name);
+    if (name === "people"){ touchPresence(true); loadPeople(true); }
+  };
+  if (typeof heartbeatPresence === "function"){
+    var _heartbeat = heartbeatPresence;
+    heartbeatPresence = function(force){ _heartbeat(force); touchPresence(force); };
+  }
+
+  /* רענון תקופתי: תג בקשות בסרגל + מי מחובר, גם בלי לפתוח את המסך */
+  setInterval(function(){
+    if (!session || document.visibilityState !== "visible") return;
+    if (people.loadedFor && people.loadedFor !== myId()){
+      people.rows = []; people.code = null; people.loadedFor = "";
+    }
+    touchPresence(false);
+    loadPeople(false);
+  }, 45000);
+  setTimeout(function(){ if (session){ touchPresence(true); loadPeople(false); } }, 1800);
+  renderPeople();
 })();
 </script>
 </body>
