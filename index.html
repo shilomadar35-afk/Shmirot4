@@ -1815,12 +1815,12 @@ var state = {
   wakeTime: "",
   wakeLog: [],
   shifts: [
-    {id:uid(), who:"חבר 1", start:"22:00", end:"02:00", mine:false},
-    {id:uid(), who:"אני",   start:"02:00", end:"06:00", mine:true},
-    {id:uid(), who:"חבר 2", start:"06:00", end:"10:00", mine:false},
-    {id:uid(), who:"חבר 3", start:"10:00", end:"14:00", mine:false},
-    {id:uid(), who:"אני",   start:"14:00", end:"18:00", mine:true},
-    {id:uid(), who:"חבר 1", start:"18:00", end:"22:00", mine:false}
+    {id:uid(), who:"חבר 1", start:"00:00", end:"04:00", mine:false},
+    {id:uid(), who:"אני",   start:"04:00", end:"08:00", mine:true},
+    {id:uid(), who:"חבר 2", start:"08:00", end:"12:00", mine:false},
+    {id:uid(), who:"חבר 3", start:"12:00", end:"16:00", mine:false},
+    {id:uid(), who:"אני",   start:"16:00", end:"20:00", mine:true},
+    {id:uid(), who:"חבר 1", start:"20:00", end:"00:00", mine:false}
   ],
   friends: []
 };
@@ -2111,7 +2111,24 @@ function loadStateFromUser(user){
     if (Array.isArray(st.wakeLog))
       state.wakeLog = st.wakeLog.filter(function(w){ return typeof w === "string"; }).slice(0, 20);
     var shifts = sanitizeShifts(st.shifts);
-    if (shifts) state.shifts = shifts;
+    if (shifts){
+      /* סבב ברירת המחדל הישן (02–06, 10–14…) שלא נערך מעולם עובר
+         לשעות האמיתיות: 04–08, 12–16, 16–20. סבב שנערך ידנית לא נוגעים בו. */
+      var oldDefault = ["חבר 1|22:00|02:00|0", "אני|02:00|06:00|1",
+        "חבר 2|06:00|10:00|0", "חבר 3|10:00|14:00|0",
+        "אני|14:00|18:00|1", "חבר 1|18:00|22:00|0"];
+      var sig = shifts.map(function(s){
+        return s.who + "|" + s.start + "|" + s.end + "|" + (s.mine ? 1 : 0);
+      });
+      if (shifts.length === 6 && oldDefault.every(function(x){ return sig.indexOf(x) > -1; })){
+        var remap = { "22:00":["00:00","04:00"], "02:00":["04:00","08:00"],
+          "06:00":["08:00","12:00"], "10:00":["12:00","16:00"],
+          "14:00":["16:00","20:00"], "18:00":["20:00","00:00"] };
+        shifts.forEach(function(s){ var r = remap[s.start]; s.start = r[0]; s.end = r[1]; });
+        state.shifts = shifts;
+        syncState();
+      } else state.shifts = shifts;
+    }
     var friends = sanitizeFriends(st.friends);
     if (friends) state.friends = friends;
   }
@@ -4503,7 +4520,12 @@ function bindShared(el){
     lastSharedLoad = 0;
     loadShared(true).then(function(){
       if (!bundle.rotation) throw new Error("הסבב לא נטען — נסה שוב");
-      var start = Math.ceil(Date.now() / 1800000) * 1800000;
+      /* הלוח מתחיל בגבול המשמרת הבא (00/04/08/12/16/20 בשמירה של 4 שעות),
+         לא באמצע משמרת */
+      var guardMs = (bundle.rotation.guard_minutes || 240) * 60000;
+      var midnight = new Date(); midnight.setHours(0, 0, 0, 0);
+      var start = midnight.getTime() +
+        Math.ceil((Date.now() - midnight.getTime()) / guardMs) * guardMs;
       var plan = buildWeekRows(bundle.members, bundle.shifts,
         bundle.rotation.guard_minutes, bundle.rotation.rest_minutes,
         start, bundle.rotation.id, myId());
@@ -4528,9 +4550,13 @@ function bindShared(el){
   });
   var nsStart = $("#nsStart", el), nsEnd = $("#nsEnd", el);
   if (nsStart && nsEnd && !nsStart.value){
-    var nextHour = Math.ceil(Date.now() / 3600000) * 3600000;
-    nsStart.value = localInputValue(nextHour);
-    nsEnd.value = localInputValue(nextHour + (bundle.rotation.guard_minutes || 240) * 60000);
+    /* ברירת המחדל: המשמרת הבאה על הגבולות הרגילים (למשל 16:00–20:00) */
+    var slotMs = (bundle.rotation.guard_minutes || 240) * 60000;
+    var dayStart = new Date(); dayStart.setHours(0, 0, 0, 0);
+    var nextSlot = dayStart.getTime() +
+      Math.ceil((Date.now() - dayStart.getTime()) / slotMs) * slotMs;
+    nsStart.value = localInputValue(nextSlot);
+    nsEnd.value = localInputValue(nextSlot + slotMs);
   }
   var add = $("#addSharedShift", el);
   if (add) add.addEventListener("click", function(){
