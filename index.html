@@ -832,6 +832,207 @@ nav.bottom button.active .nav-ico{background:transparent;padding:2px 12px}
 @media(prefers-reduced-motion:reduce){
   .shortcut:active,.game-card:active{transform:none}
 }
+
+/* ===== זירת הקרבות =====
+   אותו בסיס כהה של על המשמר, עם שכבת גיימינג למסך המשחקים בלבד:
+   זהב לאלוף, ציאן לקרב חי, סגול עמוק לרקע הזירה. */
+#screen-games .arena-subnav{order:3}
+#screen-games #arenaHero{order:4}
+#screen-games #arenaLiveCard{order:5}
+#screen-games #arenaChallengeCard{order:6}
+#screen-games #arenaGamesHead{order:9}
+#screen-games #gamesGrid{order:10}
+#screen-games #gameStage{order:11}
+#screen-games #arenaDailyCard{order:12}
+#screen-games #arenaBoardCard{order:13}
+#screen-games #arenaProfileCard{order:14}
+#screen-games #gamesHubCard{order:15}
+nav.bottom button{position:relative}
+nav.bottom .arena-nav-badge{top:1px;inset-inline-start:auto;inset-inline-end:7px;background:linear-gradient(145deg,#fb7185,#e11d48)}
+.arena-hero{position:relative;overflow:hidden;padding:0;border-color:#31584a;
+  background:
+    repeating-linear-gradient(115deg,rgba(255,255,255,.025) 0 2px,transparent 2px 18px),
+    radial-gradient(420px 220px at 88% -10%,rgba(245,197,66,.24),transparent 62%),
+    radial-gradient(420px 260px at 0% 110%,rgba(103,232,249,.18),transparent 62%),
+    linear-gradient(150deg,#17352b,#0c1712 58%,#141126)}
+.arena-hero-in{position:relative;padding:20px}
+.arena-kicker{display:flex;align-items:center;gap:8px;color:var(--accent2);font-weight:900;font-size:13px;letter-spacing:.2px}
+.arena-kicker svg{width:19px;height:19px}
+.arena-champion{display:flex;align-items:center;gap:14px;margin:14px 0 16px}
+.arena-champion .avatar{width:66px;height:66px;font-size:27px;border:2px solid rgba(245,197,66,.75);
+  box-shadow:0 0 0 5px rgba(245,197,66,.1),0 12px 28px rgba(0,0,0,.35)}
+.arena-champion .who{min-width:0;flex:1}
+.arena-champion .label{color:var(--gold);font-weight:900;font-size:13px}
+.arena-champion .name{font-family:"Rubik",sans-serif;font-size:27px;font-weight:900;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.arena-champion .meta{color:#c7d8ce;font-size:14px;font-weight:700}
+.arena-crown{width:54px;height:54px;flex:none;display:grid;place-items:center;border-radius:17px;
+  color:#2a1a00;background:linear-gradient(150deg,#fde68a,var(--gold) 58%,#d97706);
+  box-shadow:0 12px 30px rgba(245,197,66,.28)}
+.arena-crown svg{width:31px;height:31px}
+.arena-myline{display:flex;align-items:center;gap:12px;background:rgba(5,10,8,.58);border:1px solid rgba(103,232,249,.24);
+  border-radius:18px;padding:13px 14px;margin-bottom:12px}
+.arena-myline .avatar{width:46px;height:46px}
+.arena-myline .who{flex:1;min-width:0}
+.arena-myline .who b{display:block;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.arena-myline .who span{color:var(--muted);font-size:13px;font-weight:700}
+.arena-points{text-align:center;min-width:74px}
+.arena-points b{display:block;font-family:"Rubik",sans-serif;font-size:25px;color:var(--gold);line-height:1}
+.arena-points span{font-size:12px;color:var(--muted);font-weight:800}
+.arena-stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.arena-stat{background:rgba(5,10,8,.55);border:1px solid var(--line);border-radius:15px;padding:10px 4px;text-align:center}
+.arena-stat b{display:block;font-family:"Rubik",sans-serif;font-size:20px;line-height:1.15;font-variant-numeric:tabular-nums}
+.arena-stat span{font-size:11.5px;color:var(--muted);font-weight:800}
+.arena-cta{display:grid;grid-template-columns:1.35fr 1fr;gap:9px}
+.arena-cta .btn{min-height:54px}
+.btn.arena-fight{background:linear-gradient(135deg,#fb7185,#e11d48 58%,#9f1239);color:#fff;
+  box-shadow:0 10px 26px rgba(225,29,72,.28)}
+.arena-card{position:relative;overflow:hidden}
+.arena-card::before{content:"";position:absolute;inset:0 0 auto;height:3px;
+  background:linear-gradient(90deg,transparent,var(--accent),var(--gold),transparent);opacity:.75}
+.arena-card-head{display:flex;align-items:flex-start;gap:11px;margin-bottom:12px}
+.arena-card-head .ico{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:14px;
+  background:color-mix(in srgb,var(--accent) 15%,transparent);color:var(--accent2);border:1px solid var(--line-strong)}
+.arena-card-head .ico svg{width:24px;height:24px}
+.arena-card-head h3{margin:1px 0 2px}
+.arena-card-head p{margin:0}
+.live-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#fb7185;margin-inline-end:6px;
+  box-shadow:0 0 0 0 rgba(251,113,133,.55);animation:arenaPulse 1.5s ease-out infinite}
+@keyframes arenaPulse{70%{box-shadow:0 0 0 8px rgba(251,113,133,0)}100%{box-shadow:0 0 0 0 rgba(251,113,133,0)}}
+.arena-invite{display:flex;gap:12px;align-items:center;background:linear-gradient(145deg,rgba(225,29,72,.16),rgba(5,10,8,.35));
+  border:1px solid rgba(251,113,133,.42);border-radius:18px;padding:14px;margin-bottom:10px}
+.arena-invite .avatar{width:50px;height:50px}
+.arena-invite .info{flex:1;min-width:0}
+.arena-invite .info b{display:block;font-size:17px}
+.arena-invite .info span{color:var(--muted);font-size:13.5px;font-weight:700}
+.arena-invite-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.arena-waiting{display:flex;align-items:center;gap:11px;background:var(--surface);border:1px dashed var(--line-strong);
+  border-radius:16px;padding:13px 14px;margin-bottom:10px}
+.arena-waiting .info{flex:1;min-width:0}
+.arena-result{text-align:center;border-radius:20px;padding:20px 16px;margin-bottom:12px;
+  background:radial-gradient(300px 150px at 50% -20%,rgba(245,197,66,.28),transparent 65%),linear-gradient(160deg,#17352b,#0b120e);
+  border:1px solid rgba(245,197,66,.45)}
+.arena-result.lose{background:radial-gradient(300px 150px at 50% -20%,rgba(251,113,133,.22),transparent 65%),linear-gradient(160deg,#2a1420,#0b120e);
+  border-color:rgba(251,113,133,.4)}
+.arena-result .big{font-family:"Rubik",sans-serif;font-size:31px;font-weight:900;line-height:1.15}
+.arena-result .score{font-family:"Rubik",sans-serif;font-size:22px;font-weight:900;color:var(--gold);margin:5px 0}
+.arena-scoreboard{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch;margin:12px 0}
+.arena-player{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:13px 10px;text-align:center;min-width:0}
+.arena-player.me{border-color:rgba(103,232,249,.55);box-shadow:inset 0 0 0 1px rgba(103,232,249,.2)}
+.arena-player .avatar{width:48px;height:48px;margin:0 auto 7px}
+.arena-player .pname{font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.arena-player .pscore{font-family:"Rubik",sans-serif;font-size:31px;font-weight:900;line-height:1.15;font-variant-numeric:tabular-nums}
+.arena-player .pmeta{color:var(--muted);font-size:12.5px;font-weight:800;min-height:18px}
+.arena-vs{align-self:center;width:46px;height:46px;display:grid;place-items:center;border-radius:50%;
+  font-family:"Rubik",sans-serif;font-weight:900;color:#fff;background:linear-gradient(145deg,#fb7185,#9f1239);
+  box-shadow:0 10px 24px rgba(225,29,72,.3)}
+.arena-progress{height:9px;background:#070d0a;border:1px solid var(--line);border-radius:999px;overflow:hidden;margin:8px 0 4px}
+.arena-progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--gold));transition:width .25s ease}
+.arena-stage{margin-top:12px}
+.arena-stage:empty{display:none}
+.arena-game-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;font-weight:900}
+.arena-game-time{font-family:"Rubik",sans-serif;font-size:24px;color:var(--accent2);font-variant-numeric:tabular-nums;direction:ltr}
+.arena-field{position:relative;height:320px;border-radius:20px;overflow:hidden;touch-action:manipulation;
+  background:
+    radial-gradient(circle at 50% 50%,rgba(103,232,249,.09),transparent 42%),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 42px),
+    repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 1px,transparent 1px 42px),
+    linear-gradient(160deg,#10231c,#070d0a);
+  border:1px solid #2c4a3c}
+.arena-target{position:absolute;width:62px;height:62px;border-radius:50%;border:3px solid rgba(255,255,255,.75);padding:0;
+  background:radial-gradient(circle,#fff 0 16%,#fb7185 17% 42%,#fff 43% 61%,#e11d48 62%);
+  box-shadow:0 10px 26px rgba(225,29,72,.4);transform:translate(-50%,-50%)}
+.arena-target:active{transform:translate(-50%,-50%) scale(.92)}
+.arena-reflex{width:100%;height:300px;border-radius:20px;border:1px solid rgba(251,113,133,.45);
+  background:linear-gradient(160deg,#3b1420,#160a10);color:#fecdd3;font-family:"Rubik",sans-serif;
+  font-size:27px;font-weight:900;padding:20px;line-height:1.35}
+.arena-reflex.wait{background:linear-gradient(160deg,#3a2c07,#171106);color:#fde68a;border-color:rgba(245,197,66,.5)}
+.arena-reflex.go{background:linear-gradient(160deg,#065f46,#04211c);color:#d1fae5;border-color:rgba(52,211,153,.65)}
+.arena-reflex.done{background:linear-gradient(160deg,#17352b,#0b120e);color:var(--text);border-color:var(--line-strong)}
+.arena-countdown{text-align:center;padding:34px 16px;border-radius:20px;background:var(--surface);border:1px solid var(--line-strong)}
+.arena-countdown .num{font-family:"Rubik",sans-serif;font-size:72px;font-weight:900;line-height:1;color:var(--gold);
+  text-shadow:0 12px 34px rgba(245,197,66,.25)}
+.arena-countdown .txt{font-weight:900;font-size:18px;margin-top:8px}
+.arena-memory-status{text-align:center;font-weight:900;font-size:17px;min-height:26px;margin-bottom:10px}
+.arena-pads{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.arena-pad{height:116px;border-radius:19px;border:0;opacity:.5;transition:opacity .12s,transform .12s}
+.arena-pad.lit{opacity:1;transform:scale(1.035)}
+.arena-pad[data-c="0"]{background:linear-gradient(150deg,#34d399,#047857)}
+.arena-pad[data-c="1"]{background:linear-gradient(150deg,#38bdf8,#1d4ed8)}
+.arena-pad[data-c="2"]{background:linear-gradient(150deg,#fbbf24,#d97706)}
+.arena-pad[data-c="3"]{background:linear-gradient(150deg,#fb7185,#be123c)}
+.arena-member-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;max-height:330px;overflow-y:auto;padding:2px;margin-bottom:14px}
+.arena-member{display:flex;align-items:center;gap:9px;text-align:right;background:var(--surface);border:1px solid var(--line);
+  border-radius:16px;padding:10px;min-width:0;color:var(--text)}
+.arena-member .avatar{width:42px;height:42px;font-size:17px}
+.arena-member .info{flex:1;min-width:0}
+.arena-member .info b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.arena-member .info span{display:flex;align-items:center;gap:5px;color:var(--muted);font-size:12px;font-weight:800}
+.arena-member .dot{width:8px;height:8px;border-radius:50%;background:#64748b;flex:none}
+.arena-member .dot.on{background:#34d399;box-shadow:0 0 0 4px rgba(52,211,153,.14)}
+.arena-member.sel{border-color:var(--accent2);box-shadow:inset 0 0 0 1px var(--accent2),0 8px 22px rgba(45,212,191,.12)}
+.arena-game-pick{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:14px}
+.arena-game-option{background:linear-gradient(160deg,var(--card2),var(--card));border:1px solid var(--line);
+  border-radius:17px;padding:13px 7px;text-align:center;color:var(--text);min-height:112px}
+.arena-game-option svg{width:28px;height:28px;color:var(--accent2)}
+.arena-game-option b{display:block;font-size:15px;margin:7px 0 2px}
+.arena-game-option span{color:var(--muted);font-size:12px;font-weight:700;line-height:1.35;display:block}
+.arena-game-option.sel{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold),0 10px 24px rgba(245,197,66,.12)}
+.arena-game-option.sel svg{color:var(--gold)}
+.arena-label{font-weight:900;margin:2px 0 9px}
+.arena-games-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:4px 2px 12px}
+.arena-games-head h3{font-family:"Rubik",sans-serif;font-size:23px;margin:0}
+.arena-games-head span{color:var(--muted);font-size:13px;font-weight:800;text-align:left}
+body.arena-battling #gamesGrid{opacity:.42;pointer-events:none;filter:saturate(.65)}
+.arena-podium{display:grid;grid-template-columns:1fr 1.12fr 1fr;gap:9px;align-items:end;margin:6px 0 14px}
+.arena-podium .place{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:13px 7px;text-align:center;min-width:0}
+.arena-podium .place.first{padding-top:20px;border-color:rgba(245,197,66,.65);
+  background:radial-gradient(180px 100px at 50% -20%,rgba(245,197,66,.28),transparent 65%),var(--surface)}
+.arena-podium .avatar{width:48px;height:48px;margin:0 auto 7px}
+.arena-podium .place.first .avatar{width:58px;height:58px;border:2px solid var(--gold)}
+.arena-podium .pname{font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.arena-podium .ppoints{font-family:"Rubik",sans-serif;font-size:22px;font-weight:900;color:var(--gold)}
+.arena-podium .pmeta{color:var(--muted);font-size:12px;font-weight:800}
+.arena-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;background:var(--surface);border:1px solid var(--line-strong);
+  border-radius:16px;padding:5px;margin-bottom:10px}
+.arena-tabs button{border:0;background:transparent;color:var(--muted);border-radius:12px;min-height:44px;font-weight:900}
+.arena-tabs button.on{background:color-mix(in srgb,var(--accent) 20%,transparent);color:var(--accent2)}
+.arena-daily-hero{display:flex;gap:13px;align-items:center;background:linear-gradient(145deg,rgba(245,197,66,.15),rgba(5,10,8,.25));
+  border:1px solid rgba(245,197,66,.38);border-radius:18px;padding:14px;margin-bottom:12px}
+.arena-daily-hero .ico{width:54px;height:54px;flex:none;display:grid;place-items:center;border-radius:16px;
+  background:linear-gradient(150deg,#fde68a,var(--gold));color:#2a1a00}
+.arena-daily-hero .ico svg{width:29px;height:29px}
+.arena-daily-hero .info{flex:1;min-width:0}
+.arena-daily-hero .info b{font-size:18px}
+.arena-history-row{display:flex;align-items:center;gap:11px;padding:12px 2px;border-bottom:1px solid var(--line)}
+.arena-history-row:last-child{border-bottom:0}
+.arena-history-row .avatar{width:42px;height:42px;font-size:17px}
+.arena-history-row .info{flex:1;min-width:0}
+.arena-history-row .info b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.arena-history-row .info span{color:var(--muted);font-size:12.5px;font-weight:700}
+.arena-history-row .res{text-align:center;min-width:58px;font-weight:900}
+.arena-history-row .res small{display:block;color:var(--muted);font-size:11.5px}
+.arena-empty{text-align:center;color:var(--muted);font-weight:700;line-height:1.6;padding:18px 10px}
+.arena-setup{background:#241d08;border:1px solid #5c4a12;color:#f3d98b;border-radius:16px;
+  padding:14px 15px;line-height:1.65;font-weight:700;margin-bottom:12px}
+@media(max-width:380px){
+  .arena-hero-in{padding:17px}
+  .arena-champion .name{font-size:23px}
+  .arena-crown{width:46px;height:46px}
+  .arena-stat-grid{gap:6px}
+  .arena-stat b{font-size:17px}
+  .arena-game-pick{gap:7px}
+  .arena-game-option{padding-inline:4px}
+  .arena-game-option b{font-size:13.5px}
+  .arena-member{padding:8px}
+  .arena-member .avatar{width:36px;height:36px}
+  .arena-field{height:292px}
+  .arena-reflex{height:272px;font-size:24px}
+  .arena-pad{height:104px}
+}
+@media(prefers-reduced-motion:reduce){
+  .live-dot{animation:none}
+  .arena-pad,.arena-progress i{transition:none}
+}
 </style>
 </head>
 <body>
@@ -1177,13 +1378,72 @@ nav.bottom button.active .nav-ico{background:transparent;padding:2px 12px}
     </div>
   </section>
 
-  <!-- ===== משחקים ===== -->
+  <!-- ===== זירת הקרבות ומשחקים ===== -->
   <section class="screen" id="screen-games">
-    <h2 class="screen-title">משחקים</h2>
-    <p class="screen-sub">חמישה משחקים להעביר שמירה — כל ניקוד נכנס לטורניר. הנקודות שלך: <b id="gamesPoints">0</b></p>
+    <h2 class="screen-title">זירת הקרבות</h2>
+    <p class="screen-sub">אתגר חבר לקרב חי, צבור נקודות זירה וטפס לראש הטבלה. נקודות המשחקים שלך: <b id="gamesPoints">0</b></p>
+
+    <div class="subnav arena-subnav" role="navigation" aria-label="קפיצה לחלק בזירה">
+      <button type="button" data-jump="arenaChallengeCard" class="on">קרב חי</button>
+      <button type="button" data-jump="arenaGamesHead">משחקים</button>
+      <button type="button" data-jump="arenaDailyCard">יומי</button>
+      <button type="button" data-jump="arenaBoardCard">מובילים</button>
+    </div>
+
+    <div class="card arena-hero" id="arenaHero">
+      <div class="arena-hero-in" id="arenaHeroBody"><div class="muted">טוען את הזירה…</div></div>
+    </div>
+
+    <div class="card arena-card" id="arenaLiveCard">
+      <div class="arena-card-head">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m4 4 11 11"/><path d="m20 4-11 11"/><path d="m3 17 4 4"/><path d="m21 17-4 4"/><path d="m14 4 6 6"/><path d="m10 4-6 6"/></svg></span>
+        <div><h3><span class="live-dot" aria-hidden="true"></span>קרב חי</h3><p>הזמנות, קרב פעיל ותוצאה אחרונה.</p></div>
+      </div>
+      <div id="arenaLiveBody"><div class="muted">טוען…</div></div>
+      <div class="arena-stage" id="arenaStage" aria-live="polite"></div>
+    </div>
+
+    <div class="card arena-card" id="arenaChallengeCard">
+      <div class="arena-card-head">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg></span>
+        <div><h3>אתגר חבר</h3><p>בחר חבר מהסבב ומשחק. שניכם מתחילים באותו רגע ורואים את ניקוד היריב חי.</p></div>
+      </div>
+      <div id="arenaChallengeBody"><div class="muted">טוען חברים…</div></div>
+    </div>
+
+    <div class="arena-games-head" id="arenaGamesHead">
+      <h3>כל המשחקים</h3>
+      <span>סולו להעביר שמירה<br>וניקוד לטורניר</span>
+    </div>
+
     <div class="card" id="gamesHubCard">
       <h3>השיאים והאתגרים שלי</h3>
       <div id="gamesHubBody"><div class="muted">טוען…</div></div>
+    </div>
+
+    <div class="card arena-card" id="arenaDailyCard">
+      <div class="arena-card-head">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg></span>
+        <div><h3>אתגר יומי בזירה</h3><p>אותו אתגר לכל החברים, ניסיון מדורג אחד ביום.</p></div>
+      </div>
+      <div id="arenaDailyBody"><div class="muted">טוען את אתגר היום…</div></div>
+      <div class="arena-stage" id="arenaDailyStage" aria-live="polite"></div>
+    </div>
+
+    <div class="card arena-card" id="arenaBoardCard">
+      <div class="arena-card-head">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1"/></svg></span>
+        <div><h3>טבלת מובילים</h3><p>נקודות מקרבות ומהאתגר היומי. המקום הראשון השבועי הוא אלוף הבסיס.</p></div>
+      </div>
+      <div id="arenaBoardBody"><div class="muted">טוען דירוג…</div></div>
+    </div>
+
+    <div class="card arena-card" id="arenaProfileCard">
+      <div class="arena-card-head">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.2-6 8-6s7 2 8 6"/></svg></span>
+        <div><h3>פרופיל שחקן</h3><p>ניצחונות, הפסדים, נקודות וקרבות אחרונים.</p></div>
+      </div>
+      <div id="arenaProfileBody"><div class="muted">טוען פרופיל…</div></div>
     </div>
 
     <div class="games-grid" id="gamesGrid">
@@ -1355,7 +1615,7 @@ nav.bottom button.active .nav-ico{background:transparent;padding:2px 12px}
 <nav class="bottom" aria-label="ניווט ראשי">
   <button data-nav="home" class="active"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></span>בית</button>
   <button data-nav="guards"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l7 2.5V11c0 5-3 8.4-7 10-4-1.6-7-5-7-10V5.5z"/><path d="M9 12l2 2 4-4.5" stroke-linecap="round"/></svg></span>שמירות</button>
-  <button data-nav="games"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9h12a4 4 0 0 1 4 4v2a3 3 0 0 1-5.4 1.8L15 15H9l-1.6 1.8A3 3 0 0 1 2 15v-2a4 4 0 0 1 4-4z"/><path d="M7 12v3M5.5 13.5h3"/><circle cx="16.5" cy="12" r=".6" fill="currentColor"/><circle cx="18.5" cy="14" r=".6" fill="currentColor"/></svg></span>משחקים</button>
+  <button data-nav="games"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9h12a4 4 0 0 1 4 4v2a3 3 0 0 1-5.4 1.8L15 15H9l-1.6 1.8A3 3 0 0 1 2 15v-2a4 4 0 0 1 4-4z"/><path d="M7 12v3M5.5 13.5h3"/><circle cx="16.5" cy="12" r=".6" fill="currentColor"/><circle cx="18.5" cy="14" r=".6" fill="currentColor"/></svg></span>זירה<span class="badge arena-nav-badge hidden" id="arenaBadge">0</span></button>
   <button data-nav="friends"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/><circle cx="17.5" cy="9" r="2.8"/><path d="M16.5 15.2c2.6.2 4.4 1.7 5 4.3"/></svg></span>קהילה</button>
   <button data-nav="profile"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.2-6 8-6s7 2 8 6"/></svg></span>פרופיל</button>
 </nav>
@@ -1454,8 +1714,8 @@ nav.bottom button.active .nav-ico{background:transparent;padding:2px 12px}
 
 <div class="toast" id="toast" role="status"></div>
 <div class="update-bar" id="updateBar" role="alertdialog" aria-label="עדכון גרסה זמין">
-  <h4>יצא עדכון חדש לעל המשמר</h4>
-  <p>חזרנו לעיצוב הכהה, וכפתור הפעלת העדכונים נעלם אחרי ההפעלה. אותם פיצ׳רים בדיוק. לחץ ״עדכן עכשיו״ — בלי קישור חדש, בלי להתחבר מחדש, והכול נשמר.</p>
+  <h4>⚔️ זירת הקרבות נפתחה!</h4>
+  <p>אתגר חבר לקרב אחד על אחד בזמן אמת, אתגר יומי, טבלת מובילים שבועית ותואר אלוף הבסיס. לחץ ״עדכן עכשיו״ — בלי קישור חדש, בלי להתחבר מחדש, והכול נשמר.</p>
   <div class="row">
     <button class="btn" id="updateNowBtn">עדכן עכשיו</button>
     <button class="btn secondary" id="updateLaterBtn">אחר כך</button>
@@ -3735,6 +3995,7 @@ function loadShared(force){
     renderChallenge(); renderAchievements(); renderHistory(); updateSharedHome(); renderWeekly();
     if (typeof renderUpgrade === "function") renderUpgrade();
     if (typeof loadCommunity === "function") loadCommunity(false);
+    if (typeof loadArena === "function") loadArena(false);
     heartbeatPresence(false);
     cleanupExpiredStories(false);
     noteNewNotifications();
@@ -4462,8 +4723,13 @@ function renderNotifs(){
   if (!session){ el.innerHTML = '<div class="muted">התחבר וצור סבב כדי לקבל התראות מהחברים.</div>'; return; }
   el.innerHTML = (bundle.notifications.length ? bundle.notifications.slice(0, 20).map(function(n){
     var icon = { story:"📸", swap:"🙋", transfer:"🔁", wall:"💬", board:"🗓", reaction:"❤️",
-      join:"👋", member:"👥", removed:"🚪", guard:"🛡", feed:"📣", poll:"🗳" }[n.kind] || "🔔";
-    return '<div class="notif-row' + (n.read_at ? "" : " unread") + '"><div style="font-size:21px">' + icon + '</div>' +
+      join:"👋", member:"👥", removed:"🚪", guard:"🛡", feed:"📣", poll:"🗳",
+      battle_invite:"⚔️", battle_accepted:"⚔️", battle_result:"🏆",
+      battle_declined:"⚔️", battle_cancelled:"⚔️" }[n.kind] || "🔔";
+    var battleNotif = String(n.kind || "").indexOf("battle_") === 0;
+    return '<div class="notif-row' + (n.read_at ? "" : " unread") + '"' +
+      (battleNotif ? ' data-battle-notif="1" role="button" tabindex="0" aria-label="פתח את זירת הקרבות"' : '') +
+      '><div style="font-size:21px">' + icon + '</div>' +
       '<div style="flex:1;min-width:0"><b>' + esc(n.title) + '</b><div class="muted small">' + esc(n.body) + '</div></div>' +
       '<div class="muted small">' + relTime(n.created_at) + '</div></div>';
   }).join("") : '<div class="empty">אין התראות עדיין. סטורי חדש, בקשת החלפה או הודעה בקיר יופיעו כאן.</div>') +
@@ -4479,6 +4745,19 @@ function renderNotifs(){
     .then(function(){ lastSharedLoad = 0; return loadShared(true); })
     .catch(function(err){ toast(err.message); })
     .then(done);
+  });
+  $$("[data-battle-notif]", el).forEach(function(row){
+    var openArena = function(){
+      gotoScreen("games");
+      setTimeout(function(){
+        var card = $("#arenaLiveCard");
+        if (card) card.scrollIntoView({ behavior:"smooth", block:"start" });
+      }, 90);
+    };
+    row.addEventListener("click", openArena);
+    row.addEventListener("keydown", function(e){
+      if (e.key === "Enter" || e.key === " "){ e.preventDefault(); openArena(); }
+    });
   });
 }
 $("#bellBtn").addEventListener("click", function(){
@@ -6002,7 +6281,7 @@ function urlBase64ToUint8Array(base64){
 /* חותמת הגרסה: בכל עדכון שעולה לאתר (GitHub Pages) חייבים להחליף את
    המחרוזת הזו — ככה האפליקציה אצל החיילים מזהה שיש גרסה חדשה ומציעה
    להם לעדכן בלחיצה, באותו קישור ובאותו אייקון. */
-var APP_BUILD = "2026-12-30-qr-download-profile";
+var APP_BUILD = "2026-12-30-battle-arena-v1";
 var pendingBuild = null, updateChecking = false, lastUpdateCheckAt = 0;
 function showUpdateBar(build){
   if (window.self !== window.top) return;
@@ -6639,6 +6918,7 @@ function scheduleRealtimeReload(){
     lastSharedLoad = 0;
     loadShared(true);
     if (typeof loadCommunity === "function") loadCommunity(true);
+    if (typeof loadArena === "function") loadArena(true);
   }, 500);
 }
 function ensureRealtime(){
@@ -6832,6 +7112,8 @@ gotoScreen = function(name){
     if (session) checkPremium();
   }
   if (name === "friends") renderWeekly();
+  if (name === "games" && typeof loadArena === "function") loadArena(true);
+  if (name !== "games" && typeof arenaLeftScreen === "function") arenaLeftScreen();
   if (session && (name === "friends" || name === "home" || name === "profile" || name === "guards"))
     loadShared(false);
 };
@@ -8080,6 +8362,1194 @@ loadCommunity(false);
     syncPushSubscription();
   });
 })();
+</script>
+
+<script>
+"use strict";
+/* ===== זירת הקרבות =====
+   קרבות אחד על אחד אמיתיים בין חברי הסבב: ההזמנה, ההתחלה המסונכרנת,
+   הניקוד החי והתוצאה נשמרים ב-Supabase (battle_matches), והאתגר היומי
+   ב-battle_daily_scores. אם הטבלאות עוד לא נוצרו בשרת, הזירה מציגה
+   הסבר רגוע וכל המשחקים הרגילים ממשיכים לעבוד כרגיל. */
+var ARENA_GAMES = {
+  targets: { name:"ציד מטרות", desc:"30 שניות · אותן מטרות לשניכם", duration:30, max:100, unit:"פגיעות" },
+  reflex:  { name:"רפלקס קרב", desc:"חכה לירוק · לחיצה אחת קובעת", duration:15, max:950, unit:"נק׳" },
+  memory:  { name:"זיכרון קרב", desc:"60 שניות · אותו רצף לשניכם", duration:60, max:1000, unit:"נק׳" }
+};
+var arena = {
+  loadedFor:"", loading:false, loadedAt:0, missing:false, error:"",
+  matches:[], daily:[], selectedOpponent:"", selectedGame:"targets", boardPeriod:"week",
+  knownPending:null, knownActive:null, dismissedResults:{},
+  challengeSig:"", dailySig:"", stageSig:"",
+  localMatchId:"", localStarted:false, localScore:0,
+  submitFlight:false, submitQueued:null, lastSubmitAt:0, submitErrorAt:0, finishTried:{},
+  gameCtx:null, dailyCtx:null,
+  rtSocket:null, rtKey:"", rtRef:0, rtHeartbeat:null, rtRetryAt:0, rtLive:false, rtDebounce:null
+};
+function arenaIcon(name){
+  var paths = {
+    swords:'<path d="m4 4 11 11"/><path d="m20 4-11 11"/><path d="m3 17 4 4"/><path d="m21 17-4 4"/><path d="m14 4 6 6"/><path d="m10 4-6 6"/>',
+    crown:'<path d="m3 8 4.5 4L12 5l4.5 7L21 8l-1.6 10H4.6z"/><path d="M5 21h14"/>',
+    target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/>',
+    bolt:'<path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5z"/>',
+    memory:'<rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/>',
+    calendar:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="m9 16 2 2 4-4"/>',
+    trophy:'<path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1"/>'
+  };
+  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+    (paths[name] || paths.swords) + '</svg>';
+}
+function arenaGameIcon(key){
+  return arenaIcon(key === "reflex" ? "bolt" : key === "memory" ? "memory" : "target");
+}
+function arenaDayKey(offset){
+  var d = new Date();
+  d.setDate(d.getDate() + (offset || 0));
+  return dayKey(d.getTime());
+}
+function arenaMember(userId){
+  return bundle.members.filter(function(m){ return m.user_id === userId; })[0] || null;
+}
+function arenaName(userId){
+  if (userId === myId()) return myName();
+  var m = arenaMember(userId);
+  return m ? m.display_name : "חייל";
+}
+function arenaOtherId(match){
+  return match.challenger_id === myId() ? match.opponent_id : match.challenger_id;
+}
+function arenaScoreOf(match, userId){
+  return userId === match.challenger_id ? (match.challenger_score || 0) : (match.opponent_score || 0);
+}
+function arenaDoneOf(match, userId){
+  return userId === match.challenger_id ? !!match.challenger_done : !!match.opponent_done;
+}
+function arenaPointsOf(match, userId){
+  return userId === match.challenger_id ? (match.challenger_points || 0) : (match.opponent_points || 0);
+}
+function arenaFormatScore(gameKey, score){
+  score = Math.round(score || 0);
+  if (gameKey === "targets") return score + " פגיעות";
+  if (gameKey === "reflex") return score > 0 ? score + " נק׳ · " + (1000 - score) + " מ״ש" : "0 נק׳";
+  return score + " נק׳";
+}
+function arenaClock(ms){
+  var sec = Math.max(0, Math.ceil(ms / 1000));
+  return Math.floor(sec / 60) + ":" + pad(sec % 60);
+}
+function arenaStats(period){
+  var by = {}, sinceMs = Date.now() - 7 * 86400000, sinceDay = arenaDayKey(-6);
+  function row(userId){
+    if (!by[userId]) by[userId] = {
+      user_id:userId, name:arenaName(userId), points:0, battlePoints:0, dailyPoints:0,
+      wins:0, losses:0, draws:0, played:0
+    };
+    return by[userId];
+  }
+  bundle.members.forEach(function(m){ row(m.user_id); });
+  arena.matches.forEach(function(m){
+    if (m.status !== "finished") return;
+    if (period === "week" && Date.parse(m.finished_at || m.created_at) < sinceMs) return;
+    [m.challenger_id, m.opponent_id].forEach(function(userId){
+      var r = row(userId), pts = arenaPointsOf(m, userId);
+      r.points += pts; r.battlePoints += pts; r.played++;
+      if (!m.winner_id) r.draws++;
+      else if (m.winner_id === userId) r.wins++;
+      else r.losses++;
+    });
+  });
+  arena.daily.forEach(function(d){
+    if (period === "week" && d.challenge_date < sinceDay) return;
+    var r = row(d.user_id);
+    r.points += d.points || 0;
+    r.dailyPoints += d.points || 0;
+    if (d.display_name && !arenaMember(d.user_id)) r.name = d.display_name;
+  });
+  return Object.keys(by).map(function(id){
+    var r = by[id];
+    r.winRate = r.played ? Math.round(r.wins / r.played * 100) : 0;
+    return r;
+  }).sort(function(a, b){
+    return b.points - a.points || b.wins - a.wins || b.winRate - a.winRate ||
+      String(a.name).localeCompare(String(b.name), "he");
+  });
+}
+function arenaMyStats(period){
+  var rows = arenaStats(period), me = myId();
+  for (var i = 0; i < rows.length; i++)
+    if (rows[i].user_id === me){ rows[i].rank = i + 1; return rows[i]; }
+  return { user_id:me, name:myName(), points:0, battlePoints:0, dailyPoints:0,
+    wins:0, losses:0, draws:0, played:0, winRate:0, rank:0 };
+}
+function arenaChampion(){
+  var rows = arenaStats("week");
+  return rows.length && rows[0].points > 0 ? rows[0] : null;
+}
+function arenaPendingIncoming(){
+  var now = Date.now(), me = myId();
+  return arena.matches.filter(function(m){
+    return m.status === "pending" && m.opponent_id === me && Date.parse(m.expires_at) > now;
+  });
+}
+function arenaPendingOutgoing(){
+  var now = Date.now(), me = myId();
+  return arena.matches.filter(function(m){
+    return m.status === "pending" && m.challenger_id === me && Date.parse(m.expires_at) > now;
+  });
+}
+function arenaActiveMatch(){
+  var me = myId();
+  return arena.matches.filter(function(m){
+    return m.status === "active" && (m.challenger_id === me || m.opponent_id === me);
+  })[0] || null;
+}
+function arenaLatestResult(){
+  var me = myId(), cutoff = Date.now() - 15 * 60000;
+  return arena.matches.filter(function(m){
+    return m.status === "finished" && !arena.dismissedResults[m.id] &&
+      (m.challenger_id === me || m.opponent_id === me) &&
+      Date.parse(m.finished_at || m.created_at) > cutoff;
+  })[0] || null;
+}
+function arenaReady(){
+  return !!(session && bundle.rotation && !arena.missing);
+}
+function arenaSetupHtml(){
+  return '<div class="arena-setup">הקרבות החיים והניקוד בשרת יידלקו אחרי הפעלת הזירה בשרת. ' +
+    'בינתיים כל המשחקים הרגילים למטה פתוחים כרגיל.</div>';
+}
+function arenaNoSessionHtml(){
+  return '<div class="arena-empty">התחבר לחשבון שלך כדי לאתגר חברים, לצבור נקודות זירה ולהתחרות על תואר אלוף הבסיס.</div>' +
+    '<button class="btn block" data-arena-action="login">התחברות בפרופיל</button>';
+}
+function arenaNoRotationHtml(){
+  return '<div class="arena-empty">הקרבות מתנהלים בין חברי הסבב המשותף. צור סבב או הצטרף לסבב של החברים, ואז תוכל לאתגר אותם.</div>' +
+    '<button class="btn block" data-arena-action="community">לסבב המשותף</button>';
+}
+function loadArena(force){
+  if (!session || !bundle.rotation){
+    if (arena.loadedFor){
+      arena.loadedFor = ""; arena.matches = []; arena.daily = [];
+      arena.knownPending = null; arena.knownActive = null; arena.missing = false;
+      arenaStopRealtime();
+    }
+    renderArena();
+    return Promise.resolve();
+  }
+  var rid = bundle.rotation.id, me = myId(), key = rid + ":" + me;
+  if (arena.loading) return Promise.resolve();
+  var active = arenaActiveMatch();
+  var minGap = active ? 1400 : ($("#screen-games").classList.contains("active") ? 4000 : 12000);
+  if (!force && arena.loadedFor === key && Date.now() - arena.loadedAt < minGap)
+    return Promise.resolve();
+  arena.loading = true;
+  return Promise.all([
+    rest("battle_matches", "GET",
+      "rotation_id=eq." + rid + "&select=*&order=created_at.desc&limit=500"),
+    rest("battle_daily_scores", "GET",
+      "rotation_id=eq." + rid + "&select=*&order=challenge_date.desc,score.desc&limit=500")
+  ]).then(function(r){
+    if (!session || !bundle.rotation || bundle.rotation.id !== rid || myId() !== me) return;
+    arena.matches = Array.isArray(r[0]) ? r[0] : [];
+    arena.daily = Array.isArray(r[1]) ? r[1] : [];
+    arena.missing = false; arena.error = ""; arena.loadedFor = key;
+    arenaDetectNew();
+    arenaEnsureSelectedOpponent();
+  }).catch(function(err){
+    if (!session || !bundle.rotation || bundle.rotation.id !== rid || myId() !== me) return;
+    arena.missing = !!(err && (err.tablesMissing || err.code === "PGRST205" || err.code === "PGRST202"));
+    arena.error = err && err.message ? err.message : "טעינת הזירה נכשלה";
+    arena.loadedFor = key;
+    if (arena.missing){ arena.matches = []; arena.daily = []; arenaStopRealtime(); }
+  }).then(function(){
+    arena.loading = false;
+    arena.loadedAt = Date.now();
+    renderArena();
+    arenaEnsureRealtime();
+    arenaMaybeFinishExpired();
+    arenaSyncLocalMatch();
+  });
+}
+function arenaDetectNew(){
+  var incoming = arenaPendingIncoming(), active = arenaActiveMatch();
+  var pendingIds = {};
+  incoming.forEach(function(m){ pendingIds[m.id] = 1; });
+  if (arena.knownPending){
+    var fresh = incoming.filter(function(m){ return !arena.knownPending[m.id]; });
+    if (fresh.length){
+      toast("⚔️ " + arenaName(fresh[0].challenger_id) + " אתגר אותך ל" +
+        ARENA_GAMES[fresh[0].game_key].name + "!");
+      if (navigator.vibrate) navigator.vibrate([90, 60, 90]);
+    }
+  }
+  arena.knownPending = pendingIds;
+  if (active && arena.knownActive && arena.knownActive !== active.id &&
+      active.challenger_id === myId()){
+    toast("⚔️ " + arenaName(active.opponent_id) + " קיבל את האתגר — הקרב מתחיל!");
+    if (navigator.vibrate) navigator.vibrate([90, 60, 90]);
+  }
+  arena.knownActive = active ? active.id : "";
+}
+function arenaEnsureSelectedOpponent(){
+  var others = bundle.members.filter(function(m){ return m.user_id !== myId(); });
+  if (!others.length){ arena.selectedOpponent = ""; return; }
+  if (others.some(function(m){ return m.user_id === arena.selectedOpponent; })) return;
+  var online = others.filter(function(m){ return presenceOf(m).online; })[0];
+  arena.selectedOpponent = (online || others[0]).user_id;
+}
+function renderArena(){
+  renderArenaHero();
+  renderArenaLive();
+  renderArenaChallenge();
+  renderArenaDaily();
+  renderArenaBoard();
+  renderArenaProfile();
+  var badge = $("#arenaBadge");
+  if (badge){
+    var count = arenaReady() ? arenaPendingIncoming().length + (arenaActiveMatch() ? 1 : 0) : 0;
+    badge.textContent = count;
+    badge.classList.toggle("hidden", !count);
+  }
+  document.body.classList.toggle("arena-battling", !!arenaActiveMatch());
+}
+function renderArenaHero(){
+  var el = $("#arenaHeroBody");
+  if (!el) return;
+  var champ = arenaReady() ? arenaChampion() : null;
+  var mine = arenaReady() ? arenaMyStats("all") : null;
+  var week = arenaReady() ? arenaMyStats("week") : null;
+  var champHtml = champ
+    ? '<div class="arena-champion">' + memberAvatarHtml(champ.user_id, champ.name) +
+      '<div class="who"><div class="label">אלוף הבסיס השבוע</div>' +
+      '<div class="name">' + esc(champ.name) + (champ.user_id === myId() ? " (אתה)" : "") + '</div>' +
+      '<div class="meta">' + champ.points + ' נקודות זירה · ' + champ.wins + ' ניצחונות השבוע</div></div>' +
+      '<span class="arena-crown" aria-hidden="true">' + arenaIcon("crown") + '</span></div>'
+    : '<div class="arena-champion"><div class="avatar" aria-hidden="true">?</div>' +
+      '<div class="who"><div class="label">אלוף הבסיס השבוע</div>' +
+      '<div class="name">הכס פנוי</div>' +
+      '<div class="meta">נצח קרב או אתגר יומי וטפס לראש הטבלה</div></div>' +
+      '<span class="arena-crown" aria-hidden="true">' + arenaIcon("crown") + '</span></div>';
+  var myHtml = "";
+  if (!session){
+    myHtml = '<div class="arena-myline"><div class="avatar">?</div><div class="who">' +
+      '<b>היכנס לזירה</b><span>חשבון + סבב חברים = קרבות חיים ודירוג</span></div>' +
+      '<div class="arena-points"><b>' + (state.myPoints || 0) + '</b><span>נק׳ משחק</span></div></div>' +
+      '<div class="arena-cta"><button class="btn arena-fight" data-arena-action="login">התחברות</button>' +
+      '<button class="btn secondary" data-arena-action="scroll" data-arena-target="arenaGamesHead">משחקי סולו</button></div>';
+  } else if (!bundle.rotation){
+    myHtml = '<div class="arena-myline">' + memberAvatarHtml(myId(), myName()) +
+      '<div class="who"><b>' + esc(myName()) + '</b><span>צריך סבב משותף כדי לאתגר חברים</span></div>' +
+      '<div class="arena-points"><b>' + (state.myPoints || 0) + '</b><span>נק׳ משחק</span></div></div>' +
+      '<div class="arena-cta"><button class="btn arena-fight" data-arena-action="community">לסבב המשותף</button>' +
+      '<button class="btn secondary" data-arena-action="scroll" data-arena-target="arenaGamesHead">משחקי סולו</button></div>';
+  } else if (arena.missing){
+    myHtml = arenaSetupHtml() +
+      '<div class="arena-cta"><button class="btn arena-fight" data-arena-action="scroll" data-arena-target="arenaGamesHead">לכל המשחקים</button>' +
+      '<button class="btn secondary" data-arena-action="refresh">בדוק שוב</button></div>';
+  } else {
+    myHtml = '<div class="arena-myline">' + memberAvatarHtml(myId(), myName()) +
+      '<div class="who"><b>' + esc(myName()) + '</b><span>' +
+      (week.rank ? "מקום #" + week.rank + " השבוע · " + week.points + " נק׳" : "עוד לא דורגת השבוע") +
+      '</span></div><div class="arena-points"><b>' + mine.points + '</b><span>נק׳ זירה</span></div></div>' +
+      '<div class="arena-stat-grid">' +
+      '<div class="arena-stat"><b>' + mine.wins + '</b><span>ניצחונות</span></div>' +
+      '<div class="arena-stat"><b>' + mine.losses + '</b><span>הפסדים</span></div>' +
+      '<div class="arena-stat"><b>' + mine.draws + '</b><span>תיקו</span></div>' +
+      '<div class="arena-stat"><b>' + mine.winRate + '%</b><span>אחוז ניצחון</span></div></div>' +
+      '<div class="arena-cta"><button class="btn arena-fight" data-arena-action="scroll" data-arena-target="arenaChallengeCard">⚔️ אתגר חבר</button>' +
+      '<button class="btn gold" data-arena-action="scroll" data-arena-target="arenaDailyCard">אתגר יומי</button></div>';
+  }
+  el.innerHTML =
+    '<div class="arena-kicker">' + arenaIcon("swords") + ' אחד על אחד · בזמן אמת · ניקוד בשרת</div>' +
+    champHtml + myHtml;
+}
+function renderArenaLive(){
+  var el = $("#arenaLiveBody");
+  if (!el) return;
+  if (!session){ el.innerHTML = arenaNoSessionHtml(); return; }
+  if (!bundle.rotation){ el.innerHTML = arenaNoRotationHtml(); return; }
+  if (arena.missing){ el.innerHTML = arenaSetupHtml(); return; }
+  if (arena.error && !arena.matches.length){
+    el.innerHTML = '<div class="alert err show">' + esc(arena.error) + '</div>' +
+      '<button class="btn secondary block" data-arena-action="refresh">נסה שוב</button>';
+    return;
+  }
+  var html = "", active = arenaActiveMatch(), result = active ? null : arenaLatestResult();
+  if (result){
+    var other = arenaOtherId(result), myScore = arenaScoreOf(result, myId()),
+      otherScore = arenaScoreOf(result, other), won = result.winner_id === myId(),
+      draw = !result.winner_id;
+    html += '<div class="arena-result' + (won || draw ? "" : " lose") + '">' +
+      '<div class="big">' + (draw ? "תיקו בקרב" : won ? "🏆 ניצחת בקרב!" : "הפסדת בקרב") + '</div>' +
+      '<div class="score">' + esc(myName()) + ' ' + myScore + ' — ' + otherScore + ' ' + esc(arenaName(other)) + '</div>' +
+      '<div class="muted">' + ARENA_GAMES[result.game_key].name + ' · +' +
+      arenaPointsOf(result, myId()) + ' נקודות זירה נכנסו לדירוג</div>' +
+      '<div class="row" style="margin-top:14px">' +
+      '<button class="btn arena-fight" data-arena-action="rematch" data-match-id="' + esc(result.id) + '">קרב חוזר</button>' +
+      '<button class="btn secondary" data-arena-action="dismiss-result" data-match-id="' + esc(result.id) + '">סגור</button>' +
+      '</div></div>';
+  }
+  arenaPendingIncoming().forEach(function(m){
+    html += '<div class="arena-invite">' + memberAvatarHtml(m.challenger_id, arenaName(m.challenger_id)) +
+      '<div class="info"><b>' + esc(arenaName(m.challenger_id)) + ' אתגר אותך</b>' +
+      '<span>' + ARENA_GAMES[m.game_key].name + ' · ' + ARENA_GAMES[m.game_key].desc +
+      ' · פג בעוד <span data-arena-expires="' + esc(m.expires_at) + '">' +
+      arenaClock(Date.parse(m.expires_at) - Date.now()) + '</span></span>' +
+      '<div class="arena-invite-actions">' +
+      '<button class="btn arena-fight" data-arena-action="accept" data-match-id="' + esc(m.id) + '">קבל קרב</button>' +
+      '<button class="btn secondary" data-arena-action="decline" data-match-id="' + esc(m.id) + '">דחה</button>' +
+      '</div></div></div>';
+  });
+  if (active){
+    var otherId = arenaOtherId(active), me = myId();
+    var starts = Date.parse(active.starts_at), ends = Date.parse(active.ends_at), now = Date.now();
+    var status = now < starts
+      ? 'מתחיל בעוד <span data-arena-countdown="' + esc(active.starts_at) + '">' + Math.ceil((starts - now) / 1000) + '</span>'
+      : arenaDoneOf(active, me)
+        ? (arenaDoneOf(active, otherId) ? "מחשב תוצאה…" : "סיימת — מחכה ליריב")
+        : 'נשארו <span data-arena-countdown="' + esc(active.ends_at) + '">' + arenaClock(ends - now) + '</span>';
+    var maxScore = active.game_key === "targets" ? 40 : active.game_key === "reflex" ? 950 : 800;
+    html += '<div class="arena-scoreboard">' +
+      '<div class="arena-player me">' + memberAvatarHtml(me, myName()) +
+      '<div class="pname">' + esc(myName()) + ' (אתה)</div>' +
+      '<div class="pscore" data-arena-my-score>' + arenaScoreOf(active, me) + '</div>' +
+      '<div class="pmeta">' + arenaFormatScore(active.game_key, arenaScoreOf(active, me)) +
+      (arenaDoneOf(active, me) ? " · סיים" : "") + '</div>' +
+      '<div class="arena-progress"><i style="width:' +
+      Math.min(100, arenaScoreOf(active, me) / maxScore * 100) + '%"></i></div></div>' +
+      '<div class="arena-vs">VS</div>' +
+      '<div class="arena-player">' + memberAvatarHtml(otherId, arenaName(otherId)) +
+      '<div class="pname">' + esc(arenaName(otherId)) + '</div>' +
+      '<div class="pscore" data-arena-other-score>' + arenaScoreOf(active, otherId) + '</div>' +
+      '<div class="pmeta">' + arenaFormatScore(active.game_key, arenaScoreOf(active, otherId)) +
+      (arenaDoneOf(active, otherId) ? " · סיים" : "") + '</div>' +
+      '<div class="arena-progress"><i style="width:' +
+      Math.min(100, arenaScoreOf(active, otherId) / maxScore * 100) + '%"></i></div></div></div>' +
+      '<div class="score-line"><span>' + ARENA_GAMES[active.game_key].name + '</span><span>' + status + '</span></div>' +
+      '<button class="btn danger block" data-arena-action="forfeit" data-match-id="' + esc(active.id) + '">פרוש מהקרב</button>' +
+      '<p class="muted small" style="margin:8px 0 0">פרישה נותנת את הניצחון ליריב.</p>';
+  }
+  arenaPendingOutgoing().forEach(function(m){
+    html += '<div class="arena-waiting">' + memberAvatarHtml(m.opponent_id, arenaName(m.opponent_id)) +
+      '<div class="info"><b>מחכה ל' + esc(arenaName(m.opponent_id)) + '</b>' +
+      '<div class="muted small">' + ARENA_GAMES[m.game_key].name +
+      ' · ההזמנה פגה בעוד <span data-arena-expires="' + esc(m.expires_at) + '">' +
+      arenaClock(Date.parse(m.expires_at) - Date.now()) + '</span></div></div>' +
+      '<button class="btn secondary small-btn" data-arena-action="cancel" data-match-id="' + esc(m.id) + '">בטל</button></div>';
+  });
+  if (!html){
+    html = '<div class="arena-empty">אין קרב פעיל כרגע.<br>בחר חבר למטה ושלח לו אתגר — הוא יקבל התראה מיד.</div>' +
+      '<button class="btn arena-fight block" data-arena-action="scroll" data-arena-target="arenaChallengeCard">⚔️ אתגר חבר עכשיו</button>';
+  }
+  el.innerHTML = html;
+}
+function renderArenaChallenge(){
+  var el = $("#arenaChallengeBody");
+  if (!el) return;
+  if (!session){ el.innerHTML = arenaNoSessionHtml(); arena.challengeSig = "guest"; return; }
+  if (!bundle.rotation){ el.innerHTML = arenaNoRotationHtml(); arena.challengeSig = "norotation"; return; }
+  if (arena.missing){ el.innerHTML = arenaSetupHtml(); arena.challengeSig = "missing"; return; }
+  arenaEnsureSelectedOpponent();
+  var others = bundle.members.filter(function(m){ return m.user_id !== myId(); })
+    .sort(function(a, b){
+      return (presenceOf(b).online ? 1 : 0) - (presenceOf(a).online ? 1 : 0) ||
+        String(a.display_name).localeCompare(String(b.display_name), "he");
+    });
+  var active = arenaActiveMatch();
+  var sig = JSON.stringify([
+    others.map(function(m){ return [m.user_id, m.display_name, presenceOf(m).online]; }),
+    arena.selectedOpponent, arena.selectedGame, active ? active.id : "",
+    arenaPendingOutgoing().map(function(m){ return m.id; })
+  ]);
+  if (sig === arena.challengeSig && el.innerHTML) return;
+  var oldGrid = $(".arena-member-grid", el);
+  var oldScroll = oldGrid ? oldGrid.scrollTop : 0;
+  arena.challengeSig = sig;
+  if (!others.length){
+    el.innerHTML = '<div class="arena-empty">עדיין אין חברים נוספים בסבב.<br>הזמן חבר לסבב המשותף ואז תוכל לאתגר אותו.</div>' +
+      '<button class="btn block" data-arena-action="community">לסבב המשותף</button>';
+    return;
+  }
+  var selected = arenaMember(arena.selectedOpponent);
+  var pendingWithSelected = arenaPendingOutgoing().some(function(m){
+    return m.opponent_id === arena.selectedOpponent;
+  }) || arenaPendingIncoming().some(function(m){
+    return m.challenger_id === arena.selectedOpponent;
+  });
+  el.innerHTML =
+    '<div class="arena-label">1 · בחר חבר</div>' +
+    '<div class="arena-member-grid">' + others.map(function(m){
+      var p = presenceOf(m);
+      return '<button class="arena-member' + (m.user_id === arena.selectedOpponent ? " sel" : "") +
+        '" data-arena-action="select-opponent" data-user-id="' + esc(m.user_id) + '">' +
+        memberAvatarHtml(m.user_id, m.display_name) +
+        '<span class="info"><b>' + esc(m.display_name) + '</b>' +
+        '<span><i class="dot' + (p.online ? " on" : "") + '"></i>' + esc(p.label) + '</span></span></button>';
+    }).join("") + '</div>' +
+    '<div class="arena-label">2 · בחר משחק קרב</div>' +
+    '<div class="arena-game-pick">' + Object.keys(ARENA_GAMES).map(function(key){
+      var g = ARENA_GAMES[key];
+      return '<button class="arena-game-option' + (key === arena.selectedGame ? " sel" : "") +
+        '" data-arena-action="select-game" data-game-key="' + key + '">' +
+        arenaGameIcon(key) + '<b>' + g.name + '</b><span>' + g.desc + '</span></button>';
+    }).join("") + '</div>' +
+    '<button class="btn arena-fight block" data-arena-action="create"' +
+    (active || pendingWithSelected ? " disabled" : "") + '>' +
+    (active ? "יש לך קרב פעיל" : pendingWithSelected ? "כבר יש ביניכם אתגר פתוח" :
+      "⚔️ שלח אתגר ל" + esc(selected ? selected.display_name : "חבר")) + '</button>' +
+    '<p class="muted small" style="margin:10px 0 0">החבר מקבל התראה וההזמנה תקפה 10 דקות. ' +
+    'מנצח מקבל 50 נקודות זירה, מפסיד 10, תיקו 25 לכל אחד.</p>';
+  var grid = $(".arena-member-grid", el);
+  if (grid) grid.scrollTop = oldScroll;
+}
+function arenaDailyGameKey(){
+  var d = new Date();
+  var day = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000);
+  return ["targets", "reflex", "memory"][Math.abs(day) % 3];
+}
+function arenaDailyEntry(){
+  var today = arenaDayKey(0), me = myId();
+  return arena.daily.filter(function(d){
+    return d.challenge_date === today && d.user_id === me;
+  })[0] || null;
+}
+function arenaDailyRows(){
+  var today = arenaDayKey(0);
+  return arena.daily.filter(function(d){ return d.challenge_date === today; })
+    .sort(function(a, b){ return b.score - a.score || b.points - a.points; });
+}
+function arenaDailyPoints(gameKey, score){
+  if (gameKey === "targets") return Math.min(60, score * 3);
+  return Math.min(50, Math.floor(score / 20));
+}
+function renderArenaDaily(){
+  var el = $("#arenaDailyBody");
+  if (!el) return;
+  if (!session){ el.innerHTML = arenaNoSessionHtml(); arena.dailySig = "guest"; return; }
+  if (!bundle.rotation){ el.innerHTML = arenaNoRotationHtml(); arena.dailySig = "norotation"; return; }
+  if (arena.missing){ el.innerHTML = arenaSetupHtml(); arena.dailySig = "missing"; return; }
+  if (arena.dailyCtx && !arena.dailyCtx.done) return;
+  var gameKey = arenaDailyGameKey(), g = ARENA_GAMES[gameKey];
+  var entry = arenaDailyEntry(), rows = arenaDailyRows(), active = arenaActiveMatch();
+  var sig = JSON.stringify([gameKey, entry, rows, active ? active.id : ""]);
+  if (sig === arena.dailySig && el.innerHTML) return;
+  arena.dailySig = sig;
+  var myRank = entry ? rows.indexOf(entry) + 1 : 0;
+  el.innerHTML =
+    '<div class="arena-daily-hero"><span class="ico" aria-hidden="true">' + arenaGameIcon(gameKey) + '</span>' +
+    '<div class="info"><b>היום: ' + g.name + '</b>' +
+    '<div class="muted small">' + g.desc + ' · אותו אתגר לכל חברי הסבב</div>' +
+    '<div style="color:var(--gold);font-weight:900">' +
+    (gameKey === "targets" ? "עד 60 נקודות זירה" : "עד 50 נקודות זירה") + '</div></div></div>' +
+    (entry
+      ? '<div class="alert ok show">שיחקת היום: <b>' + arenaFormatScore(gameKey, entry.score) +
+        '</b> · +' + entry.points + ' נקודות זירה' +
+        (myRank ? ' · מקום #' + myRank + ' היום' : '') + '</div>' +
+        '<button class="btn secondary block" data-arena-action="daily-practice"' +
+        (active ? " disabled" : "") + '>אימון חופשי (בלי ניקוד)</button>'
+      : '<button class="btn gold block" data-arena-action="daily-play"' +
+        (active ? " disabled" : "") + '>' +
+        (active ? "סיים את הקרב הפעיל קודם" : "▶ שחק את האתגר היומי") + '</button>' +
+        '<p class="muted small" style="margin:9px 0 0">ניסיון מדורג אחד ביום. התוצאה והנקודות נשמרות בשרת.</p>') +
+    (rows.length
+      ? '<h3 style="margin:16px 0 2px">דירוג היום בסבב</h3>' + rows.slice(0, 5).map(function(r, i){
+          return '<div class="rank-row' + (r.user_id === myId() ? " me" : "") + '">' +
+            '<div class="medal m' + (i + 1) + '">' + (i + 1) + '</div>' +
+            '<div class="who">' + esc(arenaName(r.user_id)) +
+            (r.user_id === myId() ? ' <span class="pill gold">אתה</span>' : '') +
+            '<div class="breakdown">' + arenaFormatScore(r.game_key, r.score) + '</div></div>' +
+            '<div class="val">+' + r.points + '</div></div>';
+        }).join("")
+      : '<p class="muted small" style="margin:12px 0 0">עוד אף אחד לא שיחק היום — היה הראשון על הלוח.</p>');
+}
+function renderArenaBoard(){
+  var el = $("#arenaBoardBody");
+  if (!el) return;
+  if (!session){ el.innerHTML = arenaNoSessionHtml(); return; }
+  if (!bundle.rotation){ el.innerHTML = arenaNoRotationHtml(); return; }
+  if (arena.missing){ el.innerHTML = arenaSetupHtml(); return; }
+  var period = arena.boardPeriod, rows = arenaStats(period), champ = arenaChampion();
+  var podiumOrder = [rows[1], rows[0], rows[2]].filter(Boolean);
+  var podium = rows.length && rows[0].points > 0
+    ? '<div class="arena-podium" style="grid-template-columns:' +
+      (podiumOrder.length === 1 ? "minmax(0,220px);justify-content:center" :
+       podiumOrder.length === 2 ? "1fr 1.12fr" : "1fr 1.12fr 1fr") + '">' +
+      podiumOrder.map(function(r){
+        var rank = rows.indexOf(r) + 1;
+        return '<div class="place' + (rank === 1 ? " first" : "") + '">' +
+          memberAvatarHtml(r.user_id, r.name) +
+          '<div class="pname">#' + rank + ' ' + esc(r.name) + '</div>' +
+          '<div class="ppoints">' + r.points + '</div>' +
+          '<div class="pmeta">' + r.wins + ' ניצחונות · ' + r.losses + ' הפסדים</div></div>';
+      }).join("") + '</div>'
+    : '<div class="arena-empty">עוד אין נקודות זירה ' +
+      (period === "week" ? "השבוע" : "") + '.<br>קרב ראשון או אתגר יומי יפתחו את הטבלה.</div>';
+  el.innerHTML =
+    '<div class="arena-tabs" role="tablist" aria-label="תקופת דירוג">' +
+    '<button class="' + (period === "week" ? "on" : "") + '" data-arena-action="board-period" data-period="week">שבועי</button>' +
+    '<button class="' + (period === "all" ? "on" : "") + '" data-arena-action="board-period" data-period="all">כל הזמן</button></div>' +
+    podium +
+    rows.map(function(r, i){
+      var isChamp = period === "week" && champ && champ.user_id === r.user_id;
+      return '<div class="rank-row' + (r.user_id === myId() ? " me" : "") + '">' +
+        '<div class="medal m' + (i + 1) + '">' + (i + 1) + '</div>' +
+        '<div class="who">' + esc(r.name) +
+        (r.user_id === myId() ? ' <span class="pill gold">אתה</span>' : '') +
+        (isChamp ? ' <span class="pill gold">👑 אלוף הבסיס</span>' : '') +
+        (isOnlineMember(r.user_id) ? ' <span class="pill online">מחובר</span>' : '') +
+        '<div class="breakdown">' + r.wins + ' ניצחונות · ' + r.losses + ' הפסדים · ' +
+        r.draws + ' תיקו · ' + r.dailyPoints + ' נק׳ יומי</div></div>' +
+        '<div class="val">' + r.points + '</div></div>';
+    }).join("") +
+    '<p class="muted small" style="margin:10px 0 0">הטבלה השבועית כוללת תמיד את 7 הימים האחרונים ומתעדכנת לבד.</p>';
+}
+function renderArenaProfile(){
+  var el = $("#arenaProfileBody");
+  if (!el) return;
+  if (!session){ el.innerHTML = arenaNoSessionHtml(); return; }
+  if (!bundle.rotation){ el.innerHTML = arenaNoRotationHtml(); return; }
+  if (arena.missing){ el.innerHTML = arenaSetupHtml(); return; }
+  var all = arenaMyStats("all"), week = arenaMyStats("week"), me = myId();
+  var mine = arena.matches.filter(function(m){
+    return m.status === "finished" && (m.challenger_id === me || m.opponent_id === me);
+  });
+  var streak = 0;
+  for (var i = 0; i < mine.length; i++){
+    if (mine[i].winner_id === me) streak++;
+    else break;
+  }
+  var champ = arenaChampion();
+  el.innerHTML =
+    '<div class="arena-myline">' + memberAvatarHtml(me, myName()) +
+    '<div class="who"><b>' + esc(myName()) +
+    (champ && champ.user_id === me ? ' <span class="pill gold">👑 אלוף הבסיס</span>' : '') +
+    '</b><span>' + (week.rank ? "מקום #" + week.rank + " השבוע" : "לא דורג השבוע") +
+    ' · ' + (all.rank ? "מקום #" + all.rank + " בכל הזמן" : "לא דורג עדיין") + '</span></div>' +
+    '<div class="arena-points"><b>' + all.points + '</b><span>נק׳ זירה</span></div></div>' +
+    '<div class="arena-stat-grid">' +
+    '<div class="arena-stat"><b>' + all.wins + '</b><span>ניצחונות</span></div>' +
+    '<div class="arena-stat"><b>' + all.losses + '</b><span>הפסדים</span></div>' +
+    '<div class="arena-stat"><b>' + all.draws + '</b><span>תיקו</span></div>' +
+    '<div class="arena-stat"><b>' + all.winRate + '%</b><span>אחוז ניצחון</span></div></div>' +
+    '<div class="score-line"><span>רצף ניצחונות נוכחי</span><span>' + streak + '</span></div>' +
+    '<div class="score-line"><span>נקודות מקרבות</span><span>' + all.battlePoints + '</span></div>' +
+    '<div class="score-line"><span>נקודות מאתגרים יומיים</span><span>' + all.dailyPoints + '</span></div>' +
+    (mine.length
+      ? '<h3 style="margin:16px 0 2px">קרבות אחרונים</h3>' + mine.slice(0, 5).map(function(m){
+          var other = arenaOtherId(m), won = m.winner_id === me, draw = !m.winner_id;
+          return '<div class="arena-history-row">' + memberAvatarHtml(other, arenaName(other)) +
+            '<div class="info"><b>מול ' + esc(arenaName(other)) + '</b>' +
+            '<span>' + ARENA_GAMES[m.game_key].name + ' · ' +
+            arenaScoreOf(m, me) + ' — ' + arenaScoreOf(m, other) + ' · ' +
+            relTime(m.finished_at || m.created_at) + '</span></div>' +
+            '<div class="res" style="color:' + (draw ? "var(--gold)" : won ? "var(--ok)" : "var(--danger)") + '">' +
+            (draw ? "תיקו" : won ? "ניצחון" : "הפסד") +
+            '<small>+' + arenaPointsOf(m, me) + ' נק׳</small></div></div>';
+        }).join("")
+      : '<div class="arena-empty">עוד לא שיחקת קרב בזירה.<br>הקרב הראשון שלך יופיע כאן עם התוצאה והנקודות.</div>');
+}
+function arenaScrollTo(id){
+  var el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior:"smooth", block:"start" });
+}
+function arenaUpdateMatch(row){
+  if (!row || !row.id) return;
+  var found = false;
+  arena.matches = arena.matches.map(function(m){
+    if (m.id === row.id){ found = true; return row; }
+    return m;
+  });
+  if (!found) arena.matches.unshift(row);
+  arena.challengeSig = ""; arena.dailySig = "";
+  renderArena();
+}
+function arenaRpc(name, payload, btn, label){
+  var done = btn ? busyBtn(btn, label || "רגע…") : null;
+  if (btn && !done) return Promise.resolve(null);
+  return rpc(name, payload).then(function(row){
+    arenaUpdateMatch(row);
+    return row;
+  }).catch(function(err){
+    toast(err && err.message ? err.message : "הפעולה נכשלה — נסה שוב");
+    loadArena(true);
+    return null;
+  }).then(function(row){
+    if (done) done();
+    loadArena(true);
+    return row;
+  });
+}
+function arenaCreateBattle(opponentId, gameKey, btn){
+  if (!arenaReady() || !opponentId) return;
+  arenaRpc("create_battle", {
+    p_rotation_id: bundle.rotation.id,
+    p_opponent_id: opponentId,
+    p_game_key: gameKey
+  }, btn, "שולח אתגר…").then(function(row){
+    if (row){
+      toast("⚔️ האתגר נשלח ל" + arenaName(opponentId) + " — מחכה לתשובה");
+      arenaScrollTo("arenaLiveCard");
+    }
+  });
+}
+document.addEventListener("click", function(e){
+  var btn = e.target && e.target.closest ? e.target.closest("[data-arena-action]") : null;
+  if (!btn || btn.disabled) return;
+  var action = btn.dataset.arenaAction, matchId = btn.dataset.matchId;
+  if (action === "login"){ gotoScreen("profile"); return; }
+  if (action === "community"){
+    gotoScreen("friends");
+    setTimeout(function(){ arenaScrollTo("sharedCard"); }, 90);
+    return;
+  }
+  if (action === "scroll"){ arenaScrollTo(btn.dataset.arenaTarget); return; }
+  if (action === "refresh"){ arena.challengeSig = ""; arena.dailySig = ""; loadArena(true); return; }
+  if (action === "select-opponent"){
+    arena.selectedOpponent = btn.dataset.userId;
+    arena.challengeSig = ""; renderArenaChallenge();
+    return;
+  }
+  if (action === "select-game"){
+    arena.selectedGame = btn.dataset.gameKey;
+    arena.challengeSig = ""; renderArenaChallenge();
+    return;
+  }
+  if (action === "create"){
+    arenaCreateBattle(arena.selectedOpponent, arena.selectedGame, btn);
+    return;
+  }
+  if (action === "accept"){
+    stopGames();
+    arenaRpc("respond_battle", { p_match_id:matchId, p_accept:true }, btn, "נכנס לקרב…")
+      .then(function(row){
+        if (row){
+          gotoScreen("games");
+          setTimeout(function(){ arenaScrollTo("arenaLiveCard"); }, 90);
+          arenaSyncLocalMatch();
+        }
+      });
+    return;
+  }
+  if (action === "decline"){
+    arenaRpc("respond_battle", { p_match_id:matchId, p_accept:false }, btn, "דוחה…")
+      .then(function(row){ if (row) toast("האתגר נדחה"); });
+    return;
+  }
+  if (action === "cancel"){
+    arenaRpc("cancel_battle", { p_match_id:matchId }, btn, "מבטל…")
+      .then(function(row){ if (row) toast("האתגר בוטל"); });
+    return;
+  }
+  if (action === "forfeit"){
+    if (!armConfirm(btn, "בטוח? היריב ינצח")) return;
+    arenaStopLocalGame(true);
+    arenaRpc("cancel_battle", { p_match_id:matchId }, btn, "פורש…");
+    return;
+  }
+  if (action === "rematch"){
+    var old = arena.matches.filter(function(m){ return m.id === matchId; })[0];
+    if (old) arenaCreateBattle(arenaOtherId(old), old.game_key, btn);
+    return;
+  }
+  if (action === "dismiss-result"){
+    arena.dismissedResults[matchId] = 1;
+    renderArenaLive();
+    return;
+  }
+  if (action === "board-period"){
+    arena.boardPeriod = btn.dataset.period === "all" ? "all" : "week";
+    renderArenaBoard();
+    return;
+  }
+  if (action === "daily-play"){ arenaStartDaily(false); return; }
+  if (action === "daily-practice"){ arenaStartDaily(true); return; }
+});
+function arenaStopRealtime(){
+  if (arena.rtHeartbeat){ clearInterval(arena.rtHeartbeat); arena.rtHeartbeat = null; }
+  clearTimeout(arena.rtDebounce); arena.rtDebounce = null;
+  if (arena.rtSocket){
+    try { arena.rtSocket.close(); } catch(e){}
+    arena.rtSocket = null;
+  }
+  arena.rtKey = ""; arena.rtLive = false;
+}
+function arenaEnsureRealtime(){
+  if (!arenaReady() || !hasValidAccessToken()){
+    if (arena.rtSocket) arenaStopRealtime();
+    return;
+  }
+  var rid = bundle.rotation.id;
+  var key = rid + ":" + myId();
+  if (arena.rtSocket && arena.rtKey === key &&
+      (arena.rtSocket.readyState === 0 || arena.rtSocket.readyState === 1)){
+    if (arena.rtSocket.readyState === 1){
+      try {
+        arena.rtSocket.send(JSON.stringify({
+          topic:"realtime:battle-arena-" + rid, event:"access_token",
+          payload:{ access_token:session.access_token }, ref:String(++arena.rtRef)
+        }));
+      } catch(e){}
+    }
+    return;
+  }
+  if (Date.now() < arena.rtRetryAt) return;
+  arenaStopRealtime();
+  arena.rtKey = key;
+  var url = SUPABASE_URL.replace(/^https:/, "wss:").replace(/^http:/, "ws:") +
+    "/realtime/v1/websocket?apikey=" + encodeURIComponent(SUPABASE_KEY) + "&vsn=1.0.0";
+  var ws;
+  try { ws = new WebSocket(url); }
+  catch(e){ arena.rtRetryAt = Date.now() + 60000; return; }
+  arena.rtSocket = ws;
+  var topic = "realtime:battle-arena-" + rid, joinRef = "";
+  ws.onopen = function(){
+    if (arena.rtSocket !== ws) return;
+    joinRef = String(++arena.rtRef);
+    ws.send(JSON.stringify({
+      topic:topic, event:"phx_join", ref:joinRef, join_ref:joinRef,
+      payload:{
+        config:{
+          broadcast:{ ack:false, self:false },
+          presence:{ key:"" },
+          postgres_changes:[
+            { event:"*", schema:"public", table:"battle_matches", filter:"rotation_id=eq." + rid },
+            { event:"*", schema:"public", table:"battle_daily_scores", filter:"rotation_id=eq." + rid }
+          ],
+          private:false
+        },
+        access_token:session.access_token
+      }
+    }));
+    if (arena.rtHeartbeat) clearInterval(arena.rtHeartbeat);
+    arena.rtHeartbeat = setInterval(function(){
+      if (ws.readyState === 1){
+        try {
+          ws.send(JSON.stringify({ topic:"phoenix", event:"heartbeat",
+            payload:{}, ref:String(++arena.rtRef) }));
+        } catch(e){}
+      }
+    }, 25000);
+  };
+  ws.onmessage = function(ev){
+    if (arena.rtSocket !== ws) return;
+    var msg;
+    try { msg = JSON.parse(ev.data); } catch(e){ return; }
+    if (msg.event === "phx_reply" && msg.ref === joinRef){
+      if (msg.payload && msg.payload.status === "ok"){
+        arena.rtLive = true; arena.rtRetryAt = 0;
+      } else {
+        arena.rtLive = false; arena.rtRetryAt = Date.now() + 60000;
+        try { ws.close(); } catch(e){}
+      }
+      return;
+    }
+    if (msg.event === "postgres_changes"){
+      clearTimeout(arena.rtDebounce);
+      arena.rtDebounce = setTimeout(function(){ loadArena(true); }, 250);
+    }
+    if (msg.event === "phx_error" || msg.event === "phx_close"){
+      try { ws.close(); } catch(e){}
+    }
+  };
+  ws.onerror = function(){ try { ws.close(); } catch(e){} };
+  ws.onclose = function(){
+    if (arena.rtSocket === ws) arena.rtSocket = null;
+    if (arena.rtHeartbeat){ clearInterval(arena.rtHeartbeat); arena.rtHeartbeat = null; }
+    arena.rtLive = false;
+    if (arena.rtKey === key && arenaReady())
+      arena.rtRetryAt = Math.max(arena.rtRetryAt, Date.now() + 15000);
+  };
+}
+function arenaRng(seed){
+  var a = (Number(seed) || 123456789) >>> 0;
+  if (!a) a = 123456789;
+  return function(){
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    var t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function arenaHash(text){
+  var h = 2166136261;
+  text = String(text || "");
+  for (var i = 0; i < text.length; i++){
+    h ^= text.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return (h >>> 0) || 123456789;
+}
+function arenaClearCtx(ctx){
+  if (!ctx) return;
+  (ctx.timers || []).forEach(function(id){ clearTimeout(id); clearInterval(id); });
+  ctx.timers = [];
+}
+function arenaCtxLater(ctx, fn, ms){
+  var id = setTimeout(fn, ms);
+  ctx.timers.push(id);
+  return id;
+}
+function arenaCtxEvery(ctx, fn, ms){
+  var id = setInterval(fn, ms);
+  ctx.timers.push(id);
+  return id;
+}
+function arenaGameTop(ctx, label){
+  return '<div class="arena-game-top"><span>' + esc(label) + '</span>' +
+    '<span class="arena-game-time" data-arena-time>' +
+    arenaClock(ctx.endsAt - Date.now()) + '</span></div>';
+}
+function arenaFinishCtx(ctx, score, message){
+  if (!ctx || ctx.done) return;
+  ctx.done = true;
+  ctx.score = Math.max(0, Math.round(score || 0));
+  arenaClearCtx(ctx);
+  if (ctx.stage && message){
+    ctx.stage.innerHTML = '<div class="arena-countdown"><div class="num">' + ctx.score + '</div>' +
+      '<div class="txt">' + esc(message) + '</div>' +
+      '<div class="muted" style="margin-top:6px">' +
+      esc(arenaFormatScore(ctx.gameKey, ctx.score)) + '</div></div>';
+  }
+  if (ctx.onFinish) ctx.onFinish(ctx.score);
+}
+function arenaStartGame(ctx){
+  arenaClearCtx(ctx);
+  ctx.timers = [];
+  ctx.done = false;
+  ctx.score = Math.max(0, Math.round(ctx.initialScore || 0));
+  var stage = ctx.stage, game = ARENA_GAMES[ctx.gameKey];
+  if (!stage) return;
+  arenaCtxEvery(ctx, function(){
+    var timeEl = $("[data-arena-time]", stage);
+    if (timeEl) timeEl.textContent = arenaClock(ctx.endsAt - Date.now());
+    if (Date.now() >= ctx.endsAt)
+      arenaFinishCtx(ctx, ctx.score, "הזמן נגמר");
+  }, 100);
+  if (ctx.gameKey === "targets"){
+    var rng = arenaRng(ctx.seed), hits = ctx.score;
+    for (var i = 0; i < hits * 2; i++) rng();
+    stage.innerHTML = arenaGameTop(ctx, game.name + " · פגע במטרות") +
+      '<div class="score-line"><span>פגיעות</span><span data-arena-local-score>' + hits + '</span></div>' +
+      '<div class="arena-field"><button class="arena-target" type="button" aria-label="מטרה"></button></div>';
+    var target = $(".arena-target", stage), scoreEl = $("[data-arena-local-score]", stage);
+    function place(){
+      var size = Math.max(46, 62 - Math.floor(hits / 3));
+      target.style.width = size + "px";
+      target.style.height = size + "px";
+      target.style.left = (10 + rng() * 80) + "%";
+      target.style.top = (12 + rng() * 76) + "%";
+    }
+    place();
+    target.addEventListener("pointerdown", function(e){
+      e.preventDefault();
+      if (ctx.done) return;
+      hits++;
+      ctx.score = hits;
+      if (scoreEl) scoreEl.textContent = hits;
+      place();
+      if (navigator.vibrate) navigator.vibrate(12);
+      if (ctx.onScore) ctx.onScore(ctx.score, false);
+    });
+    return;
+  }
+  if (ctx.gameKey === "reflex"){
+    var delayRng = arenaRng(ctx.seed);
+    var delay = 1800 + Math.floor(delayRng() * 3200);
+    var signalAt = ctx.signalBase + delay;
+    stage.innerHTML = arenaGameTop(ctx, game.name) +
+      '<button class="arena-reflex wait" type="button">חכה לירוק…<br><small>לחיצה מוקדמת פוסלת</small></button>';
+    var pad = $(".arena-reflex", stage), go = false;
+    function showGo(){
+      if (ctx.done) return;
+      go = true;
+      pad.className = "arena-reflex go";
+      pad.innerHTML = "עכשיו!<br><small>לחץ!</small>";
+      if (navigator.vibrate) navigator.vibrate(35);
+    }
+    if (Date.now() >= signalAt) showGo();
+    else arenaCtxLater(ctx, showGo, signalAt - Date.now());
+    pad.addEventListener("pointerdown", function(e){
+      e.preventDefault();
+      if (ctx.done) return;
+      if (!go || Date.now() < signalAt){
+        arenaFinishCtx(ctx, 0, "לחצת מוקדם מדי");
+        return;
+      }
+      var ms = Math.max(0, Date.now() - signalAt);
+      var score = Math.max(0, Math.min(950, 1000 - ms));
+      arenaFinishCtx(ctx, score, ms + " מילישניות");
+    });
+    return;
+  }
+  /* memory */
+  var memRng = arenaRng(ctx.seed), sequence = [];
+  for (var s = 0; s < 12; s++) sequence.push(Math.floor(memRng() * 4));
+  var round = 1, inputIndex = 0, accepting = false, baseScore = ctx.score;
+  stage.innerHTML = arenaGameTop(ctx, game.name) +
+    '<div class="arena-memory-status">מתכונן…</div>' +
+    '<div class="arena-pads">' +
+    [0,1,2,3].map(function(c){
+      return '<button class="arena-pad" type="button" data-c="' + c +
+        '" aria-label="צבע ' + (c + 1) + '"></button>';
+    }).join("") + '</div>';
+  var status = $(".arena-memory-status", stage);
+  var pads = $$(".arena-pad", stage);
+  function flash(c, ms){
+    var p = pads[c];
+    if (!p) return;
+    p.classList.add("lit");
+    arenaCtxLater(ctx, function(){ p.classList.remove("lit"); }, ms || 340);
+  }
+  function playback(){
+    if (ctx.done) return;
+    accepting = false;
+    inputIndex = 0;
+    status.textContent = "צפה ברצף · סיבוב " + round;
+    var len = round + 2;
+    for (var j = 0; j < len; j++){
+      (function(idx){
+        arenaCtxLater(ctx, function(){ flash(sequence[idx], 340); }, 450 + idx * 540);
+      })(j);
+    }
+    arenaCtxLater(ctx, function(){
+      if (ctx.done) return;
+      accepting = true;
+      status.textContent = "עכשיו אתה · חזור על " + len + " צבעים";
+    }, 450 + len * 540);
+  }
+  pads.forEach(function(p){
+    p.addEventListener("pointerdown", function(e){
+      e.preventDefault();
+      if (ctx.done || !accepting) return;
+      var c = Number(p.dataset.c);
+      flash(c, 220);
+      if (c !== sequence[inputIndex]){
+        arenaFinishCtx(ctx, ctx.score, "טעות ברצף · הגעת לסיבוב " + round);
+        return;
+      }
+      inputIndex++;
+      var earned = (round - 1) * 100 + inputIndex * 10;
+      ctx.score = Math.max(baseScore, earned);
+      if (ctx.onScore) ctx.onScore(ctx.score, false);
+      if (inputIndex >= round + 2){
+        accepting = false;
+        ctx.score = Math.max(baseScore, round * 100);
+        if (ctx.onScore) ctx.onScore(ctx.score, false);
+        if (round >= 8){
+          arenaFinishCtx(ctx, ctx.score, "השלמת את כל הסיבובים!");
+          return;
+        }
+        round++;
+        status.textContent = "יפה! סיבוב " + round + " בדרך…";
+        arenaCtxLater(ctx, playback, 750);
+      }
+    });
+  });
+  arenaCtxLater(ctx, playback, 350);
+}
+function arenaSubmitScore(score, done){
+  var match = arenaActiveMatch();
+  if (!match) return Promise.resolve(null);
+  arena.localScore = Math.max(arena.localScore || 0, Math.round(score || 0));
+  if (arena.submitFlight){
+    arena.submitQueued = { score:arena.localScore, done:!!done };
+    return Promise.resolve(null);
+  }
+  var wait = done ? 0 : Math.max(0, 650 - (Date.now() - arena.lastSubmitAt));
+  if (wait){
+    arena.submitQueued = { score:arena.localScore, done:!!done };
+    setTimeout(function(){
+      var q = arena.submitQueued;
+      arena.submitQueued = null;
+      if (q) arenaSubmitScore(q.score, q.done);
+    }, wait);
+    return Promise.resolve(null);
+  }
+  arena.submitFlight = true;
+  arena.lastSubmitAt = Date.now();
+  return rpc("submit_battle_score", {
+    p_match_id:match.id, p_score:arena.localScore, p_done:!!done
+  }).then(function(row){
+    arenaUpdateMatch(row);
+    if (row && row.status === "finished") arenaStopLocalGame(true);
+    return row;
+  }).catch(function(err){
+    if (Date.now() - arena.submitErrorAt > 5000){
+      arena.submitErrorAt = Date.now();
+      toast(err && err.message ? err.message : "שליחת הניקוד נכשלה — מנסה שוב");
+    }
+    return null;
+  }).then(function(row){
+    arena.submitFlight = false;
+    var q = arena.submitQueued;
+    arena.submitQueued = null;
+    if (q && (q.done || q.score > arena.localScore)) arenaSubmitScore(q.score, q.done);
+    else if (q && q.done) arenaSubmitScore(q.score, true);
+    loadArena(true);
+    return row;
+  });
+}
+function arenaFinishExpired(match){
+  if (!match || arena.finishTried[match.id] &&
+      Date.now() - arena.finishTried[match.id] < 10000) return;
+  arena.finishTried[match.id] = Date.now();
+  rpc("finish_battle", { p_match_id:match.id }).then(function(row){
+    arenaUpdateMatch(row);
+    if (row && row.status === "finished") arenaStopLocalGame(true);
+  }).catch(function(){}).then(function(){ loadArena(true); });
+}
+function arenaMaybeFinishExpired(){
+  var match = arenaActiveMatch();
+  if (match && Date.parse(match.ends_at) <= Date.now()) arenaFinishExpired(match);
+}
+function arenaStopLocalGame(clearStage){
+  if (arena.gameCtx) arenaClearCtx(arena.gameCtx);
+  arena.gameCtx = null;
+  arena.localStarted = false;
+  arena.stageSig = "";
+  if (clearStage){
+    var stage = $("#arenaStage");
+    if (stage) stage.innerHTML = "";
+  }
+}
+function arenaSyncLocalMatch(){
+  var match = arenaActiveMatch(), stage = $("#arenaStage");
+  if (!stage) return;
+  if (!match){
+    if (arena.localMatchId || arena.gameCtx) arenaStopLocalGame(true);
+    arena.localMatchId = "";
+    return;
+  }
+  if (arena.localMatchId !== match.id){
+    arenaStopLocalGame(true);
+    arena.localMatchId = match.id;
+    arena.localScore = arenaScoreOf(match, myId());
+  }
+  arena.localScore = Math.max(arena.localScore || 0, arenaScoreOf(match, myId()));
+  if (arenaDoneOf(match, myId())){
+    if (arena.gameCtx && !arena.gameCtx.done) arenaStopLocalGame(false);
+    var waitSig = "waiting:" + match.id + ":" + arenaScoreOf(match, arenaOtherId(match));
+    if (arena.stageSig !== waitSig){
+      arena.stageSig = waitSig;
+      stage.innerHTML = '<div class="arena-countdown"><div class="num">' +
+        arenaScoreOf(match, myId()) + '</div><div class="txt">סיימת את חלקך</div>' +
+        '<div class="muted" style="margin-top:6px">מחכה ל' + esc(arenaName(arenaOtherId(match))) +
+        ' · הניקוד שלו מתעדכן למעלה בזמן אמת</div></div>';
+    }
+    return;
+  }
+  var starts = Date.parse(match.starts_at), now = Date.now();
+  if (now < starts){
+    var countSig = "countdown:" + match.id;
+    if (arena.stageSig !== countSig){
+      arena.stageSig = countSig;
+      stage.innerHTML = '<div class="arena-countdown"><div class="num" data-arena-start-num>' +
+        Math.ceil((starts - now) / 1000) + '</div>' +
+        '<div class="txt">' + ARENA_GAMES[match.game_key].name + ' מול ' +
+        esc(arenaName(arenaOtherId(match))) + '</div>' +
+        '<div class="muted" style="margin-top:6px">שניכם מתחילים באותו רגע</div></div>';
+    }
+    return;
+  }
+  if (!$("#screen-games").classList.contains("active")) return;
+  if (arena.localStarted && arena.gameCtx && !arena.gameCtx.done) return;
+  stopGames();
+  arena.localStarted = true;
+  arena.stageSig = "playing:" + match.id;
+  arena.gameCtx = {
+    mode:"battle", gameKey:match.game_key, seed:Number(match.seed),
+    endsAt:Date.parse(match.ends_at), signalBase:starts,
+    initialScore:arena.localScore, score:arena.localScore, done:false,
+    timers:[], stage:stage,
+    onScore:function(score){ arenaSubmitScore(score, false); },
+    onFinish:function(score){
+      arena.localStarted = false;
+      arenaSubmitScore(score, true).then(function(){
+        var current = arenaActiveMatch();
+        if (current && Date.parse(current.ends_at) <= Date.now())
+          arenaFinishExpired(current);
+      });
+    }
+  };
+  arenaStartGame(arena.gameCtx);
+}
+function arenaStartDaily(practice){
+  if (!arenaReady()) return;
+  if (arenaActiveMatch()){
+    toast("סיים את הקרב הפעיל קודם");
+    return;
+  }
+  stopGames();
+  var gameKey = arenaDailyGameKey(), stage = $("#arenaDailyStage");
+  if (!stage) return;
+  if (arena.dailyCtx) arenaClearCtx(arena.dailyCtx);
+  var duration = gameKey === "targets" ? 20 : gameKey === "reflex" ? 12 : 45;
+  var now = Date.now();
+  arena.dailyCtx = {
+    mode:practice ? "practice" : "daily", gameKey:gameKey,
+    seed:arenaHash(arenaDayKey(0) + ":" + bundle.rotation.id + ":" + gameKey),
+    endsAt:now + duration * 1000, signalBase:now,
+    initialScore:0, score:0, done:false, timers:[], stage:stage,
+    onScore:function(){},
+    onFinish:function(score){
+      var ctx = arena.dailyCtx;
+      if (practice){
+        toast("אימון הסתיים: " + arenaFormatScore(gameKey, score));
+        arena.dailySig = "";
+        setTimeout(function(){ if (arena.dailyCtx === ctx) arena.dailyCtx = null; renderArenaDaily(); }, 1200);
+        return;
+      }
+      rpc("submit_battle_daily_score", {
+        p_rotation_id:bundle.rotation.id, p_game_key:gameKey, p_score:score
+      }).then(function(row){
+        toast("🏆 האתגר היומי נשמר: +" + (row && row.points ? row.points : arenaDailyPoints(gameKey, score)) +
+          " נקודות זירה");
+      }).catch(function(err){
+        toast(err && err.message ? err.message : "שמירת האתגר היומי נכשלה");
+      }).then(function(){
+        arena.dailyCtx = null;
+        arena.dailySig = "";
+        loadArena(true);
+      });
+    }
+  };
+  arenaStartGame(arena.dailyCtx);
+  stage.scrollIntoView({ behavior:"smooth", block:"nearest" });
+}
+function arenaLeftScreen(){
+  if (arena.gameCtx && !arena.gameCtx.done) arenaStopLocalGame(true);
+  if (arena.dailyCtx && !arena.dailyCtx.done){
+    arenaClearCtx(arena.dailyCtx);
+    arena.dailyCtx = null;
+    arena.dailySig = "";
+    var stage = $("#arenaDailyStage");
+    if (stage) stage.innerHTML = "";
+  }
+}
+function arenaTick(){
+  if (session && bundle.rotation) loadArena(false);
+  var now = Date.now();
+  $$("[data-arena-expires]").forEach(function(el){
+    el.textContent = arenaClock(Date.parse(el.dataset.arenaExpires) - now);
+  });
+  $$("[data-arena-countdown]").forEach(function(el){
+    var target = Date.parse(el.dataset.arenaCountdown);
+    el.textContent = target - now > 10000 ? arenaClock(target - now) :
+      String(Math.max(0, Math.ceil((target - now) / 1000)));
+  });
+  var match = arenaActiveMatch();
+  if (match){
+    var num = $("[data-arena-start-num]");
+    if (num) num.textContent = Math.max(0, Math.ceil((Date.parse(match.starts_at) - now) / 1000));
+    if (now >= Date.parse(match.starts_at) && !arena.localStarted &&
+        !arenaDoneOf(match, myId()) && $("#screen-games").classList.contains("active"))
+      arenaSyncLocalMatch();
+    if (now >= Date.parse(match.ends_at)) arenaMaybeFinishExpired();
+  }
+}
+renderArena();
+setInterval(arenaTick, 1000);
+setTimeout(function(){ loadArena(true); }, 350);
 </script>
 
 <script>
