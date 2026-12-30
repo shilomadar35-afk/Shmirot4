@@ -2,7 +2,7 @@
 <html lang="he" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#050807">
 <meta name="mobile-web-app-capable" content="yes">
@@ -78,10 +78,12 @@ function setImgs(){
   --nav-h:72px;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-/* לחיצה כפולה לא מגדילה את המסך (בלי double-tap zoom) בכל האפליקציה;
-   גלילה וצביטה להגדלה עדיין עובדות. משחקים/צופה סטורי עם touch-action:none
-   משלהם לא נפגעים — הכלל הספציפי שלהם גובר. */
-html,body,button,a,input,select,textarea,label,[role="button"]{touch-action:manipulation}
+/* לחיצה כפולה לא מגדילה את המסך (בלי double-tap zoom) בכל האפליקציה —
+   על כל אלמנט, לא רק כפתורים: גם כרטיסים, תמונות וטקסט. גלילה עדיין
+   עובדת. משחקים/צופה סטורי עם touch-action:none משלהם לא נפגעים —
+   הכלל הספציפי שלהם גובר על *. בנוסף יש שומר JS ללחיצה כפולה
+   (preventDoubleTapZoom) כי iOS Safari לפעמים מתעלם מ-touch-action. */
+*{touch-action:manipulation}
 html{scroll-behavior:smooth}
 body{
   margin:0;background:
@@ -274,9 +276,12 @@ nav.bottom button.active .nav-ico{background:rgba(103,232,249,.14);border-radius
 .nav-ico{display:grid;place-items:center;padding:3px 14px}
 .toast{position:fixed;bottom:calc(var(--nav-h) + 22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));left:50%;transform:translate(-50%,16px);background:#e7f6ef;color:#0b241b;font-weight:800;border-radius:14px;padding:13px 18px;max-width:min(92vw,480px);text-align:center;opacity:0;pointer-events:none;transition:.25s;z-index:80;box-shadow:0 14px 40px rgba(0,0,0,.45)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-/* באנר עדכון גרסה: מופיע מעל הניווט כשגרסה חדשה עלתה לאתר */
-.update-bar{position:fixed;bottom:calc(var(--nav-h) + 14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));left:50%;transform:translate(-50%,140%);width:min(94vw,520px);background:linear-gradient(160deg,#123128,#0b1a13);border:1.5px solid var(--accent);border-radius:20px;padding:16px;z-index:85;box-shadow:0 18px 50px rgba(0,0,0,.6);transition:transform .35s cubic-bezier(.2,1.2,.4,1)}
-.update-bar.show{transform:translate(-50%,0)}
+/* באנר עדכון גרסה: מופיע בראש המסך כשגרסה חדשה עלתה לאתר.
+   למה למעלה ולא למטה: בתחתית הוא נחתך מתחת לסרגל של Safari באייפון
+   והכפתורים לא היו ניתנים ללחיצה. למעלה הוא תמיד שלם ונגיש.
+   במצב מוסתר הוא לגמרי מחוץ למסך + visibility:hidden, שלא יציץ. */
+.update-bar{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translate(-50%,calc(-100% - 48px));width:min(94vw,520px);background:linear-gradient(160deg,#123128,#0b1a13);border:1.5px solid var(--accent);border-radius:20px;padding:16px;z-index:210;box-shadow:0 18px 50px rgba(0,0,0,.6);visibility:hidden;pointer-events:none;transition:transform .35s cubic-bezier(.2,1.2,.4,1),visibility 0s linear .35s}
+.update-bar.show{transform:translate(-50%,0);visibility:visible;pointer-events:auto;transition:transform .35s cubic-bezier(.2,1.2,.4,1)}
 .update-bar h4{margin:0 0 4px;font-size:18px;font-weight:900;color:#eafff8}
 .update-bar p{margin:0 0 12px;color:var(--muted);font-size:14px;line-height:1.5}
 .update-bar .row{display:flex;gap:9px}
@@ -798,8 +803,8 @@ nav.bottom button svg{width:24px;height:24px}
 nav.bottom button.active{color:var(--accent2);background:color-mix(in srgb,var(--accent) 16%,transparent)}
 nav.bottom button.active .nav-ico{background:transparent;padding:2px 12px}
 .toast{border-radius:16px;bottom:calc(var(--nav-h) + 18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
-.update-bar{border-radius:24px;padding:18px;transform:translate(-50%,calc(100% + 150px));
-  bottom:calc(var(--nav-h) + 12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.update-bar{border-radius:24px;padding:18px;transform:translate(-50%,calc(-100% - 48px));
+  top:calc(12px + env(safe-area-inset-top,0px));bottom:auto}
 .update-bar.show{transform:translate(-50%,0)}
 .update-bar h4{font-family:"Rubik",sans-serif;font-size:19px}
 
@@ -1311,8 +1316,9 @@ nav.bottom button.active .nav-ico{background:transparent;padding:2px 12px}
 
     <div class="card" id="appUpdateCard">
       <h3>עדכון גרסה</h3>
-      <p>כשעולה גרסה חדשה של על המשמר, יופיע כאן ובתחתית המסך כפתור עדכון — מעדכנים בלחיצה, בלי קישור חדש ובלי להתחבר מחדש.</p>
+      <p>כשעולה גרסה חדשה של על המשמר, יופיע כאן ובראש המסך כפתור עדכון — מעדכנים בלחיצה, בלי קישור חדש ובלי להתחבר מחדש.</p>
       <div class="muted small" id="appVersionLine" style="margin-bottom:12px">גרסה נוכחית: …</div>
+      <button class="btn block hidden" id="profileUpdateBtn" style="margin-bottom:10px">עדכן עכשיו לגרסה החדשה</button>
       <button class="btn secondary block" id="checkUpdateBtn">בדוק אם יש עדכון</button>
       <div class="muted small" id="updateStatus" style="margin-top:9px;line-height:1.55"></div>
     </div>
@@ -5938,15 +5944,18 @@ function urlBase64ToUint8Array(base64){
 /* חותמת הגרסה: בכל עדכון שעולה לאתר (GitHub Pages) חייבים להחליף את
    המחרוזת הזו — ככה האפליקציה אצל החיילים מזהה שיש גרסה חדשה ומציעה
    להם לעדכן בלחיצה, באותו קישור ובאותו אייקון. */
-var APP_BUILD = "2026-12-30-design2";
+var APP_BUILD = "2026-12-30-updatebar-top";
 var pendingBuild = null, updateChecking = false, lastUpdateCheckAt = 0;
 function showUpdateBar(build){
   if (window.self !== window.top) return;
   if (build) pendingBuild = build;
   var bar = document.getElementById("updateBar");
   if (bar) bar.classList.add("show");
+  /* גם כפתור עדכון ישיר בכרטיס הפרופיל — גיבוי נגיש אם הבאנר נסגר */
+  var pb = document.getElementById("profileUpdateBtn");
+  if (pb) pb.classList.remove("hidden");
   var st = document.getElementById("updateStatus");
-  if (st) st.textContent = "יש גרסה חדשה! לחץ ״עדכן עכשיו״ בתחתית המסך.";
+  if (st) st.textContent = "יש גרסה חדשה! לחץ ״עדכן עכשיו״ בראש המסך, או בכפתור כאן למעלה.";
 }
 function hideUpdateBar(){
   var bar = document.getElementById("updateBar");
@@ -5958,6 +5967,8 @@ function hideUpdateBar(){
 function applyAppUpdate(){
   var btn = document.getElementById("updateNowBtn");
   if (btn){ btn.disabled = true; btn.textContent = "מעדכן…"; }
+  var pb = document.getElementById("profileUpdateBtn");
+  if (pb){ pb.disabled = true; pb.textContent = "מעדכן…"; }
   var dir = location.pathname.replace(/[^/]*$/, "");
   var target = dir + "?v=" + encodeURIComponent(pendingBuild || APP_BUILD) + "&t=" + Date.now();
   var jobs = [];
@@ -6011,11 +6022,46 @@ function checkForFreshBuild(manual){
       return false;
     });
 }
+/* מניעת הגדלת מסך בלחיצה כפולה באייפון: touch-action:manipulation
+   על כל האלמנטים (ב-CSS) + maximum-scale ב-viewport לא תמיד מספיקים
+   ב-iOS Safari, אז שומר JS: לחיצה שנייה מהירה באותו מקום על שטח
+   לא-אינטראקטיבי (כרטיס, תמונה, רקע) נבלמת לפני שהדפדפן מגדיל.
+   כפתורים/קישורים/שדות לא נחסמים — לחיצות מהירות עליהם ממשיכות
+   לעבוד; מצלמה (לחיצה כפולה = היפוך), צופה סטורי ומשחקים מוחרגים. */
+function preventDoubleTapZoom(){
+  var lastEnd = 0, lastX = 0, lastY = 0, startAt = 0, startX = 0, startY = 0;
+  document.addEventListener("touchstart", function(e){
+    var c = e.changedTouches && e.changedTouches[0];
+    startAt = Date.now(); startX = c ? c.clientX : 0; startY = c ? c.clientY : 0;
+  }, { passive: true });
+  document.addEventListener("touchend", function(e){
+    if (e.touches && e.touches.length > 0) return;
+    var t = e.target;
+    if (t && t.closest && t.closest("button,a,input,select,textarea,label,[role='button'],[contenteditable],#storyViewer,#cameraModal,#screen-games")){
+      lastEnd = 0; return;
+    }
+    var c = e.changedTouches && e.changedTouches[0];
+    var x = c ? c.clientX : 0, y = c ? c.clientY : 0, now = Date.now();
+    /* רק הקשה קצרה בלי תנועה נחשבת לחיצה — גלילה לא נפגעת */
+    if (now - startAt > 300 || Math.abs(x - startX) > 12 || Math.abs(y - startY) > 12){
+      lastEnd = 0; return;
+    }
+    if (now - lastEnd < 350 && Math.abs(x - lastX) < 40 && Math.abs(y - lastY) < 40){
+      e.preventDefault();
+      lastEnd = 0;
+    } else {
+      lastEnd = now; lastX = x; lastY = y;
+    }
+  }, { passive: false });
+}
 function initUpdateChecks(){
+  preventDoubleTapZoom();
   var vl = document.getElementById("appVersionLine");
   if (vl) vl.textContent = "גרסה נוכחית: " + APP_BUILD;
   var nowBtn = document.getElementById("updateNowBtn");
   if (nowBtn) nowBtn.addEventListener("click", applyAppUpdate);
+  var profileBtn = document.getElementById("profileUpdateBtn");
+  if (profileBtn) profileBtn.addEventListener("click", applyAppUpdate);
   var laterBtn = document.getElementById("updateLaterBtn");
   if (laterBtn) laterBtn.addEventListener("click", function(){
     try { sessionStorage.setItem("hm_update_later", pendingBuild || "1"); } catch (e) {}
