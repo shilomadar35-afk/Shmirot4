@@ -1808,6 +1808,35 @@ nav.bottom .people-nav-badge,nav.bottom .arena-nav-badge{
   .action-sheet,.fab-circle{transition:none}
 }
 
+/* --- פאנל מנהלים (מוצג רק לחשבון שהשרת סימן כמנהל) --- */
+#adminCard{border-color:rgba(245,197,66,.45)}
+.admin-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.admin-head h3{margin:0;flex:1;min-width:0}
+.admin-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+@media(min-width:560px){.admin-grid{grid-template-columns:repeat(4,1fr)}}
+.admin-stat{background:rgba(3,14,40,.55);border:1px solid var(--line);border-radius:18px;
+  padding:14px 12px;text-align:center;min-width:0}
+.admin-stat b{display:block;font-family:"Rubik",sans-serif;font-size:30px;font-weight:900;
+  line-height:1.1;color:var(--accent2);font-variant-numeric:tabular-nums;direction:ltr}
+.admin-stat span{display:block;margin-top:5px;font-size:13px;font-weight:800;color:var(--muted);line-height:1.35}
+.admin-stat.live b{color:#5eead4}
+.admin-stat.warn{border-color:rgba(251,113,133,.55)}
+.admin-stat.warn b{color:#fda4af}
+.admin-sec{margin:20px 0 4px;font-size:16px;font-weight:900;color:var(--text)}
+.admin-bars{display:flex;align-items:flex-end;gap:8px;height:118px;margin-top:12px;
+  padding:10px 4px 0;border-bottom:1px solid var(--line)}
+.admin-bar{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:flex-end;height:100%;gap:6px}
+.admin-bar i{display:block;width:100%;max-width:38px;border-radius:8px 8px 3px 3px;min-height:3px;
+  background:linear-gradient(180deg,#67e8f9,var(--accent) 55%,#2563eb)}
+.admin-bar b{font-size:13px;font-weight:900;color:var(--accent2);font-variant-numeric:tabular-nums}
+.admin-days{display:flex;gap:8px;padding:7px 4px 0}
+.admin-days span{flex:1;min-width:0;text-align:center;font-size:12px;font-weight:800;color:var(--muted)}
+.admin-row{display:flex;gap:12px;align-items:center;padding:11px 2px;border-bottom:1px solid var(--line)}
+.admin-row:last-child{border-bottom:0}
+.admin-row .info{flex:1;min-width:0}
+.admin-row .info b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
 </style>
 </head>
 <body>
@@ -2289,7 +2318,7 @@ nav.bottom .people-nav-badge,nav.bottom .arena-nav-badge{
   <section class="screen" id="screen-profile">
     <h2 class="screen-title">פרופיל</h2>
     <p class="screen-sub">הפרופיל, ההישגים וההגדרות שלך.</p>
-    <div class="subnav" role="navigation" aria-label="קפיצה לחלק במסך"><button type="button" data-jump="authCard" class="on">חשבון</button><button type="button" data-jump="xpCard">הישגים</button><button type="button" data-jump="personalCard">הגדרות</button><button type="button" data-jump="premiumCard">Premium</button></div>
+    <div class="subnav" role="navigation" aria-label="קפיצה לחלק במסך"><button type="button" data-jump="authCard" class="on">חשבון</button><button type="button" data-jump="xpCard">הישגים</button><button type="button" data-jump="personalCard">הגדרות</button><button type="button" data-jump="premiumCard">Premium</button><button type="button" data-jump="adminCard" class="hidden" id="adminJump">מנהלים</button></div>
 
     <div class="card" id="authCard">
       <h3>חשבון ו־Premium</h3>
@@ -2337,6 +2366,19 @@ nav.bottom .people-nav-badge,nav.bottom .arena-nav-badge{
       <div class="row">
         <button class="btn" id="saveProfile">שמור פרופיל</button>
         <button class="btn secondary" id="logoutBtn">יציאה מהחשבון</button>
+      </div>
+    </div>
+
+    <div class="card hidden" id="adminCard">
+      <div class="admin-head">
+        <h3>🛠 פאנל מנהלים</h3>
+        <span class="pill online">רק מנהלים</span>
+      </div>
+      <p class="muted small" style="margin:8px 0 0;line-height:1.55">כמה חיילים נכנסו לאפליקציה, כמה נרשמו, ומה קורה בתוכן — מספרים אמיתיים מהשרת, מתעדכנים בלחיצה. חייל רגיל לא רואה את הכרטיס הזה בכלל.</p>
+      <div id="adminBody"><div class="muted" style="margin-top:14px">טוען נתונים מהשרת…</div></div>
+      <div class="row" style="margin-top:16px">
+        <button class="btn secondary" id="adminRefresh" type="button">רענן נתונים</button>
+        <span class="muted small" id="adminUpdated" role="status"></span>
       </div>
     </div>
 
@@ -4324,7 +4366,8 @@ function renderProfile(){
   var logged = !!(session && session.user);
   $("#authCard").classList.toggle("hidden", logged);
   $("#profileCard").classList.toggle("hidden", !logged);
-  /* אין אזור מנהל בקובץ המשותף: קודי הגדרה לא נשלחים לחיילים בכלל */
+  /* פאנל המנהלים מוצג רק לחשבון שהשרת סימן כמנהל (isOwner),
+     והנתונים עצמם נשלפים מהשרת רק אחרי בדיקת מנהל בשרת. */
   if (!logged){
     $("#premiumBadge").classList.add("hidden");
     $("#adminBadge").classList.add("hidden");
@@ -7283,7 +7326,7 @@ function urlBase64ToUint8Array(base64){
 /* חותמת הגרסה: בכל עדכון שעולה לאתר (GitHub Pages) חייבים להחליף את
    המחרוזת הזו — ככה האפליקציה אצל החיילים מזהה שיש גרסה חדשה ומציעה
    להם לעדכן בלחיצה, באותו קישור ובאותו אייקון. */
-var APP_BUILD = "2026-12-31-futuristic-2.0";
+var APP_BUILD = "2026-12-31-admin-panel";
 var pendingBuild = null, updateChecking = false, lastUpdateCheckAt = 0;
 function showUpdateBar(build){
   if (window.self !== window.top) return;
@@ -11188,6 +11231,179 @@ setTimeout(function(){ loadArena(true); }, 350);
       }, 120);
     });
   });
+})();
+</script>
+
+<script>
+"use strict";
+/* ===== פאנל מנהלים =====
+   מוצג רק לחשבון שהשרת סימן כמנהל ב-app_metadata (isOwner).
+   המספרים מגיעים מפונקציית שרת admin_dashboard שבודקת מנהל
+   בשרת עצמו — חייל רגיל לא יכול למשוך אותם גם אם ינסה.
+   אין כאן שום קוד הגדרה: ההפעלה בשרת נעשית בנפרד, בידי המנהל. */
+(function(){
+  var card = document.getElementById("adminCard");
+  if (!card) return;
+  var body = document.getElementById("adminBody");
+  var refreshBtn = document.getElementById("adminRefresh");
+  var updatedEl = document.getElementById("adminUpdated");
+  var jumpChip = document.getElementById("adminJump");
+  var shown = false, loading = false, lastLoad = 0;
+
+  function isAdmin(){
+    return !!(typeof session !== "undefined" && session && session.user &&
+      typeof isOwner === "function" && isOwner());
+  }
+  function num(v){
+    return (v === null || v === undefined || v === "" || isNaN(+v))
+      ? "—" : (+v).toLocaleString("he-IL");
+  }
+  function stat(label, value, cls){
+    return '<div class="admin-stat' + (cls ? " " + cls : "") + '"><b>' + num(value) +
+      '</b><span>' + esc(label) + '</span></div>';
+  }
+  function dayLabel(dayStr){
+    var d = new Date(String(dayStr) + "T12:00:00");
+    if (isNaN(d)) return String(dayStr || "");
+    return d.toLocaleDateString("he-IL", { weekday: "short" }).replace("יום ", "");
+  }
+  function render(d){
+    d = (d && typeof d === "object") ? d : {};
+    var c = (d.content && typeof d.content === "object") ? d.content : {};
+    var html = '<div class="admin-grid">' +
+      stat("מחוברים עכשיו", d.online_now, "live") +
+      stat("נכנסו היום", d.active_today) +
+      stat("נכנסו ב־7 הימים האחרונים", d.active_7d) +
+      stat("סה״כ משתמשים רשומים", d.users_total) +
+      '</div>' +
+      '<div class="admin-grid">' +
+      stat("נרשמו היום", d.users_new_today) +
+      stat("נרשמו ב־7 ימים", d.users_new_7d) +
+      stat("סבבים פעילים", d.rotations_total) +
+      stat("חיילים בתוך סבבים", d.members_total) +
+      '</div>';
+
+    var days = Array.isArray(d.signups_7d) ? d.signups_7d : [];
+    if (days.length){
+      var max = 0;
+      days.forEach(function(x){ max = Math.max(max, +x.count || 0); });
+      html += '<div class="admin-sec">הרשמות חדשות — 7 הימים האחרונים</div>' +
+        '<div class="admin-bars" role="img" aria-label="גרף הרשמות חדשות בשבעת הימים האחרונים">' +
+        days.map(function(x){
+          var n = +x.count || 0;
+          var h = max ? Math.max(4, Math.round(n / max * 78)) : 4;
+          return '<div class="admin-bar"><b>' + num(n) + '</b><i style="height:' + h + 'px"></i></div>';
+        }).join("") + '</div>' +
+        '<div class="admin-days">' + days.map(function(x){
+          return '<span>' + esc(dayLabel(x.day)) + '</span>';
+        }).join("") + '</div>';
+    }
+
+    html += '<div class="admin-sec">מה קורה בתוכן</div>' +
+      '<div class="admin-grid">' +
+      stat("פוסטים בפיד", c.feed_posts) +
+      stat("הודעות בקיר הסבב", c.wall_messages) +
+      stat("רגעים פעילים עכשיו", c.stories_active) +
+      stat("סקרים", c.polls) +
+      stat("הצעות ודיווחי תקלות", c.suggestions) +
+      stat("קרבות בזירה", c.battle_matches) +
+      stat("בקשות החלפה", c.swap_requests) +
+      stat("דיווחי תוכן", c.content_reports, (+c.content_reports > 0 ? "warn" : "")) +
+      stat("חברויות מאושרות", c.friendships) +
+      stat("מכשירים עם התראות", c.push_subscriptions) +
+      stat("משתמשי Premium", c.premium_entitlements) +
+      stat("שמירות בלוחות", c.shared_shifts) +
+      '</div>' +
+      '<p class="muted small" style="margin:12px 0 0;line-height:1.55">תוכן חדש היום: <b>' +
+      num(d.content_today) + '</b> · ב־7 הימים האחרונים: <b>' + num(d.content_7d) + '</b></p>';
+
+    var recent = Array.isArray(d.recent_users) ? d.recent_users : [];
+    if (recent.length){
+      html += '<div class="admin-sec">המצטרפים האחרונים</div>' + recent.map(function(u){
+        var seen = u.last_seen_at
+          ? "נראה " + relTime(u.last_seen_at)
+          : "עוד לא נכנס לאפליקציה";
+        var joined = u.created_at ? "הצטרף " + relTime(u.created_at) : "";
+        return '<div class="admin-row"><div class="info"><b>' +
+          esc(u.display_name || "חייל") + '</b>' +
+          '<div class="muted small">' + esc(joined) +
+          (joined && seen ? " · " : "") + esc(seen) + '</div></div></div>';
+      }).join("");
+    }
+
+    html += '<p class="muted small" style="margin:16px 0 0;line-height:1.55">' +
+      'נספרים רק חיילים מחוברים לחשבון. מי שרק פתח את הקישור בלי להתחבר לא נספר — ' +
+      'ככה המספרים נשארים אמיתיים ולא מנופחים.</p>';
+    body.innerHTML = html;
+    var t = new Date();
+    updatedEl.textContent = "עודכן ב־" +
+      String(t.getHours()).padStart(2, "0") + ":" + String(t.getMinutes()).padStart(2, "0");
+  }
+  function renderMissing(){
+    body.innerHTML = '<div class="setup-box" style="margin-top:14px">' +
+      'הפאנל מוכן באפליקציה, אבל עוד לא הופעל בשרת — לכן אין עדיין מספרים להציג, ' +
+      'ואני לא ממציא אותם. בקש ממי שבנה לך את האפליקציה את קובץ ההפעלה של פאנל המנהלים, ' +
+      'הרץ אותו פעם אחת בשרת, וחזור לכאן ולחץ ״רענן נתונים״.</div>';
+    updatedEl.textContent = "";
+  }
+  function renderError(msg){
+    body.innerHTML = '<div class="muted" style="margin-top:14px;line-height:1.55">' +
+      esc(msg || "לא הצלחנו לטעון את נתוני המנהלים כרגע.") +
+      '<br>בדוק חיבור לאינטרנט ולחץ ״רענן נתונים״.</div>';
+    updatedEl.textContent = "";
+  }
+  function load(force){
+    if (!isAdmin() || loading) return;
+    if (!force && Date.now() - lastLoad < 30000) return;
+    loading = true;
+    if (refreshBtn) refreshBtn.disabled = true;
+    rpc("admin_dashboard", {}).then(function(data){
+      var d = Array.isArray(data) ? data[0] : data;
+      if (typeof d === "string"){ try { d = JSON.parse(d); } catch(e){ d = null; } }
+      lastLoad = Date.now();
+      if (d && typeof d === "object") render(d);
+      else renderError("השרת החזיר תשובה לא צפויה.");
+    }).catch(function(err){
+      var msg = String((err && err.message) || "");
+      var missing = (err && (err.code === "PGRST202" || err.tablesMissing)) ||
+        msg.indexOf("admin_dashboard") > -1 ||
+        msg.indexOf("Could not find the function") > -1;
+      if (missing) renderMissing();
+      else if (err && err.status === 403)
+        renderError("השרת לא אישר שהחשבון הזה הוא מנהל. אם סומנת כמנהל רק עכשיו — צא מהחשבון והתחבר מחדש, ואז רענן.");
+      else renderError(msg);
+    }).then(function(){
+      loading = false;
+      if (refreshBtn) refreshBtn.disabled = false;
+    });
+  }
+  function sync(){
+    var show = isAdmin();
+    card.classList.toggle("hidden", !show);
+    if (jumpChip) jumpChip.classList.toggle("hidden", !show);
+    if (show && !shown){ shown = true; load(true); }
+    if (!show && shown){
+      shown = false; lastLoad = 0;
+      body.innerHTML = '<div class="muted" style="margin-top:14px">טוען נתונים מהשרת…</div>';
+      updatedEl.textContent = "";
+    }
+  }
+  if (refreshBtn) refreshBtn.addEventListener("click", function(){ load(true); });
+  if (typeof gotoScreen === "function"){
+    var _gotoAdmin = gotoScreen;
+    gotoScreen = function(name){
+      _gotoAdmin(name);
+      if (name === "profile"){ sync(); load(false); }
+    };
+  }
+  setInterval(sync, 3000);
+  setInterval(function(){
+    if (shown && document.visibilityState === "visible" &&
+        document.getElementById("screen-profile") &&
+        document.getElementById("screen-profile").classList.contains("active"))
+      load(false);
+  }, 60000);
+  sync();
 })();
 </script>
 
