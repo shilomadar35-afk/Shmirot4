@@ -1985,7 +1985,7 @@ nav.bottom.has-admin button svg{width:22px;height:22px}
         <button class="hp-dismiss" id="homePushDismiss" aria-label="סגור את הצעת ההתראות">✕</button>
       </div>
       <div class="row" style="margin-top:14px">
-        <button class="btn" id="homePushEnable">הפעל עדכונים</button>
+        <button class="btn" id="homePushEnable">הדלק עדכונים</button>
         <button class="btn secondary hidden" id="homePushTest">שלח התראת בדיקה</button>
       </div>
     </div>
@@ -1994,13 +1994,14 @@ nav.bottom.has-admin button svg{width:22px;height:22px}
       <div class="hp-head">
         <div class="hp-ico" aria-hidden="true">⏰</div>
         <div style="flex:1;min-width:0">
-          <h3>שהתזכורת תצלצל גם כשהאפליקציה סגורה</h3>
-          <p id="guardCalText">אייפון מקפיא את האפליקציה ברקע, אז התזכורת בתוכה לא יכולה להעיר אותך משינה. הוסף את השמירות ליומן האייפון פעם אחת — היומן מצלצל חצי שעה לפני, בכל מצב.</p>
+          <h3>שהאפליקציה עצמה תצלצל לפני השמירה</h3>
+          <p id="guardCalText">בודק שהאפליקציה תצלצל לפני השמירה הבאה, גם כשהיא סגורה והמסך נעול…</p>
         </div>
         <button class="hp-dismiss" id="guardCalDismiss" aria-label="סגור">✕</button>
       </div>
       <div class="row" style="margin-top:14px">
-        <button class="btn gold" id="guardCalAdd">הוסף ליומן האייפון</button>
+        <button class="btn gold" id="guardCalAdd">הפעל התראות מהאפליקציה</button>
+        <button class="btn secondary" id="guardCalBackup">יומן כגיבוי בלבד</button>
       </div>
     </div>
 
@@ -2477,24 +2478,25 @@ nav.bottom.has-admin button svg{width:22px;height:22px}
           <li><b>לחץ על כפתור השיתוף</b> בסרגל של ספארי <span class="share-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#67e8f9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="M7.5 8.5 12 4l4.5 4.5"/><path d="M5 12v7a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-7"/></svg></span></li>
           <li><b>גלול ובחר ״הוסף למסך הבית״</b>, ואז לחץ ״הוסף״.</li>
           <li><b>סגור את ספארי ופתח את ״על המשמר״ מהאייקון</b> החדש במסך הבית.</li>
-          <li><b>חזור לכאן ולחץ ״הפעל עדכונים״</b> — אייפון יבקש אישור, לחץ ״אפשר״. מאותו רגע ״על המשמר״ מופיעה בהגדרות האייפון כמו כל אפליקציה.</li>
+          <li><b>חזור לכאן ולחץ ״הדלק עדכונים״</b> — אייפון יבקש אישור, לחץ ״אפשר״. מאותו רגע ״על המשמר״ מופיעה בהגדרות האייפון כמו כל אפליקציה.</li>
         </ol>
       </div>
 
       <div class="row" style="margin-top:14px">
-        <button class="btn" id="pushEnable">הפעל עדכונים</button>
+        <button class="btn" id="pushEnable">הדלק עדכונים</button>
         <button class="btn secondary hidden" id="pushTest">שלח התראת בדיקה</button>
       </div>
       <div class="row" style="margin-top:9px">
-        <button class="btn secondary hidden" id="pushDisable">כבה התראות במכשיר</button>
+        <button class="btn secondary hidden" id="pushDisable">כבה עדכונים</button>
         <button class="btn secondary hidden" id="installBtn">התקן את האפליקציה</button>
       </div>
       <div class="muted small" id="pushHint" style="margin-top:9px;line-height:1.55"></div>
 
       <div class="settings-path" id="iosSettingsPath">
         לשינוי צליל, באנרים או תג על האייקון:<br>
-        הגדרות<span class="sep">←</span>התראות<span class="sep">←</span>על המשמר<span class="sep">←</span>אפשר התראות
-        <div class="muted small" style="font-weight:600;margin-top:5px">אייפון לא מאפשר לאתר לפתוח את ההגדרות ישירות, אז פותחים ידנית לפי הנתיב הזה. אם ״על המשמר״ עוד לא מופיעה שם — קודם מוסיפים למסך הבית ומפעילים עדכונים מהאייקון.</div>
+        הגדרות<span class="sep">←</span>התראות<span class="sep">←</span>על המשמר<span class="sep">←</span>אפשר התראות + צלילים + באנרים
+        <div class="muted small" style="font-weight:600;margin-top:5px">אייפון לא מאפשר לאף אפליקציה לשנות את המתג הזה בעצמה או לפתוח את ההגדרות ישירות, אז פותחים ידנית לפי הנתיב הזה. האפליקציה מסונכרנת לאייפון: אם כיבית או הדלקת שם וחזרת לכאן, מה שכתוב כאן מתעדכן לבד לפי האייפון. כיבוי כאן באפליקציה עוצר את העדכונים מהשרת מיד, גם אם המתג באייפון עדיין דלוק. אם ״על המשמר״ עוד לא מופיעה שם — קודם מוסיפים למסך הבית ומדליקים עדכונים מהאייקון.</div>
+        <div class="muted small" style="font-weight:600;margin-top:8px">הצלצול לפני שמירה מגיע מהאפליקציה עצמה. היומן הוא גיבוי בלבד — ואם מוסיפים אותו, חובה לאפשר גם לו התראות: הגדרות ← התראות ← לוח שנה ← אפשר התראות + צלילים + באנרים במסך הנעילה. בלי זה היומן לא יצלצל.</div>
         <button class="btn secondary small-btn" id="copySettingsPath" style="margin-top:10px">העתק את נתיב ההגדרות</button>
       </div>
     </div>
@@ -2592,7 +2594,7 @@ nav.bottom.has-admin button svg{width:22px;height:22px}
     <div class="sheet-grab" aria-hidden="true"></div>
     <h3>פעולות מהירות</h3>
     <div class="action-grid">
-      <button type="button" class="action-tile action-tile-wide" id="actionCalendar"><span class="at-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg></span><span class="at-txt"><b>יומן</b><small id="actionCalendarSub">הוספת השמירות ליומן האייפון · תזכורת לפני כל שמירה</small></span></button>
+      <button type="button" class="action-tile action-tile-wide" id="actionCalendar"><span class="at-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg></span><span class="at-txt"><b>יומן (גיבוי בלבד)</b><small id="actionCalendarSub">גיבוי בלבד — הצלצול מגיע מהאפליקציה · חובה לאפשר התראות ליומן, אחרת הוא לא יצלצל</small></span></button>
       <button type="button" class="action-tile" data-act-goto="guards" data-act-target="swapCard"><span class="at-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h13M13 3l4 4-4 4"/><path d="M20 17H7M11 13l-4 4 4 4"/></svg></span><b>בקשת החלפה</b><small>להחליף שמירה עם חבר</small></button>
       <button type="button" class="action-tile" data-act-goto="friends" data-act-target="feedCard"><span class="at-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/><path d="M12 8v6M9 11h6"/></svg></span><b>פוסט בקהילה</b><small>לשתף רגע מהשמירה</small></button>
       <button type="button" class="action-tile" data-act-goto="people" data-act-target="addPeopleCard"><span class="at-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c.7-3.2 3.1-4.8 6-4.8 1.7 0 3.2.5 4.3 1.6"/><path d="M18.5 14v6M15.5 17h6"/></svg></span><b>הוספת חבר</b><small>לפי קוד חבר</small></button>
@@ -3413,6 +3415,9 @@ function refreshPersonalCycleViews(){
   if (typeof renderCalendar === "function") renderCalendar();
   if (typeof checkGuardReminder === "function") checkGuardReminder();
   syncState();
+  /* שינוי בסבב = סנכרון מיידי לשרת, כדי שהצלצול יהיה על השעות החדשות */
+  if (typeof maybeAutoSyncPersonalCycle === "function")
+    maybeAutoSyncPersonalCycle(true);
 }
 function personalShiftOverlap(startMs, endMs, ignoreId){
   return personalCycleShifts().filter(function(sh){
@@ -3499,10 +3504,10 @@ function renderPersonalCycle(){
         : "") +
       '<div class="cycle-tools">' +
       '<button class="btn secondary" id="pcAddShift">+ הוסף שמירה חד־פעמית</button>' +
-      '<button class="btn secondary" id="pcCalendar">הוסף ליומן האייפון</button>' +
+      '<button class="btn secondary" id="pcCalendar">הוסף ליומן — גיבוי בלבד</button>' +
       '<button class="btn gold" id="pcSyncShared">סנכרן ללוח המשותף</button>' +
       '</div>' +
-      '<p class="muted small" style="margin-top:10px">הסנכרון מחליף רק את השמירות העתידיות שלך בלוח המשותף, כדי שגם חברים והתראת השרת יראו את השעות החדשות.</p>' +
+      '<p class="muted small" style="margin-top:10px">הסבב מסונכרן אוטומטית ללוח המשותף בכל פתיחה ושינוי, כדי שהשרת יצלצל מהאפליקציה לפני כל שמירה — גם כשהיא סגורה. הסנכרון מחליף רק את השמירות העתידיות שלך, לא של חברים. היומן הוא גיבוי בלבד, ואם מוסיפים אותו חובה לאפשר התראות ליומן (הגדרות ← התראות ← לוח שנה), אחרת הוא לא יצלצל.</p>' +
       '</div>';
   }
   el.innerHTML =
@@ -5581,6 +5586,9 @@ function loadShared(force){
     heartbeatPresence(false);
     cleanupExpiredStories(false);
     noteNewNotifications();
+    /* השרת מצלצל רק על שמירות שבלוח המשותף — מוודאים שהסבב
+       האישי מסונכרן לשם אוטומטית, בלי לחיצה ידנית */
+    maybeAutoSyncPersonalCycle(false);
     if (typeof ensureRealtime === "function") ensureRealtime();
     if (sharedQueued){
       sharedQueued = false;
@@ -6334,30 +6342,78 @@ function bindShared(el){
 
 /* סנכרון הסבב האישי המתוארך ללוח המשותף: מחליף רק שמירות עתידיות
    שלי, לא נוגע בשמירות של חברים. שמירה אישית שחופפת חבר מדולגת
-   ומדווחת, במקום לדרוס את הלוח. */
-function syncPersonalCycleToShared(btn){
-  if (!session){ toast("התחבר בפרופיל קודם"); return; }
+   ומדווחת, במקום לדרוס את הלוח.
+   למה זה קריטי לצלצול: כשהאפליקציה סגורה אייפון מקפיא את הקוד,
+   אז מי שמצלצל חצי שעה לפני הוא השרת — והשרת רואה רק שמירות
+   שבלוח המשותף. הסבב האישי לבדו לא מגיע לשרת, ולכן הסנכרון
+   רץ עכשיו אוטומטית (maybeAutoSyncPersonalCycle) בכל פתיחה,
+   חזרה לאפליקציה ושינוי בסבב — בלי ללחוץ ידנית ובלי להסתמך
+   על היומן. הכפתור הידני נשאר כגיבוי. */
+var personalSyncFlight = false, personalSyncLastTry = 0;
+function personalCycleDesired(){
+  var horizon = Date.now() + 21 * 86400000;
+  return personalCycleShifts().filter(function(sh){
+    return sh.endMs > Date.now() && sh.startMs <= horizon;
+  });
+}
+function personalCycleSynced(){
+  if (!session || !personalCycleEnabled() || !bundle.rotation) return false;
+  var me = myId(), desired = personalCycleDesired();
+  if (!desired.length) return false;
+  var mine = {};
+  (bundle.shifts || []).forEach(function(sh){
+    if (sh.assignee_id === me && Date.parse(sh.ends_at) > Date.now())
+      mine[Date.parse(sh.starts_at) + "|" + Date.parse(sh.ends_at)] = 1;
+  });
+  return desired.every(function(sh){
+    return mine[sh.startMs + "|" + sh.endMs];
+  }) && Object.keys(mine).length === desired.length;
+}
+function maybeAutoSyncPersonalCycle(force){
+  if (!session || !personalCycleEnabled() || !bundle.rotation) return;
+  if (personalSyncFlight) return;
+  if (!navigator.onLine) return;
+  if (personalCycleSynced()) return;
+  if (!personalCycleDesired().length) return;
+  if (!force && Date.now() - personalSyncLastTry < 60000) return;
+  personalSyncLastTry = Date.now();
+  syncPersonalCycleToShared(null, { auto: true });
+}
+function syncPersonalCycleToShared(btn, opts){
+  var auto = !!(opts && opts.auto);
+  if (personalSyncFlight) return Promise.resolve(false);
+  if (!session){ if (!auto) toast("התחבר בפרופיל קודם"); return Promise.resolve(false); }
   if (!personalCycleEnabled()){
-    toast("הפעל את הסבב האישי קודם"); return;
+    if (!auto) toast("הפעל את הסבב האישי קודם");
+    return Promise.resolve(false);
   }
   if (!bundle.rotation){
-    toast("עוד אין לוח משותף — צור או הצטרף לסבב במסך חברים"); return;
+    if (!auto) toast("עוד אין לוח משותף — צור או הצטרף לסבב במסך חברים");
+    return Promise.resolve(false);
   }
   var now = Date.now();
   var desiredAll = personalCycleShifts().filter(function(sh){ return sh.endMs > now; });
   if (!desiredAll.length){
-    toast("אין שמירות עתידיות בסבב האישי לסנכרן"); return;
+    if (!auto) toast("אין שמירות עתידיות בסבב האישי לסנכרן");
+    return Promise.resolve(false);
   }
-  if (!armConfirm(btn, "יחליף את העתידיות שלך — לחץ שוב")) return;
-  var done = busyBtn(btn, "מסנכרן…");
-  if (!done) return;
+  if (!auto && btn && !armConfirm(btn, "יחליף את העתידיות שלך — לחץ שוב"))
+    return Promise.resolve(false);
+  var done = (!auto && btn) ? busyBtn(btn, "מסנכרן…") : null;
+  if (!auto && btn && !done) return Promise.resolve(false);
   var unlock = actionLock("syncPersonalCycle");
-  if (!unlock){ done(); return; }
+  if (!unlock){ if (done) done(); return Promise.resolve(false); }
+  personalSyncFlight = true;
+  personalSyncLastTry = Date.now();
   lastSharedLoad = 0;
-  loadShared(true).then(function(){
+  var changed = false;
+  return loadShared(true).then(function(){
     if (!bundle.rotation) throw new Error("הלוח המשותף לא נטען — נסה שוב");
     var me = myId(), rid = bundle.rotation.id;
-    var horizon = Date.now() + 30 * 86400000;
+    /* אופק 21 יום = חלון הטעינה של הלוח. מעבר לזה השמירות ייכנסו
+       לחלון בהמשך ויסונכרנו אוטומטית בפתיחה הבאה; ככה גם לא
+       נוצרות כפילויות של שמירות רחוקות שהלוח עוד לא מציג. */
+    var horizon = Date.now() + 21 * 86400000;
     var desired = desiredAll.filter(function(sh){ return sh.startMs <= horizon; });
     var skippedFar = desiredAll.length - desired.length;
     var desiredKeys = {};
@@ -6388,6 +6444,13 @@ function syncPersonalCycleToShared(btn){
       toInsert.push(sh);
       remaining.push({ starts_at: iso(sh.startMs), ends_at: iso(sh.endMs) });
     });
+    if (!toInsert.length && !toDelete.length){
+      if (!auto) toast(skippedOverlap
+        ? skippedOverlap + " שמירות חופפות חבר בלוח — לא סונכרנו"
+        : "הסבב כבר מסונכרן לשרת ✓ האפליקציה תצלצל לפני השמירה");
+      return null;
+    }
+    changed = true;
     var chain = Promise.resolve();
     if (toDelete.length){
       chain = rest("shared_shifts", "DELETE",
@@ -6404,25 +6467,36 @@ function syncPersonalCycleToShared(btn){
           created_by: me, updated_by: me };
       }));
     }).then(function(inserted){
+      if (auto){
+        toast("השמירות סונכרנו לשרת ✓ האפליקציה תצלצל לפני השמירה, גם כשהיא סגורה");
+        return null;
+      }
       var parts = ["הלוח המשותף סונכרן ✓",
         inserted.length + " שמירות נוספו",
         toDelete.length + " ישנות הוסרו"];
       if (skippedOverlap)
         parts.push(skippedOverlap + " דולגו בגלל חפיפה עם חבר");
       if (skippedFar)
-        parts.push(skippedFar + " מעבר לחודש לא סונכרנו עדיין");
+        parts.push(skippedFar + " מעבר ל־3 שבועות יסונכרנו בהמשך");
       toast(parts.join(" · "));
       return notifyMembers("board", "הלוח המשותף עודכן",
         myName() + " עדכן/ה את השמירות שלו/ה לפי הסבב האישי");
     });
   }).then(function(){
+    if (!changed) return;
     lastSharedLoad = 0;
     return loadShared(true);
   }).catch(function(err){
-    toast(err.message);
+    if (!auto) toast(err.message);
     lastSharedLoad = 0;
-    loadShared(true);
-  }).then(function(){ unlock(); done(); });
+    return loadShared(true);
+  }).then(function(){
+    personalSyncFlight = false;
+    unlock();
+    if (done) done();
+    if (typeof checkGuardReminder === "function") checkGuardReminder();
+    return changed;
+  });
 }
 
 /* ---------- קיר והתראות ---------- */
@@ -8041,6 +8115,10 @@ function waitForActiveWorker(reg){
   }), 4000, reg);
 }
 function showLocalNotification(title, body, tag){
+  /* כיבית עדכונים באפליקציה = שקט, גם אם אייפון עדיין מאפשר */
+  if (typeof pushOptedOut === "function" && pushOptedOut() &&
+      String(tag || "").indexOf("hm-test") !== 0)
+    return Promise.resolve(false);
   if (!("Notification" in window) || Notification.permission !== "granted")
     return Promise.resolve(false);
   /* בלי icon/badge של data: — אייפון משתמש באייקון האפליקציה בעצמו,
@@ -8120,6 +8198,39 @@ function saveGuardReminderState(){
 function reminderLeadMin(){
   return [15, 30, 60].indexOf(+window.__hmReminderLead) > -1
     ? +window.__hmReminderLead : 30;
+}
+/* האם האפליקציה עצמה תצלצל לפני השמירה, גם כשהיא סגורה?
+   השרשרת: מחובר לחשבון + הרשאת התראות + מכשיר רשום לעדכוני
+   שרת (Push) + השמירה קיימת בלוח המשותף שהשרת בודק כל דקה.
+   אם חוליה חסרה — אומרים בדיוק איזו, במקום להבטיח צלצול
+   שלא יגיע או לדחוף את היומן כפתרון ראשי. */
+function guardRingStatus(next){
+  var perm = ("Notification" in window) ? Notification.permission : "unsupported";
+  var missing = [], onServer = false;
+  if (!next)
+    return { ok: false, missing: missing, perm: perm, onServer: false, fireMs: 0 };
+  if (!session) missing.push("להתחבר לחשבון בפרופיל");
+  if (perm !== "granted")
+    missing.push("לאפשר התראות לעל המשמר — הגדרות ← התראות ← על המשמר ← אפשר התראות + צלילים + באנרים במסך הנעילה");
+  else if (!(typeof pushSub !== "undefined" && pushSub))
+    missing.push((typeof pushOptedOut === "function" && pushOptedOut())
+      ? "העדכונים כבויים כי כיבית אותם באפליקציה — לחץ ״הדלק עדכונים״ בפרופיל כדי שהאפליקציה תצלצל"
+      : "לחבר את המכשיר הזה לעדכונים מהשרת — כפתור ״הדלק עדכונים״ בפרופיל");
+  if (session && typeof bundle !== "undefined" && bundle && bundle.rotation &&
+      typeof myId === "function" && myId()){
+    var me = myId();
+    onServer = (bundle.shifts || []).some(function(sh){
+      return sh.assignee_id === me && Date.parse(sh.starts_at) === next.startMs;
+    });
+    if (!onServer)
+      missing.push(personalCycleEnabled()
+        ? "לסנכרן את הסבב האישי ללוח המשותף — קורה אוטומטית כשהאפליקציה פתוחה ומחוברת"
+        : "שהשמירה תהיה בלוח המשותף, כדי שהשרת ידע מתי לצלצל");
+  } else if (session){
+    missing.push("ליצור או להצטרף לסבב משותף — בלעדיו השרת לא יודע מתי השמירה שלך");
+  }
+  return { ok: !missing.length, missing: missing, perm: perm,
+    onServer: onServer, fireMs: next.startMs - reminderLeadMin() * 60000 };
 }
 /* צליל אזעקה: אייפון מרשה צליל רק אחרי נגיעה אחת באפליקציה,
    אז פותחים את ערוץ הצליל בנגיעה הראשונה ושומרים אותו מוכן. */
@@ -8219,6 +8330,10 @@ function checkGuardReminder(){
   if (changed) saveGuardReminderState();
   var gs = (typeof myGuardStatus === "function") ? myGuardStatus() : null;
   var next = gs && gs.next;
+  /* רשת ביטחון: אם הסבב האישי עוד לא סונכרן לשרת, מסנכרנים
+     עכשיו (עם צינון פנימי) — ככה הצלצול לא תלוי בלחיצה ידנית */
+  if (typeof maybeAutoSyncPersonalCycle === "function")
+    maybeAutoSyncPersonalCycle(false);
   renderGuardCalBanner(next);
   renderFriendWake();
   processScheduledFriendWakes(now);
@@ -8308,10 +8423,15 @@ function downloadGuardCalendar(){
       "DTSTART:" + icsStamp(ev.startMs),
       "DTEND:" + icsStamp(ev.endMs),
       "SUMMARY:🛡 שמירה — על המשמר",
-      "DESCRIPTION:תזכורת " + lead + " דקות לפני עלייה לשמירה.",
+      "DESCRIPTION:תזכורת " + lead + " דקות לפני עלייה לשמירה. " +
+        "חובה לאפשר התראות ליומן — הגדרות ← התראות ← לוח שנה ← " +
+        "אפשר התראות + צלילים + באנרים במסך הנעילה. בלי זה היומן לא יצלצל.",
       "BEGIN:VALARM", "ACTION:DISPLAY",
       "DESCRIPTION:השמירה שלך בעוד " + lead + " דקות",
-      "TRIGGER:-PT" + lead + "M", "END:VALARM", "END:VEVENT");
+      "TRIGGER:-PT" + lead + "M", "END:VALARM",
+      "BEGIN:VALARM", "ACTION:DISPLAY",
+      "DESCRIPTION:השמירה שלך מתחילה עכשיו",
+      "TRIGGER:-PT0M", "END:VALARM", "END:VEVENT");
   });
   lines.push("END:VCALENDAR");
   var blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
@@ -8326,29 +8446,58 @@ function downloadGuardCalendar(){
   } catch (e) {}
   guardCalBannerKey = "";
   checkGuardReminder();
-  toast("נוצר קובץ יומן עם " + events.length + " שמירות — פתח אותו ואשר הוספה ליומן");
+  toast("נוצר קובץ יומן גיבוי עם " + events.length +
+    " שמירות — פתח ואשר הוספה. חובה לאפשר התראות ליומן, אחרת הוא לא יצלצל");
 }
 
-/* ---------- באנר יומן בבית: בלי יומן אין צלצול כשהאפליקציה סגורה ---------- */
+/* ---------- באנר צלצול בבית: האפליקציה מצלצלת, לא היומן ----------
+   מופיע רק כשהשמירה קרובה וחוליה בשרשרת הצלצול חסרה, ואומר
+   בדיוק מה חסר עם כפתור שמתקן את זה. כשהכול מחובר — שקט. */
 var guardCalDismissed = false, guardCalBannerKey = "";
 function renderGuardCalBanner(next){
   var card = $("#guardCalCard");
   if (!card) return;
-  var until = 0;
-  try { until = +localStorage.getItem("al-hamishmar-cal-until") || 0; } catch (e) {}
-  var show = !!next && !guardCalDismissed &&
-    next.startMs - Date.now() < 24 * 3600000 && next.startMs > until;
-  var key = show ? "show:" + next.startMs : "hide";
+  var status = guardRingStatus(next);
+  var show = !!next && !guardCalDismissed && !status.ok &&
+    next.startMs - Date.now() < 24 * 3600000;
+  var key = show
+    ? "show:" + next.startMs + ":" + status.missing.join("|")
+    : "hide";
   if (key === guardCalBannerKey) return;
   guardCalBannerKey = key;
   card.classList.toggle("hidden", !show);
-  if (show)
-    $("#guardCalText").textContent =
-      "השמירה הבאה שלך ב־" + hmOf(next.startMs) + ". אייפון מקפיא את האפליקציה ברקע, " +
-      "אז התזכורת בתוכה לא יכולה להעיר אותך משינה. הוסף את השמירות ליומן האייפון פעם אחת — " +
-      "היומן מצלצל " + reminderLeadMin() + " דקות לפני, בכל מצב.";
+  if (!show) return;
+  $("#guardCalText").textContent =
+    "השמירה הבאה שלך ב־" + hmOf(next.startMs) + ". כדי שהאפליקציה עצמה " +
+    "תצלצל ב־" + hmOf(status.fireMs) + " (" + reminderLeadMin() +
+    " דקות לפני) גם כשהיא סגורה והמסך נעול, חסר: " +
+    status.missing.join(" · ") + ".";
+  var btn = $("#guardCalAdd");
+  if (status.perm !== "granted" ||
+      !(typeof pushSub !== "undefined" && pushSub)){
+    btn.dataset.mode = "enable";
+    btn.textContent = "הפעל התראות מהאפליקציה";
+  } else if (personalCycleEnabled() && bundle && bundle.rotation &&
+             !status.onServer){
+    btn.dataset.mode = "sync";
+    btn.textContent = "סנכרן עכשיו לשרת";
+  } else if (!bundle || !bundle.rotation){
+    btn.dataset.mode = "rotation";
+    btn.textContent = "צור או הצטרף לסבב";
+  } else {
+    btn.dataset.mode = "profile";
+    btn.textContent = "בדוק בפרופיל ← התראות";
+  }
 }
-$("#guardCalAdd").addEventListener("click", downloadGuardCalendar);
+$("#guardCalAdd").addEventListener("click", function(){
+  var mode = this.dataset.mode || "enable";
+  if (mode === "enable" && typeof enablePush === "function") enablePush(this);
+  else if (mode === "sync" && typeof syncPersonalCycleToShared === "function")
+    syncPersonalCycleToShared(this);
+  else if (mode === "rotation") gotoScreen("friends");
+  else gotoScreen("profile");
+});
+$("#guardCalBackup").addEventListener("click", downloadGuardCalendar);
 $("#guardCalDismiss").addEventListener("click", function(){
   guardCalDismissed = true; guardCalBannerKey = "";
   $("#guardCalCard").classList.add("hidden");
@@ -8550,6 +8699,23 @@ function processWakeNotifications(now){
    בטבלת push_subscriptions. */
 var PUSH_VAPID_PUBLIC_KEY = "BErZxcfy4MiP69kDyfl3Ff6RGBazO95CIGypqgpjYZM1N-Hn_-B-m5ItZa1ABx5_PW5WfsLRzODmPNuHySCcrOo";
 var pushReg = null, pushSub = null, pushChecked = false;
+/* כיבוי עדכונים מתוך האפליקציה: אייפון לא נותן לאפליקציה לשנות את
+   המתג בהגדרות שלו (ההרשאה נשארת "אושרה"), אז הכיבוי האמיתי הוא
+   ביטול מנוי ה-Push + מחיקת המכשיר מהשרת. הבחירה נשמרת במכשיר,
+   אחרת החיבור האוטומטי היה מדליק את העדכונים מחדש בשקט מיד אחרי
+   הכיבוי — בדיוק הבאג שדווח. רק לחיצה מפורשת על "הדלק עדכונים"
+   מבטלת את הבחירה הזו. */
+var LS_PUSH_OFF = "al-hamishmar-push-off";
+function pushOptedOut(){
+  try { return localStorage.getItem(LS_PUSH_OFF) === "1"; }
+  catch(e){ return false; }
+}
+function setPushOptedOut(off){
+  try {
+    if (off) localStorage.setItem(LS_PUSH_OFF, "1");
+    else localStorage.removeItem(LS_PUSH_OFF);
+  } catch(e){}
+}
 function isIOS(){ return /iPad|iPhone|iPod/.test(navigator.userAgent); }
 function isStandalone(){
   return window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
@@ -8574,7 +8740,7 @@ function urlBase64ToUint8Array(base64){
 /* חותמת הגרסה: בכל עדכון שעולה לאתר (GitHub Pages) חייבים להחליף את
    המחרוזת הזו — ככה האפליקציה אצל החיילים מזהה שיש גרסה חדשה ומציעה
    להם לעדכן בלחיצה, באותו קישור ובאותו אייקון. */
-var APP_BUILD = "2026-12-31-notif-badge-clear";
+var APP_BUILD = "2026-12-31-push-sync-iphone";
 var pendingBuild = null, updateChecking = false, lastUpdateCheckAt = 0;
 function showUpdateBar(build){
   if (window.self !== window.top) return;
@@ -8723,7 +8889,7 @@ function tryRegisterSW(){
   if (pushRegFlight) return pushRegFlight;
   /* sw.js בשורש האתר (כמו ב-GitHub Pages) שולט בכל האפליקציה ונותן
      אופליין + Push. בלי הקובץ הזה אייפון לא יכול להציג שום התראה —
-     לא בדיקה ולא אמיתית — לכן בודקים גם data:application/javascript;base64,LyogPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CiAgINei15wg15TXntep157XqCDigJQgc3cuanMgKFNlcnZpY2UgV29ya2VyKQogICAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0KICAg15DXmdeaINee16LXnNeZ1506INep157XmdedINeQ16og15TXp9eV15HXpSDXlNeW15Qg15HXkNeV16rXlCDXqteZ16fXmdeZ15Qg16nXnCBpbmRleC5odG1sLAogICDXkdeT15nXldenINeR16nXnSBzdy5qcyAo15HXnNeZINep15nXoNeV15kg16nXnSwg15HXnNeZINeq15nXp9eZ15nXqiDXntep16DXlCkuCiAgINeW15Qg15TXp9eV15HXpSDXqdee15DXpNep16gg15TXqteo15DXldeqINeR15DXmdeZ16TXldefINeV15DXldek15zXmdeZ158g4oCUINeR15zXoteT15nXlSDXm9ek16rXldeoCiAgICLXqdec15cg15TXqteo15DXqiDXkdeT15nXp9eUIiDXnNeQINeZ15vXldecINec15TXpteZ15Ig15vXnNeV150uCiAgINeQ15fXqNeZINeU16LXnNeQ15Q6INek15XXqteX15nXnSDXkNeqINeU15DXpNec15nXp9em15nXlCDXnteU15DXmdeZ16fXldefINeR157XodeaINeU15HXmdeqLAogICDXnNeV15fXpteZ150gIteU16TXotecINei15PXm9eV16DXmdedIiAvICLXl9eR16gg15DXqiDXlNee15vXqdeZ16gg15zXoteT15vXldeg15nXnSIsCiAgINeV15DXliAi16nXnNeXINeU16rXqNeQ16og15HXk9eZ16fXlCIg15DXnteV16gg15zXlNen16TXmdelINeU16rXqNeQ15Qg157XmdeTLgogICDXnNeQINeg16nXnteoINeR157XmNee15XXnyDXqdeV150g157XmdeT16Ig15DXmdep15k6INeR16fXqdeV16og15wtU3VwYWJhc2Ug16rXnteZ15MKICAg15TXldec15vXldeqINec16jXqdeqINeR15zXkdeTLgogICA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0gKi8KInVzZSBzdHJpY3QiOwoKdmFyIENBQ0hFID0gImFsLWhhbWlzaG1hci12MTAiOwp2YXIgU0NPUEUgPSBzZWxmLnJlZ2lzdHJhdGlvbi5zY29wZTsKLyog15HXkNeq16gg15TXkNee15nXqteZINeULVNXINeR16nXldeo16kg15zXmdeTIGluZGV4Lmh0bWw7INeR16rXpteV15LXlCDXnten15PXmdee15Qg15TXldeQINeq15fXqgogICBhc3NldHMvIOKAlCDXlNeR16HXmdehINeU15XXkCDXqdeV16jXqSDXlNeQ16TXnNeZ16fXpteZ15Qg15HXqdeg15kg15TXnten16jXmdedICovCnZhciBCQVNFID0gU0NPUEUucmVwbGFjZSgvYXNzZXRzXC8kLywgIiIpOwp2YXIgU0hFTEwgPSBbCiAgImluZGV4Lmh0bWwiLAogICJtYW5pZmVzdC5qc29uIiwKICAiYXNzZXRzL21hbmlmZXN0Lmpzb24iLAogICJpY29uLTE5Mi5wbmciLAogICJpY29uLTUxMi5wbmciLAogICJpY29uLW1hc2thYmxlLTUxMi5wbmciLAogICJhc3NldHMvaWNvbi0xOTIucG5nIiwKICAiYXNzZXRzL2ljb24tNTEyLnBuZyIsCiAgImFwcGxlLXRvdWNoLWljb24ucG5nIiwKICAiYXNzZXRzL2xvZ28ud2VicCIsCiAgImFzc2V0cy9zcGxhc2gtc3Vuc2V0LmpwZyIsCiAgImFzc2V0cy90b3dlci1zdW5zZXQuanBnIgpdOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJpbnN0YWxsIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQud2FpdFVudGlsKAogICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7CiAgICAgIC8qINeb15wg16fXldeR16Ug15HXoNek16jXkzog16fXldeR16Ug15fXodeoINeQ15fXkyDXnNeQINee16TXmdecINeQ16og15vXnCDXlNeU16rXp9eg15QgKi8KICAgICAgcmV0dXJuIFByb21pc2UuYWxsKFNIRUxMLm1hcChmdW5jdGlvbiAocGF0aCkgewogICAgICAgIHJldHVybiBjYWNoZS5hZGQobmV3IFVSTChwYXRoLCBCQVNFKS5ocmVmKS5jYXRjaChmdW5jdGlvbiAoKSB7fSk7CiAgICAgIH0pKTsKICAgIH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5za2lwV2FpdGluZygpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJhY3RpdmF0ZSIsIGZ1bmN0aW9uIChldmVudCkgewogIGV2ZW50LndhaXRVbnRpbCgKICAgIGNhY2hlcy5rZXlzKCkudGhlbihmdW5jdGlvbiAoa2V5cykgewogICAgICByZXR1cm4gUHJvbWlzZS5hbGwoa2V5cy5tYXAoZnVuY3Rpb24gKGtleSkgewogICAgICAgIHJldHVybiBrZXkgPT09IENBQ0hFID8gbnVsbCA6IGNhY2hlcy5kZWxldGUoa2V5KTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLmNsaWVudHMuY2xhaW0oKTsgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigibWVzc2FnZSIsIGZ1bmN0aW9uIChldmVudCkgewogIGlmIChldmVudC5kYXRhICYmIGV2ZW50LmRhdGEudHlwZSA9PT0gIlNLSVBfV0FJVElORyIpIHNlbGYuc2tpcFdhaXRpbmcoKTsKfSk7CgpmdW5jdGlvbiBpc1ByaXZhdGVSZXF1ZXN0KHVybCkgewogIC8qINep16jXqiDXl9ep15HXldeg15XXqi/XoNeq15XXoNeZ150v15DXl9eh15XXnzog15DXoyDXpNei150g15zXkCDXnteU157XmNee15XXnywg15DXoyDXpNei150g15zXkCDXoNep157XqCAqLwogIHJldHVybiB1cmwuaG9zdG5hbWUuaW5kZXhPZigic3VwYWJhc2UuY28iKSA+IC0xIHx8CiAgICB1cmwucGF0aG5hbWUuaW5kZXhPZigiL2F1dGgvdjEvIikgPiAtMSB8fAogICAgdXJsLnBhdGhuYW1lLmluZGV4T2YoIi9yZXN0L3YxLyIpID4gLTEgfHwKICAgIHVybC5wYXRobmFtZS5pbmRleE9mKCIvc3RvcmFnZS92MS8iKSA+IC0xIHx8CiAgICB1cmwucGF0aG5hbWUuaW5kZXhPZigiL2Z1bmN0aW9ucy92MS8iKSA+IC0xIHx8CiAgICB1cmwucGF0aG5hbWUuaW5kZXhPZigiL3JlYWx0aW1lL3YxLyIpID4gLTE7Cn0KCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiZmV0Y2giLCBmdW5jdGlvbiAoZXZlbnQpIHsKICB2YXIgcmVxID0gZXZlbnQucmVxdWVzdDsKICBpZiAocmVxLm1ldGhvZCAhPT0gIkdFVCIpIHJldHVybjsKICB2YXIgdXJsOwogIHRyeSB7IHVybCA9IG5ldyBVUkwocmVxLnVybCk7IH0gY2F0Y2ggKGUpIHsgcmV0dXJuOyB9CiAgaWYgKGlzUHJpdmF0ZVJlcXVlc3QodXJsKSkgcmV0dXJuOyAvKiDXqNep16og15HXnNeR15MgKi8KCiAgaWYgKHJlcS5tb2RlID09PSAibmF2aWdhdGUiKSB7CiAgICAvKiDXotee15XXkzog16DXldeq16DXmdedINec16jXqdeqINei15MgMi41INep16DXmdeV16og15zXlNeR15nXkCDXkteo16HXlCDXoteT15vXoNeZ16o7INeQ150g15TXmdeQINeQ15nXmNeZ16oKICAgICAgICjXp9ec15nXmNeUINeX15zXqdeUINeR15HXodeZ16EpINee16bXmdeS15nXnSDXnteZ15Mg15DXqiDXlNee16LXmNek16og157XlNee15jXnteV158g15HXnten15XXnSDXnNeX15vXldeqLAogICAgICAg15XXlNeo16nXqiDXntee16nXmdeb15Qg15HXqNen16Ig15XXntei15PXm9eg16og15DXqiDXlNee15jXnteV158g15zXpNeq15nXl9eUINeU15HXkNeULiAqLwogICAgdmFyIGluZGV4VXJsID0gbmV3IFVSTCgiaW5kZXguaHRtbCIsIEJBU0UpLmhyZWY7CiAgICB2YXIgbmV0d29yayA9IGZldGNoKHJlcSwgeyBjYWNoZTogInJlbG9hZCIgfSkudGhlbihmdW5jdGlvbiAocmVzKSB7CiAgICAgIHZhciBjb3B5ID0gcmVzLmNsb25lKCk7CiAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgeyBjYWNoZS5wdXQoaW5kZXhVcmwsIGNvcHkpOyB9KTsKICAgICAgcmV0dXJuIHJlczsKICAgIH0pOwogICAgZXZlbnQucmVzcG9uZFdpdGgoCiAgICAgIFByb21pc2UucmFjZShbCiAgICAgICAgbmV0d29yay5jYXRjaChmdW5jdGlvbiAoKSB7IHJldHVybiBudWxsOyB9KSwKICAgICAgICBuZXcgUHJvbWlzZShmdW5jdGlvbiAocmVzb2x2ZSkgeyBzZXRUaW1lb3V0KGZ1bmN0aW9uICgpIHsgcmVzb2x2ZShudWxsKTsgfSwgMjUwMCk7IH0pCiAgICAgIF0pLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIGlmIChyZXMpIHJldHVybiByZXM7CiAgICAgICAgcmV0dXJuIGNhY2hlcy5tYXRjaChpbmRleFVybCwgeyBpZ25vcmVTZWFyY2g6IHRydWUgfSkudGhlbihmdW5jdGlvbiAoaGl0KSB7CiAgICAgICAgICBpZiAoaGl0KSByZXR1cm4gaGl0OwogICAgICAgICAgcmV0dXJuIG5ldHdvcmsuY2F0Y2goZnVuY3Rpb24gKCkgewogICAgICAgICAgICByZXR1cm4gbmV3IFJlc3BvbnNlKAogICAgICAgICAgICAgICI8IWRvY3R5cGUgaHRtbD48aHRtbCBsYW5nPVwiaGVcIiBkaXI9XCJydGxcIj48bWV0YSBjaGFyc2V0PVwidXRmLThcIj4iICsKICAgICAgICAgICAgICAiPHRpdGxlPtei15wg15TXntep157XqDwvdGl0bGU+PGJvZHkgc3R5bGU9XCJmb250LWZhbWlseTpzYW5zLXNlcmlmO2JhY2tncm91bmQ6IzA3MGIwOTtjb2xvcjojZWVmNmYxO3BhZGRpbmc6MzJweFwiPiIgKwogICAgICAgICAgICAgICI8aDE+15DXmdefINeX15nXkdeV16gg15zXkNeZ16DXmNeo16DXmDwvaDE+PHA+16TXqteXINeQ16og16LXnCDXlNee16nXnteoINep15XXkSDXm9ep15TXl9eZ15HXldeoINeZ15fXlteV16guPC9wPiIsCiAgICAgICAgICAgICAgeyBoZWFkZXJzOiB7ICJDb250ZW50LVR5cGUiOiAidGV4dC9odG1sOyBjaGFyc2V0PXV0Zi04IiB9IH0pOwogICAgICAgICAgfSk7CiAgICAgICAgfSk7CiAgICAgIH0pCiAgICApOwogICAgcmV0dXJuOwogIH0KCiAgaWYgKHVybC5vcmlnaW4gIT09IHNlbGYubG9jYXRpb24ub3JpZ2luKSByZXR1cm47IC8qINek15XXoNeY15nXnSDXldeb15XXszog16jXqdeqINeo15LXmdec15QgKi8KCiAgLyog16fXkdem15kg157XoteY16TXqiDXldeQ15nXmden15XXoNeZ1506INee15jXnteV158g16fXldeT150sINeV16LXk9eb15XXnyDXqden15gg15HXqNen16IgKi8KICBldmVudC5yZXNwb25kV2l0aCgKICAgIGNhY2hlcy5tYXRjaChyZXEsIHsgaWdub3JlU2VhcmNoOiB0cnVlIH0pLnRoZW4oZnVuY3Rpb24gKGhpdCkgewogICAgICB2YXIgcmVmcmVzaCA9IGZldGNoKHJlcSkudGhlbihmdW5jdGlvbiAocmVzKSB7CiAgICAgICAgaWYgKHJlcyAmJiByZXMub2spIHsKICAgICAgICAgIHZhciBjb3B5ID0gcmVzLmNsb25lKCk7CiAgICAgICAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsgY2FjaGUucHV0KHJlcSwgY29weSk7IH0pOwogICAgICAgIH0KICAgICAgICByZXR1cm4gcmVzOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7IHJldHVybiBoaXQ7IH0pOwogICAgICByZXR1cm4gaGl0IHx8IHJlZnJlc2g7CiAgICB9KQogICk7Cn0pOwoKLyogLS0tLS0tLS0tLSBXZWIgUHVzaDog157XkteZ16Ig157XlNep16jXqiDXktedINeb16nXlNeQ16TXnNeZ16fXpteZ15Qg16HXkteV16jXlCDXnNeS157XqNeZIC0tLS0tLS0tLS0gKi8Kc2VsZi5hZGRFdmVudExpc3RlbmVyKCJwdXNoIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgdmFyIGRhdGEgPSB7fTsKICB0cnkgeyBkYXRhID0gZXZlbnQuZGF0YSA/IGV2ZW50LmRhdGEuanNvbigpIDoge307IH0KICBjYXRjaCAoZSkgewogICAgdHJ5IHsgZGF0YSA9IHsgYm9keTogZXZlbnQuZGF0YSA/IGV2ZW50LmRhdGEudGV4dCgpIDogIiIgfTsgfSBjYXRjaCAoZTIpIHt9CiAgfQogIC8qINen15nXqdeV16gg157XlNep16jXqiDXmdeb15XXnCDXnNeU15LXmdeiINeZ15fXodeZICgiaW5kZXguaHRtbCIpINeQ15Ug157XnNeQIOKAlCDXnteg16jXntec15nXnQogICAgINee15XXnCDXqdeV16jXqSDXlNeQ16TXnNeZ16fXpteZ15QsINeV16jXpyDXnNeQ15XXqteVINeQ16rXqCAqLwogIHZhciB0YXJnZXQgPSBuZXcgVVJMKCJpbmRleC5odG1sIiwgQkFTRSkuaHJlZjsKICB0cnkgewogICAgdmFyIHUgPSBuZXcgVVJMKGRhdGEudXJsIHx8ICJpbmRleC5odG1sIiwgQkFTRSk7CiAgICBpZiAodS5vcmlnaW4gPT09IHNlbGYubG9jYXRpb24ub3JpZ2luKSB0YXJnZXQgPSB1LmhyZWY7CiAgfSBjYXRjaCAoZSkge30KICB2YXIgdGl0bGUgPSBkYXRhLnRpdGxlIHx8ICLXotecINeU157Xqdee16giOwogIHZhciBvcHRzID0gewogICAgYm9keTogZGF0YS5ib2R5IHx8ICIiLAogICAgdGFnOiBkYXRhLnRhZyB8fCAiYWwtaGFtaXNobWFyIiwKICAgIGRpcjogInJ0bCIsCiAgICBsYW5nOiAiaGUiLAogICAgaWNvbjogbmV3IFVSTCgiaWNvbi0xOTIucG5nIiwgQkFTRSkuaHJlZiwKICAgIGJhZGdlOiBuZXcgVVJMKCJpY29uLTE5Mi5wbmciLCBCQVNFKS5ocmVmLAogICAgcmVub3RpZnk6ICEhZGF0YS50YWcsCiAgICBkYXRhOiB7IHVybDogdGFyZ2V0IH0KICB9OwogIC8qINeq15Ig157Xodek16gg16LXnCDXlNeQ15nXmden15XXnzog15TXqdeo16og15nXm9eV15wg15zXqdec15XXlyBiYWRnZSDXotedINee16HXpNeoINeU15zXkC3XoNen16jXkNeVICovCiAgdmFyIGJhZGdlSm9iID0gUHJvbWlzZS5yZXNvbHZlKCk7CiAgdHJ5IHsKICAgIGlmICgic2V0QXBwQmFkZ2UiIGluIHNlbGYubmF2aWdhdG9yKSB7CiAgICAgIHZhciBuID0gTnVtYmVyKGRhdGEuYmFkZ2UpOwogICAgICBiYWRnZUpvYiA9IChpc0Zpbml0ZShuKSAmJiBuID4gMAogICAgICAgID8gc2VsZi5uYXZpZ2F0b3Iuc2V0QXBwQmFkZ2UobikKICAgICAgICA6IHNlbGYubmF2aWdhdG9yLnNldEFwcEJhZGdlKCkpLmNhdGNoKGZ1bmN0aW9uICgpIHt9KTsKICAgIH0KICB9IGNhdGNoIChlKSB7fQogIGV2ZW50LndhaXRVbnRpbChQcm9taXNlLmFsbChbCiAgICBzZWxmLnJlZ2lzdHJhdGlvbi5zaG93Tm90aWZpY2F0aW9uKHRpdGxlLCBvcHRzKSwgYmFkZ2VKb2IKICBdKSk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJub3RpZmljYXRpb25jbGljayIsIGZ1bmN0aW9uIChldmVudCkgewogIGV2ZW50Lm5vdGlmaWNhdGlvbi5jbG9zZSgpOwogIHZhciB0YXJnZXQgPSAoZXZlbnQubm90aWZpY2F0aW9uLmRhdGEgJiYgZXZlbnQubm90aWZpY2F0aW9uLmRhdGEudXJsKSB8fAogICAgbmV3IFVSTCgiaW5kZXguaHRtbCIsIEJBU0UpLmhyZWY7CiAgZXZlbnQud2FpdFVudGlsKAogICAgc2VsZi5jbGllbnRzLm1hdGNoQWxsKHsgdHlwZTogIndpbmRvdyIsIGluY2x1ZGVVbmNvbnRyb2xsZWQ6IHRydWUgfSkKICAgICAgLnRoZW4oZnVuY3Rpb24gKGNsaWVudHMpIHsKICAgICAgICBmb3IgKHZhciBpID0gMDsgaSA8IGNsaWVudHMubGVuZ3RoOyBpKyspIHsKICAgICAgICAgIHZhciBjID0gY2xpZW50c1tpXTsKICAgICAgICAgIGlmIChjLnVybC5pbmRleE9mKEJBU0UpID09PSAwICYmICJmb2N1cyIgaW4gYykgewogICAgICAgICAgICBpZiAoIm5hdmlnYXRlIiBpbiBjICYmIGMudXJsICE9PSB0YXJnZXQpIHsKICAgICAgICAgICAgICByZXR1cm4gYy5uYXZpZ2F0ZSh0YXJnZXQpLnRoZW4oZnVuY3Rpb24gKHcpIHsgcmV0dXJuIHcgJiYgdy5mb2N1cygpOyB9KQogICAgICAgICAgICAgICAgLmNhdGNoKGZ1bmN0aW9uICgpIHsgcmV0dXJuIGMuZm9jdXMoKTsgfSk7CiAgICAgICAgICAgIH0KICAgICAgICAgICAgcmV0dXJuIGMuZm9jdXMoKTsKICAgICAgICAgIH0KICAgICAgICB9CiAgICAgICAgcmV0dXJuIHNlbGYuY2xpZW50cy5vcGVuV2luZG93KHRhcmdldCk7CiAgICAgIH0pCiAgKTsKfSk7CgovKiDXnteg15XXmSBQdXNoINep15TXldeX15zXoyDXotecINeZ15PXmSDXlNeT16TXk9ek1586INee15fXk9ep15nXnSDXotedINeQ15XXqteVINee16TXqteXINeV157XldeT15nXoteZ150g15zXkNek15zXmden16bXmdeUCiAgINec16nXnteV16gg15DXqiDXlNee16DXldeZINeU15fXk9epINeR16nXqNeqICjXlNeY15XXp9efINeg157XpteQINeo16cg15HXkNek15zXmden16bXmdeULCDXnNeQINeb15DXnykuICovCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigicHVzaHN1YnNjcmlwdGlvbmNoYW5nZSIsIGZ1bmN0aW9uIChldmVudCkgewogIHZhciBrZXkgPSBldmVudC5vbGRTdWJzY3JpcHRpb24gJiYgZXZlbnQub2xkU3Vic2NyaXB0aW9uLm9wdGlvbnMgJiYKICAgIGV2ZW50Lm9sZFN1YnNjcmlwdGlvbi5vcHRpb25zLmFwcGxpY2F0aW9uU2VydmVyS2V5OwogIGV2ZW50LndhaXRVbnRpbCgKICAgIHNlbGYucmVnaXN0cmF0aW9uLnB1c2hNYW5hZ2VyLnN1YnNjcmliZSh7CiAgICAgIHVzZXJWaXNpYmxlT25seTogdHJ1ZSwKICAgICAgYXBwbGljYXRpb25TZXJ2ZXJLZXk6IGtleSB8fCB1bmRlZmluZWQKICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsgcmV0dXJuIG51bGw7IH0pLnRoZW4oZnVuY3Rpb24gKCkgewogICAgICByZXR1cm4gc2VsZi5jbGllbnRzLm1hdGNoQWxsKHsgdHlwZTogIndpbmRvdyIsIGluY2x1ZGVVbmNvbnRyb2xsZWQ6IHRydWUgfSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uIChjbGllbnRzKSB7CiAgICAgIGNsaWVudHMuZm9yRWFjaChmdW5jdGlvbiAoYykgewogICAgICAgIGMucG9zdE1lc3NhZ2UoeyB0eXBlOiAicHVzaC1zdWJzY3JpcHRpb24tY2hhbmdlZCIgfSk7CiAgICAgIH0pOwogICAgfSkKICApOwp9KTsK כגיבוי, ומסמנים
+     לא בדיקה ולא אמיתית — לכן בודקים גם data:application/javascript;base64,LyogPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CiAgINei15wg15TXntep157XqCDigJQgc3cuanMgKFNlcnZpY2UgV29ya2VyKQogICAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0KICAg15DXmdeaINee16LXnNeZ1506INep157XmdedINeQ16og15TXp9eV15HXpSDXlNeW15Qg15HXkNeV16rXlCDXqteZ16fXmdeZ15Qg16nXnCBpbmRleC5odG1sLAogICDXkdeT15nXldenINeR16nXnSBzdy5qcyAo15HXnNeZINep15nXoNeV15kg16nXnSwg15HXnNeZINeq15nXp9eZ15nXqiDXntep16DXlCkuCiAgINeW15Qg15TXp9eV15HXpSDXqdee15DXpNep16gg15TXqteo15DXldeqINeR15DXmdeZ16TXldefINeV15DXldek15zXmdeZ158g4oCUINeR15zXoteT15nXlSDXm9ek16rXldeoCiAgICLXqdec15cg15TXqteo15DXqiDXkdeT15nXp9eUIiDXnNeQINeZ15vXldecINec15TXpteZ15Ig15vXnNeV150uCiAgINeQ15fXqNeZINeU16LXnNeQ15Q6INek15XXqteX15nXnSDXkNeqINeU15DXpNec15nXp9em15nXlCDXnteU15DXmdeZ16fXldefINeR157XodeaINeU15HXmdeqLAogICDXnNeV15fXpteZ150gIteU16TXotecINei15PXm9eV16DXmdedIiAvICLXl9eR16gg15DXqiDXlNee15vXqdeZ16gg15zXoteT15vXldeg15nXnSIsCiAgINeV15DXliAi16nXnNeXINeU16rXqNeQ16og15HXk9eZ16fXlCIg15DXnteV16gg15zXlNen16TXmdelINeU16rXqNeQ15Qg157XmdeTLgogICDXnNeQINeg16nXnteoINeR157XmNee15XXnyDXqdeV150g157XmdeT16Ig15DXmdep15k6INeR16fXqdeV16og15wtU3VwYWJhc2Ug16rXnteZ15MKICAg15TXldec15vXldeqINec16jXqdeqINeR15zXkdeTLgogICA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0gKi8KInVzZSBzdHJpY3QiOwoKdmFyIENBQ0hFID0gImFsLWhhbWlzaG1hci12MTEiOwp2YXIgU0NPUEUgPSBzZWxmLnJlZ2lzdHJhdGlvbi5zY29wZTsKLyog15HXkNeq16gg15TXkNee15nXqteZINeULVNXINeR16nXldeo16kg15zXmdeTIGluZGV4Lmh0bWw7INeR16rXpteV15LXlCDXnten15PXmdee15Qg15TXldeQINeq15fXqgogICBhc3NldHMvIOKAlCDXlNeR16HXmdehINeU15XXkCDXqdeV16jXqSDXlNeQ16TXnNeZ16fXpteZ15Qg15HXqdeg15kg15TXnten16jXmdedICovCnZhciBCQVNFID0gU0NPUEUucmVwbGFjZSgvYXNzZXRzXC8kLywgIiIpOwp2YXIgU0hFTEwgPSBbCiAgImluZGV4Lmh0bWwiLAogICJtYW5pZmVzdC5qc29uIiwKICAiYXNzZXRzL21hbmlmZXN0Lmpzb24iLAogICJpY29uLTE5Mi5wbmciLAogICJpY29uLTUxMi5wbmciLAogICJpY29uLW1hc2thYmxlLTUxMi5wbmciLAogICJhc3NldHMvaWNvbi0xOTIucG5nIiwKICAiYXNzZXRzL2ljb24tNTEyLnBuZyIsCiAgImFwcGxlLXRvdWNoLWljb24ucG5nIiwKICAiYXNzZXRzL2xvZ28ud2VicCIsCiAgImFzc2V0cy9zcGxhc2gtc3Vuc2V0LmpwZyIsCiAgImFzc2V0cy90b3dlci1zdW5zZXQuanBnIgpdOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJpbnN0YWxsIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQud2FpdFVudGlsKAogICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7CiAgICAgIC8qINeb15wg16fXldeR16Ug15HXoNek16jXkzog16fXldeR16Ug15fXodeoINeQ15fXkyDXnNeQINee16TXmdecINeQ16og15vXnCDXlNeU16rXp9eg15QgKi8KICAgICAgcmV0dXJuIFByb21pc2UuYWxsKFNIRUxMLm1hcChmdW5jdGlvbiAocGF0aCkgewogICAgICAgIHJldHVybiBjYWNoZS5hZGQobmV3IFVSTChwYXRoLCBCQVNFKS5ocmVmKS5jYXRjaChmdW5jdGlvbiAoKSB7fSk7CiAgICAgIH0pKTsKICAgIH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5za2lwV2FpdGluZygpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJhY3RpdmF0ZSIsIGZ1bmN0aW9uIChldmVudCkgewogIGV2ZW50LndhaXRVbnRpbCgKICAgIGNhY2hlcy5rZXlzKCkudGhlbihmdW5jdGlvbiAoa2V5cykgewogICAgICByZXR1cm4gUHJvbWlzZS5hbGwoa2V5cy5tYXAoZnVuY3Rpb24gKGtleSkgewogICAgICAgIHJldHVybiBrZXkgPT09IENBQ0hFID8gbnVsbCA6IGNhY2hlcy5kZWxldGUoa2V5KTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLmNsaWVudHMuY2xhaW0oKTsgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigibWVzc2FnZSIsIGZ1bmN0aW9uIChldmVudCkgewogIGlmIChldmVudC5kYXRhICYmIGV2ZW50LmRhdGEudHlwZSA9PT0gIlNLSVBfV0FJVElORyIpIHNlbGYuc2tpcFdhaXRpbmcoKTsKfSk7CgpmdW5jdGlvbiBpc1ByaXZhdGVSZXF1ZXN0KHVybCkgewogIC8qINep16jXqiDXl9ep15HXldeg15XXqi/XoNeq15XXoNeZ150v15DXl9eh15XXnzog15DXoyDXpNei150g15zXkCDXnteU157XmNee15XXnywg15DXoyDXpNei150g15zXkCDXoNep157XqCAqLwogIHJldHVybiB1cmwuaG9zdG5hbWUuaW5kZXhPZigic3VwYWJhc2UuY28iKSA+IC0xIHx8CiAgICB1cmwucGF0aG5hbWUuaW5kZXhPZigiL2F1dGgvdjEvIikgPiAtMSB8fAogICAgdXJsLnBhdGhuYW1lLmluZGV4T2YoIi9yZXN0L3YxLyIpID4gLTEgfHwKICAgIHVybC5wYXRobmFtZS5pbmRleE9mKCIvc3RvcmFnZS92MS8iKSA+IC0xIHx8CiAgICB1cmwucGF0aG5hbWUuaW5kZXhPZigiL2Z1bmN0aW9ucy92MS8iKSA+IC0xIHx8CiAgICB1cmwucGF0aG5hbWUuaW5kZXhPZigiL3JlYWx0aW1lL3YxLyIpID4gLTE7Cn0KCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiZmV0Y2giLCBmdW5jdGlvbiAoZXZlbnQpIHsKICB2YXIgcmVxID0gZXZlbnQucmVxdWVzdDsKICBpZiAocmVxLm1ldGhvZCAhPT0gIkdFVCIpIHJldHVybjsKICB2YXIgdXJsOwogIHRyeSB7IHVybCA9IG5ldyBVUkwocmVxLnVybCk7IH0gY2F0Y2ggKGUpIHsgcmV0dXJuOyB9CiAgaWYgKGlzUHJpdmF0ZVJlcXVlc3QodXJsKSkgcmV0dXJuOyAvKiDXqNep16og15HXnNeR15MgKi8KCiAgaWYgKHJlcS5tb2RlID09PSAibmF2aWdhdGUiKSB7CiAgICAvKiDXotee15XXkzog16DXldeq16DXmdedINec16jXqdeqINei15MgMi41INep16DXmdeV16og15zXlNeR15nXkCDXkteo16HXlCDXoteT15vXoNeZ16o7INeQ150g15TXmdeQINeQ15nXmNeZ16oKICAgICAgICjXp9ec15nXmNeUINeX15zXqdeUINeR15HXodeZ16EpINee16bXmdeS15nXnSDXnteZ15Mg15DXqiDXlNee16LXmNek16og157XlNee15jXnteV158g15HXnten15XXnSDXnNeX15vXldeqLAogICAgICAg15XXlNeo16nXqiDXntee16nXmdeb15Qg15HXqNen16Ig15XXntei15PXm9eg16og15DXqiDXlNee15jXnteV158g15zXpNeq15nXl9eUINeU15HXkNeULiAqLwogICAgdmFyIGluZGV4VXJsID0gbmV3IFVSTCgiaW5kZXguaHRtbCIsIEJBU0UpLmhyZWY7CiAgICB2YXIgbmV0d29yayA9IGZldGNoKHJlcSwgeyBjYWNoZTogInJlbG9hZCIgfSkudGhlbihmdW5jdGlvbiAocmVzKSB7CiAgICAgIHZhciBjb3B5ID0gcmVzLmNsb25lKCk7CiAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgeyBjYWNoZS5wdXQoaW5kZXhVcmwsIGNvcHkpOyB9KTsKICAgICAgcmV0dXJuIHJlczsKICAgIH0pOwogICAgZXZlbnQucmVzcG9uZFdpdGgoCiAgICAgIFByb21pc2UucmFjZShbCiAgICAgICAgbmV0d29yay5jYXRjaChmdW5jdGlvbiAoKSB7IHJldHVybiBudWxsOyB9KSwKICAgICAgICBuZXcgUHJvbWlzZShmdW5jdGlvbiAocmVzb2x2ZSkgeyBzZXRUaW1lb3V0KGZ1bmN0aW9uICgpIHsgcmVzb2x2ZShudWxsKTsgfSwgMjUwMCk7IH0pCiAgICAgIF0pLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIGlmIChyZXMpIHJldHVybiByZXM7CiAgICAgICAgcmV0dXJuIGNhY2hlcy5tYXRjaChpbmRleFVybCwgeyBpZ25vcmVTZWFyY2g6IHRydWUgfSkudGhlbihmdW5jdGlvbiAoaGl0KSB7CiAgICAgICAgICBpZiAoaGl0KSByZXR1cm4gaGl0OwogICAgICAgICAgcmV0dXJuIG5ldHdvcmsuY2F0Y2goZnVuY3Rpb24gKCkgewogICAgICAgICAgICByZXR1cm4gbmV3IFJlc3BvbnNlKAogICAgICAgICAgICAgICI8IWRvY3R5cGUgaHRtbD48aHRtbCBsYW5nPVwiaGVcIiBkaXI9XCJydGxcIj48bWV0YSBjaGFyc2V0PVwidXRmLThcIj4iICsKICAgICAgICAgICAgICAiPHRpdGxlPtei15wg15TXntep157XqDwvdGl0bGU+PGJvZHkgc3R5bGU9XCJmb250LWZhbWlseTpzYW5zLXNlcmlmO2JhY2tncm91bmQ6IzA3MGIwOTtjb2xvcjojZWVmNmYxO3BhZGRpbmc6MzJweFwiPiIgKwogICAgICAgICAgICAgICI8aDE+15DXmdefINeX15nXkdeV16gg15zXkNeZ16DXmNeo16DXmDwvaDE+PHA+16TXqteXINeQ16og16LXnCDXlNee16nXnteoINep15XXkSDXm9ep15TXl9eZ15HXldeoINeZ15fXlteV16guPC9wPiIsCiAgICAgICAgICAgICAgeyBoZWFkZXJzOiB7ICJDb250ZW50LVR5cGUiOiAidGV4dC9odG1sOyBjaGFyc2V0PXV0Zi04IiB9IH0pOwogICAgICAgICAgfSk7CiAgICAgICAgfSk7CiAgICAgIH0pCiAgICApOwogICAgcmV0dXJuOwogIH0KCiAgaWYgKHVybC5vcmlnaW4gIT09IHNlbGYubG9jYXRpb24ub3JpZ2luKSByZXR1cm47IC8qINek15XXoNeY15nXnSDXldeb15XXszog16jXqdeqINeo15LXmdec15QgKi8KCiAgLyog16fXkdem15kg157XoteY16TXqiDXldeQ15nXmden15XXoNeZ1506INee15jXnteV158g16fXldeT150sINeV16LXk9eb15XXnyDXqden15gg15HXqNen16IgKi8KICBldmVudC5yZXNwb25kV2l0aCgKICAgIGNhY2hlcy5tYXRjaChyZXEsIHsgaWdub3JlU2VhcmNoOiB0cnVlIH0pLnRoZW4oZnVuY3Rpb24gKGhpdCkgewogICAgICB2YXIgcmVmcmVzaCA9IGZldGNoKHJlcSkudGhlbihmdW5jdGlvbiAocmVzKSB7CiAgICAgICAgaWYgKHJlcyAmJiByZXMub2spIHsKICAgICAgICAgIHZhciBjb3B5ID0gcmVzLmNsb25lKCk7CiAgICAgICAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsgY2FjaGUucHV0KHJlcSwgY29weSk7IH0pOwogICAgICAgIH0KICAgICAgICByZXR1cm4gcmVzOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7IHJldHVybiBoaXQ7IH0pOwogICAgICByZXR1cm4gaGl0IHx8IHJlZnJlc2g7CiAgICB9KQogICk7Cn0pOwoKLyogLS0tLS0tLS0tLSBXZWIgUHVzaDog157XkteZ16Ig157XlNep16jXqiDXktedINeb16nXlNeQ16TXnNeZ16fXpteZ15Qg16HXkteV16jXlCDXnNeS157XqNeZIC0tLS0tLS0tLS0gKi8Kc2VsZi5hZGRFdmVudExpc3RlbmVyKCJwdXNoIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgdmFyIGRhdGEgPSB7fTsKICB0cnkgeyBkYXRhID0gZXZlbnQuZGF0YSA/IGV2ZW50LmRhdGEuanNvbigpIDoge307IH0KICBjYXRjaCAoZSkgewogICAgdHJ5IHsgZGF0YSA9IHsgYm9keTogZXZlbnQuZGF0YSA/IGV2ZW50LmRhdGEudGV4dCgpIDogIiIgfTsgfSBjYXRjaCAoZTIpIHt9CiAgfQogIC8qINen15nXqdeV16gg157XlNep16jXqiDXmdeb15XXnCDXnNeU15LXmdeiINeZ15fXodeZICgiaW5kZXguaHRtbCIpINeQ15Ug157XnNeQIOKAlCDXnteg16jXntec15nXnQogICAgINee15XXnCDXqdeV16jXqSDXlNeQ16TXnNeZ16fXpteZ15QsINeV16jXpyDXnNeQ15XXqteVINeQ16rXqCAqLwogIHZhciB0YXJnZXQgPSBuZXcgVVJMKCJpbmRleC5odG1sIiwgQkFTRSkuaHJlZjsKICB0cnkgewogICAgdmFyIHUgPSBuZXcgVVJMKGRhdGEudXJsIHx8ICJpbmRleC5odG1sIiwgQkFTRSk7CiAgICBpZiAodS5vcmlnaW4gPT09IHNlbGYubG9jYXRpb24ub3JpZ2luKSB0YXJnZXQgPSB1LmhyZWY7CiAgfSBjYXRjaCAoZSkge30KICB2YXIgdGl0bGUgPSBkYXRhLnRpdGxlIHx8ICLXotecINeU157Xqdee16giOwogIC8qINeq15bXm9eV16jXqiDXqdee15nXqNeUIC8g15TXp9ek16bXlCDXl9eZ15nXkdeqINec16bXnNem15wg15LXnSDXkNedINeU16rXqNeQ15Qg16fXldeT157XqiDXotedINeQ15XXqteVCiAgICAg16rXkiDXoteV15Mg15nXldep15HXqiDXkdee16jXm9eWINeU15TXqteo15DXldeqOiByZW5vdGlmeSDXqtee15nXkywg15XXqNeY15gg15fXltenCiAgICAg15HXnteb16nXmdeo15nXnSDXqdeq15XXnteb15nXnS4g15HXkNeZ15nXpNeV158g15TXptec15nXnCDXoNen15HXoiDXkdeU15LXk9eo15XXqiDXlNeU16rXqNeQ15XXqgogICAgINep15wg17TXotecINeU157Xqdee16jXtCDigJQg15zXm9efINeU15DXpNec15nXp9em15nXlCDXntek16DXlCDXnNep150g15HXntek15XXqNepLiAqLwogIHZhciB1cmdlbnQgPSAv16nXnteZ16jXlHzXp9eV151815TXp9ek16Z816rXlteb15XXqNeqLy50ZXN0KHRpdGxlICsgIiAiICsgKGRhdGEuYm9keSB8fCAiIikpOwogIHZhciBvcHRzID0gewogICAgYm9keTogZGF0YS5ib2R5IHx8ICIiLAogICAgdGFnOiBkYXRhLnRhZyB8fCAiYWwtaGFtaXNobWFyIiwKICAgIGRpcjogInJ0bCIsCiAgICBsYW5nOiAiaGUiLAogICAgaWNvbjogbmV3IFVSTCgiaWNvbi0xOTIucG5nIiwgQkFTRSkuaHJlZiwKICAgIGJhZGdlOiBuZXcgVVJMKCJpY29uLTE5Mi5wbmciLCBCQVNFKS5ocmVmLAogICAgcmVub3RpZnk6IHRydWUsCiAgICB2aWJyYXRlOiB1cmdlbnQgPyBbMzAwLCAxMjAsIDMwMCwgMTIwLCAzMDAsIDEyMCwgNTAwXSA6IFsxMjBdLAogICAgZGF0YTogeyB1cmw6IHRhcmdldCB9CiAgfTsKICAvKiDXqteSINee16HXpNeoINei15wg15TXkNeZ15nXp9eV1586INeU16nXqNeqINeZ15vXldecINec16nXnNeV15cgYmFkZ2Ug16LXnSDXnteh16TXqCDXlNec15At16DXp9eo15DXlSAqLwogIHZhciBiYWRnZUpvYiA9IFByb21pc2UucmVzb2x2ZSgpOwogIHRyeSB7CiAgICBpZiAoInNldEFwcEJhZGdlIiBpbiBzZWxmLm5hdmlnYXRvcikgewogICAgICB2YXIgbiA9IE51bWJlcihkYXRhLmJhZGdlKTsKICAgICAgYmFkZ2VKb2IgPSAoaXNGaW5pdGUobikgJiYgbiA+IDAKICAgICAgICA/IHNlbGYubmF2aWdhdG9yLnNldEFwcEJhZGdlKG4pCiAgICAgICAgOiBzZWxmLm5hdmlnYXRvci5zZXRBcHBCYWRnZSgpKS5jYXRjaChmdW5jdGlvbiAoKSB7fSk7CiAgICB9CiAgfSBjYXRjaCAoZSkge30KICBldmVudC53YWl0VW50aWwoUHJvbWlzZS5hbGwoWwogICAgc2VsZi5yZWdpc3RyYXRpb24uc2hvd05vdGlmaWNhdGlvbih0aXRsZSwgb3B0cyksIGJhZGdlSm9iCiAgXSkpOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigibm90aWZpY2F0aW9uY2xpY2siLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC5ub3RpZmljYXRpb24uY2xvc2UoKTsKICB2YXIgdGFyZ2V0ID0gKGV2ZW50Lm5vdGlmaWNhdGlvbi5kYXRhICYmIGV2ZW50Lm5vdGlmaWNhdGlvbi5kYXRhLnVybCkgfHwKICAgIG5ldyBVUkwoImluZGV4Lmh0bWwiLCBCQVNFKS5ocmVmOwogIGV2ZW50LndhaXRVbnRpbCgKICAgIHNlbGYuY2xpZW50cy5tYXRjaEFsbCh7IHR5cGU6ICJ3aW5kb3ciLCBpbmNsdWRlVW5jb250cm9sbGVkOiB0cnVlIH0pCiAgICAgIC50aGVuKGZ1bmN0aW9uIChjbGllbnRzKSB7CiAgICAgICAgZm9yICh2YXIgaSA9IDA7IGkgPCBjbGllbnRzLmxlbmd0aDsgaSsrKSB7CiAgICAgICAgICB2YXIgYyA9IGNsaWVudHNbaV07CiAgICAgICAgICBpZiAoYy51cmwuaW5kZXhPZihCQVNFKSA9PT0gMCAmJiAiZm9jdXMiIGluIGMpIHsKICAgICAgICAgICAgaWYgKCJuYXZpZ2F0ZSIgaW4gYyAmJiBjLnVybCAhPT0gdGFyZ2V0KSB7CiAgICAgICAgICAgICAgcmV0dXJuIGMubmF2aWdhdGUodGFyZ2V0KS50aGVuKGZ1bmN0aW9uICh3KSB7IHJldHVybiB3ICYmIHcuZm9jdXMoKTsgfSkKICAgICAgICAgICAgICAgIC5jYXRjaChmdW5jdGlvbiAoKSB7IHJldHVybiBjLmZvY3VzKCk7IH0pOwogICAgICAgICAgICB9CiAgICAgICAgICAgIHJldHVybiBjLmZvY3VzKCk7CiAgICAgICAgICB9CiAgICAgICAgfQogICAgICAgIHJldHVybiBzZWxmLmNsaWVudHMub3BlbldpbmRvdyh0YXJnZXQpOwogICAgICB9KQogICk7Cn0pOwoKLyog157XoNeV15kgUHVzaCDXqdeU15XXl9ec16Mg16LXnCDXmdeT15kg15TXk9ek15PXpNefOiDXnteX15PXqdeZ150g16LXnSDXkNeV16rXlSDXntek16rXlyDXldee15XXk9eZ16LXmdedINec15DXpNec15nXp9em15nXlAogICDXnNep157XldeoINeQ16og15TXnteg15XXmSDXlNeX15PXqSDXkdep16jXqiAo15TXmNeV16fXnyDXoNee16bXkCDXqNenINeR15DXpNec15nXp9em15nXlCwg15zXkCDXm9eQ158pLiAqLwpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoInB1c2hzdWJzY3JpcHRpb25jaGFuZ2UiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICB2YXIga2V5ID0gZXZlbnQub2xkU3Vic2NyaXB0aW9uICYmIGV2ZW50Lm9sZFN1YnNjcmlwdGlvbi5vcHRpb25zICYmCiAgICBldmVudC5vbGRTdWJzY3JpcHRpb24ub3B0aW9ucy5hcHBsaWNhdGlvblNlcnZlcktleTsKICBldmVudC53YWl0VW50aWwoCiAgICBzZWxmLnJlZ2lzdHJhdGlvbi5wdXNoTWFuYWdlci5zdWJzY3JpYmUoewogICAgICB1c2VyVmlzaWJsZU9ubHk6IHRydWUsCiAgICAgIGFwcGxpY2F0aW9uU2VydmVyS2V5OiBrZXkgfHwgdW5kZWZpbmVkCiAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7IHJldHVybiBudWxsOyB9KS50aGVuKGZ1bmN0aW9uICgpIHsKICAgICAgcmV0dXJuIHNlbGYuY2xpZW50cy5tYXRjaEFsbCh7IHR5cGU6ICJ3aW5kb3ciLCBpbmNsdWRlVW5jb250cm9sbGVkOiB0cnVlIH0pOwogICAgfSkudGhlbihmdW5jdGlvbiAoY2xpZW50cykgewogICAgICBjbGllbnRzLmZvckVhY2goZnVuY3Rpb24gKGMpIHsKICAgICAgICBjLnBvc3RNZXNzYWdlKHsgdHlwZTogInB1c2gtc3Vic2NyaXB0aW9uLWNoYW5nZWQiIH0pOwogICAgICB9KTsKICAgIH0pCiAgKTsKfSk7Cg== כגיבוי, ומסמנים
      swFileMissing כדי להגיד את זה למשתמש במקום לשתוק. כישלון לא
      נשמר במטמון: כל ניסיון חדש בודק שוב, כך שאחרי העלאת sw.js
      ההתראות מתחילות לעבוד בלי התקנה מחדש. */
@@ -8736,7 +8902,7 @@ function tryRegisterSW(){
       .catch(function(){ return null; });
   };
   pushRegFlight = attempt("sw.js").then(function(reg){
-    return reg || attempt("data:application/javascript;base64,LyogPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CiAgINei15wg15TXntep157XqCDigJQgc3cuanMgKFNlcnZpY2UgV29ya2VyKQogICAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0KICAg15DXmdeaINee16LXnNeZ1506INep157XmdedINeQ16og15TXp9eV15HXpSDXlNeW15Qg15HXkNeV16rXlCDXqteZ16fXmdeZ15Qg16nXnCBpbmRleC5odG1sLAogICDXkdeT15nXldenINeR16nXnSBzdy5qcyAo15HXnNeZINep15nXoNeV15kg16nXnSwg15HXnNeZINeq15nXp9eZ15nXqiDXntep16DXlCkuCiAgINeW15Qg15TXp9eV15HXpSDXqdee15DXpNep16gg15TXqteo15DXldeqINeR15DXmdeZ16TXldefINeV15DXldek15zXmdeZ158g4oCUINeR15zXoteT15nXlSDXm9ek16rXldeoCiAgICLXqdec15cg15TXqteo15DXqiDXkdeT15nXp9eUIiDXnNeQINeZ15vXldecINec15TXpteZ15Ig15vXnNeV150uCiAgINeQ15fXqNeZINeU16LXnNeQ15Q6INek15XXqteX15nXnSDXkNeqINeU15DXpNec15nXp9em15nXlCDXnteU15DXmdeZ16fXldefINeR157XodeaINeU15HXmdeqLAogICDXnNeV15fXpteZ150gIteU16TXotecINei15PXm9eV16DXmdedIiAvICLXl9eR16gg15DXqiDXlNee15vXqdeZ16gg15zXoteT15vXldeg15nXnSIsCiAgINeV15DXliAi16nXnNeXINeU16rXqNeQ16og15HXk9eZ16fXlCIg15DXnteV16gg15zXlNen16TXmdelINeU16rXqNeQ15Qg157XmdeTLgogICDXnNeQINeg16nXnteoINeR157XmNee15XXnyDXqdeV150g157XmdeT16Ig15DXmdep15k6INeR16fXqdeV16og15wtU3VwYWJhc2Ug16rXnteZ15MKICAg15TXldec15vXldeqINec16jXqdeqINeR15zXkdeTLgogICA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0gKi8KInVzZSBzdHJpY3QiOwoKdmFyIENBQ0hFID0gImFsLWhhbWlzaG1hci12MTAiOwp2YXIgU0NPUEUgPSBzZWxmLnJlZ2lzdHJhdGlvbi5zY29wZTsKLyog15HXkNeq16gg15TXkNee15nXqteZINeULVNXINeR16nXldeo16kg15zXmdeTIGluZGV4Lmh0bWw7INeR16rXpteV15LXlCDXnten15PXmdee15Qg15TXldeQINeq15fXqgogICBhc3NldHMvIOKAlCDXlNeR16HXmdehINeU15XXkCDXqdeV16jXqSDXlNeQ16TXnNeZ16fXpteZ15Qg15HXqdeg15kg15TXnten16jXmdedICovCnZhciBCQVNFID0gU0NPUEUucmVwbGFjZSgvYXNzZXRzXC8kLywgIiIpOwp2YXIgU0hFTEwgPSBbCiAgImluZGV4Lmh0bWwiLAogICJtYW5pZmVzdC5qc29uIiwKICAiYXNzZXRzL21hbmlmZXN0Lmpzb24iLAogICJpY29uLTE5Mi5wbmciLAogICJpY29uLTUxMi5wbmciLAogICJpY29uLW1hc2thYmxlLTUxMi5wbmciLAogICJhc3NldHMvaWNvbi0xOTIucG5nIiwKICAiYXNzZXRzL2ljb24tNTEyLnBuZyIsCiAgImFwcGxlLXRvdWNoLWljb24ucG5nIiwKICAiYXNzZXRzL2xvZ28ud2VicCIsCiAgImFzc2V0cy9zcGxhc2gtc3Vuc2V0LmpwZyIsCiAgImFzc2V0cy90b3dlci1zdW5zZXQuanBnIgpdOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJpbnN0YWxsIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQud2FpdFVudGlsKAogICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7CiAgICAgIC8qINeb15wg16fXldeR16Ug15HXoNek16jXkzog16fXldeR16Ug15fXodeoINeQ15fXkyDXnNeQINee16TXmdecINeQ16og15vXnCDXlNeU16rXp9eg15QgKi8KICAgICAgcmV0dXJuIFByb21pc2UuYWxsKFNIRUxMLm1hcChmdW5jdGlvbiAocGF0aCkgewogICAgICAgIHJldHVybiBjYWNoZS5hZGQobmV3IFVSTChwYXRoLCBCQVNFKS5ocmVmKS5jYXRjaChmdW5jdGlvbiAoKSB7fSk7CiAgICAgIH0pKTsKICAgIH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5za2lwV2FpdGluZygpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJhY3RpdmF0ZSIsIGZ1bmN0aW9uIChldmVudCkgewogIGV2ZW50LndhaXRVbnRpbCgKICAgIGNhY2hlcy5rZXlzKCkudGhlbihmdW5jdGlvbiAoa2V5cykgewogICAgICByZXR1cm4gUHJvbWlzZS5hbGwoa2V5cy5tYXAoZnVuY3Rpb24gKGtleSkgewogICAgICAgIHJldHVybiBrZXkgPT09IENBQ0hFID8gbnVsbCA6IGNhY2hlcy5kZWxldGUoa2V5KTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLmNsaWVudHMuY2xhaW0oKTsgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigibWVzc2FnZSIsIGZ1bmN0aW9uIChldmVudCkgewogIGlmIChldmVudC5kYXRhICYmIGV2ZW50LmRhdGEudHlwZSA9PT0gIlNLSVBfV0FJVElORyIpIHNlbGYuc2tpcFdhaXRpbmcoKTsKfSk7CgpmdW5jdGlvbiBpc1ByaXZhdGVSZXF1ZXN0KHVybCkgewogIC8qINep16jXqiDXl9ep15HXldeg15XXqi/XoNeq15XXoNeZ150v15DXl9eh15XXnzog15DXoyDXpNei150g15zXkCDXnteU157XmNee15XXnywg15DXoyDXpNei150g15zXkCDXoNep157XqCAqLwogIHJldHVybiB1cmwuaG9zdG5hbWUuaW5kZXhPZigic3VwYWJhc2UuY28iKSA+IC0xIHx8CiAgICB1cmwucGF0aG5hbWUuaW5kZXhPZigiL2F1dGgvdjEvIikgPiAtMSB8fAogICAgdXJsLnBhdGhuYW1lLmluZGV4T2YoIi9yZXN0L3YxLyIpID4gLTEgfHwKICAgIHVybC5wYXRobmFtZS5pbmRleE9mKCIvc3RvcmFnZS92MS8iKSA+IC0xIHx8CiAgICB1cmwucGF0aG5hbWUuaW5kZXhPZigiL2Z1bmN0aW9ucy92MS8iKSA+IC0xIHx8CiAgICB1cmwucGF0aG5hbWUuaW5kZXhPZigiL3JlYWx0aW1lL3YxLyIpID4gLTE7Cn0KCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiZmV0Y2giLCBmdW5jdGlvbiAoZXZlbnQpIHsKICB2YXIgcmVxID0gZXZlbnQucmVxdWVzdDsKICBpZiAocmVxLm1ldGhvZCAhPT0gIkdFVCIpIHJldHVybjsKICB2YXIgdXJsOwogIHRyeSB7IHVybCA9IG5ldyBVUkwocmVxLnVybCk7IH0gY2F0Y2ggKGUpIHsgcmV0dXJuOyB9CiAgaWYgKGlzUHJpdmF0ZVJlcXVlc3QodXJsKSkgcmV0dXJuOyAvKiDXqNep16og15HXnNeR15MgKi8KCiAgaWYgKHJlcS5tb2RlID09PSAibmF2aWdhdGUiKSB7CiAgICAvKiDXotee15XXkzog16DXldeq16DXmdedINec16jXqdeqINei15MgMi41INep16DXmdeV16og15zXlNeR15nXkCDXkteo16HXlCDXoteT15vXoNeZ16o7INeQ150g15TXmdeQINeQ15nXmNeZ16oKICAgICAgICjXp9ec15nXmNeUINeX15zXqdeUINeR15HXodeZ16EpINee16bXmdeS15nXnSDXnteZ15Mg15DXqiDXlNee16LXmNek16og157XlNee15jXnteV158g15HXnten15XXnSDXnNeX15vXldeqLAogICAgICAg15XXlNeo16nXqiDXntee16nXmdeb15Qg15HXqNen16Ig15XXntei15PXm9eg16og15DXqiDXlNee15jXnteV158g15zXpNeq15nXl9eUINeU15HXkNeULiAqLwogICAgdmFyIGluZGV4VXJsID0gbmV3IFVSTCgiaW5kZXguaHRtbCIsIEJBU0UpLmhyZWY7CiAgICB2YXIgbmV0d29yayA9IGZldGNoKHJlcSwgeyBjYWNoZTogInJlbG9hZCIgfSkudGhlbihmdW5jdGlvbiAocmVzKSB7CiAgICAgIHZhciBjb3B5ID0gcmVzLmNsb25lKCk7CiAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgeyBjYWNoZS5wdXQoaW5kZXhVcmwsIGNvcHkpOyB9KTsKICAgICAgcmV0dXJuIHJlczsKICAgIH0pOwogICAgZXZlbnQucmVzcG9uZFdpdGgoCiAgICAgIFByb21pc2UucmFjZShbCiAgICAgICAgbmV0d29yay5jYXRjaChmdW5jdGlvbiAoKSB7IHJldHVybiBudWxsOyB9KSwKICAgICAgICBuZXcgUHJvbWlzZShmdW5jdGlvbiAocmVzb2x2ZSkgeyBzZXRUaW1lb3V0KGZ1bmN0aW9uICgpIHsgcmVzb2x2ZShudWxsKTsgfSwgMjUwMCk7IH0pCiAgICAgIF0pLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIGlmIChyZXMpIHJldHVybiByZXM7CiAgICAgICAgcmV0dXJuIGNhY2hlcy5tYXRjaChpbmRleFVybCwgeyBpZ25vcmVTZWFyY2g6IHRydWUgfSkudGhlbihmdW5jdGlvbiAoaGl0KSB7CiAgICAgICAgICBpZiAoaGl0KSByZXR1cm4gaGl0OwogICAgICAgICAgcmV0dXJuIG5ldHdvcmsuY2F0Y2goZnVuY3Rpb24gKCkgewogICAgICAgICAgICByZXR1cm4gbmV3IFJlc3BvbnNlKAogICAgICAgICAgICAgICI8IWRvY3R5cGUgaHRtbD48aHRtbCBsYW5nPVwiaGVcIiBkaXI9XCJydGxcIj48bWV0YSBjaGFyc2V0PVwidXRmLThcIj4iICsKICAgICAgICAgICAgICAiPHRpdGxlPtei15wg15TXntep157XqDwvdGl0bGU+PGJvZHkgc3R5bGU9XCJmb250LWZhbWlseTpzYW5zLXNlcmlmO2JhY2tncm91bmQ6IzA3MGIwOTtjb2xvcjojZWVmNmYxO3BhZGRpbmc6MzJweFwiPiIgKwogICAgICAgICAgICAgICI8aDE+15DXmdefINeX15nXkdeV16gg15zXkNeZ16DXmNeo16DXmDwvaDE+PHA+16TXqteXINeQ16og16LXnCDXlNee16nXnteoINep15XXkSDXm9ep15TXl9eZ15HXldeoINeZ15fXlteV16guPC9wPiIsCiAgICAgICAgICAgICAgeyBoZWFkZXJzOiB7ICJDb250ZW50LVR5cGUiOiAidGV4dC9odG1sOyBjaGFyc2V0PXV0Zi04IiB9IH0pOwogICAgICAgICAgfSk7CiAgICAgICAgfSk7CiAgICAgIH0pCiAgICApOwogICAgcmV0dXJuOwogIH0KCiAgaWYgKHVybC5vcmlnaW4gIT09IHNlbGYubG9jYXRpb24ub3JpZ2luKSByZXR1cm47IC8qINek15XXoNeY15nXnSDXldeb15XXszog16jXqdeqINeo15LXmdec15QgKi8KCiAgLyog16fXkdem15kg157XoteY16TXqiDXldeQ15nXmden15XXoNeZ1506INee15jXnteV158g16fXldeT150sINeV16LXk9eb15XXnyDXqden15gg15HXqNen16IgKi8KICBldmVudC5yZXNwb25kV2l0aCgKICAgIGNhY2hlcy5tYXRjaChyZXEsIHsgaWdub3JlU2VhcmNoOiB0cnVlIH0pLnRoZW4oZnVuY3Rpb24gKGhpdCkgewogICAgICB2YXIgcmVmcmVzaCA9IGZldGNoKHJlcSkudGhlbihmdW5jdGlvbiAocmVzKSB7CiAgICAgICAgaWYgKHJlcyAmJiByZXMub2spIHsKICAgICAgICAgIHZhciBjb3B5ID0gcmVzLmNsb25lKCk7CiAgICAgICAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsgY2FjaGUucHV0KHJlcSwgY29weSk7IH0pOwogICAgICAgIH0KICAgICAgICByZXR1cm4gcmVzOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7IHJldHVybiBoaXQ7IH0pOwogICAgICByZXR1cm4gaGl0IHx8IHJlZnJlc2g7CiAgICB9KQogICk7Cn0pOwoKLyogLS0tLS0tLS0tLSBXZWIgUHVzaDog157XkteZ16Ig157XlNep16jXqiDXktedINeb16nXlNeQ16TXnNeZ16fXpteZ15Qg16HXkteV16jXlCDXnNeS157XqNeZIC0tLS0tLS0tLS0gKi8Kc2VsZi5hZGRFdmVudExpc3RlbmVyKCJwdXNoIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgdmFyIGRhdGEgPSB7fTsKICB0cnkgeyBkYXRhID0gZXZlbnQuZGF0YSA/IGV2ZW50LmRhdGEuanNvbigpIDoge307IH0KICBjYXRjaCAoZSkgewogICAgdHJ5IHsgZGF0YSA9IHsgYm9keTogZXZlbnQuZGF0YSA/IGV2ZW50LmRhdGEudGV4dCgpIDogIiIgfTsgfSBjYXRjaCAoZTIpIHt9CiAgfQogIC8qINen15nXqdeV16gg157XlNep16jXqiDXmdeb15XXnCDXnNeU15LXmdeiINeZ15fXodeZICgiaW5kZXguaHRtbCIpINeQ15Ug157XnNeQIOKAlCDXnteg16jXntec15nXnQogICAgINee15XXnCDXqdeV16jXqSDXlNeQ16TXnNeZ16fXpteZ15QsINeV16jXpyDXnNeQ15XXqteVINeQ16rXqCAqLwogIHZhciB0YXJnZXQgPSBuZXcgVVJMKCJpbmRleC5odG1sIiwgQkFTRSkuaHJlZjsKICB0cnkgewogICAgdmFyIHUgPSBuZXcgVVJMKGRhdGEudXJsIHx8ICJpbmRleC5odG1sIiwgQkFTRSk7CiAgICBpZiAodS5vcmlnaW4gPT09IHNlbGYubG9jYXRpb24ub3JpZ2luKSB0YXJnZXQgPSB1LmhyZWY7CiAgfSBjYXRjaCAoZSkge30KICB2YXIgdGl0bGUgPSBkYXRhLnRpdGxlIHx8ICLXotecINeU157Xqdee16giOwogIHZhciBvcHRzID0gewogICAgYm9keTogZGF0YS5ib2R5IHx8ICIiLAogICAgdGFnOiBkYXRhLnRhZyB8fCAiYWwtaGFtaXNobWFyIiwKICAgIGRpcjogInJ0bCIsCiAgICBsYW5nOiAiaGUiLAogICAgaWNvbjogbmV3IFVSTCgiaWNvbi0xOTIucG5nIiwgQkFTRSkuaHJlZiwKICAgIGJhZGdlOiBuZXcgVVJMKCJpY29uLTE5Mi5wbmciLCBCQVNFKS5ocmVmLAogICAgcmVub3RpZnk6ICEhZGF0YS50YWcsCiAgICBkYXRhOiB7IHVybDogdGFyZ2V0IH0KICB9OwogIC8qINeq15Ig157Xodek16gg16LXnCDXlNeQ15nXmden15XXnzog15TXqdeo16og15nXm9eV15wg15zXqdec15XXlyBiYWRnZSDXotedINee16HXpNeoINeU15zXkC3XoNen16jXkNeVICovCiAgdmFyIGJhZGdlSm9iID0gUHJvbWlzZS5yZXNvbHZlKCk7CiAgdHJ5IHsKICAgIGlmICgic2V0QXBwQmFkZ2UiIGluIHNlbGYubmF2aWdhdG9yKSB7CiAgICAgIHZhciBuID0gTnVtYmVyKGRhdGEuYmFkZ2UpOwogICAgICBiYWRnZUpvYiA9IChpc0Zpbml0ZShuKSAmJiBuID4gMAogICAgICAgID8gc2VsZi5uYXZpZ2F0b3Iuc2V0QXBwQmFkZ2UobikKICAgICAgICA6IHNlbGYubmF2aWdhdG9yLnNldEFwcEJhZGdlKCkpLmNhdGNoKGZ1bmN0aW9uICgpIHt9KTsKICAgIH0KICB9IGNhdGNoIChlKSB7fQogIGV2ZW50LndhaXRVbnRpbChQcm9taXNlLmFsbChbCiAgICBzZWxmLnJlZ2lzdHJhdGlvbi5zaG93Tm90aWZpY2F0aW9uKHRpdGxlLCBvcHRzKSwgYmFkZ2VKb2IKICBdKSk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJub3RpZmljYXRpb25jbGljayIsIGZ1bmN0aW9uIChldmVudCkgewogIGV2ZW50Lm5vdGlmaWNhdGlvbi5jbG9zZSgpOwogIHZhciB0YXJnZXQgPSAoZXZlbnQubm90aWZpY2F0aW9uLmRhdGEgJiYgZXZlbnQubm90aWZpY2F0aW9uLmRhdGEudXJsKSB8fAogICAgbmV3IFVSTCgiaW5kZXguaHRtbCIsIEJBU0UpLmhyZWY7CiAgZXZlbnQud2FpdFVudGlsKAogICAgc2VsZi5jbGllbnRzLm1hdGNoQWxsKHsgdHlwZTogIndpbmRvdyIsIGluY2x1ZGVVbmNvbnRyb2xsZWQ6IHRydWUgfSkKICAgICAgLnRoZW4oZnVuY3Rpb24gKGNsaWVudHMpIHsKICAgICAgICBmb3IgKHZhciBpID0gMDsgaSA8IGNsaWVudHMubGVuZ3RoOyBpKyspIHsKICAgICAgICAgIHZhciBjID0gY2xpZW50c1tpXTsKICAgICAgICAgIGlmIChjLnVybC5pbmRleE9mKEJBU0UpID09PSAwICYmICJmb2N1cyIgaW4gYykgewogICAgICAgICAgICBpZiAoIm5hdmlnYXRlIiBpbiBjICYmIGMudXJsICE9PSB0YXJnZXQpIHsKICAgICAgICAgICAgICByZXR1cm4gYy5uYXZpZ2F0ZSh0YXJnZXQpLnRoZW4oZnVuY3Rpb24gKHcpIHsgcmV0dXJuIHcgJiYgdy5mb2N1cygpOyB9KQogICAgICAgICAgICAgICAgLmNhdGNoKGZ1bmN0aW9uICgpIHsgcmV0dXJuIGMuZm9jdXMoKTsgfSk7CiAgICAgICAgICAgIH0KICAgICAgICAgICAgcmV0dXJuIGMuZm9jdXMoKTsKICAgICAgICAgIH0KICAgICAgICB9CiAgICAgICAgcmV0dXJuIHNlbGYuY2xpZW50cy5vcGVuV2luZG93KHRhcmdldCk7CiAgICAgIH0pCiAgKTsKfSk7CgovKiDXnteg15XXmSBQdXNoINep15TXldeX15zXoyDXotecINeZ15PXmSDXlNeT16TXk9ek1586INee15fXk9ep15nXnSDXotedINeQ15XXqteVINee16TXqteXINeV157XldeT15nXoteZ150g15zXkNek15zXmden16bXmdeUCiAgINec16nXnteV16gg15DXqiDXlNee16DXldeZINeU15fXk9epINeR16nXqNeqICjXlNeY15XXp9efINeg157XpteQINeo16cg15HXkNek15zXmden16bXmdeULCDXnNeQINeb15DXnykuICovCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigicHVzaHN1YnNjcmlwdGlvbmNoYW5nZSIsIGZ1bmN0aW9uIChldmVudCkgewogIHZhciBrZXkgPSBldmVudC5vbGRTdWJzY3JpcHRpb24gJiYgZXZlbnQub2xkU3Vic2NyaXB0aW9uLm9wdGlvbnMgJiYKICAgIGV2ZW50Lm9sZFN1YnNjcmlwdGlvbi5vcHRpb25zLmFwcGxpY2F0aW9uU2VydmVyS2V5OwogIGV2ZW50LndhaXRVbnRpbCgKICAgIHNlbGYucmVnaXN0cmF0aW9uLnB1c2hNYW5hZ2VyLnN1YnNjcmliZSh7CiAgICAgIHVzZXJWaXNpYmxlT25seTogdHJ1ZSwKICAgICAgYXBwbGljYXRpb25TZXJ2ZXJLZXk6IGtleSB8fCB1bmRlZmluZWQKICAgIH0pLmNhdGNoKGZ1bmN0aW9uICgpIHsgcmV0dXJuIG51bGw7IH0pLnRoZW4oZnVuY3Rpb24gKCkgewogICAgICByZXR1cm4gc2VsZi5jbGllbnRzLm1hdGNoQWxsKHsgdHlwZTogIndpbmRvdyIsIGluY2x1ZGVVbmNvbnRyb2xsZWQ6IHRydWUgfSk7CiAgICB9KS50aGVuKGZ1bmN0aW9uIChjbGllbnRzKSB7CiAgICAgIGNsaWVudHMuZm9yRWFjaChmdW5jdGlvbiAoYykgewogICAgICAgIGMucG9zdE1lc3NhZ2UoeyB0eXBlOiAicHVzaC1zdWJzY3JpcHRpb24tY2hhbmdlZCIgfSk7CiAgICAgIH0pOwogICAgfSkKICApOwp9KTsK");
+    return reg || attempt("data:application/javascript;base64,LyogPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09CiAgINei15wg15TXntep157XqCDigJQgc3cuanMgKFNlcnZpY2UgV29ya2VyKQogICAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0KICAg15DXmdeaINee16LXnNeZ1506INep157XmdedINeQ16og15TXp9eV15HXpSDXlNeW15Qg15HXkNeV16rXlCDXqteZ16fXmdeZ15Qg16nXnCBpbmRleC5odG1sLAogICDXkdeT15nXldenINeR16nXnSBzdy5qcyAo15HXnNeZINep15nXoNeV15kg16nXnSwg15HXnNeZINeq15nXp9eZ15nXqiDXntep16DXlCkuCiAgINeW15Qg15TXp9eV15HXpSDXqdee15DXpNep16gg15TXqteo15DXldeqINeR15DXmdeZ16TXldefINeV15DXldek15zXmdeZ158g4oCUINeR15zXoteT15nXlSDXm9ek16rXldeoCiAgICLXqdec15cg15TXqteo15DXqiDXkdeT15nXp9eUIiDXnNeQINeZ15vXldecINec15TXpteZ15Ig15vXnNeV150uCiAgINeQ15fXqNeZINeU16LXnNeQ15Q6INek15XXqteX15nXnSDXkNeqINeU15DXpNec15nXp9em15nXlCDXnteU15DXmdeZ16fXldefINeR157XodeaINeU15HXmdeqLAogICDXnNeV15fXpteZ150gIteU16TXotecINei15PXm9eV16DXmdedIiAvICLXl9eR16gg15DXqiDXlNee15vXqdeZ16gg15zXoteT15vXldeg15nXnSIsCiAgINeV15DXliAi16nXnNeXINeU16rXqNeQ16og15HXk9eZ16fXlCIg15DXnteV16gg15zXlNen16TXmdelINeU16rXqNeQ15Qg157XmdeTLgogICDXnNeQINeg16nXnteoINeR157XmNee15XXnyDXqdeV150g157XmdeT16Ig15DXmdep15k6INeR16fXqdeV16og15wtU3VwYWJhc2Ug16rXnteZ15MKICAg15TXldec15vXldeqINec16jXqdeqINeR15zXkdeTLgogICA9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0gKi8KInVzZSBzdHJpY3QiOwoKdmFyIENBQ0hFID0gImFsLWhhbWlzaG1hci12MTEiOwp2YXIgU0NPUEUgPSBzZWxmLnJlZ2lzdHJhdGlvbi5zY29wZTsKLyog15HXkNeq16gg15TXkNee15nXqteZINeULVNXINeR16nXldeo16kg15zXmdeTIGluZGV4Lmh0bWw7INeR16rXpteV15LXlCDXnten15PXmdee15Qg15TXldeQINeq15fXqgogICBhc3NldHMvIOKAlCDXlNeR16HXmdehINeU15XXkCDXqdeV16jXqSDXlNeQ16TXnNeZ16fXpteZ15Qg15HXqdeg15kg15TXnten16jXmdedICovCnZhciBCQVNFID0gU0NPUEUucmVwbGFjZSgvYXNzZXRzXC8kLywgIiIpOwp2YXIgU0hFTEwgPSBbCiAgImluZGV4Lmh0bWwiLAogICJtYW5pZmVzdC5qc29uIiwKICAiYXNzZXRzL21hbmlmZXN0Lmpzb24iLAogICJpY29uLTE5Mi5wbmciLAogICJpY29uLTUxMi5wbmciLAogICJpY29uLW1hc2thYmxlLTUxMi5wbmciLAogICJhc3NldHMvaWNvbi0xOTIucG5nIiwKICAiYXNzZXRzL2ljb24tNTEyLnBuZyIsCiAgImFwcGxlLXRvdWNoLWljb24ucG5nIiwKICAiYXNzZXRzL2xvZ28ud2VicCIsCiAgImFzc2V0cy9zcGxhc2gtc3Vuc2V0LmpwZyIsCiAgImFzc2V0cy90b3dlci1zdW5zZXQuanBnIgpdOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJpbnN0YWxsIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgZXZlbnQud2FpdFVudGlsKAogICAgY2FjaGVzLm9wZW4oQ0FDSEUpLnRoZW4oZnVuY3Rpb24gKGNhY2hlKSB7CiAgICAgIC8qINeb15wg16fXldeR16Ug15HXoNek16jXkzog16fXldeR16Ug15fXodeoINeQ15fXkyDXnNeQINee16TXmdecINeQ16og15vXnCDXlNeU16rXp9eg15QgKi8KICAgICAgcmV0dXJuIFByb21pc2UuYWxsKFNIRUxMLm1hcChmdW5jdGlvbiAocGF0aCkgewogICAgICAgIHJldHVybiBjYWNoZS5hZGQobmV3IFVSTChwYXRoLCBCQVNFKS5ocmVmKS5jYXRjaChmdW5jdGlvbiAoKSB7fSk7CiAgICAgIH0pKTsKICAgIH0pLnRoZW4oZnVuY3Rpb24gKCkgeyByZXR1cm4gc2VsZi5za2lwV2FpdGluZygpOyB9KQogICk7Cn0pOwoKc2VsZi5hZGRFdmVudExpc3RlbmVyKCJhY3RpdmF0ZSIsIGZ1bmN0aW9uIChldmVudCkgewogIGV2ZW50LndhaXRVbnRpbCgKICAgIGNhY2hlcy5rZXlzKCkudGhlbihmdW5jdGlvbiAoa2V5cykgewogICAgICByZXR1cm4gUHJvbWlzZS5hbGwoa2V5cy5tYXAoZnVuY3Rpb24gKGtleSkgewogICAgICAgIHJldHVybiBrZXkgPT09IENBQ0hFID8gbnVsbCA6IGNhY2hlcy5kZWxldGUoa2V5KTsKICAgICAgfSkpOwogICAgfSkudGhlbihmdW5jdGlvbiAoKSB7IHJldHVybiBzZWxmLmNsaWVudHMuY2xhaW0oKTsgfSkKICApOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigibWVzc2FnZSIsIGZ1bmN0aW9uIChldmVudCkgewogIGlmIChldmVudC5kYXRhICYmIGV2ZW50LmRhdGEudHlwZSA9PT0gIlNLSVBfV0FJVElORyIpIHNlbGYuc2tpcFdhaXRpbmcoKTsKfSk7CgpmdW5jdGlvbiBpc1ByaXZhdGVSZXF1ZXN0KHVybCkgewogIC8qINep16jXqiDXl9ep15HXldeg15XXqi/XoNeq15XXoNeZ150v15DXl9eh15XXnzog15DXoyDXpNei150g15zXkCDXnteU157XmNee15XXnywg15DXoyDXpNei150g15zXkCDXoNep157XqCAqLwogIHJldHVybiB1cmwuaG9zdG5hbWUuaW5kZXhPZigic3VwYWJhc2UuY28iKSA+IC0xIHx8CiAgICB1cmwucGF0aG5hbWUuaW5kZXhPZigiL2F1dGgvdjEvIikgPiAtMSB8fAogICAgdXJsLnBhdGhuYW1lLmluZGV4T2YoIi9yZXN0L3YxLyIpID4gLTEgfHwKICAgIHVybC5wYXRobmFtZS5pbmRleE9mKCIvc3RvcmFnZS92MS8iKSA+IC0xIHx8CiAgICB1cmwucGF0aG5hbWUuaW5kZXhPZigiL2Z1bmN0aW9ucy92MS8iKSA+IC0xIHx8CiAgICB1cmwucGF0aG5hbWUuaW5kZXhPZigiL3JlYWx0aW1lL3YxLyIpID4gLTE7Cn0KCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigiZmV0Y2giLCBmdW5jdGlvbiAoZXZlbnQpIHsKICB2YXIgcmVxID0gZXZlbnQucmVxdWVzdDsKICBpZiAocmVxLm1ldGhvZCAhPT0gIkdFVCIpIHJldHVybjsKICB2YXIgdXJsOwogIHRyeSB7IHVybCA9IG5ldyBVUkwocmVxLnVybCk7IH0gY2F0Y2ggKGUpIHsgcmV0dXJuOyB9CiAgaWYgKGlzUHJpdmF0ZVJlcXVlc3QodXJsKSkgcmV0dXJuOyAvKiDXqNep16og15HXnNeR15MgKi8KCiAgaWYgKHJlcS5tb2RlID09PSAibmF2aWdhdGUiKSB7CiAgICAvKiDXotee15XXkzog16DXldeq16DXmdedINec16jXqdeqINei15MgMi41INep16DXmdeV16og15zXlNeR15nXkCDXkteo16HXlCDXoteT15vXoNeZ16o7INeQ150g15TXmdeQINeQ15nXmNeZ16oKICAgICAgICjXp9ec15nXmNeUINeX15zXqdeUINeR15HXodeZ16EpINee16bXmdeS15nXnSDXnteZ15Mg15DXqiDXlNee16LXmNek16og157XlNee15jXnteV158g15HXnten15XXnSDXnNeX15vXldeqLAogICAgICAg15XXlNeo16nXqiDXntee16nXmdeb15Qg15HXqNen16Ig15XXntei15PXm9eg16og15DXqiDXlNee15jXnteV158g15zXpNeq15nXl9eUINeU15HXkNeULiAqLwogICAgdmFyIGluZGV4VXJsID0gbmV3IFVSTCgiaW5kZXguaHRtbCIsIEJBU0UpLmhyZWY7CiAgICB2YXIgbmV0d29yayA9IGZldGNoKHJlcSwgeyBjYWNoZTogInJlbG9hZCIgfSkudGhlbihmdW5jdGlvbiAocmVzKSB7CiAgICAgIHZhciBjb3B5ID0gcmVzLmNsb25lKCk7CiAgICAgIGNhY2hlcy5vcGVuKENBQ0hFKS50aGVuKGZ1bmN0aW9uIChjYWNoZSkgeyBjYWNoZS5wdXQoaW5kZXhVcmwsIGNvcHkpOyB9KTsKICAgICAgcmV0dXJuIHJlczsKICAgIH0pOwogICAgZXZlbnQucmVzcG9uZFdpdGgoCiAgICAgIFByb21pc2UucmFjZShbCiAgICAgICAgbmV0d29yay5jYXRjaChmdW5jdGlvbiAoKSB7IHJldHVybiBudWxsOyB9KSwKICAgICAgICBuZXcgUHJvbWlzZShmdW5jdGlvbiAocmVzb2x2ZSkgeyBzZXRUaW1lb3V0KGZ1bmN0aW9uICgpIHsgcmVzb2x2ZShudWxsKTsgfSwgMjUwMCk7IH0pCiAgICAgIF0pLnRoZW4oZnVuY3Rpb24gKHJlcykgewogICAgICAgIGlmIChyZXMpIHJldHVybiByZXM7CiAgICAgICAgcmV0dXJuIGNhY2hlcy5tYXRjaChpbmRleFVybCwgeyBpZ25vcmVTZWFyY2g6IHRydWUgfSkudGhlbihmdW5jdGlvbiAoaGl0KSB7CiAgICAgICAgICBpZiAoaGl0KSByZXR1cm4gaGl0OwogICAgICAgICAgcmV0dXJuIG5ldHdvcmsuY2F0Y2goZnVuY3Rpb24gKCkgewogICAgICAgICAgICByZXR1cm4gbmV3IFJlc3BvbnNlKAogICAgICAgICAgICAgICI8IWRvY3R5cGUgaHRtbD48aHRtbCBsYW5nPVwiaGVcIiBkaXI9XCJydGxcIj48bWV0YSBjaGFyc2V0PVwidXRmLThcIj4iICsKICAgICAgICAgICAgICAiPHRpdGxlPtei15wg15TXntep157XqDwvdGl0bGU+PGJvZHkgc3R5bGU9XCJmb250LWZhbWlseTpzYW5zLXNlcmlmO2JhY2tncm91bmQ6IzA3MGIwOTtjb2xvcjojZWVmNmYxO3BhZGRpbmc6MzJweFwiPiIgKwogICAgICAgICAgICAgICI8aDE+15DXmdefINeX15nXkdeV16gg15zXkNeZ16DXmNeo16DXmDwvaDE+PHA+16TXqteXINeQ16og16LXnCDXlNee16nXnteoINep15XXkSDXm9ep15TXl9eZ15HXldeoINeZ15fXlteV16guPC9wPiIsCiAgICAgICAgICAgICAgeyBoZWFkZXJzOiB7ICJDb250ZW50LVR5cGUiOiAidGV4dC9odG1sOyBjaGFyc2V0PXV0Zi04IiB9IH0pOwogICAgICAgICAgfSk7CiAgICAgICAgfSk7CiAgICAgIH0pCiAgICApOwogICAgcmV0dXJuOwogIH0KCiAgaWYgKHVybC5vcmlnaW4gIT09IHNlbGYubG9jYXRpb24ub3JpZ2luKSByZXR1cm47IC8qINek15XXoNeY15nXnSDXldeb15XXszog16jXqdeqINeo15LXmdec15QgKi8KCiAgLyog16fXkdem15kg157XoteY16TXqiDXldeQ15nXmden15XXoNeZ1506INee15jXnteV158g16fXldeT150sINeV16LXk9eb15XXnyDXqden15gg15HXqNen16IgKi8KICBldmVudC5yZXNwb25kV2l0aCgKICAgIGNhY2hlcy5tYXRjaChyZXEsIHsgaWdub3JlU2VhcmNoOiB0cnVlIH0pLnRoZW4oZnVuY3Rpb24gKGhpdCkgewogICAgICB2YXIgcmVmcmVzaCA9IGZldGNoKHJlcSkudGhlbihmdW5jdGlvbiAocmVzKSB7CiAgICAgICAgaWYgKHJlcyAmJiByZXMub2spIHsKICAgICAgICAgIHZhciBjb3B5ID0gcmVzLmNsb25lKCk7CiAgICAgICAgICBjYWNoZXMub3BlbihDQUNIRSkudGhlbihmdW5jdGlvbiAoY2FjaGUpIHsgY2FjaGUucHV0KHJlcSwgY29weSk7IH0pOwogICAgICAgIH0KICAgICAgICByZXR1cm4gcmVzOwogICAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7IHJldHVybiBoaXQ7IH0pOwogICAgICByZXR1cm4gaGl0IHx8IHJlZnJlc2g7CiAgICB9KQogICk7Cn0pOwoKLyogLS0tLS0tLS0tLSBXZWIgUHVzaDog157XkteZ16Ig157XlNep16jXqiDXktedINeb16nXlNeQ16TXnNeZ16fXpteZ15Qg16HXkteV16jXlCDXnNeS157XqNeZIC0tLS0tLS0tLS0gKi8Kc2VsZi5hZGRFdmVudExpc3RlbmVyKCJwdXNoIiwgZnVuY3Rpb24gKGV2ZW50KSB7CiAgdmFyIGRhdGEgPSB7fTsKICB0cnkgeyBkYXRhID0gZXZlbnQuZGF0YSA/IGV2ZW50LmRhdGEuanNvbigpIDoge307IH0KICBjYXRjaCAoZSkgewogICAgdHJ5IHsgZGF0YSA9IHsgYm9keTogZXZlbnQuZGF0YSA/IGV2ZW50LmRhdGEudGV4dCgpIDogIiIgfTsgfSBjYXRjaCAoZTIpIHt9CiAgfQogIC8qINen15nXqdeV16gg157XlNep16jXqiDXmdeb15XXnCDXnNeU15LXmdeiINeZ15fXodeZICgiaW5kZXguaHRtbCIpINeQ15Ug157XnNeQIOKAlCDXnteg16jXntec15nXnQogICAgINee15XXnCDXqdeV16jXqSDXlNeQ16TXnNeZ16fXpteZ15QsINeV16jXpyDXnNeQ15XXqteVINeQ16rXqCAqLwogIHZhciB0YXJnZXQgPSBuZXcgVVJMKCJpbmRleC5odG1sIiwgQkFTRSkuaHJlZjsKICB0cnkgewogICAgdmFyIHUgPSBuZXcgVVJMKGRhdGEudXJsIHx8ICJpbmRleC5odG1sIiwgQkFTRSk7CiAgICBpZiAodS5vcmlnaW4gPT09IHNlbGYubG9jYXRpb24ub3JpZ2luKSB0YXJnZXQgPSB1LmhyZWY7CiAgfSBjYXRjaCAoZSkge30KICB2YXIgdGl0bGUgPSBkYXRhLnRpdGxlIHx8ICLXotecINeU157Xqdee16giOwogIC8qINeq15bXm9eV16jXqiDXqdee15nXqNeUIC8g15TXp9ek16bXlCDXl9eZ15nXkdeqINec16bXnNem15wg15LXnSDXkNedINeU16rXqNeQ15Qg16fXldeT157XqiDXotedINeQ15XXqteVCiAgICAg16rXkiDXoteV15Mg15nXldep15HXqiDXkdee16jXm9eWINeU15TXqteo15DXldeqOiByZW5vdGlmeSDXqtee15nXkywg15XXqNeY15gg15fXltenCiAgICAg15HXnteb16nXmdeo15nXnSDXqdeq15XXnteb15nXnS4g15HXkNeZ15nXpNeV158g15TXptec15nXnCDXoNen15HXoiDXkdeU15LXk9eo15XXqiDXlNeU16rXqNeQ15XXqgogICAgINep15wg17TXotecINeU157Xqdee16jXtCDigJQg15zXm9efINeU15DXpNec15nXp9em15nXlCDXntek16DXlCDXnNep150g15HXntek15XXqNepLiAqLwogIHZhciB1cmdlbnQgPSAv16nXnteZ16jXlHzXp9eV151815TXp9ek16Z816rXlteb15XXqNeqLy50ZXN0KHRpdGxlICsgIiAiICsgKGRhdGEuYm9keSB8fCAiIikpOwogIHZhciBvcHRzID0gewogICAgYm9keTogZGF0YS5ib2R5IHx8ICIiLAogICAgdGFnOiBkYXRhLnRhZyB8fCAiYWwtaGFtaXNobWFyIiwKICAgIGRpcjogInJ0bCIsCiAgICBsYW5nOiAiaGUiLAogICAgaWNvbjogbmV3IFVSTCgiaWNvbi0xOTIucG5nIiwgQkFTRSkuaHJlZiwKICAgIGJhZGdlOiBuZXcgVVJMKCJpY29uLTE5Mi5wbmciLCBCQVNFKS5ocmVmLAogICAgcmVub3RpZnk6IHRydWUsCiAgICB2aWJyYXRlOiB1cmdlbnQgPyBbMzAwLCAxMjAsIDMwMCwgMTIwLCAzMDAsIDEyMCwgNTAwXSA6IFsxMjBdLAogICAgZGF0YTogeyB1cmw6IHRhcmdldCB9CiAgfTsKICAvKiDXqteSINee16HXpNeoINei15wg15TXkNeZ15nXp9eV1586INeU16nXqNeqINeZ15vXldecINec16nXnNeV15cgYmFkZ2Ug16LXnSDXnteh16TXqCDXlNec15At16DXp9eo15DXlSAqLwogIHZhciBiYWRnZUpvYiA9IFByb21pc2UucmVzb2x2ZSgpOwogIHRyeSB7CiAgICBpZiAoInNldEFwcEJhZGdlIiBpbiBzZWxmLm5hdmlnYXRvcikgewogICAgICB2YXIgbiA9IE51bWJlcihkYXRhLmJhZGdlKTsKICAgICAgYmFkZ2VKb2IgPSAoaXNGaW5pdGUobikgJiYgbiA+IDAKICAgICAgICA/IHNlbGYubmF2aWdhdG9yLnNldEFwcEJhZGdlKG4pCiAgICAgICAgOiBzZWxmLm5hdmlnYXRvci5zZXRBcHBCYWRnZSgpKS5jYXRjaChmdW5jdGlvbiAoKSB7fSk7CiAgICB9CiAgfSBjYXRjaCAoZSkge30KICBldmVudC53YWl0VW50aWwoUHJvbWlzZS5hbGwoWwogICAgc2VsZi5yZWdpc3RyYXRpb24uc2hvd05vdGlmaWNhdGlvbih0aXRsZSwgb3B0cyksIGJhZGdlSm9iCiAgXSkpOwp9KTsKCnNlbGYuYWRkRXZlbnRMaXN0ZW5lcigibm90aWZpY2F0aW9uY2xpY2siLCBmdW5jdGlvbiAoZXZlbnQpIHsKICBldmVudC5ub3RpZmljYXRpb24uY2xvc2UoKTsKICB2YXIgdGFyZ2V0ID0gKGV2ZW50Lm5vdGlmaWNhdGlvbi5kYXRhICYmIGV2ZW50Lm5vdGlmaWNhdGlvbi5kYXRhLnVybCkgfHwKICAgIG5ldyBVUkwoImluZGV4Lmh0bWwiLCBCQVNFKS5ocmVmOwogIGV2ZW50LndhaXRVbnRpbCgKICAgIHNlbGYuY2xpZW50cy5tYXRjaEFsbCh7IHR5cGU6ICJ3aW5kb3ciLCBpbmNsdWRlVW5jb250cm9sbGVkOiB0cnVlIH0pCiAgICAgIC50aGVuKGZ1bmN0aW9uIChjbGllbnRzKSB7CiAgICAgICAgZm9yICh2YXIgaSA9IDA7IGkgPCBjbGllbnRzLmxlbmd0aDsgaSsrKSB7CiAgICAgICAgICB2YXIgYyA9IGNsaWVudHNbaV07CiAgICAgICAgICBpZiAoYy51cmwuaW5kZXhPZihCQVNFKSA9PT0gMCAmJiAiZm9jdXMiIGluIGMpIHsKICAgICAgICAgICAgaWYgKCJuYXZpZ2F0ZSIgaW4gYyAmJiBjLnVybCAhPT0gdGFyZ2V0KSB7CiAgICAgICAgICAgICAgcmV0dXJuIGMubmF2aWdhdGUodGFyZ2V0KS50aGVuKGZ1bmN0aW9uICh3KSB7IHJldHVybiB3ICYmIHcuZm9jdXMoKTsgfSkKICAgICAgICAgICAgICAgIC5jYXRjaChmdW5jdGlvbiAoKSB7IHJldHVybiBjLmZvY3VzKCk7IH0pOwogICAgICAgICAgICB9CiAgICAgICAgICAgIHJldHVybiBjLmZvY3VzKCk7CiAgICAgICAgICB9CiAgICAgICAgfQogICAgICAgIHJldHVybiBzZWxmLmNsaWVudHMub3BlbldpbmRvdyh0YXJnZXQpOwogICAgICB9KQogICk7Cn0pOwoKLyog157XoNeV15kgUHVzaCDXqdeU15XXl9ec16Mg16LXnCDXmdeT15kg15TXk9ek15PXpNefOiDXnteX15PXqdeZ150g16LXnSDXkNeV16rXlSDXntek16rXlyDXldee15XXk9eZ16LXmdedINec15DXpNec15nXp9em15nXlAogICDXnNep157XldeoINeQ16og15TXnteg15XXmSDXlNeX15PXqSDXkdep16jXqiAo15TXmNeV16fXnyDXoNee16bXkCDXqNenINeR15DXpNec15nXp9em15nXlCwg15zXkCDXm9eQ158pLiAqLwpzZWxmLmFkZEV2ZW50TGlzdGVuZXIoInB1c2hzdWJzY3JpcHRpb25jaGFuZ2UiLCBmdW5jdGlvbiAoZXZlbnQpIHsKICB2YXIga2V5ID0gZXZlbnQub2xkU3Vic2NyaXB0aW9uICYmIGV2ZW50Lm9sZFN1YnNjcmlwdGlvbi5vcHRpb25zICYmCiAgICBldmVudC5vbGRTdWJzY3JpcHRpb24ub3B0aW9ucy5hcHBsaWNhdGlvblNlcnZlcktleTsKICBldmVudC53YWl0VW50aWwoCiAgICBzZWxmLnJlZ2lzdHJhdGlvbi5wdXNoTWFuYWdlci5zdWJzY3JpYmUoewogICAgICB1c2VyVmlzaWJsZU9ubHk6IHRydWUsCiAgICAgIGFwcGxpY2F0aW9uU2VydmVyS2V5OiBrZXkgfHwgdW5kZWZpbmVkCiAgICB9KS5jYXRjaChmdW5jdGlvbiAoKSB7IHJldHVybiBudWxsOyB9KS50aGVuKGZ1bmN0aW9uICgpIHsKICAgICAgcmV0dXJuIHNlbGYuY2xpZW50cy5tYXRjaEFsbCh7IHR5cGU6ICJ3aW5kb3ciLCBpbmNsdWRlVW5jb250cm9sbGVkOiB0cnVlIH0pOwogICAgfSkudGhlbihmdW5jdGlvbiAoY2xpZW50cykgewogICAgICBjbGllbnRzLmZvckVhY2goZnVuY3Rpb24gKGMpIHsKICAgICAgICBjLnBvc3RNZXNzYWdlKHsgdHlwZTogInB1c2gtc3Vic2NyaXB0aW9uLWNoYW5nZWQiIH0pOwogICAgICB9KTsKICAgIH0pCiAgKTsKfSk7Cg==");
   }).then(function(reg){
     pushReg = reg || null;
     swFileMissing = !reg;
@@ -8804,11 +8970,25 @@ function savePushSubscription(sub){
   }, "resolution=merge-duplicates,return=representation");
 }
 function syncPushSubscription(){
-  if (!session || !pushSupport().push) return Promise.resolve();
+  if (!pushSupport().push){ pushChecked = true; renderPushStatus(); return Promise.resolve(); }
   return tryRegisterSW().then(function(reg){
     if (!reg) return null;
     return reg.pushManager.getSubscription();
   }).then(function(sub){
+    /* סנכרון מול האייפון והבחירה באפליקציה: אם כיבית באפליקציה,
+       או כיבית בהגדרות האייפון (ההרשאה כבר לא "אושרה") — מנוי
+       שנשאר במכשיר מתבטל ונמחק מהשרת, לא חוזר לחיים בשקט. */
+    var perm = ("Notification" in window) ? Notification.permission : "unsupported";
+    if (sub && (pushOptedOut() || perm !== "granted")){
+      var endpoint = sub.endpoint;
+      pushSub = null; pushChecked = true;
+      renderPushStatus();
+      var jobs = [sub.unsubscribe().catch(function(){})];
+      if (session)
+        jobs.push(rest("push_subscriptions", "DELETE",
+          "endpoint=eq." + encodeURIComponent(endpoint)).catch(function(){}));
+      return Promise.all(jobs);
+    }
     pushSub = sub || null;
     pushChecked = true;
     renderPushStatus();
@@ -8829,9 +9009,16 @@ function renderPushStatus(){
   var el = $("#pushStatus"), hint = $("#pushHint");
   if (!el) return;
   var sup = pushSupport();
+  /* ההרשאה נקראת מחדש מהאייפון בכל רינדור — חזרה מהגדרות האייפון
+     מתעדכנת כאן לבד, בלי רענון ובלי לנחש. */
   var perm = sup.notif ? Notification.permission : "unsupported";
   var iosSafari = sup.ios && !sup.standalone;
   var badgeOk = "setAppBadge" in navigator;
+  var optedOut = pushOptedOut();
+  /* "דלוק" באמת = האייפון מאפשר + המכשיר רשום בשרת + לא כיבית כאן.
+     הרשאה לבדה היא לא "דלוק" — זה מה שגרם לכפתור ההדלקה להיעלם
+     אחרי כיבוי, כשהעדכונים בעצם כבויים. */
+  var updatesOn = perm === "granted" && !!pushSub && !optedOut;
   var line = "";
   if (sup.ios)
     line += statusLine(sup.standalone ? "ok" : "warn",
@@ -8839,47 +9026,59 @@ function renderPushStatus(){
         ? "פתוח מהאייקון במסך הבית ✓ — ככה אייפון מרשה התראות"
         : "פתוח מספארי — באייפון התראות עובדות רק מהאייקון במסך הבית (השלבים למטה)");
   line += statusLine(perm === "granted" ? "ok" : (perm === "denied" ? "bad" : "warn"),
-    "הרשאת התראות: <b>" + permLabel(perm) + "</b>");
+    "בהגדרות האייפון: <b>" + (perm === "granted" ? "אפשר התראות דלוק ✓" :
+      perm === "denied" ? "אפשר התראות כבוי" : permLabel(perm)) + "</b>");
   if (perm === "denied")
     line += statusLine("bad",
-      "כדי לשחרר: הגדרות ← התראות ← על המשמר ← אפשר התראות, ואז חזור לכאן");
+      "העדכונים כבויים באייפון עצמו. כדי להדליק: הגדרות ← התראות ← על המשמר ← אפשר התראות, ואז חזור לכאן — האפליקציה תתעדכן לבד");
+  if (optedOut && perm === "granted")
+    line += statusLine("warn",
+      "<b>העדכונים כבויים באפליקציה</b> כי כיבית אותם כאן — לא יגיעו עדכונים מהשרת. בהגדרות האייפון זה עדיין נראה דלוק, כי אייפון לא נותן לאף אפליקציה לשנות את המתג שלו. לכיבוי גם שם: הגדרות ← התראות ← על המשמר ← כבה ״אפשר התראות״");
   if (!session)
     line += statusLine("warn", "התחבר כדי לחבר את ההתראות לחשבון שלך");
-  else if (pushSub)
-    line += statusLine("ok", "המכשיר הזה רשום לקבלת עדכונים מהסבב ✓");
+  else if (updatesOn)
+    line += statusLine("ok", "העדכונים דלוקים במכשיר הזה ✓ המכשיר רשום לקבלת עדכונים מהסבב");
+  else if (optedOut)
+    line += statusLine("warn", "המכשיר הזה לא רשום לעדכונים — ככה בדיוק זה צריך להיות אחרי כיבוי");
   else if (perm === "granted" && pushChecked && swFileMissing)
     line += statusLine("warn",
-      "ההרשאה אושרה, אבל קובץ ההתראות (sw.js) חסר באתר — בלי הוא אייפון לא מציג התראות. צריך להעלות אותו פעם אחת ליד index.html, ואז ללחוץ שוב ״שלח התראת בדיקה״");
+      "ההרשאה אושרה, אבל קובץ ההתראות (sw.js) חסר באתר — בלי הוא אייפון לא מציג התראות. צריך להעלות אותו פעם אחת ליד index.html, ואז ללחוץ ״הדלק עדכונים״");
+  else if (perm === "granted" && !pushChecked)
+    line += statusLine("warn", "בודק מול האייפון אם המכשיר רשום לעדכונים…");
   else if (perm === "granted")
-    line += statusLine("ok", "העדכונים פעילים במכשיר הזה ✓");
+    line += statusLine("warn",
+      "האייפון מאפשר התראות, אבל המכשיר עוד לא מחובר לעדכונים מהשרת — לחץ ״הדלק עדכונים״ כדי לחבר אותו");
   else if (!sup.secure || !sup.sw || !sup.push)
     line += statusLine("warn", "התראות לא זמינות בדפדפן הזה כרגע");
   else
     line += statusLine("warn", "העדכונים עדיין לא פעילים במכשיר הזה");
-  if (session && pushServerState === "missing" && !pushSub)
+  if (session && pushServerState === "missing" && !pushSub && !optedOut)
     line += statusLine("warn",
       "בכנות: שרת ה־Push עדיין לא מחובר, אז כשהאפליקציה סגורה לגמרי לא יגיעו עדכונים. פתוחה או ברקע — כן");
-  if (badgeOk && perm === "granted")
+  if (badgeOk && updatesOn)
     line += statusLine("ok", "תג מספר על האייקון פעיל — יראה כמה התראות מחכות לך");
   el.innerHTML = line;
   $("#iosInstallGuide").classList.toggle("hidden", !iosSafari);
   $("#iosSettingsPath").classList.toggle("hidden", !sup.ios && perm !== "denied");
-  $("#pushDisable").classList.toggle("hidden", !pushSub);
-  $("#pushTest").classList.toggle("hidden", perm !== "granted");
-  /* מי שכבר מקבל עדכונים לא צריך כפתור הפעלה: ברגע שההרשאה אושרה
-     (או שיש מנוי Push) הכפתור נעלם, גם אם רישום המנוי עוד לא הושלם —
-     הרישום ממשיך בשקט ברקע ב-autoConnectPush. */
-  var updatesOn = perm === "granted" || !!pushSub;
+  /* כפתור כיבוי רק כשבאמת דלוק; כפתור הדלקה בכל מצב אחר —
+     הוא אף פעם לא נעלם בלי דרך חזרה. */
+  $("#pushDisable").classList.toggle("hidden", !updatesOn);
+  $("#pushTest").classList.toggle("hidden", !updatesOn);
   var enableBtn = $("#pushEnable");
   enableBtn.classList.toggle("hidden", updatesOn);
   enableBtn.textContent = iosSafari ? "איך מוסיפים למסך הבית?" :
-    (perm === "denied" ? "איך משחררים את החסימה?" : "הפעל עדכונים");
+    (perm === "denied" ? "איך מדליקים באייפון?" : "הדלק עדכונים");
   hint.textContent = updatesOn
     ? "תקבל התראה על הודעות, החלפות, שינויים בלוח, ותזכורת " + (window.__hmReminderLead || 30) + " דקות לפני השמירה שלך. התראת הבדיקה מגיעה 4 שניות אחרי הלחיצה — צא למסך הבית או נעל את המסך כדי לראות אותה כמו התראה אמיתית. אפשר לשנות צליל ובאנרים בהגדרות האייפון."
-    : "הפעל כדי לא לפספס הודעות, החלפות ורגעים מהחברים, ולקבל תזכורת " + (window.__hmReminderLead || 30) + " דקות לפני שמירה.";
+    : optedOut
+      ? "כיבית עדכונים כאן, אז האפליקציה לא תצלצל ולא תקבל עדכונים מהשרת — גם אם בהגדרות האייפון ״אפשר התראות״ עדיין דלוק. רוצה לחזור? לחץ ״הדלק עדכונים״."
+      : "הדלק כדי לא לפספס הודעות, החלפות ורגעים מהחברים, ולקבל תזכורת " + (window.__hmReminderLead || 30) + " דקות לפני שמירה.";
   renderHomePush(sup, perm);
+  /* שרשרת הצלצול בהגדרות ההתראות תלויה במצב ה־Push — מרעננים */
+  if (typeof renderNotifSettings === "function") renderNotifSettings();
   probePushServer();
-  if (perm === "granted" && !pushSub) autoConnectPush();
+  /* חיבור אוטומטי רק למי שלא כיבה בעצמו — כיבוי נשאר כיבוי */
+  if (perm === "granted" && !pushSub && !optedOut) autoConnectPush();
 }
 /* ההרשאה כבר אושרה אבל אין מנוי Push (למשל sw.js עוד לא עלה לאתר,
    או הרישום נכשל פעם אחת): משלימים את הרישום בשקט ברקע, בלי כפתור
@@ -8887,7 +9086,7 @@ function renderPushStatus(){
    שוב בפתיחה הבאה. */
 var autoPushTried = false, autoPushFlight = false;
 function autoConnectPush(){
-  if (autoPushTried || autoPushFlight || !session || !pushChecked || pushSub) return;
+  if (autoPushTried || autoPushFlight || !session || !pushChecked || pushSub || pushOptedOut()) return;
   var s = pushSupport();
   if (!s.secure || !s.sw || !s.push || !s.notif) return;
   if (s.ios && !s.standalone) return;
@@ -8932,7 +9131,7 @@ function renderHomePush(sup, perm){
   var iosSafari = sup.ios && !sup.standalone;
   /* מי שכבר אישר עדכונים לא רואה את הכרטיס יותר — גם אם מנוי ה-Push
      עוד לא נרשם; הרישום מושלם בשקט ברקע (autoConnectPush) */
-  var show = !homePushDismissed && !pushSub && perm !== "granted" &&
+  var show = !homePushDismissed && !pushSub && !pushOptedOut() && perm !== "granted" &&
     (iosSafari || perm === "default" || perm === "denied");
   card.classList.toggle("hidden", !show);
   if (!show) return;
@@ -8944,7 +9143,7 @@ function renderHomePush(sup, perm){
       ? "ההתראות חסומות בהגדרות המכשיר. שחרר אותן: הגדרות ← התראות ← על המשמר ← אפשר התראות."
       : "הפעל התראות כדי לא לפספס החלפה, הודעה בקיר או תזכורת לפני שמירה.");
   $("#homePushEnable").textContent = iosSafari ? "הראה לי איך" :
-    (perm === "denied" ? "איך משחררים?" : "הפעל עדכונים");
+    (perm === "denied" ? "איך משחררים?" : "הדלק עדכונים");
 }
 function goToPushCard(){
   gotoScreen("profile");
@@ -8969,13 +9168,16 @@ function enablePush(btn){
   }
   if (!session){
     goToPushCard();
-    toast("התחבר קודם בפרופיל, ואז הפעל עדכונים");
+    toast("התחבר קודם בפרופיל, ואז הדלק עדכונים");
     return;
   }
   if (!s.secure || !s.sw || !s.push || !s.notif){
     toast("התראות לא זמינות בדפדפן הזה כרגע");
     return;
   }
+  /* לחיצה מפורשת על הדלקה מבטלת כיבוי קודם באפליקציה */
+  setPushOptedOut(false);
+  autoPushTried = false;
   var label = btn.textContent;
   btn.disabled = true; btn.textContent = "מפעיל…";
   /* בקשת ההרשאה קורית רק כאן, מלחיצת המשתמש ומהאייקון במסך הבית */
@@ -9015,7 +9217,7 @@ function enablePush(btn){
     btn.disabled = false; btn.textContent = label;
     renderPushStatus();
     toast(pushSub
-      ? "עדכונים הופעלו במכשיר הזה ✓"
+      ? "העדכונים דלוקים במכשיר הזה ✓"
       : "ההרשאה אושרה ✓ התראות יגיעו כשהאפליקציה פתוחה או ברקע");
     if (Notification.permission === "granted") sendTestNotification();
   }).catch(function(err){
@@ -9031,8 +9233,13 @@ function enablePush(btn){
 }
 var testNotifTimer = null;
 function sendTestNotification(){
+  if (pushOptedOut()){
+    toast("העדכונים כבויים באפליקציה — לחץ ״הדלק עדכונים״ קודם");
+    renderPushStatus();
+    return;
+  }
   if (!("Notification" in window) || Notification.permission !== "granted"){
-    toast("קודם הפעל עדכונים ואשר את ההרשאה");
+    toast("קודם הדלק עדכונים ואשר את ההרשאה");
     return;
   }
   if (testNotifTimer){
@@ -9093,23 +9300,62 @@ $("#copySettingsPath").addEventListener("click", function(){
       .catch(function(){ toast(text); });
   else toast(text);
 });
-/* חזרה מהגדרות האייפון: מרעננים סטטוס הרשאה בלי רענון ידני */
+/* סנכרון מול האייפון: בכל חזרה לאפליקציה (למשל מהגדרות האייפון)
+   קוראים מחדש את ההרשאה ואת המנוי האמיתי מהמכשיר. כיבית בהגדרות
+   האייפון — כאן יופיע כבוי והמנוי יימחק מהשרת. הדלקת שם חזרה
+   ולא כיבית כאן — המכשיר מתחבר מחדש לבד. בלי רענון ידני. */
+var pushSyncFlight = false;
+function syncPushWithPhone(){
+  renderPushStatus();
+  if (pushSyncFlight || !pushSupport().push) return;
+  pushSyncFlight = true;
+  syncPushSubscription()
+    .then(function(){ pushSyncFlight = false; renderPushStatus(); })
+    .catch(function(){ pushSyncFlight = false; });
+}
 document.addEventListener("visibilitychange", function(){
-  if (document.visibilityState === "visible") renderPushStatus();
+  if (document.visibilityState === "visible") syncPushWithPhone();
 });
-window.addEventListener("focus", function(){ renderPushStatus(); });
+window.addEventListener("focus", syncPushWithPhone);
+window.addEventListener("pageshow", syncPushWithPhone);
+/* שינוי הרשאה בזמן שהאפליקציה פתוחה (נתמך בחלק מהמכשירים) */
+try {
+  if (navigator.permissions && navigator.permissions.query)
+    navigator.permissions.query({ name: "notifications" }).then(function(st){
+      st.onchange = function(){ syncPushWithPhone(); };
+    }).catch(function(){});
+} catch(e){}
 $("#pushDisable").addEventListener("click", function(){
   var btn = this, finishBusy = busyBtn(btn, "מכבה…");
   if (!finishBusy) return;
-  var done = function(){
-    pushSub = null; renderPushStatus(); toast("התראות כובו במכשיר הזה"); finishBusy();
-  };
-  if (!pushSub){ done(); return; }
-  var endpoint = pushSub.endpoint;
-  rest("push_subscriptions", "DELETE", "endpoint=eq." + encodeURIComponent(endpoint))
-    .catch(function(){})
-    .then(function(){ return pushSub.unsubscribe().catch(function(){}); })
-    .then(done);
+  /* קודם שומרים את הבחירה, כדי ששום חיבור אוטומטי לא ידליק
+     את העדכונים מחדש בשקט — זה היה הבאג. */
+  setPushOptedOut(true);
+  autoPushTried = true;
+  var sub = pushSub;
+  pushSub = null;
+  renderPushStatus();
+  var jobs = [];
+  if (sub){
+    jobs.push(rest("push_subscriptions", "DELETE",
+      "endpoint=eq." + encodeURIComponent(sub.endpoint)).catch(function(){}));
+    jobs.push(sub.unsubscribe().catch(function(){}));
+  }
+  Promise.all(jobs).then(function(){
+    /* מוודאים מול המכשיר שהמנוי באמת נמחק, לא רק מניחים */
+    return syncPushSubscription();
+  }).then(function(){
+    if (typeof clearDeliveredNotifications === "function")
+      clearDeliveredNotifications();
+    if (typeof syncAppBadge === "function") syncAppBadge(0);
+    renderPushStatus();
+    toast("העדכונים כובו באפליקציה ✓ לא יגיעו עדכונים מהשרת. בהגדרות האייפון המתג עדיין דלוק — לכיבוי גם שם: הגדרות ← התראות ← על המשמר");
+    finishBusy();
+  }).catch(function(){
+    renderPushStatus();
+    toast("העדכונים כובו באפליקציה ✓");
+    finishBusy();
+  });
 });
 function removePushRowOnLogout(){
   if (!session) return Promise.resolve();
@@ -10613,8 +10859,14 @@ function renderNotifSettings(){
   if (!el) return;
   var gsNext = (typeof myGuardStatus === "function") ? myGuardStatus().next : null;
   var permNow = ("Notification" in window) ? Notification.permission : "unsupported";
+  var ring = (typeof guardRingStatus === "function")
+    ? guardRingStatus(gsNext)
+    : { ok: false, missing: [], perm: permNow, onServer: false, fireMs: 0 };
   var sig = JSON.stringify([prefs.reminderLead, prefs.muted, prefs.cats,
-    gsNext && gsNext.startMs, permNow]);
+    gsNext && gsNext.startMs, permNow, ring.ok, ring.missing,
+    !!(typeof pushSub !== "undefined" && pushSub),
+    (typeof pushOptedOut === "function" && pushOptedOut()),
+    !!(typeof bundle !== "undefined" && bundle && bundle.rotation)]);
   if (sig === notifSig && el.innerHTML) return;
   notifSig = sig;
   el.innerHTML =
@@ -10629,18 +10881,35 @@ function renderNotifSettings(){
     switchRow("cat-story", "רגעים ותגובות", "", prefs.cats.story) +
     switchRow("cat-social", "סקרים ופעילות חברתית", "", prefs.cats.social) +
     '<div class="result-box" style="margin:12px 0">' +
-    (gsNext
-      ? "⏰ התזכורת הבאה: <b>" + fmtDT(gsNext.startMs - (+prefs.reminderLead || 30) * 60000) +
-        "</b> — " + (+prefs.reminderLead || 30) + " דקות לפני השמירה של " + hmOf(gsNext.startMs)
-      : "אין שמירה קרובה שמסומנת כשלך, אז אין תזכורת מתוכננת. סמן שמירה במסך השמירות.") +
-    (permNow !== "granted"
-      ? "<br>⚠ התראות המכשיר כבויות כרגע — הפעל עדכונים למטה, אחרת התזכורת תופיע רק בתוך האפליקציה."
-      : "") +
+    (!gsNext
+      ? "אין שמירה קרובה שמסומנת כשלך, אז אין תזכורת מתוכננת. סמן שמירה במסך השמירות."
+      : ring.ok
+        ? "🔔 <b>האפליקציה תצלצל ב־" + fmtDT(ring.fireMs) + "</b> — " +
+          (+prefs.reminderLead || 30) + " דקות לפני השמירה של " +
+          hmOf(gsNext.startMs) + ", גם כשהיא סגורה והמסך נעול. " +
+          "לא צריך להסתמך על היומן."
+        : "⏰ התזכורת אמורה לצלצל ב־<b>" + fmtDT(ring.fireMs) + "</b> — " +
+          (+prefs.reminderLead || 30) + " דקות לפני השמירה של " +
+          hmOf(gsNext.startMs) + ".<br>⚠ כדי שהאפליקציה עצמה תצלצל " +
+          "גם כשהיא סגורה, חסר:<br>• " + ring.missing.map(esc).join("<br>• ")) +
     '</div>' +
+    (gsNext && !ring.ok
+      ? '<button class="btn gold block" id="prefFixRing" style="margin-bottom:9px">' +
+        (permNow !== "granted" ||
+         !(typeof pushSub !== "undefined" && pushSub)
+          ? "הפעל התראות מהאפליקציה"
+          : (typeof personalCycleEnabled === "function" &&
+             personalCycleEnabled() && bundle && bundle.rotation &&
+             !ring.onServer)
+            ? "סנכרן עכשיו לשרת"
+            : "פתח את הגדרות ההתראות") + '</button>'
+      : "") +
     '<button class="btn gold block" id="prefAlarmTest" style="margin-bottom:9px">בדוק אזעקת תזכורת עכשיו</button>' +
-    '<button class="btn block" id="prefCalBtn">הוסף ליומן האייפון — מעיר גם כשהאפליקציה סגורה</button>' +
-    '<p class="muted small" style="margin:10px 0 0">אייפון לא מריץ את התזכורת כשהאפליקציה סגורה לגמרי או המסך נעול לאורך זמן. ' +
-    'היומן הוא הגיבוי שמצלצל בכל מקרה — מומלץ להוסיף פעם אחת, ואחרי שינוי בלוח להוסיף שוב.</p>';
+    '<button class="btn secondary block" id="prefCalBtn">הוסף ליומן האייפון — גיבוי בלבד</button>' +
+    '<p class="muted small" style="margin:10px 0 0">הצלצול הראשי מגיע מהאפליקציה עצמה, מהשרת, גם כשהיא סגורה. ' +
+    'היומן הוא רק גיבוי נוסף: אם מוסיפים אותו, חובה לאפשר התראות ליומן — ' +
+    'הגדרות ← התראות ← לוח שנה ← אפשר התראות + צלילים + באנרים במסך הנעילה. ' +
+    'בלי זה היומן לא יצלצל.</p>';
   $("#prefLead").addEventListener("change", function(){
     prefs.reminderLead = +this.value; prefs.lead30Migrated = true; savePrefs();
     notifSig = ""; renderNotifSettings();
@@ -10654,6 +10923,18 @@ function renderNotifSettings(){
   var calBtn = $("#prefCalBtn");
   if (calBtn) calBtn.addEventListener("click", function(){
     if (typeof downloadGuardCalendar === "function") downloadGuardCalendar();
+  });
+  var fixBtn = $("#prefFixRing");
+  if (fixBtn) fixBtn.addEventListener("click", function(){
+    if (permNow !== "granted" ||
+        !(typeof pushSub !== "undefined" && pushSub)){
+      if (typeof enablePush === "function") enablePush(this);
+    } else if (typeof personalCycleEnabled === "function" &&
+               personalCycleEnabled() && bundle && bundle.rotation &&
+               !ring.onServer){
+      if (typeof syncPersonalCycleToShared === "function")
+        syncPersonalCycleToShared(this);
+    } else if (typeof goToPushCard === "function") goToPushCard();
   });
   $$("[data-pref]", el).forEach(function(input){
     input.addEventListener("change", function(){
@@ -12304,7 +12585,7 @@ setTimeout(function(){ loadArena(true); }, 350);
       "<h4>סבב משותף מול אישי</h4><p>בסבב משותף כל החברים רואים את אותו לוח וכל שינוי מסתנכרן לכולם. שינוי בסבב האישי משפיע רק עליך.</p>" +
       "<h4>החלפות</h4><p>במסך שמירות אפשר לבקש החלפה, לאשר בקשה של חבר, או לשלוח <b>החלפה דחופה</b> כשנתקעת. בקשה שמחכה לך תופיע גם בבית, בצבע אדום, כדי שלא תפספס.</p>" +
       "<h4>חברים</h4><p>במסך <b>חברים</b> יש לך קוד חבר אישי. שלח אותו לחבר, הוא מכניס אותו אצלו ושולח בקשה — אתה מאשר, ומאז רואים מי מחובר ומי לא, גם בלי קשר לסבב. אפשר גם לאתגר חבר לקרב בזירה.</p>" +
-      "<h4>התראות באייפון</h4><p>כדי לקבל התראות כשהאפליקציה סגורה: הוסף את על המשמר למסך הבית (שיתוף ← הוסף למסך הבית), פתח מהאייקון, ואז הפעל עדכונים בפרופיל. את סוגי ההתראות בוחרים ב<b>הגדרות התראות</b> בפרופיל.</p>" +
+      "<h4>התראות באייפון</h4><p>כדי לקבל התראות כשהאפליקציה סגורה: הוסף את על המשמר למסך הבית (שיתוף ← הוסף למסך הבית), פתח מהאייקון, ואז הדלק עדכונים בפרופיל. את סוגי ההתראות בוחרים ב<b>הגדרות התראות</b> בפרופיל.</p>" +
       "<h4>אין אינטרנט?</h4><p>האפליקציה מציגה את המידע האחרון שנטען ומסמנת שאתה אופליין. שינויים אישיים יסונכרנו כשהחיבור יחזור; פעולה בסבב המשותף צריך לשלוח שוב אחרי החזרה.</p>" +
       "<h4>שכחתי סיסמה</h4><p>במסך ההתחברות לחץ <b>שכחתי סיסמה</b>, ויישלח אליך מייל עם קישור לבחירת סיסמה חדשה.</p>" +
       "<h4>עדיין תקוע?</h4><p>בדוק בפרופיל שיש עדכון גרסה, ונסה לסגור ולפתוח את האפליקציה מהאייקון במסך הבית. אם משהו לא עובד — דווח עליו בקהילה, ב<b>הצעות ודיווח תקלות</b>.</p>" },
@@ -12489,8 +12770,9 @@ setTimeout(function(){ loadArena(true); }, 350);
   var calSub = document.getElementById("actionCalendarSub");
   function syncCalendarSub(){
     if (!calSub || typeof reminderLeadMin !== "function") return;
-    calSub.textContent = "הוספת השמירות ליומן האייפון · מצלצל " +
-      reminderLeadMin() + " דקות לפני כל שמירה";
+    calSub.textContent = "גיבוי בלבד — האפליקציה מצלצלת " +
+      reminderLeadMin() + " דקות לפני · חובה לאפשר התראות ליומן " +
+      "(הגדרות ← התראות ← לוח שנה), אחרת הוא לא יצלצל";
   }
   function openSheet(){
     syncCalendarSub();
