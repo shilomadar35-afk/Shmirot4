@@ -6476,12 +6476,107 @@ function syncAppBadge(count){
     else if ("clearAppBadge" in navigator) navigator.clearAppBadge().catch(function(){});
   } catch(e){}
 }
+/* כל מספרי ההתראות במקום אחד: פעמון, קיצור בבית ואייקון האפליקציה */
+function syncNotifBadges(){
+  var un = session ? unreadCount() : 0;
+  var badge = $("#notifBadge");
+  if (badge){ badge.textContent = un; badge.classList.toggle("hidden", !un); }
+  var mb = $("#msgBadge");
+  if (mb){ mb.textContent = un; mb.classList.toggle("hidden", !un); }
+  syncAppBadge(un);
+  return un;
+}
+/* מוחק מהמכשיר התראות שכבר הוצגו (מרכז ההתראות של האייפון),
+   כדי שלא יישארו תלויות אחרי שראית אותן באפליקציה */
+function clearDeliveredNotifications(){
+  try {
+    if (!("serviceWorker" in navigator)) return;
+    var getReg = (typeof pushReg !== "undefined" && pushReg)
+      ? Promise.resolve(pushReg)
+      : navigator.serviceWorker.getRegistration();
+    getReg.then(function(reg){
+      if (!reg || !reg.getNotifications) return null;
+      return reg.getNotifications();
+    }).then(function(list){
+      (list || []).forEach(function(n){ try { n.close(); } catch(e){} });
+    }).catch(function(){});
+  } catch(e){}
+}
+/* סימון הכול כנקרא: המספר יורד מיד על המסך ועל האייקון,
+   ואז מאמתים מול השרת שבאמת עודכן — אם השרת לא עדכן שורה,
+   מנסים אותה בנפרד, ואם גם זה נכשל מחזירים את המספר ואומרים בכנות */
+var markReadFlight = null, markReadFailAt = 0, markReadTimer = null;
+function markAllNotifsRead(force){
+  if (!session) return Promise.resolve(false);
+  if (markReadFlight) return markReadFlight;
+  var unread = bundle.notifications.filter(function(n){ return !n.read_at; });
+  if (!unread.length){
+    syncNotifBadges(); clearDeliveredNotifications();
+    return Promise.resolve(true);
+  }
+  if (!force && Date.now() - markReadFailAt < 20000) return Promise.resolve(false);
+  var stamp = iso(Date.now()), me = myId();
+  var ids = unread.map(function(n){ return n.id; });
+  unread.forEach(function(n){ n.read_at = stamp; });
+  lsSet(LS_BUNDLE, bundle);
+  renderNotifs();
+  clearDeliveredNotifications();
+  function fail(failedIds){
+    markReadFailAt = Date.now();
+    bundle.notifications.forEach(function(n){
+      if (failedIds.indexOf(n.id) > -1 && n.read_at === stamp) n.read_at = null;
+    });
+    lsSet(LS_BUNDLE, bundle);
+    renderNotifs();
+    toast("לא הצלחנו לסמן את ההתראות כנקראו בשרת — בדוק חיבור ונסה שוב");
+    return false;
+  }
+  markReadFlight = rest("notifications", "PATCH",
+    "recipient_id=eq." + me + "&read_at=is.null", { read_at: stamp })
+  .then(function(rows){
+    var doneIds = {};
+    (rows || []).forEach(function(r){ if (r && r.id) doneIds[r.id] = 1; });
+    var missing = ids.filter(function(id){ return !doneIds[id]; });
+    if (!missing.length) return true;
+    return Promise.all(missing.map(function(id){
+      return rest("notifications", "PATCH",
+        "id=eq." + id + "&recipient_id=eq." + me, { read_at: stamp })
+      .then(function(r){ return (r && r.length) ? null : id; })
+      .catch(function(){ return id; });
+    })).then(function(results){
+      var failed = results.filter(Boolean);
+      return failed.length ? fail(failed) : true;
+    });
+  })
+  .catch(function(){ return fail(ids); })
+  .then(function(ok){
+    markReadFlight = null;
+    if (ok){ syncNotifBadges(); maybeAutoMarkNotifs(); }
+    return ok;
+  });
+  return markReadFlight;
+}
+function notifCardVisible(){
+  var card = $("#notifCard"), screen = $("#screen-friends");
+  if (!card || !screen || !screen.classList.contains("active")) return false;
+  if (document.visibilityState !== "visible") return false;
+  var r = card.getBoundingClientRect();
+  var vh = window.innerHeight || document.documentElement.clientHeight;
+  return r.bottom > 80 && r.top < vh - 80;
+}
+/* ראית את ההתראות = נקראו. מחכים שנייה כדי שתספיק לראות מה חדש
+   (ההדגשה), ואז המספר יורד לבד — בלי לחפש כפתור בתחתית הרשימה */
+function maybeAutoMarkNotifs(){
+  if (!session || markReadFlight || markReadTimer) return;
+  if (!unreadCount() || !notifCardVisible()) return;
+  markReadTimer = setTimeout(function(){
+    markReadTimer = null;
+    if (notifCardVisible()) markAllNotifsRead(false);
+  }, 1000);
+}
 function renderNotifs(){
   var el = $("#notifList");
-  var badge = $("#notifBadge");
-  var un = session ? unreadCount() : 0;
-  if (badge){ badge.textContent = un; badge.classList.toggle("hidden", !un); }
-  syncAppBadge(un);
+  var un = syncNotifBadges();
   if (!el) return;
   if (!session){ el.innerHTML = '<div class="muted">התחבר וצור סבב כדי לקבל התראות מהחברים.</div>'; return; }
   el.innerHTML = (bundle.notifications.length ? bundle.notifications.slice(0, 20).map(function(n){
@@ -6502,13 +6597,7 @@ function renderNotifs(){
   if (mr) mr.addEventListener("click", function(){
     var done = busyBtn(mr, "מסמן…");
     if (!done) return;
-    var ids = bundle.notifications.filter(function(n){ return !n.read_at; })
-      .map(function(n){ return n.id; });
-    rest("notifications", "PATCH",
-      "recipient_id=eq." + myId() + "&read_at=is.null", { read_at: iso(Date.now()) })
-    .then(function(){ lastSharedLoad = 0; return loadShared(true); })
-    .catch(function(err){ toast(err.message); })
-    .then(done);
+    markAllNotifsRead(true).then(done);
   });
   $$("[data-battle-notif]", el).forEach(function(row){
     var openArena = function(){
@@ -6523,11 +6612,27 @@ function renderNotifs(){
       if (e.key === "Enter" || e.key === " "){ e.preventDefault(); openArena(); }
     });
   });
+  /* התראה חדשה הגיעה בזמן שהרשימה פתוחה מול העיניים — גם היא נקראת */
+  maybeAutoMarkNotifs();
 }
 $("#bellBtn").addEventListener("click", function(){
   gotoScreen("friends");
   setTimeout(function(){ $("#notifCard").scrollIntoView({ behavior:"smooth" }); }, 80);
+  /* נכנסת לראות את ההתראות — אחרי רגע המספר מתאפס לבד */
+  setTimeout(function(){
+    if (notifCardVisible()) markAllNotifsRead(true);
+  }, 1400);
 });
+/* גללת בעצמך לכרטיס ההתראות בקהילה — אותו דבר, בלי כפתור */
+if ("IntersectionObserver" in window){
+  var notifCardEl = $("#notifCard");
+  if (notifCardEl){
+    new IntersectionObserver(function(entries){
+      if (entries.some(function(e){ return e.isIntersecting; }))
+        maybeAutoMarkNotifs();
+    }, { threshold: 0.01 }).observe(notifCardEl);
+  }
+}
 
 /* ---------- היסטוריה ---------- */
 function renderHistory(){
@@ -8393,7 +8498,9 @@ function processWakeNotifications(now){
   });
   var nextFire = null;
   bundle.notifications.forEach(function(n){
-    if (n.read_at || fired.indexOf(n.id) > -1) return;
+    /* בלי תלות ב-read_at: צפייה בהתראות מסמנת אותן כנקראו,
+       וזה לא אמור לבטל הקפצה שחבר קבע — רק fired/ביטול עוצרים אותה */
+    if (fired.indexOf(n.id) > -1) return;
     var payload = n.payload || {};
     if (n.kind === "wake_now"){
       var created = Date.parse(n.created_at);
@@ -8459,7 +8566,7 @@ function urlBase64ToUint8Array(base64){
 /* חותמת הגרסה: בכל עדכון שעולה לאתר (GitHub Pages) חייבים להחליף את
    המחרוזת הזו — ככה האפליקציה אצל החיילים מזהה שיש גרסה חדשה ומציעה
    להם לעדכן בלחיצה, באותו קישור ובאותו אייקון. */
-var APP_BUILD = "2026-12-31-editable-cycle";
+var APP_BUILD = "2026-12-31-notif-badge-clear";
 var pendingBuild = null, updateChecking = false, lastUpdateCheckAt = 0;
 function showUpdateBar(build){
   if (window.self !== window.top) return;
