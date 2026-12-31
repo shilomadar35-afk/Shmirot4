@@ -1808,7 +1808,11 @@ nav.bottom .people-nav-badge,nav.bottom .arena-nav-badge{
   .action-sheet,.fab-circle{transition:none}
 }
 
-/* --- פאנל מנהלים (מוצג רק לחשבון שהשרת סימן כמנהל) --- */
+/* --- עמדת מנהלים בסרגל התחתון (מוצגת רק לחשבון שהשרת סימן כמנהל) --- */
+nav.bottom.has-admin{grid-template-columns:repeat(7,1fr);width:min(600px,calc(100% - 20px))}
+nav.bottom.has-admin button{font-size:11.5px}
+nav.bottom.has-admin button svg{width:22px;height:22px}
+#adminNavBtn:not(.active){color:#fcd34d}
 #adminCard{border-color:rgba(245,197,66,.45)}
 .admin-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .admin-head h3{margin:0;flex:1;min-width:0}
@@ -2318,7 +2322,7 @@ nav.bottom .people-nav-badge,nav.bottom .arena-nav-badge{
   <section class="screen" id="screen-profile">
     <h2 class="screen-title">פרופיל</h2>
     <p class="screen-sub">הפרופיל, ההישגים וההגדרות שלך.</p>
-    <div class="subnav" role="navigation" aria-label="קפיצה לחלק במסך"><button type="button" data-jump="authCard" class="on">חשבון</button><button type="button" data-jump="xpCard">הישגים</button><button type="button" data-jump="personalCard">הגדרות</button><button type="button" data-jump="premiumCard">Premium</button><button type="button" data-jump="adminCard" class="hidden" id="adminJump">מנהלים</button></div>
+    <div class="subnav" role="navigation" aria-label="קפיצה לחלק במסך"><button type="button" data-jump="authCard" class="on">חשבון</button><button type="button" data-jump="xpCard">הישגים</button><button type="button" data-jump="personalCard">הגדרות</button><button type="button" data-jump="premiumCard">Premium</button></div>
 
     <div class="card" id="authCard">
       <h3>חשבון ו־Premium</h3>
@@ -2346,7 +2350,6 @@ nav.bottom .people-nav-badge,nav.bottom .arena-nav-badge{
           <div style="font-size:22px;font-weight:900" id="profileName">—</div>
           <div class="muted small" id="profileEmail" dir="ltr" style="text-align:right"></div>
           <span class="pill gold hidden" id="premiumBadge">★ Premium לכל החיים</span>
-          <span class="pill gold hidden" id="adminBadge">🛠 מנהל</span>
         </div>
       </div>
       <div class="alert" id="profileAlert" role="alert" style="margin-top:14px"></div>
@@ -2366,19 +2369,6 @@ nav.bottom .people-nav-badge,nav.bottom .arena-nav-badge{
       <div class="row">
         <button class="btn" id="saveProfile">שמור פרופיל</button>
         <button class="btn secondary" id="logoutBtn">יציאה מהחשבון</button>
-      </div>
-    </div>
-
-    <div class="card hidden" id="adminCard">
-      <div class="admin-head">
-        <h3>🛠 פאנל מנהלים</h3>
-        <span class="pill online">רק מנהלים</span>
-      </div>
-      <p class="muted small" style="margin:8px 0 0;line-height:1.55">כמה חיילים נכנסו לאפליקציה, כמה נרשמו, ומה קורה בתוכן — מספרים אמיתיים מהשרת, מתעדכנים בלחיצה. חייל רגיל לא רואה את הכרטיס הזה בכלל.</p>
-      <div id="adminBody"><div class="muted" style="margin-top:14px">טוען נתונים מהשרת…</div></div>
-      <div class="row" style="margin-top:16px">
-        <button class="btn secondary" id="adminRefresh" type="button">רענן נתונים</button>
-        <span class="muted small" id="adminUpdated" role="status"></span>
       </div>
     </div>
 
@@ -2497,11 +2487,29 @@ nav.bottom .people-nav-badge,nav.bottom .arena-nav-badge{
     </div>
 
   </section>
+
+  <section class="screen" id="screen-admin">
+    <h2 class="screen-title">מנהלים</h2>
+    <p class="screen-sub">המספרים של על המשמר — רק בשבילך.</p>
+    <div class="card" id="adminCard">
+      <div class="admin-head">
+        <h3>🛠 פאנל מנהלים</h3>
+        <span class="pill online">רק מנהלים</span>
+      </div>
+      <p class="muted small" style="margin:8px 0 0;line-height:1.55">כמה חיילים נכנסו לאפליקציה, כמה נרשמו, ומה קורה בתוכן — מספרים אמיתיים מהשרת, מתעדכנים בלחיצה. העמדה הזאת מופיעה בסרגל רק בחשבון שלך; חייל שפותח את הקישור לא רואה אותה בכלל.</p>
+      <div id="adminBody"><div class="muted" style="margin-top:14px">טוען נתונים מהשרת…</div></div>
+      <div class="row" style="margin-top:16px">
+        <button class="btn secondary" id="adminRefresh" type="button">רענן נתונים</button>
+        <span class="muted small" id="adminUpdated" role="status"></span>
+      </div>
+    </div>
+  </section>
 </div>
 
 <nav class="bottom" aria-label="ניווט ראשי">
   <button data-nav="home" class="active"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></span>בית</button>
   <button data-nav="guards"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l7 2.5V11c0 5-3 8.4-7 10-4-1.6-7-5-7-10V5.5z"/><path d="M9 12l2 2 4-4.5" stroke-linecap="round"/></svg></span>שמירות</button>
+  <button data-nav="admin" id="adminNavBtn" class="hidden"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>מנהלים</button>
   <button type="button" class="nav-fab" id="fabBtn" aria-label="פעולות מהירות" aria-haspopup="dialog" aria-expanded="false"><span class="fab-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><span class="fab-label">פעולות</span></button>
   <button data-nav="games"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9h12a4 4 0 0 1 4 4v2a3 3 0 0 1-5.4 1.8L15 15H9l-1.6 1.8A3 3 0 0 1 2 15v-2a4 4 0 0 1 4-4z"/><path d="M7 12v3M5.5 13.5h3"/><circle cx="16.5" cy="12" r=".6" fill="currentColor"/><circle cx="18.5" cy="14" r=".6" fill="currentColor"/></svg></span>זירה<span class="badge arena-nav-badge hidden" id="arenaBadge">0</span></button>
   <button data-nav="friends"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/><circle cx="17.5" cy="9" r="2.8"/><path d="M16.5 15.2c2.6.2 4.4 1.7 5 4.3"/></svg></span>קהילה<span class="badge people-nav-badge hidden" id="peopleBadge">0</span></button>
@@ -4366,11 +4374,8 @@ function renderProfile(){
   var logged = !!(session && session.user);
   $("#authCard").classList.toggle("hidden", logged);
   $("#profileCard").classList.toggle("hidden", !logged);
-  /* פאנל המנהלים מוצג רק לחשבון שהשרת סימן כמנהל (isOwner),
-     והנתונים עצמם נשלפים מהשרת רק אחרי בדיקת מנהל בשרת. */
   if (!logged){
     $("#premiumBadge").classList.add("hidden");
-    $("#adminBadge").classList.add("hidden");
     return;
   }
   var user = session.user, md = user.user_metadata || {};
@@ -4391,7 +4396,6 @@ function renderProfile(){
   if (avData) av.innerHTML = '<img alt="תמונת פרופיל" src="' + esc(avData) + '">';
   else av.textContent = name.trim().charAt(0) || "?";
   $("#premiumBadge").classList.toggle("hidden", !(isPremium(user) || window.__premiumEntitled));
-  $("#adminBadge").classList.toggle("hidden", !isOwner());
   if (isPremium(user) || window.__premiumEntitled){
     $("#payBtn").textContent = "★ Premium פעיל לכל החיים";
     $("#payBtn").disabled = true;
@@ -7326,7 +7330,7 @@ function urlBase64ToUint8Array(base64){
 /* חותמת הגרסה: בכל עדכון שעולה לאתר (GitHub Pages) חייבים להחליף את
    המחרוזת הזו — ככה האפליקציה אצל החיילים מזהה שיש גרסה חדשה ומציעה
    להם לעדכן בלחיצה, באותו קישור ובאותו אייקון. */
-var APP_BUILD = "2026-12-31-admin-panel";
+var APP_BUILD = "2026-12-31-admin-tab";
 var pendingBuild = null, updateChecking = false, lastUpdateCheckAt = 0;
 function showUpdateBar(build){
   if (window.self !== window.top) return;
@@ -11236,8 +11240,10 @@ setTimeout(function(){ loadArena(true); }, 350);
 
 <script>
 "use strict";
-/* ===== פאנל מנהלים =====
-   מוצג רק לחשבון שהשרת סימן כמנהל ב-app_metadata (isOwner).
+/* ===== עמדת מנהלים בסרגל התחתון =====
+   העמדה והמסך מוצגים רק לחשבון שהשרת סימן כמנהל ב-app_metadata
+   (isOwner). מי שרק פותח את הקישור, לא מחובר, או מחובר כחייל רגיל —
+   לא רואה את העמדה בסרגל בכלל, וגם ניסיון להגיע למסך נחסם כאן.
    המספרים מגיעים מפונקציית שרת admin_dashboard שבודקת מנהל
    בשרת עצמו — חייל רגיל לא יכול למשוך אותם גם אם ינסה.
    אין כאן שום קוד הגדרה: ההפעלה בשרת נעשית בנפרד, בידי המנהל. */
@@ -11247,8 +11253,10 @@ setTimeout(function(){ loadArena(true); }, 350);
   var body = document.getElementById("adminBody");
   var refreshBtn = document.getElementById("adminRefresh");
   var updatedEl = document.getElementById("adminUpdated");
-  var jumpChip = document.getElementById("adminJump");
-  var shown = false, loading = false, lastLoad = 0;
+  var navBtn = document.getElementById("adminNavBtn");
+  var navEl = document.querySelector("nav.bottom");
+  var screenEl = document.getElementById("screen-admin");
+  var shown = false, loading = false, lastLoad = 0, lastFlagCheck = 0;
 
   function isAdmin(){
     return !!(typeof session !== "undefined" && session && session.user &&
@@ -11379,31 +11387,58 @@ setTimeout(function(){ loadArena(true); }, 350);
   }
   function sync(){
     var show = isAdmin();
-    card.classList.toggle("hidden", !show);
-    if (jumpChip) jumpChip.classList.toggle("hidden", !show);
+    if (navBtn) navBtn.classList.toggle("hidden", !show);
+    if (navEl) navEl.classList.toggle("has-admin", show);
     if (show && !shown){ shown = true; load(true); }
     if (!show && shown){
       shown = false; lastLoad = 0;
       body.innerHTML = '<div class="muted" style="margin-top:14px">טוען נתונים מהשרת…</div>';
       updatedEl.textContent = "";
     }
+    /* יציאה מהחשבון / החלפת חשבון בזמן שעומדים במסך מנהלים:
+       לא נשארים במסך — חוזרים הביתה והעמדה נעלמת מהסרגל. */
+    if (!show && screenEl && screenEl.classList.contains("active") &&
+        typeof gotoScreen === "function") gotoScreen("home");
+  }
+  /* אם החשבון סומן כמנהל בשרת אחרי ההתחברות, העמדה תופיע לבד
+     בלי לצאת ולהתחבר מחדש: מושכים משתמש טרי מהשרת, ואם ההרשאה
+     חדשה — מרעננים גם את הטוקן כדי שהשרת יאשר את המספרים. */
+  function refreshAdminFlag(){
+    if (typeof session === "undefined" || !session || !session.user) return;
+    if (typeof sbFetch !== "function") return;
+    if (Date.now() - lastFlagCheck < 60000) return;
+    lastFlagCheck = Date.now();
+    var wasAdmin = isAdmin();
+    sbFetch("/auth/v1/user").then(function(user){
+      if (!user || !session) return null;
+      session.user = user;
+      if (typeof persistSession === "function") persistSession();
+      if (!wasAdmin && isAdmin() && typeof refreshSession === "function")
+        return refreshSession(true).catch(function(){ return null; });
+      return null;
+    }).then(function(){ sync(); }).catch(function(){});
   }
   if (refreshBtn) refreshBtn.addEventListener("click", function(){ load(true); });
   if (typeof gotoScreen === "function"){
     var _gotoAdmin = gotoScreen;
     gotoScreen = function(name){
+      /* המסך חסום למי שאינו מנהל, גם אם מישהו מנסה להגיע אליו ידנית */
+      if (name === "admin" && !isAdmin()) name = "home";
       _gotoAdmin(name);
-      if (name === "profile"){ sync(); load(false); }
+      if (name === "admin"){ sync(); load(false); }
     };
   }
+  document.addEventListener("visibilitychange", function(){
+    if (document.visibilityState === "visible"){ refreshAdminFlag(); sync(); }
+  });
   setInterval(sync, 3000);
   setInterval(function(){
     if (shown && document.visibilityState === "visible" &&
-        document.getElementById("screen-profile") &&
-        document.getElementById("screen-profile").classList.contains("active"))
+        screenEl && screenEl.classList.contains("active"))
       load(false);
   }, 60000);
   sync();
+  refreshAdminFlag();
 })();
 </script>
 
