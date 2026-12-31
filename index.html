@@ -635,6 +635,7 @@ header.top{margin-bottom:20px;gap:10px}
 #screen-home #challengeCard{order:9}
 #screen-home #tonightCard{order:10}
 #screen-home #homePushCard{order:11}
+#screen-guards #personalCycleCard{order:9}
 #screen-guards #boardCard{order:10}
 #screen-guards #calendarCard{order:11}
 #screen-guards #swapCard{order:12}
@@ -786,6 +787,39 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);
 .cal-head{margin-bottom:12px}
 .shift-row{gap:8px;margin-bottom:10px}
 .shift-row input{min-height:48px;border-radius:13px}
+input[type="datetime-local"]{direction:ltr;text-align:right}
+.cycle-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.cycle-head h3{margin-bottom:4px}
+.cycle-status{flex:0 0 auto;margin-top:2px}
+.cycle-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cycle-grid .field{margin-bottom:4px;min-width:0}
+.cycle-grid .wide{grid-column:1/-1}
+.cycle-presets{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
+.cycle-preview{margin-top:12px}
+.cycle-list{margin-top:14px}
+.cycle-shift{padding:13px 0;border-bottom:1px solid var(--line)}
+.cycle-shift:last-child{border-bottom:0}
+.cycle-shift-main{display:flex;align-items:center;gap:10px}
+.cycle-shift-when{flex:1;min-width:0}
+.cycle-shift-when b{display:block;line-height:1.45}
+.cycle-shift-actions{display:flex;gap:8px;flex:0 0 auto}
+.cycle-edit{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.cycle-edit .field{margin-bottom:0;min-width:0}
+.cycle-edit-actions{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.cycle-edit-actions .btn{flex:1}
+.cycle-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.cycle-tools .btn{flex:1 1 150px}
+.shared-shift-edit{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 0 4px}
+.shared-shift-edit .field{margin-bottom:0;min-width:0}
+.shared-shift-edit-actions{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap}
+.shared-shift-edit-actions .btn{flex:1}
+.board-row{flex-wrap:wrap}
+@media(max-width:430px){
+  .cycle-grid,.cycle-edit,.shared-shift-edit{grid-template-columns:1fr}
+  .cycle-shift-main{align-items:flex-start}
+  .cycle-shift-actions{flex-direction:column}
+  .cycle-shift-actions .btn{min-height:42px;padding-inline:12px}
+}
 
 /* --- משחקים --- */
 .games-grid{gap:12px;margin-bottom:16px}
@@ -2035,7 +2069,11 @@ nav.bottom.has-admin button svg{width:22px;height:22px}
   <section class="screen" id="screen-guards">
     <h2 class="screen-title">שמירות</h2>
     <p class="screen-sub">מי שומר ומתי — הלוח של היום, החלפות ואישור קימה.</p>
-    <div class="subnav" role="navigation" aria-label="קפיצה לחלק במסך"><button type="button" data-jump="boardCard" class="on">הלוח</button><button type="button" data-jump="calendarCard">לוח שנה</button><button type="button" data-jump="swapCard">החלפות</button><button type="button" data-jump="wakeCard">כלים</button></div>
+    <div class="subnav" role="navigation" aria-label="קפיצה לחלק במסך"><button type="button" data-jump="personalCycleCard" class="on">הסבב שלי</button><button type="button" data-jump="boardCard">הלוח</button><button type="button" data-jump="calendarCard">לוח שנה</button><button type="button" data-jump="swapCard">החלפות</button><button type="button" data-jump="wakeCard">כלים</button></div>
+
+    <div class="card" id="personalCycleCard">
+      <div id="personalCycleBody"><div class="muted">טוען את הסבב האישי…</div></div>
+    </div>
 
     <div class="card" id="calendarCard">
       <div class="cal-head">
@@ -2059,15 +2097,15 @@ nav.bottom.has-admin button svg{width:22px;height:22px}
     </div>
 
     <div class="card" id="boardCard">
-      <h3>לוח יממה</h3>
-      <p>כל הסבב על ציר של 24 שעות. הזהב — השמירות שלך, הקו האדום — עכשיו.</p>
+      <h3 id="boardTitle">לוח יממה</h3>
+      <p id="boardNote">כל הסבב על ציר של 24 שעות. הזהב — השמירות שלך, הקו האדום — עכשיו.</p>
       <div class="timeline" id="guardTimeline"></div>
       <div id="shiftList"></div>
     </div>
 
     <div class="card" id="editorCard">
-      <h3>עריכת הסבב</h3>
-      <p>שנה שמות ושעות, סמן אילו שמירות הן שלך. הכול מתעדכן מיד בבית ובלוח.</p>
+      <h3 id="editorTitle">עריכת הסבב</h3>
+      <p id="editorNote">שנה שמות ושעות, סמן אילו שמירות הן שלך. הכול מתעדכן מיד בבית ובלוח.</p>
       <div id="shiftEditor"></div>
       <button class="btn secondary block" id="addShift">+ הוסף שמירה לסבב</button>
     </div>
@@ -2799,6 +2837,7 @@ var state = {
   myAge: "",
   wakeTime: "",
   wakeLog: [],
+  personalCycle: null,
   shifts: [
     {id:uid(), who:"חבר 1", start:"00:00", end:"04:00", mine:false},
     {id:uid(), who:"אני",   start:"04:00", end:"08:00", mine:true},
@@ -3045,6 +3084,7 @@ function syncState(){
       md.app_state = {
         discharge: state.discharge, myPoints: state.myPoints, matchLevel: state.matchLevel, myAge: state.myAge,
         wakeTime: state.wakeTime, wakeLog: state.wakeLog.slice(0,20),
+        personalCycle: state.personalCycle,
         shifts: state.shifts.slice(0,60), friends: state.friends.slice(0,80)
       };
       if (state.discharge) md.discharge_date = state.discharge;
@@ -3082,6 +3122,50 @@ function sanitizeFriends(list){
   });
   return out;
 }
+function validDateKey(v){
+  var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(v || ""));
+  if (!m) return false;
+  var d = new Date(+m[1], +m[2] - 1, +m[3]);
+  return d.getFullYear() === +m[1] && d.getMonth() === +m[2] - 1 &&
+    d.getDate() === +m[3];
+}
+function sanitizePersonalCycle(raw){
+  if (!raw || typeof raw !== "object") return null;
+  var anchor = +raw.anchorStartMs;
+  if (!isFinite(anchor) || anchor < 946684800000 || anchor > 4102444800000)
+    return null;
+  if (!validDateKey(raw.untilDate)) return null;
+  var seen = {}, shifts = [];
+  (Array.isArray(raw.shifts) ? raw.shifts : []).slice(0, 90).forEach(function(sh){
+    if (!sh || typeof sh !== "object") return;
+    var startMs = +sh.startMs, endMs = +sh.endMs;
+    if (!isFinite(startMs) || !isFinite(endMs)) return;
+    if (startMs < 946684800000 || endMs > 4102444800000) return;
+    if (endMs - startMs < 15 * 60000 || endMs - startMs > 24 * 3600000) return;
+    var key = startMs + "|" + endMs;
+    if (seen[key]) return;
+    seen[key] = 1;
+    var id = String(sh.id || uid()).slice(0, 40);
+    shifts.push({ id: id, startMs: Math.round(startMs), endMs: Math.round(endMs) });
+  });
+  shifts.sort(function(a, b){ return a.startMs - b.startMs || a.endMs - b.endMs; });
+  var clean = [], lastEnd = -Infinity;
+  shifts.forEach(function(sh){
+    if (sh.startMs < lastEnd) return;
+    clean.push(sh);
+    lastEnd = sh.endMs;
+  });
+  return {
+    enabled: raw.enabled !== false,
+    anchorStartMs: Math.round(anchor),
+    durationMin: Math.round(clampNum(raw.durationMin, 15, 1440, 240)),
+    restMin: Math.round(clampNum(raw.restMin, 0, 2880, 480)),
+    firstRestMin: raw.firstRestMin == null || raw.firstRestMin === ""
+      ? null : Math.round(clampNum(raw.firstRestMin, 0, 2880, 480)),
+    untilDate: raw.untilDate,
+    shifts: clean
+  };
+}
 function loadStateFromUser(user){
   var md = (user && user.user_metadata) || {};
   if (md.app_state && typeof md.app_state === "object"){
@@ -3095,6 +3179,7 @@ function loadStateFromUser(user){
     if (validTime(st.wakeTime)) state.wakeTime = st.wakeTime;
     if (Array.isArray(st.wakeLog))
       state.wakeLog = st.wakeLog.filter(function(w){ return typeof w === "string"; }).slice(0, 20);
+    state.personalCycle = sanitizePersonalCycle(st.personalCycle);
     var shifts = sanitizeShifts(st.shifts);
     if (shifts){
       /* סבב ברירת המחדל הישן (02–06, 10–14…) שלא נערך מעולם עובר
@@ -3200,6 +3285,389 @@ function myCurrentOrNextShift(){
   if (cur && cur.mine) return cur;
   return nextMyShift();
 }
+/* ---------- סבב אישי מתוארך וניתן לשינוי ----------
+   לוח יממה קבוע לא יכול לייצג סבב שזז מיום ליום: למשל היום
+   00:00–04:00, בערב 20:00–00:00, ומחר 08:00–12:00. כאן כל שמירה
+   היא תאריך ושעה אמיתיים. אפשר ליצור אותן מתבנית (4/8, 4/12 וכו׳),
+   עם מנוחה ראשונה שונה, ואחר כך לשנות או למחוק כל שמירה בנפרד.
+   כשהסבב פעיל הוא המקור הקובע לשמירות שלי בבית, בתזכורת וביומן,
+   כדי ששמירה ישנה בלוח היומי/המשותף לא תזיז את השמירה הבאה. */
+var editingPersonalShiftId = null, addingPersonalShift = false;
+function personalCycleEnabled(){
+  return !!(state.personalCycle && state.personalCycle.enabled);
+}
+function personalCycleShifts(){
+  if (!state.personalCycle || !Array.isArray(state.personalCycle.shifts)) return [];
+  return state.personalCycle.shifts.slice()
+    .sort(function(a, b){ return a.startMs - b.startMs || a.endMs - b.endMs; });
+}
+function dateKeyOfMs(ms){
+  var d = new Date(ms);
+  return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+}
+function cycleInputValue(ms){
+  var d = new Date(ms);
+  return dateKeyOfMs(ms) + "T" + pad(d.getHours()) + ":" + pad(d.getMinutes());
+}
+function fmtCycleDT(ms){
+  var d = new Date(ms);
+  return d.toLocaleDateString("he-IL", { weekday: "short", day: "numeric", month: "numeric" }) +
+    " " + pad(d.getHours()) + ":" + pad(d.getMinutes());
+}
+function nextSundayKey(){
+  var d = new Date();
+  d.setHours(12, 0, 0, 0);
+  d.setDate(d.getDate() + ((7 - d.getDay()) % 7));
+  return dateKeyOfMs(d.getTime());
+}
+function buildPersonalCycleShifts(cfg){
+  var until = new Date(cfg.untilDate + "T23:59:59").getTime();
+  var shifts = [], startMs = cfg.anchorStartMs, i = 0;
+  while (startMs <= until && shifts.length < 90){
+    var endMs = startMs + cfg.durationMin * 60000;
+    shifts.push({ id: uid(), startMs: startMs, endMs: endMs });
+    var restMin = i === 0 && cfg.firstRestMin != null
+      ? cfg.firstRestMin : cfg.restMin;
+    startMs = endMs + restMin * 60000;
+    i++;
+    if (cfg.durationMin + restMin <= 0) break;
+  }
+  return shifts;
+}
+function defaultCycleConfig(){
+  var now = Date.now(), anchor = null, durationMin = 240;
+  var mine = state.shifts.filter(function(sh){ return sh.mine; });
+  mine.forEach(function(sh){
+    var occ = shiftOccurrence(sh, new Date(now));
+    var candidate = occ.start.getTime();
+    if (occ.active && (!anchor || candidate < anchor)){
+      anchor = candidate;
+      durationMin = shiftDurationMin(sh);
+    }
+  });
+  if (!anchor && mine.length){
+    mine.sort(function(a, b){ return nextShiftStart(a) - nextShiftStart(b); });
+    anchor = nextShiftStart(mine[0]).getTime();
+    durationMin = shiftDurationMin(mine[0]);
+  }
+  if (!anchor){
+    var d = new Date(now);
+    d.setMinutes(0, 0, 0);
+    anchor = d.getTime() + 4 * 3600000;
+  }
+  return { enabled: true, anchorStartMs: anchor, durationMin: durationMin,
+    restMin: 480, firstRestMin: null, untilDate: nextSundayKey(), shifts: [] };
+}
+function cycleConfigFromForm(){
+  var anchorMs = new Date($("#pcAnchor").value).getTime();
+  var durationH = parseFloat($("#pcDuration").value);
+  var restH = parseFloat($("#pcRest").value);
+  var firstRaw = $("#pcFirstRest").value;
+  var firstH = firstRaw === "" ? null : parseFloat(firstRaw);
+  var untilDate = $("#pcUntil").value;
+  if (!isFinite(anchorMs)) throw new Error("בחר תאריך ושעה לשמירה הראשונה");
+  if (!isFinite(durationH) || durationH < 0.25 || durationH > 24)
+    throw new Error("אורך שמירה חייב להיות בין רבע שעה ל־24 שעות");
+  if (!isFinite(restH) || restH < 0 || restH > 48)
+    throw new Error("מנוחה רגילה חייבת להיות בין 0 ל־48 שעות");
+  if (firstH != null && (!isFinite(firstH) || firstH < 0 || firstH > 48))
+    throw new Error("מנוחה ראשונה חייבת להיות בין 0 ל־48 שעות, או ריקה");
+  if (!validDateKey(untilDate)) throw new Error("בחר תאריך סיום לסבב");
+  if (untilDate < dateKeyOfMs(anchorMs))
+    throw new Error("תאריך הסיום לא יכול להיות לפני השמירה הראשונה");
+  return { enabled: true, anchorStartMs: anchorMs,
+    durationMin: Math.round(durationH * 60), restMin: Math.round(restH * 60),
+    firstRestMin: firstH == null ? null : Math.round(firstH * 60),
+    untilDate: untilDate, shifts: [] };
+}
+function cyclePreviewHtml(cfg){
+  var shifts = buildPersonalCycleShifts(cfg);
+  if (!shifts.length) return '<div class="muted">לא נוצרו שמירות בטווח הזה.</div>';
+  var shown = shifts.slice(0, 8).map(function(sh){
+    return '<div class="board-row"><div class="when"><b>' + fmtCycleDT(sh.startMs) +
+      '</b><div class="muted small">עד ' +
+      (dateKeyOfMs(sh.startMs) === dateKeyOfMs(sh.endMs)
+        ? pad(new Date(sh.endMs).getHours()) + ":" + pad(new Date(sh.endMs).getMinutes())
+        : fmtCycleDT(sh.endMs)) +
+      ' · ' + fmtHours((sh.endMs - sh.startMs) / 60000) + ' שע׳</div></div></div>';
+  }).join("");
+  return '<b>תצוגה מקדימה · ' + shifts.length + ' שמירות</b>' + shown +
+    (shifts.length > 8
+      ? '<div class="muted small">ועוד ' + (shifts.length - 8) + ' שמירות עד ' +
+        new Date(cfg.untilDate + "T12:00:00").toLocaleDateString("he-IL",
+          { weekday: "long", day: "numeric", month: "numeric" }) + '.</div>'
+      : "");
+}
+function refreshPersonalCycleViews(){
+  renderPersonalCycle();
+  renderShifts();
+  tickHome();
+  if (typeof renderCalendar === "function") renderCalendar();
+  if (typeof checkGuardReminder === "function") checkGuardReminder();
+  syncState();
+}
+function personalShiftOverlap(startMs, endMs, ignoreId){
+  return personalCycleShifts().filter(function(sh){
+    return sh.id !== ignoreId && sh.startMs < endMs && startMs < sh.endMs;
+  })[0] || null;
+}
+function renderPersonalCycle(){
+  var el = $("#personalCycleBody");
+  if (!el) return;
+  var cycle = state.personalCycle;
+  var cfg = cycle || defaultCycleConfig();
+  var shifts = personalCycleShifts();
+  var now = Date.now();
+  var active = shifts.filter(function(sh){ return sh.startMs <= now && now < sh.endMs; })[0];
+  var next = shifts.filter(function(sh){ return sh.startMs > now; })[0];
+  var status = !cycle
+    ? '<span class="pill off">עוד לא הוגדר</span>'
+    : !cycle.enabled
+      ? '<span class="pill off">כבוי</span>'
+      : active
+        ? '<span class="pill gold">בשמירה עכשיו</span>'
+        : next
+          ? '<span class="pill">פעיל</span>'
+          : '<span class="pill off">הסתיים</span>';
+  var summary = !cycle
+    ? "הגדר את השמירה הראשונה ואת התבנית, והאפליקציה תבנה את כל השמירות עם תאריכים. אחר כך אפשר לשנות כל שמירה בנפרד."
+    : !cycle.enabled
+      ? "הסבב שמור אבל כבוי. הבית והתזכורת חוזרים ללוח היומי וללוח המשותף."
+      : active
+        ? "אתה בשמירה עד " + fmtCycleDT(active.endMs) + "." +
+          (next ? " הבאה: " + fmtCycleDT(next.startMs) + "." : "")
+        : next
+          ? "השמירה הבאה שלך: " + fmtCycleDT(next.startMs) + " עד " +
+            (dateKeyOfMs(next.startMs) === dateKeyOfMs(next.endMs)
+              ? pad(new Date(next.endMs).getHours()) + ":" + pad(new Date(next.endMs).getMinutes())
+              : fmtCycleDT(next.endMs)) + "."
+          : "אין שמירות עתידיות בסבב. הארך את תאריך הסיום וצור מחדש, הוסף שמירה, או כבה את הסבב.";
+  var upcoming = shifts.filter(function(sh){ return sh.endMs > now - 12 * 3600000; });
+  var visible = upcoming.length ? upcoming.slice(0, 30) : shifts.slice(-8);
+  var hiddenCount = shifts.length - visible.length;
+  var listHtml = "";
+  if (cycle){
+    listHtml = '<div class="cycle-list"><h3 style="margin:16px 0 4px">השמירות שלי בסבב</h3>' +
+      (hiddenCount > 0
+        ? '<div class="muted small">' + hiddenCount + ' שמירות קודמות לא מוצגות כאן.</div>'
+        : "") +
+      (visible.length ? visible.map(function(sh){
+        var live = sh.startMs <= now && now < sh.endMs;
+        var done = sh.endMs <= now;
+        var editing = editingPersonalShiftId === sh.id;
+        return '<div class="cycle-shift"><div class="cycle-shift-main">' +
+          '<div class="cycle-shift-when"><b>' + fmtCycleDT(sh.startMs) + ' ← ' +
+          (dateKeyOfMs(sh.startMs) === dateKeyOfMs(sh.endMs)
+            ? pad(new Date(sh.endMs).getHours()) + ":" + pad(new Date(sh.endMs).getMinutes())
+            : fmtCycleDT(sh.endMs)) + '</b>' +
+          '<span class="muted small">' + fmtHours((sh.endMs - sh.startMs) / 60000) + ' שעות' +
+          (live ? ' · עכשיו' : done ? ' · הסתיימה' : '') + '</span></div>' +
+          '<div class="cycle-shift-actions">' +
+          '<button class="btn secondary small-btn" data-cycle-edit="' + esc(sh.id) + '">' +
+          (editing ? "סגור" : "שנה") + '</button>' +
+          '<button class="btn danger small-btn" data-cycle-del="' + esc(sh.id) + '">מחק</button>' +
+          '</div></div>' +
+          (editing
+            ? '<div class="cycle-edit">' +
+              '<label class="field"><span>מתחילה</span><input type="datetime-local" id="pcEditStart" aria-label="השמירה מתחילה" value="' +
+                cycleInputValue(sh.startMs) + '"></label>' +
+              '<label class="field"><span>מסתיימת</span><input type="datetime-local" id="pcEditEnd" aria-label="השמירה מסתיימת" value="' +
+                cycleInputValue(sh.endMs) + '"></label>' +
+              '<div class="cycle-edit-actions"><button class="btn" id="pcEditSave">שמור שינוי</button>' +
+              '<button class="btn secondary" id="pcEditCancel">בטל</button></div></div>'
+            : "") +
+          '</div>';
+      }).join("") : '<div class="empty">אין שמירות בסבב. הוסף שמירה או צור את התבנית מחדש.</div>') +
+      (addingPersonalShift
+        ? '<div class="cycle-edit">' +
+          '<label class="field"><span>שמירה חדשה מתחילה</span><input type="datetime-local" id="pcAddStart" aria-label="שמירה חדשה מתחילה" value="' +
+            cycleInputValue((shifts.length ? shifts[shifts.length - 1].endMs : now) +
+              (cycle.restMin || 480) * 60000) + '"></label>' +
+          '<label class="field"><span>מסתיימת</span><input type="datetime-local" id="pcAddEnd" aria-label="שמירה חדשה מסתיימת" value="' +
+            cycleInputValue((shifts.length ? shifts[shifts.length - 1].endMs : now) +
+              ((cycle.restMin || 480) + (cycle.durationMin || 240)) * 60000) + '"></label>' +
+          '<div class="cycle-edit-actions"><button class="btn" id="pcAddSave">הוסף שמירה</button>' +
+          '<button class="btn secondary" id="pcAddCancel">בטל</button></div></div>'
+        : "") +
+      '<div class="cycle-tools">' +
+      '<button class="btn secondary" id="pcAddShift">+ הוסף שמירה חד־פעמית</button>' +
+      '<button class="btn secondary" id="pcCalendar">הוסף ליומן האייפון</button>' +
+      '<button class="btn gold" id="pcSyncShared">סנכרן ללוח המשותף</button>' +
+      '</div>' +
+      '<p class="muted small" style="margin-top:10px">הסנכרון מחליף רק את השמירות העתידיות שלך בלוח המשותף, כדי שגם חברים והתראת השרת יראו את השעות החדשות.</p>' +
+      '</div>';
+  }
+  el.innerHTML =
+    '<div class="cycle-head"><div><h3>הסבב שלי — עם תאריכים</h3>' +
+    '<p style="margin-bottom:0">' + summary + '</p></div>' +
+    '<span class="cycle-status">' + status + '</span></div>' +
+    '<p style="margin-top:12px">השמירות משתנות? כאן משנים אותן. לדוגמה: ראשונה היום 00:00–04:00, הבאה 20:00 ואז 08:00–12:00 — שמירה 4 שעות, מנוחה ראשונה 16, מנוחה רגילה 8.</p>' +
+    '<div class="cycle-presets"><button class="btn secondary small-btn" id="pcPreset48">4/8 עד יום ראשון</button>' +
+    '<button class="btn secondary small-btn" id="pcPreset412">4/12 עד יום ראשון</button></div>' +
+    '<div class="cycle-grid">' +
+    '<label class="field wide"><span>השמירה הראשונה מתחילה</span>' +
+      '<input type="datetime-local" id="pcAnchor" aria-label="השמירה הראשונה מתחילה" value="' + cycleInputValue(cfg.anchorStartMs) + '"></label>' +
+    '<label class="field"><span>שמירה (שעות)</span>' +
+      '<input type="number" id="pcDuration" aria-label="שמירה בשעות" min="0.25" max="24" step="0.25" inputmode="decimal" value="' +
+      (cfg.durationMin / 60) + '"></label>' +
+    '<label class="field"><span>מנוחה רגילה (שעות)</span>' +
+      '<input type="number" id="pcRest" aria-label="מנוחה רגילה בשעות" min="0" max="48" step="0.25" inputmode="decimal" value="' +
+      (cfg.restMin / 60) + '"></label>' +
+    '<label class="field"><span>מנוחה אחרי הראשונה (לא חובה)</span>' +
+      '<input type="number" id="pcFirstRest" aria-label="מנוחה אחרי השמירה הראשונה בשעות" min="0" max="48" step="0.25" inputmode="decimal" ' +
+      'placeholder="כמו הרגילה" value="' +
+      (cfg.firstRestMin == null ? "" : cfg.firstRestMin / 60) + '"></label>' +
+    '<label class="field"><span>עד תאריך (כולל)</span>' +
+      '<input type="date" id="pcUntil" aria-label="עד תאריך כולל" value="' + esc(cfg.untilDate) + '"></label>' +
+    '</div>' +
+    '<div class="result-box cycle-preview" id="pcPreview"></div>' +
+    '<button class="btn block" id="pcGenerate" style="margin-top:12px">' +
+      (cycle ? "צור מחדש מהתבנית" : "צור את הסבב שלי") + '</button>' +
+    (cycle
+      ? '<div class="cycle-tools"><label class="toggle"><input type="checkbox" id="pcEnabled"' +
+        (cycle.enabled ? " checked" : "") + '> הסבב הזה קובע את השמירות שלי</label>' +
+        '<button class="btn danger" id="pcDeleteCycle">מחק את הסבב</button></div>'
+      : '<p class="muted small" style="margin-top:10px">כשהסבב פעיל, הוא קובע את הבית, התזכורת באפליקציה וקובץ היומן. שמירה ישנה בלוח היומי או המשותף לא תזיז את השמירה הבאה שלך.</p>') +
+    (!session ? '<p class="muted small" style="margin-top:10px">התחבר בפרופיל כדי שהסבב יישמר בחשבון שלך.</p>' : "") +
+    listHtml;
+
+  function updatePreview(){
+    var box = $("#pcPreview");
+    if (!box) return;
+    try { box.innerHTML = cyclePreviewHtml(cycleConfigFromForm()); }
+    catch (err) { box.textContent = err.message; }
+  }
+  ["pcAnchor", "pcDuration", "pcRest", "pcFirstRest", "pcUntil"].forEach(function(id){
+    var input = document.getElementById(id);
+    if (input) input.addEventListener("input", updatePreview);
+  });
+  updatePreview();
+  $("#pcPreset48").addEventListener("click", function(){
+    $("#pcDuration").value = 4; $("#pcRest").value = 8;
+    $("#pcUntil").value = nextSundayKey(); updatePreview();
+  });
+  $("#pcPreset412").addEventListener("click", function(){
+    $("#pcDuration").value = 4; $("#pcRest").value = 12;
+    $("#pcUntil").value = nextSundayKey(); updatePreview();
+  });
+  $("#pcGenerate").addEventListener("click", function(){
+    var btn = this;
+    var nextCfg;
+    try { nextCfg = cycleConfigFromForm(); }
+    catch (err) { toast(err.message); return; }
+    if (state.personalCycle && personalCycleShifts().length &&
+        !armConfirm(btn, "יחליף שינויים ידניים — לחץ שוב")) return;
+    nextCfg.shifts = buildPersonalCycleShifts(nextCfg);
+    if (!nextCfg.shifts.length){ toast("לא נוצרו שמירות בטווח הזה"); return; }
+    state.personalCycle = nextCfg;
+    editingPersonalShiftId = null; addingPersonalShift = false;
+    refreshPersonalCycleViews();
+    toast("הסבב נוצר: " + nextCfg.shifts.length + " שמירות עם תאריכים ✓");
+  });
+  var enabled = $("#pcEnabled");
+  if (enabled) enabled.addEventListener("change", function(){
+    state.personalCycle.enabled = enabled.checked;
+    refreshPersonalCycleViews();
+    toast(enabled.checked ? "הסבב האישי פעיל וקובע את השמירות שלך"
+                          : "הסבב האישי כבוי");
+  });
+  var delCycle = $("#pcDeleteCycle");
+  if (delCycle) delCycle.addEventListener("click", function(){
+    if (!armConfirm(delCycle, "בטוח? לחץ שוב")) return;
+    state.personalCycle = null;
+    editingPersonalShiftId = null; addingPersonalShift = false;
+    refreshPersonalCycleViews();
+    toast("הסבב האישי נמחק");
+  });
+  $$("[data-cycle-edit]", el).forEach(function(btn){
+    btn.addEventListener("click", function(){
+      editingPersonalShiftId = editingPersonalShiftId === btn.dataset.cycleEdit
+        ? null : btn.dataset.cycleEdit;
+      addingPersonalShift = false;
+      renderPersonalCycle();
+    });
+  });
+  $$("[data-cycle-del]", el).forEach(function(btn){
+    btn.addEventListener("click", function(){
+      if (!armConfirm(btn, "בטוח?")) return;
+      state.personalCycle.shifts = personalCycleShifts()
+        .filter(function(sh){ return sh.id !== btn.dataset.cycleDel; });
+      if (editingPersonalShiftId === btn.dataset.cycleDel)
+        editingPersonalShiftId = null;
+      refreshPersonalCycleViews();
+      toast("השמירה נמחקה מהסבב");
+    });
+  });
+  var editSave = $("#pcEditSave");
+  if (editSave) editSave.addEventListener("click", function(){
+    var startMs = new Date($("#pcEditStart").value).getTime();
+    var endMs = new Date($("#pcEditEnd").value).getTime();
+    if (!isFinite(startMs) || !isFinite(endMs) || endMs <= startMs){
+      toast("שעת הסיום חייבת להיות אחרי ההתחלה"); return;
+    }
+    if (endMs - startMs < 15 * 60000 || endMs - startMs > 24 * 3600000){
+      toast("שמירה חייבת להיות בין רבע שעה ל־24 שעות"); return;
+    }
+    var clash = personalShiftOverlap(startMs, endMs, editingPersonalShiftId);
+    if (clash){
+      toast("השמירה חופפת שמירה אחרת שלך ב־" + fmtCycleDT(clash.startMs));
+      return;
+    }
+    state.personalCycle.shifts = personalCycleShifts().map(function(sh){
+      return sh.id === editingPersonalShiftId
+        ? { id: sh.id, startMs: startMs, endMs: endMs } : sh;
+    });
+    editingPersonalShiftId = null;
+    refreshPersonalCycleViews();
+    toast("השמירה שונתה ✓");
+  });
+  var editCancel = $("#pcEditCancel");
+  if (editCancel) editCancel.addEventListener("click", function(){
+    editingPersonalShiftId = null; renderPersonalCycle();
+  });
+  var addBtn = $("#pcAddShift");
+  if (addBtn) addBtn.addEventListener("click", function(){
+    addingPersonalShift = !addingPersonalShift;
+    editingPersonalShiftId = null;
+    renderPersonalCycle();
+  });
+  var addSave = $("#pcAddSave");
+  if (addSave) addSave.addEventListener("click", function(){
+    var startMs = new Date($("#pcAddStart").value).getTime();
+    var endMs = new Date($("#pcAddEnd").value).getTime();
+    if (!isFinite(startMs) || !isFinite(endMs) || endMs <= startMs){
+      toast("שעת הסיום חייבת להיות אחרי ההתחלה"); return;
+    }
+    if (endMs - startMs < 15 * 60000 || endMs - startMs > 24 * 3600000){
+      toast("שמירה חייבת להיות בין רבע שעה ל־24 שעות"); return;
+    }
+    var clash = personalShiftOverlap(startMs, endMs, null);
+    if (clash){
+      toast("השמירה חופפת שמירה אחרת שלך ב־" + fmtCycleDT(clash.startMs));
+      return;
+    }
+    state.personalCycle.shifts = personalCycleShifts()
+      .concat([{ id: uid(), startMs: startMs, endMs: endMs }]);
+    addingPersonalShift = false;
+    refreshPersonalCycleViews();
+    toast("השמירה נוספה לסבב ✓");
+  });
+  var addCancel = $("#pcAddCancel");
+  if (addCancel) addCancel.addEventListener("click", function(){
+    addingPersonalShift = false; renderPersonalCycle();
+  });
+  var calBtn = $("#pcCalendar");
+  if (calBtn) calBtn.addEventListener("click", function(){
+    if (typeof downloadGuardCalendar === "function") downloadGuardCalendar();
+  });
+  var syncBtn = $("#pcSyncShared");
+  if (syncBtn) syncBtn.addEventListener("click", function(){
+    if (typeof syncPersonalCycleToShared === "function")
+      syncPersonalCycleToShared(syncBtn);
+    else toast("הלוח המשותף עדיין נטען — נסה שוב עוד רגע");
+  });
+}
+
 /* ---------- מצב השמירה שלי: סבב אישי + לוח משותף יחד ----------
    הבאג שתוקן: כשהיה סבב משותף, מסך הבית הסתכל רק על הלוח המשותף.
    אם בלוח נשארה שמירה ישנה (למשל 07:30) ובסבב האישי אתה כבר בשמירה
@@ -3210,6 +3678,11 @@ function myCurrentOrNextShift(){
    צמודות (20:00–00:00 ואז 00:00–04:00) נחשבות שמירה אחת רצופה. */
 function myGuardCandidates(){
   var now = Date.now(), out = [];
+  if (personalCycleEnabled()){
+    return personalCycleShifts().map(function(sh){
+      return { startMs: sh.startMs, endMs: sh.endMs, source: "personal" };
+    });
+  }
   state.shifts.forEach(function(sh){
     if (!sh.mine) return;
     var occ = shiftOccurrence(sh, new Date(now));
@@ -3262,7 +3735,9 @@ function myGuardStatus(){
   return { active: active, next: next, bothSources: hasLocal && hasShared };
 }
 function guardSourceTag(gs, item){
-  if (!gs.bothSources || !item) return "";
+  if (!item) return "";
+  if (item.source === "personal") return " · לפי הסבב האישי המתוארך";
+  if (!gs.bothSources) return "";
   return item.source === "shared" ? " · לפי הלוח המשותף" : " · לפי הסבב האישי";
 }
 function hmOf(ms){
@@ -3357,8 +3832,8 @@ function tickHome(){
     }
   }
 
-  /* מצב שמירה — סבב אישי ולוח משותף יחד (myGuardStatus) */
-  var cur = currentShift();
+  /* מצב שמירה — סבב מתוארך פעיל גובר; אחרת סבב אישי ולוח משותף יחד */
+  var cur = personalCycleEnabled() ? null : currentShift();
   var gs = myGuardStatus();
   var scur = (session && typeof bundle !== "undefined" && bundle && bundle.rotation &&
               typeof curSharedShift === "function") ? curSharedShift() : null;
@@ -3400,10 +3875,15 @@ function tickHome(){
   } else {
     $("#nextLabel").textContent = "השמירה הבאה שלך";
     $("#nextCountdown").textContent = "--:--:--";
-    $("#nextDetail").textContent = "סמן שמירה כשלך במסך השמירות";
+    $("#nextDetail").textContent = personalCycleEnabled()
+      ? "אין שמירה עתידית בסבב האישי — הארך או שנה אותו במסך השמירות"
+      : "סמן שמירה כשלך במסך השמירות";
   }
 
-  var myMin = state.shifts.filter(function(s){return s.mine;}).reduce(function(a,s){return a+shiftDurationMin(s);},0);
+  var myMin = personalCycleEnabled() && state.personalCycle
+    ? Math.round(state.personalCycle.durationMin * 1440 /
+        Math.max(1, state.personalCycle.durationMin + state.personalCycle.restMin))
+    : state.shifts.filter(function(s){return s.mine;}).reduce(function(a,s){return a+shiftDurationMin(s);},0);
   $("#statHours").textContent = fmtHours(myMin);
   $("#statPoints").textContent = state.myPoints;
   var roster = {};
@@ -3439,6 +3919,17 @@ function sortedShifts(){
   return state.shifts.slice().sort(function(a,b){ return toMin(a.start) - toMin(b.start); });
 }
 function renderShifts(){
+  var cycleOn = personalCycleEnabled();
+  if ($("#boardTitle")) $("#boardTitle").textContent =
+    cycleOn ? "לוח יממה קבוע — לא קובע כרגע" : "לוח יממה";
+  if ($("#boardNote")) $("#boardNote").textContent = cycleOn
+    ? "הסבב המתוארך למעלה קובע את השמירות שלך. הלוח הזה נשאר כרשימת חברים ושעות קבועות, אבל לא מזיז את השמירה הבאה שלך."
+    : "כל הסבב על ציר של 24 שעות. הזהב — השמירות שלך, הקו האדום — עכשיו.";
+  if ($("#editorTitle")) $("#editorTitle").textContent =
+    cycleOn ? "עריכת לוח היממה הקבוע" : "עריכת הסבב";
+  if ($("#editorNote")) $("#editorNote").textContent = cycleOn
+    ? "כאן עורכים רק את הלוח הקבוע. כדי לשנות שמירה שלך עם תאריך, ערוך אותה בסבב המתוארך למעלה."
+    : "שנה שמות ושעות, סמן אילו שמירות הן שלך. הכול מתעדכן מיד בבית ובלוח.";
   var list = $("#shiftList");
   var conflicts = localShiftConflicts(state.shifts);
   var conflictHtml = conflicts.length
@@ -4445,7 +4936,7 @@ function afterLogin(user, msg){
   hideAlert("#profileAlert"); hideAlert("#authAlert");
   loadStateFromUser(user);
   if (state.discharge) $("#dischargeInput").value = state.discharge;
-  renderShifts(); renderFriends(); renderWake(); renderProfile(); tickHome();
+  renderPersonalCycle(); renderShifts(); renderFriends(); renderWake(); renderProfile(); tickHome();
   if (msg) toast(msg);
 }
 var authBusy = false;
@@ -4659,6 +5150,7 @@ $("#restoreBtn").addEventListener("click", function(){
   $("#restStart").value = pad(now.getHours()) + ":" + pad(now.getMinutes());
   var wake = new Date(now.getTime() + 4*3600000);
   $("#restEnd").value = pad(wake.getHours()) + ":" + pad(wake.getMinutes());
+  renderPersonalCycle();
   renderShifts();
   renderFriends();
   renderWake();
@@ -4984,6 +5476,7 @@ function fmtDT(ms){
 /* ---------- סבב משותף ---------- */
 var bundle = lsGet(LS_BUNDLE) || null;   /* מטמון: הסבב מוצג מיד גם בלי רשת */
 var sharedError = "", sharedLoading = true, tablesMissing = false;
+var editingSharedShiftId = null;
 var lastSharedLoad = 0, lastSharedAttempt = 0, sharedFlight = null, sharedQueued = false, sharedGen = 0;
 function emptyBundle(){ return { _owner: myId(), rotations:[], rotation:null, members:[], shifts:[], wall:[], notifications:[], challengePoints:[], achievements:[], stories:[], storyReactions:[] }; }
 function sanitizeBundle(b){
@@ -5265,7 +5758,7 @@ function renderShared(){
   var el0 = $("#sharedBody");
   var saved = {}, focusId = null;
   if (el0){
-    ["rotName","rotGuard","rotRest","joinCode","joinCode2","nsStart","nsEnd","nsAssignee"]
+    ["rotName","rotGuard","rotRest","joinCode","joinCode2","nsStart","nsEnd","nsAssignee","editSharedStart","editSharedEnd"]
       .forEach(function(id){
         var inp = document.getElementById(id);
         if (inp && el0.contains(inp)) saved[id] = inp.value;
@@ -5352,7 +5845,20 @@ function renderSharedInner(){
       (sh.note ? ' · ' + esc(sh.note) : '') + '</div></div>' +
       (canEdit
         ? '<select data-transfer="' + esc(sh.id) + '" aria-label="העבר שמירה לחבר אחר">' + opts + '</select>' +
+          '<button class="btn secondary small-btn" data-edit-shift2="' + esc(sh.id) + '">' +
+            (editingSharedShiftId === sh.id ? "סגור" : "שנה שעות") + '</button>' +
           '<button class="icon-btn" data-del-shift2="' + esc(sh.id) + '" aria-label="מחק שמירה">🗑</button>'
+        : '') +
+      (canEdit && editingSharedShiftId === sh.id
+        ? '<div class="shared-shift-edit">' +
+          '<label class="field"><span>מתחילה</span><input type="datetime-local" id="editSharedStart" aria-label="השמירה המשותפת מתחילה" value="' +
+            localInputValue(Date.parse(sh.starts_at)) + '"></label>' +
+          '<label class="field"><span>מסתיימת</span><input type="datetime-local" id="editSharedEnd" aria-label="השמירה המשותפת מסתיימת" value="' +
+            localInputValue(Date.parse(sh.ends_at)) + '"></label>' +
+          '<div class="shared-shift-edit-actions">' +
+          '<button class="btn" data-save-shift2="' + esc(sh.id) + '">שמור שעות חדשות</button>' +
+          '<button class="btn secondary" data-cancel-shift2="1">בטל</button>' +
+          '</div></div>'
         : '') +
       '</div>';
   }).join("") : '<div class="empty">הלוח ריק עדיין. צור לוח שבועי או הוסף שמירה ידנית.</div>';
@@ -5383,8 +5889,9 @@ function renderSharedInner(){
     '<h3 style="margin:16px 0 4px">חברי הסבב (' + bundle.members.length + ') ' +
     '<span class="pill online">🟢 ' + onlineCount + ' מחוברים עכשיו</span></h3>' + membersHtml +
     '<h3 style="margin:18px 0 4px">הלוח המשותף</h3>' +
-    '<p class="small">העברת שמירה: בחר שם אחר ליד שמירה שלך' + (isRotOwner ? ' (כמנהל, ליד כל שמירה)' : '') +
-    ' והיא תעבור אליו מיד, עם התראה רק אליו.</p>' + boardHtml +
+    '<p class="small">השמירות משתנות? לחץ ״שנה שעות״ ליד שמירה שלך' +
+    (isRotOwner ? ' (כמנהל, ליד כל שמירה)' : '') +
+    ' וערוך תאריך ושעה. להעברה לחבר, בחר שם אחר ליד השמירה.</p>' + boardHtml +
     '<button class="btn block" id="genWeek" style="margin-top:12px">צור לוח לשבוע (' +
       fmtHours(rot.guard_minutes || 240) + ' שע׳ שמירה · ' + fmtHours(rot.rest_minutes || 0) + ' שע׳ מנוחה)</button>' +
     '<h3 style="margin:18px 0 8px">הוסף שמירה ללוח</h3>' +
@@ -5550,6 +6057,78 @@ function bindShared(el){
           myName() + " העביר/ה אליך שמירה ב" + fmtDT(Date.parse(shift.starts_at)), [to]);
       }).then(function(){ lastSharedLoad = 0; return loadShared(true); })
       .catch(function(err){ toast(err.message); lastSharedLoad = 0; loadShared(true); });
+    });
+  });
+  $$("[data-edit-shift2]", el).forEach(function(b){
+    b.addEventListener("click", function(){
+      editingSharedShiftId = editingSharedShiftId === b.dataset.editShift2
+        ? null : b.dataset.editShift2;
+      renderShared();
+    });
+  });
+  $$("[data-cancel-shift2]", el).forEach(function(b){
+    b.addEventListener("click", function(){
+      editingSharedShiftId = null;
+      renderShared();
+    });
+  });
+  $$("[data-save-shift2]", el).forEach(function(b){
+    b.addEventListener("click", function(){
+      var shiftId = b.dataset.saveShift2;
+      var startMs = new Date($("#editSharedStart", el).value).getTime();
+      var endMs = new Date($("#editSharedEnd", el).value).getTime();
+      if (!isFinite(startMs) || !isFinite(endMs) || endMs <= startMs){
+        toast("שעת הסיום חייבת להיות אחרי ההתחלה"); return;
+      }
+      if (endMs - startMs < 15 * 60000){
+        toast("שמירה חייבת להיות לפחות 15 דקות"); return;
+      }
+      if (endMs - startMs > 24 * 3600000){
+        toast("שמירה לא יכולה להיות ארוכה מ־24 שעות"); return;
+      }
+      if (startMs > Date.now() + 30 * 86400000){
+        toast("אפשר לשבץ עד חודש קדימה"); return;
+      }
+      if (endMs < Date.now() - 12 * 3600000){
+        toast("אי אפשר להעביר שמירה ליותר מ־12 שעות בעבר"); return;
+      }
+      var done = busyBtn(b, "שומר…");
+      if (!done) return;
+      var unlock = actionLock("editSharedShift");
+      if (!unlock){ done(); return; }
+      lastSharedLoad = 0;
+      loadShared(true).then(function(){
+        var shift = bundle.shifts.filter(function(sh){ return sh.id === shiftId; })[0];
+        if (!shift) throw new Error("השמירה כבר לא בלוח — הלוח התרענן");
+        if (bundle.rotation.owner_id !== myId() && shift.assignee_id !== myId())
+          throw new Error("אפשר לשנות רק שמירה שלך (או כמנהל)");
+        var clash = sharedOverlapsRange(startMs, endMs, shift.id)[0];
+        if (clash) throw new Error("יש כבר שמירה בזמן הזה: " +
+          memberName(clash.assignee_id) + " " + fmtDT(Date.parse(clash.starts_at)) +
+          " ← " + pad(new Date(clash.ends_at).getHours()) + ":" +
+          pad(new Date(clash.ends_at).getMinutes()));
+        var patch = { starts_at: iso(startMs), ends_at: iso(endMs),
+          updated_by: myId(), updated_at: iso(Date.now()) };
+        if (typeof shift.version === "number") patch.version = shift.version + 1;
+        return rest("shared_shifts", "PATCH", shiftGuardQuery(shift), patch)
+          .then(function(rows){
+            if (!rows.length)
+              throw new Error("השמירה שונתה בינתיים על ידי חבר — הלוח התרענן");
+            editingSharedShiftId = null;
+            toast("שעות השמירה שונו ✓");
+            if (shift.assignee_id !== myId())
+              return notifyMembers("board", "שעות השמירה שלך שונו",
+                myName() + " שינה/תה את השמירה שלך ל" + fmtDT(startMs),
+                [shift.assignee_id]);
+          });
+      }).then(function(){
+        lastSharedLoad = 0;
+        return loadShared(true);
+      }).catch(function(err){
+        toast(err.message);
+        lastSharedLoad = 0;
+        loadShared(true);
+      }).then(function(){ unlock(); done(); });
     });
   });
   $$("[data-del-shift2]", el).forEach(function(b){
@@ -5743,6 +6322,99 @@ function bindShared(el){
     }).catch(function(err){ toast(err.message); lastSharedLoad = 0; loadShared(true); })
     .then(function(){ unlock(); done(); });
   });
+}
+
+/* סנכרון הסבב האישי המתוארך ללוח המשותף: מחליף רק שמירות עתידיות
+   שלי, לא נוגע בשמירות של חברים. שמירה אישית שחופפת חבר מדולגת
+   ומדווחת, במקום לדרוס את הלוח. */
+function syncPersonalCycleToShared(btn){
+  if (!session){ toast("התחבר בפרופיל קודם"); return; }
+  if (!personalCycleEnabled()){
+    toast("הפעל את הסבב האישי קודם"); return;
+  }
+  if (!bundle.rotation){
+    toast("עוד אין לוח משותף — צור או הצטרף לסבב במסך חברים"); return;
+  }
+  var now = Date.now();
+  var desiredAll = personalCycleShifts().filter(function(sh){ return sh.endMs > now; });
+  if (!desiredAll.length){
+    toast("אין שמירות עתידיות בסבב האישי לסנכרן"); return;
+  }
+  if (!armConfirm(btn, "יחליף את העתידיות שלך — לחץ שוב")) return;
+  var done = busyBtn(btn, "מסנכרן…");
+  if (!done) return;
+  var unlock = actionLock("syncPersonalCycle");
+  if (!unlock){ done(); return; }
+  lastSharedLoad = 0;
+  loadShared(true).then(function(){
+    if (!bundle.rotation) throw new Error("הלוח המשותף לא נטען — נסה שוב");
+    var me = myId(), rid = bundle.rotation.id;
+    var horizon = Date.now() + 30 * 86400000;
+    var desired = desiredAll.filter(function(sh){ return sh.startMs <= horizon; });
+    var skippedFar = desiredAll.length - desired.length;
+    var desiredKeys = {};
+    desired.forEach(function(sh){ desiredKeys[sh.startMs + "|" + sh.endMs] = 1; });
+    var existingMine = bundle.shifts.filter(function(sh){
+      return sh.assignee_id === me && Date.parse(sh.ends_at) > Date.now();
+    });
+    var keptKeys = {};
+    existingMine.forEach(function(sh){
+      var key = Date.parse(sh.starts_at) + "|" + Date.parse(sh.ends_at);
+      if (desiredKeys[key]) keptKeys[key] = 1;
+    });
+    var toDelete = existingMine.filter(function(sh){
+      return !desiredKeys[Date.parse(sh.starts_at) + "|" + Date.parse(sh.ends_at)];
+    });
+    var deleteIds = {};
+    toDelete.forEach(function(sh){ deleteIds[sh.id] = 1; });
+    var remaining = bundle.shifts.filter(function(sh){ return !deleteIds[sh.id]; });
+    var toInsert = [], skippedOverlap = 0;
+    desired.forEach(function(sh){
+      var key = sh.startMs + "|" + sh.endMs;
+      if (keptKeys[key]) return;
+      var clash = remaining.some(function(other){
+        return Date.parse(other.starts_at) < sh.endMs &&
+          sh.startMs < Date.parse(other.ends_at);
+      });
+      if (clash){ skippedOverlap++; return; }
+      toInsert.push(sh);
+      remaining.push({ starts_at: iso(sh.startMs), ends_at: iso(sh.endMs) });
+    });
+    var chain = Promise.resolve();
+    if (toDelete.length){
+      chain = rest("shared_shifts", "DELETE",
+        "rotation_id=eq." + rid + "&assignee_id=eq." + me +
+        "&id=in.(" + toDelete.map(function(sh){
+          return encodeURIComponent(sh.id);
+        }).join(",") + ")");
+    }
+    return chain.then(function(){
+      if (!toInsert.length) return [];
+      return rest("shared_shifts", "POST", "", toInsert.map(function(sh){
+        return { rotation_id: rid, assignee_id: me,
+          starts_at: iso(sh.startMs), ends_at: iso(sh.endMs),
+          created_by: me, updated_by: me };
+      }));
+    }).then(function(inserted){
+      var parts = ["הלוח המשותף סונכרן ✓",
+        inserted.length + " שמירות נוספו",
+        toDelete.length + " ישנות הוסרו"];
+      if (skippedOverlap)
+        parts.push(skippedOverlap + " דולגו בגלל חפיפה עם חבר");
+      if (skippedFar)
+        parts.push(skippedFar + " מעבר לחודש לא סונכרנו עדיין");
+      toast(parts.join(" · "));
+      return notifyMembers("board", "הלוח המשותף עודכן",
+        myName() + " עדכן/ה את השמירות שלו/ה לפי הסבב האישי");
+    });
+  }).then(function(){
+    lastSharedLoad = 0;
+    return loadShared(true);
+  }).catch(function(err){
+    toast(err.message);
+    lastSharedLoad = 0;
+    loadShared(true);
+  }).then(function(){ unlock(); done(); });
 }
 
 /* ---------- קיר והתראות ---------- */
@@ -7159,7 +7831,7 @@ function clearUserCache(){
   $("#payBtn").textContent = "התשלום ייפתח בקרוב"; $("#payBtn").disabled = true;
   $("#restoreStatus").textContent = "";
   hideAlert("#profileAlert"); hideAlert("#authAlert");
-  renderShifts(); renderFriends(); renderWake(); renderTourney();
+  renderPersonalCycle(); renderShifts(); renderFriends(); renderWake(); renderTourney();
   renderShared(); renderWall(); renderNotifs(); renderStoriesRow();
   renderChallenge(); renderAchievements(); renderHistory(); renderWeekly(); tickHome();
   renderPushStatus();
@@ -7480,18 +8152,22 @@ function guardCalendarEvents(){
         startMs > now && startMs <= horizon)
       byStart[startMs] = { startMs: startMs, endMs: endMs };
   }
-  state.shifts.forEach(function(sh){
-    if (!sh.mine) return;
-    var occ = shiftOccurrence(sh, new Date(now));
-    for (var d = 0; d < 14; d++)
-      add(occ.start.getTime() + d * 86400000, occ.end.getTime() + d * 86400000);
-  });
-  if (typeof bundle !== "undefined" && bundle && bundle.rotation &&
-      typeof myId === "function" && myId()){
-    var me = myId();
-    (bundle.shifts || []).forEach(function(sh){
-      if (sh.assignee_id === me) add(Date.parse(sh.starts_at), Date.parse(sh.ends_at));
+  if (personalCycleEnabled()){
+    personalCycleShifts().forEach(function(sh){ add(sh.startMs, sh.endMs); });
+  } else {
+    state.shifts.forEach(function(sh){
+      if (!sh.mine) return;
+      var occ = shiftOccurrence(sh, new Date(now));
+      for (var d = 0; d < 14; d++)
+        add(occ.start.getTime() + d * 86400000, occ.end.getTime() + d * 86400000);
     });
+    if (typeof bundle !== "undefined" && bundle && bundle.rotation &&
+        typeof myId === "function" && myId()){
+      var me = myId();
+      (bundle.shifts || []).forEach(function(sh){
+        if (sh.assignee_id === me) add(Date.parse(sh.starts_at), Date.parse(sh.ends_at));
+      });
+    }
   }
   return Object.keys(byStart).map(function(k){ return byStart[k]; })
     .sort(function(a, b){ return a.startMs - b.startMs; }).slice(0, 60);
@@ -7504,7 +8180,9 @@ function icsStamp(ms){
 function downloadGuardCalendar(){
   var events = guardCalendarEvents();
   if (!events.length){
-    toast("אין שמירה קרובה שמסומנת כשלך — סמן שמירה במסך השמירות קודם");
+    toast(personalCycleEnabled()
+      ? "אין שמירה עתידית בסבב האישי — הארך או שנה אותו במסך השמירות"
+      : "אין שמירה קרובה שמסומנת כשלך — סמן שמירה במסך השמירות קודם");
     return;
   }
   var lead = reminderLeadMin();
@@ -7589,6 +8267,7 @@ function nextFriendShift(){
       name: memberName(shared.assignee_id),
       startMs: Date.parse(shared.starts_at), endMs: Date.parse(shared.ends_at) };
   }
+  if (personalCycleEnabled()) return null;
   var local = null;
   state.shifts.forEach(function(sh){
     if (sh.mine) return;
@@ -7780,7 +8459,7 @@ function urlBase64ToUint8Array(base64){
 /* חותמת הגרסה: בכל עדכון שעולה לאתר (GitHub Pages) חייבים להחליף את
    המחרוזת הזו — ככה האפליקציה אצל החיילים מזהה שיש גרסה חדשה ומציעה
    להם לעדכן בלחיצה, באותו קישור ובאותו אייקון. */
-var APP_BUILD = "2026-12-31-reminder-30";
+var APP_BUILD = "2026-12-31-editable-cycle";
 var pendingBuild = null, updateChecking = false, lastUpdateCheckAt = 0;
 function showUpdateBar(build){
   if (window.self !== window.top) return;
@@ -8815,7 +9494,7 @@ function updateCommand(){
      המשותף, ושמירה ישנה בלוח הסתירה שמירה פעילה בסבב האישי. */
   var gs = myGuardStatus();
   var scur = (session && bundle.rotation) ? curSharedShift() : null;
-  var lcur = currentShift();
+  var lcur = personalCycleEnabled() ? null : currentShift();
   if (gs.active){
     nowEl.textContent = "אתה עד " + hmOf(gs.active.endMs);
   } else if (scur){
@@ -8860,18 +9539,20 @@ function updateCommand(){
         text: nm + " · " + fmtDT(st) });
     });
   }
-  state.shifts.forEach(function(sh){
-    var occ = shiftOccurrence(sh, new Date(reliefFrom));
-    [0, 86400000].forEach(function(off){
-      var st = occ.start.getTime() + off, en = occ.end.getTime() + off;
-      var nm = sh.mine ? "אתה" : sh.who;
-      var whenTxt = dayKey(st) === dayKey(now)
-        ? sh.start + "–" + sh.end
-        : fmtDT(st) + "–" + hmOf(en);
-      reliefCands.push({ startMs: st, endMs: en, name: nm, isMe: !!sh.mine,
-        text: nm + " · " + whenTxt });
+  if (!personalCycleEnabled()){
+    state.shifts.forEach(function(sh){
+      var occ = shiftOccurrence(sh, new Date(reliefFrom));
+      [0, 86400000].forEach(function(off){
+        var st = occ.start.getTime() + off, en = occ.end.getTime() + off;
+        var nm = sh.mine ? "אתה" : sh.who;
+        var whenTxt = dayKey(st) === dayKey(now)
+          ? sh.start + "–" + sh.end
+          : fmtDT(st) + "–" + hmOf(en);
+        reliefCands.push({ startMs: st, endMs: en, name: nm, isMe: !!sh.mine,
+          text: nm + " · " + whenTxt });
+      });
     });
-  });
+  }
   var relief = null;
   reliefCands.forEach(function(c){
     if (c.startMs <= reliefFrom && c.endMs > reliefFrom && !(myShift && c.isMe)){
@@ -8906,9 +9587,11 @@ function updateCommand(){
     label.textContent = "השמירה הבאה שלך";
     clock.textContent = "--:--:--";
     if (endEl) endEl.textContent = "";
-    when.textContent = (session && bundle.rotation)
-      ? "אין לך שמירה קרובה בלוח המשותף או בסבב האישי"
-      : "התחבר וצור סבב משותף, או סמן שמירה כשלך";
+    when.textContent = personalCycleEnabled()
+      ? "אין שמירה עתידית בסבב האישי — הארך או שנה אותו במסך השמירות"
+      : (session && bundle.rotation)
+        ? "אין לך שמירה קרובה בלוח המשותף או בסבב האישי"
+        : "התחבר וצור סבב משותף, או סמן שמירה כשלך";
   }
   var swapLine = $("#commandSwap");
   var pendingIn = comm.swaps.filter(function(s){ return s.status === "pending" && s.target_id === me; }).length;
@@ -8960,11 +9643,23 @@ function renderCalendar(){
   var daysInMonth = new Date(calCursor.y, calCursor.m + 1, 0).getDate();
   var todayKey = dayKey(Date.now()), me = myId(), now = Date.now();
   var byDay = {};
-  bundle.shifts.forEach(function(s){
-    var k = dayKey(Date.parse(s.starts_at));
+  function addCalShift(startMs, endMs, name, mine, source){
+    if (!isFinite(startMs) || !isFinite(endMs) || endMs <= startMs) return;
+    var k = dayKey(startMs);
     byDay[k] = byDay[k] || [];
-    byDay[k].push(s);
+    byDay[k].push({ startMs: startMs, endMs: endMs, name: name,
+      mine: mine, source: source });
+  }
+  bundle.shifts.forEach(function(s){
+    if (personalCycleEnabled() && s.assignee_id === me) return;
+    addCalShift(Date.parse(s.starts_at), Date.parse(s.ends_at),
+      memberName(s.assignee_id), s.assignee_id === me, "לוח משותף");
   });
+  if (personalCycleEnabled()){
+    personalCycleShifts().forEach(function(s){
+      addCalShift(s.startMs, s.endMs, "אני", true, "סבב אישי");
+    });
+  }
   var html = ["א","ב","ג","ד","ה","ו","ש"].map(function(d){
     return '<div class="cal-dow">' + d + '</div>';
   }).join("");
@@ -8974,8 +9669,8 @@ function renderCalendar(){
     var list = byDay[key] || [];
     var dot = "";
     if (list.length){
-      var mineList = list.filter(function(s){ return s.assignee_id === me; });
-      var done = list.every(function(s){ return Date.parse(s.ends_at) <= now; });
+      var mineList = list.filter(function(s){ return s.mine; });
+      var done = list.every(function(s){ return s.endMs <= now; });
       dot = '<i class="' + (mineList.length ? "mine" : "") + '"' +
         (done ? ' style="background:var(--gold)"' : "") + '></i>';
     }
@@ -8988,25 +9683,26 @@ function renderCalendar(){
   });
   var detail = $("#calDayDetail");
   var dayList = (byDay[calSelected] || []).slice()
-    .sort(function(a, b){ return Date.parse(a.starts_at) - Date.parse(b.starts_at); });
+    .sort(function(a, b){ return a.startMs - b.startMs; });
   var dateLabel = new Date(calSelected + "T12:00:00")
     .toLocaleDateString("he-IL", { weekday: "long", day: "numeric", month: "long" });
-  if (!session || !bundle.rotation){
-    detail.innerHTML = '<div class="muted small">התחבר לסבב משותף כדי לראות שמירות בלוח השנה.</div>';
+  if (!personalCycleEnabled() && (!session || !bundle.rotation)){
+    detail.innerHTML = '<div class="muted small">צור סבב אישי מתוארך למעלה, או התחבר לסבב משותף כדי לראות שמירות בלוח השנה.</div>';
   } else if (!dayList.length){
     detail.innerHTML = '<b>' + dateLabel + '</b><div class="muted small">אין שמירות ביום הזה בלוח.</div>';
   } else {
     detail.innerHTML = '<b>' + dateLabel + '</b>' + dayList.map(function(s){
-      var done = Date.parse(s.ends_at) <= now;
-      var live = Date.parse(s.starts_at) <= now && !done;
-      return '<div class="board-row"><div class="when"><b>' + esc(memberName(s.assignee_id)) + '</b>' +
-        (s.assignee_id === me ? ' <span class="pill gold">שלך</span>' : '') +
+      var done = s.endMs <= now;
+      var live = s.startMs <= now && !done;
+      return '<div class="board-row"><div class="when"><b>' + esc(s.name) + '</b>' +
+        (s.mine ? ' <span class="pill gold">שלך</span>' : '') +
         (live ? ' <span class="pill">עכשיו</span>' : '') +
         (done ? ' <span class="pill">✓ הושלמה</span>' : '') +
         '<div class="muted small"><span dir="ltr">' +
-        pad(new Date(s.starts_at).getHours()) + ":" + pad(new Date(s.starts_at).getMinutes()) +
-        " ← " + pad(new Date(s.ends_at).getHours()) + ":" + pad(new Date(s.ends_at).getMinutes()) +
-        '</span> · ' + fmtHours((Date.parse(s.ends_at) - Date.parse(s.starts_at)) / 60000) + ' שע׳</div></div></div>';
+        pad(new Date(s.startMs).getHours()) + ":" + pad(new Date(s.startMs).getMinutes()) +
+        " ← " + pad(new Date(s.endMs).getHours()) + ":" + pad(new Date(s.endMs).getMinutes()) +
+        '</span> · ' + fmtHours((s.endMs - s.startMs) / 60000) + ' שע׳ · ' +
+        esc(s.source) + '</div></div></div>';
     }).join("");
   }
 }
