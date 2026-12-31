@@ -1819,6 +1819,13 @@ nav.bottom .people-nav-badge,nav.bottom .arena-nav-badge{
   background:rgba(34,211,238,.16);border:1px solid rgba(103,232,249,.42);color:var(--accent2);
   box-shadow:0 8px 20px rgba(34,211,238,.22)}
 .at-ico svg{width:22px;height:22px}
+.action-tile-wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:13px;
+  min-height:78px;background:linear-gradient(135deg,rgba(245,197,66,.16),rgba(10,30,72,.72));
+  border-color:rgba(245,197,66,.48)}
+.action-tile-wide:active{background:linear-gradient(135deg,rgba(245,197,66,.24),rgba(16,52,110,.85))}
+.action-tile-wide .at-ico{margin:0;flex:0 0 auto;background:rgba(245,197,66,.16);
+  border-color:rgba(245,197,66,.5);color:var(--gold);box-shadow:0 8px 20px rgba(245,197,66,.2)}
+.at-txt{display:flex;flex-direction:column;gap:3px;min-width:0}
 
 /* --- אנימציות כניסה עדינות --- */
 @keyframes screenIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -2585,6 +2592,7 @@ nav.bottom.has-admin button svg{width:22px;height:22px}
     <div class="sheet-grab" aria-hidden="true"></div>
     <h3>פעולות מהירות</h3>
     <div class="action-grid">
+      <button type="button" class="action-tile action-tile-wide" id="actionCalendar"><span class="at-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg></span><span class="at-txt"><b>יומן</b><small id="actionCalendarSub">הוספת השמירות ליומן האייפון · תזכורת לפני כל שמירה</small></span></button>
       <button type="button" class="action-tile" data-act-goto="guards" data-act-target="swapCard"><span class="at-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h13M13 3l4 4-4 4"/><path d="M20 17H7M11 13l-4 4 4 4"/></svg></span><b>בקשת החלפה</b><small>להחליף שמירה עם חבר</small></button>
       <button type="button" class="action-tile" data-act-goto="friends" data-act-target="feedCard"><span class="at-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/><path d="M12 8v6M9 11h6"/></svg></span><b>פוסט בקהילה</b><small>לשתף רגע מהשמירה</small></button>
       <button type="button" class="action-tile" data-act-goto="people" data-act-target="addPeopleCard"><span class="at-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c.7-3.2 3.1-4.8 6-4.8 1.7 0 3.2.5 4.3 1.6"/><path d="M18.5 14v6M15.5 17h6"/></svg></span><b>הוספת חבר</b><small>לפי קוד חבר</small></button>
@@ -12477,7 +12485,15 @@ setTimeout(function(){ loadArena(true); }, 350);
   var back = document.getElementById("actionBack");
   if (!fab || !back) return;
   var closeBtn = document.getElementById("actionClose");
+  var calBtn = document.getElementById("actionCalendar");
+  var calSub = document.getElementById("actionCalendarSub");
+  function syncCalendarSub(){
+    if (!calSub || typeof reminderLeadMin !== "function") return;
+    calSub.textContent = "הוספת השמירות ליומן האייפון · מצלצל " +
+      reminderLeadMin() + " דקות לפני כל שמירה";
+  }
   function openSheet(){
+    syncCalendarSub();
     back.hidden = false;
     requestAnimationFrame(function(){ back.classList.add("show"); });
     fab.classList.add("open");
@@ -12496,6 +12512,11 @@ setTimeout(function(){ loadArena(true); }, 350);
   back.addEventListener("click", function(e){ if (e.target === back) closeSheet(); });
   document.addEventListener("keydown", function(e){
     if (e.key === "Escape" && back.classList.contains("show")) closeSheet();
+  });
+  if (calBtn) calBtn.addEventListener("click", function(){
+    closeSheet();
+    if (typeof downloadGuardCalendar === "function") downloadGuardCalendar();
+    else if (typeof gotoScreen === "function") gotoScreen("guards");
   });
   back.querySelectorAll("[data-act-goto]").forEach(function(b){
     b.addEventListener("click", function(){
