@@ -2188,6 +2188,12 @@ html[data-bg-board="neon"] .bp-pt.alt.top::before,html[data-bg-board="neon"] .bp
 .pk-ring-wrap.warn .fg{stroke:#f87171}
 .pk-ring-sec{position:absolute;bottom:-7px;left:50%;transform:translateX(-50%);z-index:3;background:rgba(3,10,8,.92);border:1px solid var(--gold);color:#fde68a;border-radius:99px;padding:0 7px;font-size:11px;font-weight:900;line-height:1.5;white-space:nowrap}
 .pk-ring-wrap.warn .pk-ring-sec{border-color:#f87171;color:#fca5a5}
+/* תיקון תקיעת מסך מלא: סרגל יציאה צף מעל הכול, מחוץ למשחק */
+#bpFsBar{position:fixed;top:calc(8px + env(safe-area-inset-top));inset-inline-end:8px;z-index:2000;display:none;gap:8px}
+#bpFsBar.show{display:flex}
+#bpFsBar button{border:1.5px solid rgba(245,197,66,.85);background:rgba(10,18,40,.94);color:#fde68a;border-radius:12px;padding:11px 14px;font-weight:900;font-size:14px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.55);min-height:44px}
+#bpFsBar button:active{transform:scale(.97)}
+.pk-win-banner,.pk-next-hand{pointer-events:none}
 .pk-timer .pk-ring-wrap{width:52px;height:52px;margin:0;flex:0 0 auto}
 .pk-timer .pk-ring-wrap .avatar{width:38px;height:38px}
 
@@ -4640,7 +4646,10 @@ $$("#gamesGrid .game-card").forEach(function(card){
     if (g === "memory") gameMemory();
     if (g === "targets") gameTargets();
     if (g === "snake") gameSnake();
-    $("#gameStage").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    /* שש בש/פוקר נפתחים במאזין השני וגוללים לראש המשחק —
+       כאן לא גוללים חלקית, זה מה שגרם ל"לחצתי וזה רק ירד קצת למטה" */
+    if (g !== "backgammon" && g !== "poker")
+      $("#gameStage").scrollIntoView({ behavior: "smooth", block: "nearest" });
   });
 });
 
@@ -9067,7 +9076,7 @@ function urlBase64ToUint8Array(base64){
 /* חותמת הגרסה: בכל עדכון שעולה לאתר (GitHub Pages) חייבים להחליף את
    המחרוזת הזו — ככה האפליקציה אצל החיילים מזהה שיש גרסה חדשה ומציעה
    להם לעדכן בלחיצה, באותו קישור ובאותו אייקון. */
-var APP_BUILD = "2027-01-01-games-flow";
+var APP_BUILD = "2027-01-01-poker-fix";
 var pendingBuild = null, updateChecking = false, lastUpdateCheckAt = 0;
 function showUpdateBar(build){
   if (window.self !== window.top) return;
@@ -9980,6 +9989,7 @@ gotoScreen = function(name){
   if (name === "friends") renderWeekly();
   if (name === "games" && typeof loadArena === "function") loadArena(true);
   if (name !== "games" && typeof arenaLeftScreen === "function") arenaLeftScreen();
+  if (name !== "games" && typeof window.__bpLeaveGames === "function") window.__bpLeaveGames();
   if (session && (name === "friends" || name === "home" || name === "profile" || name === "guards"))
     loadShared(false);
 };
@@ -13369,23 +13379,70 @@ function bpStop(){ bpGen++; bpTimers.forEach(clearTimeout); bpTimers = [];
 var bpFs = false;
 function bpFsBtnHtml(){ return '<button type="button" class="bp-fs-btn" id="bpFsBtn" aria-label="מסך מלא">'+
   (bpFs ? "✕ יציאה ממסך מלא" : "⛶ מסך מלא")+'</button>'; }
-function bpBindFullscreen(){
-  var btn = document.getElementById("bpFsBtn"), stage = bpStage();
-  if (!btn || !stage) return;
-  btn.addEventListener("click", function(){
-    bpFs = !bpFs;
+function bpFsBar(){
+  var bar = document.getElementById("bpFsBar");
+  if (bar) return bar;
+  bar = document.createElement("div");
+  bar.id = "bpFsBar";
+  bar.innerHTML = '<button type="button" id="bpFsExit">✕ יציאה ממסך מלא</button>' +
+    '<button type="button" id="bpFsClose">סגור משחק</button>';
+  document.body.appendChild(bar);
+  bar.querySelector("#bpFsExit").addEventListener("click", function(){ bpSetFs(false); });
+  bar.querySelector("#bpFsClose").addEventListener("click", function(){ bpCloseGame(); });
+  return bar;
+}
+function bpSetFs(on){
+  bpFs = !!on;
+  var stage = bpStage();
+  if (stage){
     stage.classList.toggle("game-fs-stage", bpFs);
-    document.body.classList.toggle("game-fs-on", bpFs);
     var root = stage.querySelector(".bp-wrap");
     if (root) root.classList.toggle("game-fs", bpFs);
-    btn.textContent = bpFs ? "✕ יציאה ממסך מלא" : "⛶ מסך מלא";
-    try {
-      if (bpFs && stage.requestFullscreen) stage.requestFullscreen().catch(function(){});
-      else if (!bpFs && document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
-    } catch(e){}
-    bpSound("click");
-  });
+  }
+  document.body.classList.toggle("game-fs-on", bpFs);
+  bpFsBar().classList.toggle("show", bpFs);
+  var btn = document.getElementById("bpFsBtn");
+  if (btn) btn.textContent = bpFs ? "✕ יציאה ממסך מלא" : "⛶ מסך מלא";
+  try {
+    if (bpFs && stage && stage.requestFullscreen){
+      var pr = stage.requestFullscreen();
+      if (pr && pr.catch) pr.catch(function(){}); /* נכשל? נשארים במצב פנימי עם יציאה צפה */
+    } else if (!bpFs && document.fullscreenElement && document.exitFullscreen){
+      var px = document.exitFullscreen();
+      if (px && px.catch) px.catch(function(){});
+    }
+  } catch(e){}
 }
+function bpCloseGame(){
+  bpStop();
+  bpSetFs(false);
+  var stage = bpStage();
+  if (stage) stage.innerHTML = '<h3>🎮 בחר משחק</h3><p>בחר משחק מהרשימה למעלה כדי להתחיל.</p>';
+  var grid = document.getElementById("gamesGrid");
+  if (grid) grid.scrollIntoView({ behavior:"auto", block:"start" });
+}
+function bpScrollToGame(){
+  var stage = bpStage();
+  if (!stage) return;
+  var go = function(){ stage.scrollIntoView({ behavior:"auto", block:"start" }); };
+  if (window.requestAnimationFrame) requestAnimationFrame(go); else go();
+  setTimeout(go, 60);
+}
+function bpBindFullscreen(){
+  var btn = document.getElementById("bpFsBtn");
+  if (!btn) return;
+  btn.addEventListener("click", function(){ bpSetFs(!bpFs); bpSound("click"); });
+}
+/* יציאה חיצונית ממסך מלא של הדפדפן מסונכרנת פנימה, בלי מצב תקוע */
+document.addEventListener("fullscreenchange", function(){
+  if (!document.fullscreenElement && bpFs &&
+      !document.body.classList.contains("game-fs-on")) bpSetFs(false);
+  else if (!document.fullscreenElement && bpFs){
+    /* הדפדפן יצא אבל המצב הפנימי דלוק: משאירים פנימי עם כפתור יציאה צף */
+    bpFsBar().classList.add("show");
+  }
+});
+window.__bpLeaveGames = function(){ bpSetFs(false); bpStop(); };
 var bpAudio = null;
 function bpSound(kind){
   try {
@@ -13526,12 +13583,7 @@ function lbRender(){
 function lbOpen(game){
   if (LB_GAMES[game]) lbGame = game;
   if (typeof pk !== "undefined" && pk) pk.nextIn = 0;
-  bpFs = false;
-  var stage = bpStage();
-  document.body.classList.remove("game-fs-on");
-  if (stage){ stage.classList.remove("game-fs-stage");
-    var wrap = stage.querySelector(".bp-wrap");
-    if (wrap) wrap.classList.remove("game-fs"); }
+  bpSetFs(false);
   lbRender();
   var card = document.getElementById("gameBoardsCard");
   if (card) card.scrollIntoView({ behavior:"smooth", block:"start" });
@@ -14595,9 +14647,9 @@ function pkStart(){
 document.querySelectorAll("#gamesGrid .game-card").forEach(function(card){
   card.addEventListener("click", function(){
     var g = card.dataset.game;
-    if (g==="backgammon"){ bgStartCpu(); }
-    else if (g==="poker"){ pkStart(); }
-    else { bpStop(); }
+    if (g==="backgammon"){ bgStartCpu(); bpScrollToGame(); }
+    else if (g==="poker"){ pkStart(); bpScrollToGame(); }
+    else { bpSetFs(false); bpStop(); }
   });
 });
 window.__bpTest = { bgInitial:bgInitial, bgAllowed:bgAllowed, bgApply:bgApply,
@@ -14606,7 +14658,7 @@ window.__bpTest = { bgInitial:bgInitial, bgAllowed:bgAllowed, bgApply:bgApply,
   pkTimerTick:pkTimerTick, pkTimeout:pkTimeout, pkTimerLeft:pkTimerLeft,
   pkSetDeadline:function(ms){ pkTimer.deadline = ms; },
   bgGet:function(){ return bg; }, bgStartCpu:bgStartCpu, bgRoll:bgRoll, bgTap:bgTap, bgUndo:bgUndo, bgConfirm:bgConfirm, bgEndTurn:bgEndTurn, bgTimeout:bgTimeout, bgTimerLeft:bgTimerLeft, bgTimerTick:bgTimerTick, bgSetDeadline:function(ms){ bgTimer.deadline=ms; },
-  bgRender:bgRender, bpFsGet:function(){ return bpFs; },
+  bgRender:bgRender, bpFsGet:function(){ return bpFs; }, bpSetFs:bpSetFs, bpCloseGame:bpCloseGame,
   lbRecord:lbRecord, lbRows:lbRows, lbRender:lbRender, lbOpen:lbOpen,
   lbState:function(){ return { game:lbGame, period:lbPeriod }; } };
 })();
