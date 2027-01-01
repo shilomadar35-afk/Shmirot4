@@ -2484,6 +2484,26 @@ nav.bottom button[data-nav="mishehu"].active{color:#500724;background:linear-gra
 .mh-history label,.mh-memory label{font-weight:900}
 .mh-history select{flex:1;min-width:160px;padding:11px;border-radius:12px;font:inherit;background:rgba(8,20,38,.9);color:var(--text);border:1px solid rgba(255,255,255,.2)}
 .mh-memory textarea{flex:1 1 100%;box-sizing:border-box;padding:12px;border-radius:14px;font:inherit;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);color:var(--text)}
+
+/* צ'אט כמו וואטסאפ: גלילה פנימית בלבד, בלי גלילת עמוד */
+:root{--mh-kb:0px}
+#mishehuChatCard{display:flex;flex-direction:column;height:calc(100dvh - var(--nav-h) - var(--mh-kb) - 28px - env(safe-area-inset-bottom,0px));min-height:420px}
+#mishehuChatCard>h3{margin-bottom:4px}
+#mishehuChatCard>.muted{font-size:13.5px;margin-bottom:4px}
+.mh-history{margin:6px 0;padding:8px 10px}
+.mh-memory{margin:6px 0;padding:8px 10px}
+.mh-chips{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;margin:6px 0;padding-bottom:4px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.mh-chips::-webkit-scrollbar{display:none}
+.mh-chips button{flex:0 0 auto}
+.mh-shell{position:relative;flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+.mishehu-chat{flex:1 1 auto;min-height:0;max-height:none;overflow-y:auto;overscroll-behavior:contain;padding:6px 2px 12px;scroll-padding-bottom:12px}
+.mh-msg{scroll-margin-bottom:12px}
+.mh-inputrow{position:static;flex:0 0 auto;margin-top:8px}
+.mh-inputrow textarea{font-size:16px}
+.mh-down{position:absolute;inset-inline-end:10px;bottom:86px;z-index:6;width:44px;height:44px;border-radius:50%;border:1px solid rgba(253,186,116,.65);background:rgba(8,20,38,.94);color:#fde68a;font-size:20px;font-weight:900;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.4);display:none}
+.mh-down.show{display:block}
+#mishehuChatCard .lone-actions{flex:0 0 auto;margin-top:8px}
+@media (max-height:640px){#mishehuChatCard>.muted{display:none}}
 </style>
 </head>
 <body>
@@ -3010,12 +3030,12 @@ nav.bottom button[data-nav="mishehu"].active{color:#500724;background:linear-gra
         <div class="lone-actions"><button type="button" class="btn secondary small-btn" id="mhMemorySave">שמור זיכרון</button><button type="button" class="btn secondary small-btn" id="mhMemoryDelete">מחק זיכרון</button></div>
       </div>
       <div class="mh-chips" id="mhChips" role="group" aria-label="פתיחי שיחה"></div>
-      <div class="mishehu-chat" id="mhChat" aria-live="polite" aria-label="שיחה עם הבוט"></div>
+      <div class="mh-shell" id="mhShell"><div class="mishehu-chat" id="mhChat" aria-live="polite" aria-label="שיחה עם הבוט"></div><button type="button" class="mh-down" id="mhDown" aria-label="חזרה להודעה האחרונה">↓</button>
       <form class="mh-inputrow" id="mhForm">
         <label class="hidden" for="mhInput">כתוב צורך מעשי, אם בא לך</label>
         <textarea id="mhInput" rows="2" maxlength="4000" placeholder="כתוב חופשי… על כל דבר שבעולם" autocomplete="off"></textarea>
         <button type="submit" class="btn" id="mhSend">שלח</button>
-      </form>
+      </form></div>
       <div class="lone-actions">
         <button type="button" class="btn secondary small-btn" id="mhClear">🗑️ מחיקת שיחה</button>
         <button type="button" class="btn secondary small-btn" id="mhRestart">↩️ התחל מחדש</button>
@@ -9555,7 +9575,7 @@ function urlBase64ToUint8Array(base64){
 /* חותמת הגרסה: בכל עדכון שעולה לאתר (GitHub Pages) חייבים להחליף את
    המחרוזת הזו — ככה האפליקציה אצל החיילים מזהה שיש גרסה חדשה ומציעה
    להם לעדכן בלחיצה, באותו קישור ובאותו אייקון. */
-var APP_BUILD = "2027-01-01-ai-bot";
+var APP_BUILD = "2027-01-01-chat-scroll-fix";
 var pendingBuild = null, updateChecking = false, lastUpdateCheckAt = 0;
 function showUpdateBar(build){
   if (window.self !== window.top) return;
@@ -16797,17 +16817,19 @@ var chipsEl=document.getElementById("mhChips"),form=document.getElementById("mhF
     input=document.getElementById("mhInput"),clearBtn=document.getElementById("mhClear");
 var ctx={topic:"",stage:"",cat:"",urgency:"",body:"",alt:0,lastDest:"",lastText:"",solutions:[],solutionIndex:0},started=false,chatGen=0,pendingReply=null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
-function scrollChatToBottom(el){
+var mhStick=true,mhDownBtn=document.getElementById("mhDown");
+function mhNearBottom(){return chat.scrollHeight-chat.scrollTop-chat.clientHeight<90;}
+function mhUpdateDown(){if(mhDownBtn)mhDownBtn.classList.toggle("show",!mhStick);}
+chat.addEventListener("scroll",function(){mhStick=mhNearBottom();mhUpdateDown();},{passive:true});
+if(mhDownBtn)mhDownBtn.addEventListener("click",function(){mhStick=true;mhUpdateDown();scrollChatToBottom(true,true);});
+function scrollChatToBottom(force,smooth){
+  if(!force&&!mhStick){mhUpdateDown();return;}
+  mhStick=true;mhUpdateDown();
   var run=function(){
-    chat.scrollTop=chat.scrollHeight;
-    if(el&&el.scrollIntoView){
-      try{el.scrollIntoView({behavior:"smooth",block:"end"});}catch(e){el.scrollIntoView(false);}
-    }
-    setTimeout(function(){chat.scrollTop=chat.scrollHeight;},80);
-    setTimeout(function(){chat.scrollTop=chat.scrollHeight;},360);
+    try{chat.scrollTo({top:chat.scrollHeight,behavior:smooth?"smooth":"auto"});}
+    catch(e){chat.scrollTop=chat.scrollHeight;}
   };
-  if(window.requestAnimationFrame) requestAnimationFrame(function(){requestAnimationFrame(run);});
-  else setTimeout(run,0);
+  if(window.requestAnimationFrame)requestAnimationFrame(run);else run();
 }
 function addMsg(who,text,actions,dest){
   var d=document.createElement("div"); d.className="mh-msg "+who;
@@ -16863,7 +16885,7 @@ function addMsg(who,text,actions,dest){
     });
     d.appendChild(row);
   }
-  chat.appendChild(d); scrollChatToBottom(d);
+  chat.appendChild(d); scrollChatToBottom(who==="me",who==="me");
   return d;
 }
 function renderChips(list){
@@ -16873,7 +16895,6 @@ function renderChips(list){
     b.addEventListener("click",function(){send(c);});
     chipsEl.appendChild(b);
   });
-  if(chat.lastElementChild) scrollChatToBottom(chat.lastElementChild);
 }
 
 /* ===== AI חי: היסטוריה במכשיר, זיכרון בהסכמה, סטרימינג, גיבוי מקומי ===== */
@@ -16970,7 +16991,7 @@ function aiSend(text,gen){
           if(buffer)aiParseSse(buffer+"\n\n",function(t){answer+=t;});
           aiBusy=false;
           if(answer.trim()){
-            bubble.textContent=answer;scrollChatToBottom(bubble);aiPush("assistant",answer);
+            bubble.textContent=answer;scrollChatToBottom(false,true);aiPush("assistant",answer);
             renderChips(["ספר לי עוד","מה אתה מציע?","בוא נצחק קצת","צריך עזרה מעשית"]);
           }else{
             if(bubble.parentNode)bubble.parentNode.removeChild(bubble);
@@ -16979,7 +17000,7 @@ function aiSend(text,gen){
           return;
         }
         buffer+=decoder.decode(chunk.value,{stream:true});
-        buffer=aiParseSse(buffer,function(t){answer+=t;bubble.textContent=answer;scrollChatToBottom(bubble);});
+        buffer=aiParseSse(buffer,function(t){answer+=t;bubble.textContent=answer;scrollChatToBottom(false,false);});
         return pump();
       });
     }
@@ -17009,8 +17030,30 @@ function start(){
   }
   renderChips(AI_STARTERS);
 }
-form.addEventListener("submit",function(e){e.preventDefault();var v=input.value;input.value="";send(v);});
-if(input) input.addEventListener("focus",function(){setTimeout(function(){if(chat.lastElementChild)scrollChatToBottom(chat.lastElementChild);},300);});
+form.addEventListener("submit",function(e){e.preventDefault();var v=input.value;input.value="";send(v);try{input.focus({preventScroll:true});}catch(err){}});
+var mhPageY=null;
+function mhKbUpdate(){
+  var vv=window.visualViewport;if(!vv)return;
+  var kb=Math.max(0,window.innerHeight-vv.height-vv.offsetTop);
+  document.documentElement.style.setProperty("--mh-kb",kb+"px");
+  if(mhPageY!==null&&document.activeElement===input){
+    if(Math.abs(window.scrollY-mhPageY)>1)window.scrollTo(0,mhPageY);
+    scrollChatToBottom(false,false);
+  }
+}
+if(window.visualViewport){window.visualViewport.addEventListener("resize",mhKbUpdate);window.visualViewport.addEventListener("scroll",mhKbUpdate);}
+if(input){
+  input.addEventListener("focus",function(){
+    mhPageY=window.scrollY;
+    setTimeout(function(){mhKbUpdate();
+      if(mhPageY!==null&&Math.abs(window.scrollY-mhPageY)>1)window.scrollTo(0,mhPageY);
+      scrollChatToBottom(false,false);},60);
+    setTimeout(function(){mhKbUpdate();
+      if(mhPageY!==null&&Math.abs(window.scrollY-mhPageY)>1)window.scrollTo(0,mhPageY);},350);
+  });
+  input.addEventListener("blur",function(){mhPageY=null;
+    setTimeout(function(){document.documentElement.style.setProperty("--mh-kb","0px");},80);});
+}
 function clearChat(){
   chatGen++; aiBusy=false;
   if(pendingReply){clearTimeout(pendingReply);pendingReply=null;}
@@ -17070,6 +17113,7 @@ document.querySelectorAll('[data-goto="mishehu"],[data-nav="mishehu"],[data-act-
 window.__mishehuTest.send=send;
 window.__mishehuTest.clear=clearChat;
 window.__mishehuTest.count=function(){return chat.children.length;};
+window.__mishehuTest.scroll={near:mhNearBottom,stick:function(){return mhStick;},toBottom:scrollChatToBottom,chat:chat,down:mhDownBtn};
 window.__mishehuTest.ai={parseSse:aiParseSse,loadChats:aiLoadChats,saveChats:aiSaveChats,
   chats:function(){return aiChats;},current:aiCurrent,memory:aiMemory,
   setChats:function(list,id){aiChats=list||[];aiCurrentId=id||(aiChats[0]&&aiChats[0].id)||"";aiSaveChats();aiRenderHistory();}};
