@@ -3550,6 +3550,27 @@ html.mh-kb-open #screen-mishehu.active{top:var(--mh-vv-top);height:var(--mh-vv-h
         <span class="muted small" id="adminUpdated" role="status"></span>
       </div>
     </div>
+    <div class="card" id="adminMsgCard" style="margin-top:16px">
+      <div class="admin-head">
+        <h3>✉️ הודעה למשתמש</h3>
+        <span class="pill online">רק מנהלים</span>
+      </div>
+      <p class="muted small" style="margin:8px 0 0;line-height:1.55">בחר משתמש רשום, כתוב הודעה, והיא תגיע אליו להתראות בתוך האפליקציה — ואם הוא הפעיל התראות, גם כהתראה מחוץ לאפליקציה.</p>
+      <label class="field" style="margin-top:14px"><span>למי לשלוח?</span>
+        <select id="adminMsgUser"><option value="">טוען משתמשים…</option></select>
+      </label>
+      <label class="field"><span>כותרת</span>
+        <input id="adminMsgTitle" maxlength="80" value="הודעה מעל המשמר 🛡️" autocomplete="off">
+      </label>
+      <label class="field"><span>ההודעה</span>
+        <textarea id="adminMsgBody" rows="4" maxlength="500" placeholder="כתוב כאן את ההודעה…"></textarea>
+      </label>
+      <div class="row" style="margin-top:6px;flex-wrap:wrap;gap:8px">
+        <button class="btn secondary" id="adminMsgWelcome" type="button">מלא הודעת ברוך הבא</button>
+        <button class="btn" id="adminMsgSend" type="button">שלח הודעה ✉️</button>
+      </div>
+      <p class="muted small" id="adminMsgStatus" role="status" style="margin:10px 0 0;line-height:1.55"></p>
+    </div>
   </section>
 </div>
 
@@ -7663,7 +7684,8 @@ function renderNotifs(){
     var icon = { story:"📸", swap:"🙋", transfer:"🔁", wall:"💬", board:"🗓", reaction:"❤️",
       join:"👋", member:"👥", removed:"🚪", guard:"🛡", feed:"📣", poll:"🗳",
       battle_invite:"⚔️", battle_accepted:"⚔️", battle_result:"🏆",
-      battle_declined:"⚔️", battle_cancelled:"⚔️", wake_now:"⏰", wake_schedule:"⏰" }[n.kind] || "🔔";
+      battle_declined:"⚔️", battle_cancelled:"⚔️", wake_now:"⏰", wake_schedule:"⏰",
+      admin_message:"🛡️" }[n.kind] || "🔔";
     var battleNotif = String(n.kind || "").indexOf("battle_") === 0;
     var prioNotif = ["swap","transfer","board","guard","battle_invite","wake_now","wake_schedule"].indexOf(n.kind) > -1;
     return '<div class="notif-row' + (n.read_at ? "" : " unread") + (prioNotif ? " prio" : "") + '"' +
@@ -9787,7 +9809,7 @@ function urlBase64ToUint8Array(base64){
 /* חותמת הגרסה: בכל עדכון שעולה לאתר (GitHub Pages) חייבים להחליף את
    המחרוזת הזו — ככה האפליקציה אצל החיילים מזהה שיש גרסה חדשה ומציעה
    להם לעדכן בלחיצה, באותו קישור ובאותו אייקון. */
-var APP_BUILD = "2027-01-01-update-fix";
+var APP_BUILD = "2027-01-01-admin-message";
 var pendingBuild = null, updateChecking = false, lastUpdateCheckAt = 0;
 function showUpdateBar(build){
   if (window.self !== window.top) return;
@@ -14096,11 +14118,107 @@ setTimeout(function(){ loadArena(true); }, 350);
       if (refreshBtn) refreshBtn.disabled = false;
     });
   }
+  /* ===== הודעת מנהל למשתמש רשום =====
+     הרשימה והשליחה עוברות דרך פונקציות שרת שבודקות מנהל בשרת עצמו.
+     ההודעה נכנסת ל-notifications, אז היא מופיעה בהתראות בתוך
+     האפליקציה, והטריגר הקיים שולח Push אם למשתמש יש מנוי התראות. */
+  var msgUserSel = document.getElementById("adminMsgUser");
+  var msgTitleEl = document.getElementById("adminMsgTitle");
+  var msgBodyEl = document.getElementById("adminMsgBody");
+  var msgSendBtn = document.getElementById("adminMsgSend");
+  var msgWelcomeBtn = document.getElementById("adminMsgWelcome");
+  var msgStatusEl = document.getElementById("adminMsgStatus");
+  var msgUsers = [], msgUsersLoading = false, msgSending = false;
+  function msgStatus(text){
+    if (msgStatusEl) msgStatusEl.textContent = text || "";
+  }
+  function selectedMsgUser(){
+    if (!msgUserSel) return null;
+    for (var i = 0; i < msgUsers.length; i++)
+      if (msgUsers[i] && msgUsers[i].id === msgUserSel.value) return msgUsers[i];
+    return null;
+  }
+  function loadMsgUsers(){
+    if (!isAdmin() || !msgUserSel || msgUsersLoading) return;
+    msgUsersLoading = true;
+    rpc("admin_list_users", {}).then(function(data){
+      var list = Array.isArray(data) ? data : [];
+      if (list.length === 1 && Array.isArray(list[0])) list = list[0];
+      if (typeof list === "string"){ try { list = JSON.parse(list); } catch(e){ list = []; } }
+      msgUsers = Array.isArray(list) ? list : [];
+      var prev = msgUserSel.value;
+      msgUserSel.innerHTML = msgUsers.length ? msgUsers.map(function(u){
+        var label = (u.display_name || "חייל") +
+          (u.is_admin ? " (אתה · מנהל)" : "") +
+          " · הצטרף " + (u.created_at ? relTime(u.created_at) : "") +
+          (+u.push_subs > 0 ? " · התראות פעילות 🔔" : " · בלי התראות חיצוניות");
+        return '<option value="' + esc(u.id) + '">' + esc(label) + '</option>';
+      }).join("") : '<option value="">אין משתמשים רשומים עדיין</option>';
+      /* ברירת מחדל: המשתמש החדש ביותר שאינו המנהל עצמו (למשל נפתלי) */
+      var pick = "";
+      for (var i = 0; i < msgUsers.length; i++){
+        if (msgUsers[i] && msgUsers[i].id === prev){ pick = prev; break; }
+      }
+      if (!pick){
+        for (var j = 0; j < msgUsers.length; j++){
+          if (msgUsers[j] && !msgUsers[j].is_admin){ pick = msgUsers[j].id; break; }
+        }
+      }
+      if (pick) msgUserSel.value = pick;
+    }).catch(function(err){
+      msgUserSel.innerHTML = '<option value="">לא הצלחנו לטעון משתמשים</option>';
+      msgStatus("לא הצלחנו לטעון את רשימת המשתמשים. " +
+        String((err && err.message) || "נסה שוב בעוד רגע."));
+    }).then(function(){ msgUsersLoading = false; });
+  }
+  if (msgWelcomeBtn) msgWelcomeBtn.addEventListener("click", function(){
+    var u = selectedMsgUser();
+    var name = u && u.display_name ? u.display_name : "אחי";
+    if (msgTitleEl) msgTitleEl.value = "ברוך הבא לעל המשמר 🛡️";
+    if (msgBodyEl) msgBodyEl.value = "היי " + name + "! 👋\n" +
+      "אתה מהראשונים שנכנסו לעל המשמר, וזה ממש מרגש אותנו.\n" +
+      "אם משהו לא עובד, חסר לך משהו, או סתם בא לך להגיד מה דעתך — תכתוב לנו. אנחנו בונים את זה בשביל חיילים כמוך.\n" +
+      "שמירה קלה! 🛡️";
+    msgStatus("ההודעה מוכנה — אפשר לערוך אותה לפני השליחה.");
+    if (msgBodyEl) msgBodyEl.focus();
+  });
+  if (msgSendBtn) msgSendBtn.addEventListener("click", function(){
+    if (!isAdmin() || msgSending) return;
+    var u = selectedMsgUser();
+    var bodyText = msgBodyEl ? msgBodyEl.value.trim() : "";
+    var titleText = msgTitleEl ? msgTitleEl.value.trim() : "";
+    if (!u){ msgStatus("בחר קודם משתמש מהרשימה."); return; }
+    if (!bodyText){ msgStatus("כתוב קודם את ההודעה."); if (msgBodyEl) msgBodyEl.focus(); return; }
+    msgSending = true;
+    msgSendBtn.disabled = true;
+    msgStatus("שולח ל" + (u.display_name || "משתמש") + "…");
+    rpc("admin_send_message", {
+      p_recipient: u.id,
+      p_title: titleText || "הודעה מעל המשמר 🛡️",
+      p_body: bodyText
+    }).then(function(data){
+      var r = Array.isArray(data) ? data[0] : data;
+      if (typeof r === "string"){ try { r = JSON.parse(r); } catch(e){ r = null; } }
+      var name = (r && r.recipient_name) || u.display_name || "המשתמש";
+      var pushSubs = r && r.push_subs !== undefined ? +r.push_subs : +u.push_subs || 0;
+      msgStatus("נשלח ל" + name + " ✓ ההודעה מחכה לו בהתראות בתוך האפליקציה" +
+        (pushSubs > 0
+          ? ", וגם נשלחה כהתראה מחוץ לאפליקציה 🔔"
+          : ". הוא עוד לא הפעיל התראות, אז לא קפצה לו התראה מחוץ לאפליקציה — כשהוא ייכנס, הוא יראה אותה."));
+      if (typeof toast === "function") toast("ההודעה נשלחה ל" + name + " ✉️");
+      if (msgBodyEl) msgBodyEl.value = "";
+    }).catch(function(err){
+      msgStatus("השליחה נכשלה. " + String((err && err.message) || "נסה שוב בעוד רגע."));
+    }).then(function(){
+      msgSending = false;
+      msgSendBtn.disabled = false;
+    });
+  });
   function sync(){
     var show = isAdmin();
     if (navBtn) navBtn.classList.toggle("hidden", !show);
     if (navEl) navEl.classList.toggle("has-admin", show);
-    if (show && !shown){ shown = true; load(true); }
+    if (show && !shown){ shown = true; load(true); loadMsgUsers(); }
     if (!show && shown){
       shown = false; lastLoad = 0;
       body.innerHTML = '<div class="muted" style="margin-top:14px">טוען נתונים מהשרת…</div>';
@@ -14129,14 +14247,14 @@ setTimeout(function(){ loadArena(true); }, 350);
       return null;
     }).then(function(){ sync(); }).catch(function(){});
   }
-  if (refreshBtn) refreshBtn.addEventListener("click", function(){ load(true); });
+  if (refreshBtn) refreshBtn.addEventListener("click", function(){ load(true); loadMsgUsers(); });
   if (typeof gotoScreen === "function"){
     var _gotoAdmin = gotoScreen;
     gotoScreen = function(name){
       /* המסך חסום למי שאינו מנהל, גם אם מישהו מנסה להגיע אליו ידנית */
       if (name === "admin" && !isAdmin()) name = "home";
       _gotoAdmin(name);
-      if (name === "admin"){ sync(); load(false); }
+      if (name === "admin"){ sync(); load(false); loadMsgUsers(); }
     };
   }
   document.addEventListener("visibilitychange", function(){
