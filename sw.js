@@ -13,7 +13,7 @@
    ============================================================ */
 "use strict";
 
-var CACHE = "al-hamishmar-v8";
+var CACHE = "al-hamishmar-v9";
 var SCOPE = self.registration.scope;
 /* באתר האמיתי ה-SW בשורש ליד index.html; בתצוגה מקדימה הוא תחת
    assets/ — הבסיס הוא שורש האפליקציה בשני המקרים */
@@ -74,6 +74,10 @@ self.addEventListener("fetch", function (event) {
   var url;
   try { url = new URL(req.url); } catch (e) { return; }
   if (isPrivateRequest(url)) return; /* רשת בלבד */
+  /* בדיקת גרסה / עדכון: תמיד מהרשת, אף פעם לא מהמטמון —
+     אחרת הבדיקה רואה את העותק הישן ולא מציעה עדכון */
+  if (url.searchParams.has("hmfresh") || url.searchParams.has("v"))
+    return;
 
   if (req.mode === "navigate") {
     /* עמוד: נותנים לרשת עד 2.5 שניות להביא גרסה עדכנית; אם היא איטית

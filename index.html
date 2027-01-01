@@ -9787,7 +9787,7 @@ function urlBase64ToUint8Array(base64){
 /* חותמת הגרסה: בכל עדכון שעולה לאתר (GitHub Pages) חייבים להחליף את
    המחרוזת הזו — ככה האפליקציה אצל החיילים מזהה שיש גרסה חדשה ומציעה
    להם לעדכן בלחיצה, באותו קישור ובאותו אייקון. */
-var APP_BUILD = "2027-01-01-nav-iphone-bar";
+var APP_BUILD = "2027-01-01-update-fix";
 var pendingBuild = null, updateChecking = false, lastUpdateCheckAt = 0;
 function showUpdateBar(build){
   if (window.self !== window.top) return;
@@ -9837,12 +9837,12 @@ function applyAppUpdate(){
 function checkForFreshBuild(manual){
   if (window.self !== window.top || !window.fetch || updateChecking)
     return Promise.resolve(false);
-  if (!manual && Date.now() - lastUpdateCheckAt < 60 * 1000)
+  if (!manual && Date.now() - lastUpdateCheckAt < 30 * 1000)
     return Promise.resolve(false);
   updateChecking = true;
   lastUpdateCheckAt = Date.now();
   var dir = location.pathname.replace(/[^/]*$/, "");
-  return fetch(dir + "?hmfresh=" + Date.now(), { cache: "no-store" })
+  return fetch(dir + "index.html?hmfresh=" + Date.now(), { cache: "reload", headers: { "Cache-Control": "no-cache" } })
     .then(function(res){ return res.ok ? res.text() : ""; })
     .then(function(html){
       updateChecking = false;
@@ -9919,6 +9919,7 @@ function initUpdateChecks(){
   });
   if (window.self !== window.top) return;
   checkForFreshBuild(false);
+  setTimeout(function(){ checkForFreshBuild(false); }, 35 * 1000);
   document.addEventListener("visibilitychange", function(){
     if (document.visibilityState === "visible") checkForFreshBuild(false);
   });
