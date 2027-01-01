@@ -1987,6 +1987,30 @@ html[data-bg-board="neon"] .bp-pt.alt.top::before{border-top-color:rgba(34,211,2
 html[data-bg-board="neon"] .bp-pt.alt.bot::before{border-bottom-color:rgba(34,211,238,.65)}
 html[data-bg-dice="gold"] .bp-die{background:linear-gradient(145deg,#fde68a,#b45309);color:#2b1503;border:2px solid #f5c542}
 html[data-bg-dice="burning"] .bp-die{background:linear-gradient(145deg,#fb923c,#991b1b);color:#fff7ed;border:2px solid #f97316;box-shadow:0 0 16px rgba(249,115,22,.8)}
+/* עיצובי לוח שש בש: תצוגה מקדימה מיני-לוח בחנות */
+.shop-mini-board{height:72px;border-radius:12px;border:4px solid var(--mb-frame,#8a6a2f);background:var(--mb-bg,#3a2410);display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:1fr 1fr;gap:2px;padding:5px;overflow:hidden;box-shadow:inset 0 0 18px rgba(0,0,0,.45)}
+.shop-mini-board i{display:block;background:var(--mb-a,rgba(214,178,110,.75));clip-path:polygon(0 0,100% 0,50% 100%)}
+.shop-mini-board i:nth-child(even){background:var(--mb-b,rgba(45,140,130,.75))}
+.shop-mini-board i:nth-child(n+7){clip-path:polygon(0 100%,100% 100%,50% 0)}
+.shop-mini-board[data-board="wood"]{--mb-bg:linear-gradient(160deg,#6b4423,#241505);--mb-frame:#8a6a2f;--mb-a:rgba(214,178,110,.8);--mb-b:rgba(45,140,130,.75)}
+.shop-mini-board[data-board="neon"]{--mb-bg:linear-gradient(160deg,#1e1b4b,#020617);--mb-frame:#22d3ee;--mb-a:rgba(217,70,239,.8);--mb-b:rgba(34,211,238,.8)}
+.shop-mini-board[data-board="gold"]{--mb-bg:linear-gradient(160deg,#8a6a1f,#3a2703);--mb-frame:#f5c542;--mb-a:rgba(253,230,138,.9);--mb-b:rgba(120,72,10,.9)}
+.shop-mini-board[data-board="base-night"]{--mb-bg:linear-gradient(160deg,#0b2a4a,#020617);--mb-frame:#f5c542;--mb-a:rgba(34,211,238,.65);--mb-b:rgba(245,197,66,.6)}
+.shop-mini-board[data-board="marble"]{--mb-bg:linear-gradient(160deg,#ffffff,#cbd5e1);--mb-frame:#94a3b8;--mb-a:rgba(100,116,139,.75);--mb-b:rgba(13,148,136,.65)}
+.shop-mini-board[data-board="camo"]{--mb-bg:radial-gradient(circle at 20% 30%,#65a30d 0 18%,transparent 19%),radial-gradient(circle at 75% 65%,#365314 0 22%,transparent 23%),linear-gradient(160deg,#4d7c0f,#1a2e05);--mb-frame:#365314;--mb-a:rgba(217,201,140,.85);--mb-b:rgba(54,83,20,.9)}
+/* עיצובי לוח שש בש על הלוח האמיתי */
+html[data-bg-board="gold"] .bp-board{background:radial-gradient(120% 100% at 50% 0%,rgba(255,240,190,.28),transparent 55%),linear-gradient(160deg,#a67c22,#5c3d05 55%,#2e1e02);border-color:#f5c542;outline-color:#451a03;box-shadow:inset 0 0 0 3px rgba(253,230,138,.45),inset 0 0 46px rgba(0,0,0,.6),0 0 26px rgba(245,197,66,.45)}
+html[data-bg-board="gold"] .bp-pt.top::before,html[data-bg-board="gold"] .bp-pt.bot::before{background:rgba(253,230,138,.8)}
+html[data-bg-board="gold"] .bp-pt.alt.top::before,html[data-bg-board="gold"] .bp-pt.alt.bot::before{background:rgba(120,72,10,.85)}
+html[data-bg-board="base-night"] .bp-board{background:radial-gradient(120% 100% at 50% 0%,rgba(103,232,249,.2),transparent 55%),linear-gradient(160deg,#0b2a4a,#04101f 60%,#020617);border-color:#f5c542;outline-color:#020617;box-shadow:inset 0 0 0 3px rgba(245,197,66,.3),inset 0 0 60px rgba(0,0,0,.85),0 0 24px rgba(34,211,238,.4)}
+html[data-bg-board="base-night"] .bp-pt.top::before,html[data-bg-board="base-night"] .bp-pt.bot::before{background:rgba(34,211,238,.55)}
+html[data-bg-board="base-night"] .bp-pt.alt.top::before,html[data-bg-board="base-night"] .bp-pt.alt.bot::before{background:rgba(245,197,66,.5)}
+html[data-bg-board="marble"] .bp-board{background:repeating-linear-gradient(115deg,transparent 0 46px,rgba(100,116,139,.28) 47px 49px,transparent 50px 96px),linear-gradient(160deg,#ffffff,#e2e8f0 55%,#cbd5e1);border-color:#94a3b8;outline-color:#64748b;box-shadow:inset 0 0 0 3px rgba(255,255,255,.7),inset 0 0 34px rgba(100,116,139,.35),0 14px 30px rgba(0,0,0,.4)}
+html[data-bg-board="marble"] .bp-pt.top::before,html[data-bg-board="marble"] .bp-pt.bot::before{background:rgba(100,116,139,.7)}
+html[data-bg-board="marble"] .bp-pt.alt.top::before,html[data-bg-board="marble"] .bp-pt.alt.bot::before{background:rgba(13,148,136,.6)}
+html[data-bg-board="camo"] .bp-board{background:radial-gradient(circle at 18% 24%,rgba(101,163,13,.85) 0 12%,transparent 13%),radial-gradient(circle at 78% 68%,rgba(54,83,20,.9) 0 15%,transparent 16%),radial-gradient(circle at 55% 18%,rgba(217,201,140,.5) 0 9%,transparent 10%),linear-gradient(160deg,#4d7c0f,#243d08 60%,#142404);border-color:#365314;outline-color:#1a2e05;box-shadow:inset 0 0 0 3px rgba(217,201,140,.35),inset 0 0 46px rgba(0,0,0,.65),0 14px 30px rgba(0,0,0,.5)}
+html[data-bg-board="camo"] .bp-pt.top::before,html[data-bg-board="camo"] .bp-pt.bot::before{background:rgba(217,201,140,.8)}
+html[data-bg-board="camo"] .bp-pt.alt.top::before,html[data-bg-board="camo"] .bp-pt.alt.bot::before{background:rgba(54,83,20,.9)}
 /* מסגרות פרופיל */
 html[data-frame="base-champion"] #profileAvatar,html[data-frame="base-champion"] #greetAvatar{outline:4px solid #f5c542;outline-offset:2px;box-shadow:0 0 22px rgba(245,197,66,.75)}
 html[data-frame="guard-king"] #profileAvatar,html[data-frame="guard-king"] #greetAvatar{outline:4px solid #22d3ee;outline-offset:2px;box-shadow:0 0 22px rgba(34,211,238,.75)}
@@ -2206,6 +2230,56 @@ body.game-overlay-lock nav.bottom,body.game-overlay-lock .action-back{display:no
 .pk-win-banner,.pk-next-hand{pointer-events:none}
 .pk-timer .pk-ring-wrap{width:52px;height:52px;margin:0;flex:0 0 auto}
 .pk-timer .pk-ring-wrap .avatar{width:38px;height:38px}
+
+/* ===== שש בש נקי: פעולות וקוביות על הלוח, תפריט קטן בפינה ===== */
+.bp-wrap{position:relative}
+.bg-menu-btn{flex:0 0 auto;width:38px;height:38px;border-radius:12px;border:1px solid rgba(245,197,66,.65);background:linear-gradient(145deg,#3a2a08,#14264d);color:#fde68a;font-size:20px;font-weight:900;cursor:pointer;line-height:1}
+.bg-menu-btn:active{transform:scale(.96)}
+.bg-menu{position:absolute;top:48px;inset-inline-end:2px;z-index:40;width:min(272px,88vw);background:rgba(7,17,38,.97);border:1px solid rgba(245,197,66,.55);border-radius:16px;padding:10px;box-shadow:0 18px 40px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:7px}
+.bg-menu.hidden{display:none}
+.bg-menu .btn{min-height:44px;font-size:14.5px;width:100%}
+.bg-menu .bp-join{margin:0}
+.bg-menu .bp-code-line{font-size:13px;color:var(--muted);font-weight:800;text-align:center}
+.bp-board-wrap{position:relative;flex:1 1 auto;min-height:0;display:flex}
+.bp-board-wrap .bp-board{flex:1 1 auto;width:100%}
+.bg-board-dice{position:absolute;z-index:8;display:flex;gap:9px;pointer-events:none;filter:drop-shadow(0 10px 10px rgba(0,0,0,.45))}
+.bg-board-dice.mine{right:5%;bottom:21%}
+.bg-board-dice.opp{left:5%;top:21%}
+.bg-board-dice .bp-die{width:46px;height:46px;border-radius:12px;padding:6px}
+.bg-board-dice .bp-die i{width:8px;height:8px}
+.bg-board-dice .bp-die.used{opacity:.45;filter:grayscale(.6)}
+.bg-board-dice.rolling .bp-die{animation:bgDiceThrow .75s cubic-bezier(.25,.7,.3,1) both}
+.bg-board-dice.rolling .bp-die:nth-child(2){animation-delay:.07s}
+.bg-board-dice.mine.rolling .bp-die{animation-name:bgDiceThrowMine}
+.bg-board-dice.opp.rolling .bp-die{animation-name:bgDiceThrowOpp}
+@keyframes bgDiceThrowMine{
+ 0%{transform:translate(-46vw,-34dvh) rotate(-260deg) scale(.65);opacity:0}
+ 18%{opacity:1}
+ 55%{transform:translate(-7vw,-5dvh) rotate(150deg) scale(1.08)}
+ 76%{transform:translate(0,4px) rotate(338deg) scale(.96)}
+ 88%{transform:translate(0,-7px) rotate(356deg) scale(1.02)}
+ 100%{transform:translate(0,0) rotate(360deg) scale(1);opacity:1}}
+@keyframes bgDiceThrowOpp{
+ 0%{transform:translate(46vw,34dvh) rotate(260deg) scale(.65);opacity:0}
+ 18%{opacity:1}
+ 55%{transform:translate(7vw,5dvh) rotate(-150deg) scale(1.08)}
+ 76%{transform:translate(0,-4px) rotate(-338deg) scale(.96)}
+ 88%{transform:translate(0,7px) rotate(-356deg) scale(1.02)}
+ 100%{transform:translate(0,0) rotate(-360deg) scale(1);opacity:1}}
+.bg-board-actions{position:absolute;z-index:9;right:12px;bottom:12px;display:flex;gap:8px;align-items:center}
+.bg-board-actions .btn{min-height:48px;border-radius:99px;padding:10px 20px;font-size:16.5px;font-weight:900;box-shadow:0 8px 20px rgba(0,0,0,.5)}
+.bg-board-actions .bg-roll{background:linear-gradient(145deg,#fde68a,#f5c542);color:#2b1503;border:2px solid #fff7cc}
+.bg-board-actions .bg-confirm{background:linear-gradient(145deg,#ffffff,#e8edf5);color:#0f172a;border:2px solid #f5c542}
+.bg-board-actions .bg-undo{background:linear-gradient(145deg,#ffffff,#e8edf5);color:#0f172a;border:2px solid rgba(15,23,42,.25)}
+.bg-board-actions .bg-off-btn{background:linear-gradient(145deg,#34d399,#14532d);color:#dcfce7;border:2px solid #4ade80}
+@media (prefers-reduced-motion:reduce){.bg-board-dice.rolling .bp-die{animation-duration:.01s}}
+
+.bp-sound-menu{position:absolute;top:48px;inset-inline-end:2px;z-index:45;width:min(250px,86vw);background:rgba(7,17,38,.97);border:1px solid rgba(245,197,66,.55);border-radius:16px;padding:12px;box-shadow:0 18px 40px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:10px}
+.bp-sound-menu.hidden{display:none}
+.bp-sound-menu h4{margin:0;font-size:15px}
+.bp-sound-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:800;font-size:14.5px;cursor:pointer}
+.bp-sound-row input{width:24px;height:24px;accent-color:#f5c542;cursor:pointer}
+.bp-sound-note{font-size:12px;color:var(--muted);font-weight:700;line-height:1.5}
 
 </style>
 </head>
@@ -9086,7 +9160,7 @@ function urlBase64ToUint8Array(base64){
 /* חותמת הגרסה: בכל עדכון שעולה לאתר (GitHub Pages) חייבים להחליף את
    המחרוזת הזו — ככה האפליקציה אצל החיילים מזהה שיש גרסה חדשה ומציעה
    להם לעדכן בלחיצה, באותו קישור ובאותו אייקון. */
-var APP_BUILD = "2027-01-01-game-overlay";
+var APP_BUILD = "2027-01-01-board-skins";
 var pendingBuild = null, updateChecking = false, lastUpdateCheckAt = 0;
 function showUpdateBar(build){
   if (window.self !== window.top) return;
@@ -13388,7 +13462,38 @@ function bpStop(){ bpGen++; bpTimers.forEach(clearTimeout); bpTimers = [];
   if (typeof window.__bgClearTimer === "function") window.__bgClearTimer(); }
 var bpFs = false;
 var bpOverlay = false, bpSavedScroll = 0, bpStageHome = null, bpStageNext = null;
-function bpFsBtnHtml(){ return '<span class="bp-top-actions">' +
+var bpMuted = false, bpMusicOn = true, bpEffectsOn = true;
+try {
+  bpMuted = localStorage.getItem("ahm-games-muted") === "1";
+  bpMusicOn = localStorage.getItem("ahm-sound-music") !== "0";
+  bpEffectsOn = localStorage.getItem("ahm-sound-effects") !== "0";
+} catch(e){}
+function bpSoundSave(){
+  try {
+    localStorage.setItem("ahm-games-muted", bpMuted ? "1" : "0");
+    localStorage.setItem("ahm-sound-music", bpMusicOn ? "1" : "0");
+    localStorage.setItem("ahm-sound-effects", bpEffectsOn ? "1" : "0");
+  } catch(e){}
+}
+function bpMusicEnabled(){ return bpMusicOn && !bpMuted; }
+function bpSoundMenuHtml(){
+  function row(id,label,on){
+    return '<label class="bp-sound-row"><span>'+label+'</span>'+
+      '<input type="checkbox" id="'+id+'"'+(on?" checked":"")+'></label>';
+  }
+  return '<div class="bp-sound-menu hidden" id="bpSoundMenu" role="menu" aria-label="הגדרות סאונד">' +
+    '<h4>🔊 הגדרות סאונד</h4>' +
+    row("bpSoundMusic","🎵 מוזיקה",bpMusicOn) +
+    row("bpSoundEffects","🎲 אפקטים ורעשי רקע",bpEffectsOn) +
+    row("bpSoundMuteAll","🔇 השתק הכול",bpMuted) +
+    '<div class="bp-sound-note">ההגדרות נשמרות במכשיר. כרגע אין מוזיקת רקע במשחקים — המתג ישלוט בה אם תתווסף.</div></div>';
+}
+function bpMuteBtnHtml(){
+  return '<button type="button" class="bg-menu-btn" id="bpMuteBtn" aria-label="'+
+    (bpMuted ? "בטל השתקה" : "השתק צלילי משחק")+'" aria-pressed="'+(bpMuted?"true":"false")+
+    '" title="הגדרות סאונד">'+(bpMuted ? "🔇" : "🔊")+'</button>' + bpSoundMenuHtml();
+}
+function bpFsBtnHtml(){ return '<span class="bp-top-actions">' + bpMuteBtnHtml() +
   '<button type="button" class="bp-fs-btn" id="bpFsBtn" aria-label="מסך מלא">' +
   (bpFs ? "✕ יציאה" : "⛶ מסך מלא") + '</button>' +
   '<button type="button" class="bp-close-btn" id="bpCloseBtn">✕ סגור משחק</button></span>'; }
@@ -13477,7 +13582,35 @@ function bpCloseGame(restoreScroll){
   if (stage) stage.innerHTML = '<div class="empty">בחר משחק למעלה כדי להתחיל.<br>הניקוד נשמר ונספר בטורניר.</div>';
 }
 function bpScrollToGame(){ bpOpenOverlay(); }
+function bpBindMute(){
+  var b = document.getElementById("bpMuteBtn");
+  var panel = document.getElementById("bpSoundMenu");
+  if (!b || b.__muteBound) return;
+  b.__muteBound = true;
+  function syncIcon(){
+    b.textContent = bpMuted ? "🔇" : "🔊";
+    b.setAttribute("aria-pressed", bpMuted ? "true" : "false");
+    b.setAttribute("aria-label", "הגדרות סאונד");
+  }
+  b.addEventListener("click", function(){
+    if (panel) panel.classList.toggle("hidden");
+  });
+  var m = document.getElementById("bpSoundMusic");
+  var fx = document.getElementById("bpSoundEffects");
+  var all = document.getElementById("bpSoundMuteAll");
+  if (m) m.addEventListener("change", function(){ bpMusicOn = m.checked; bpSoundSave(); });
+  if (fx) fx.addEventListener("change", function(){
+    bpEffectsOn = fx.checked; bpSoundSave();
+    if (bpEffectsOn && !bpMuted) bpSound("click");
+  });
+  if (all) all.addEventListener("change", function(){
+    bpMuted = all.checked; bpSoundSave(); syncIcon();
+    if (!bpMuted && bpEffectsOn) bpSound("click");
+  });
+  syncIcon();
+}
 function bpBindFullscreen(){
+  bpBindMute();
   var btn = document.getElementById("bpFsBtn");
   if (btn) btn.addEventListener("click", function(){ bpSetFs(!bpFs); bpSound("click"); });
   var close = document.getElementById("bpCloseBtn");
@@ -13500,6 +13633,7 @@ document.addEventListener("touchmove", function(ev){
 window.__bpLeaveGames = function(){ if (bpOverlay) bpCloseGame(false); else bpStop(); };
 var bpAudio = null;
 function bpSound(kind){
+  if (bpMuted || !bpEffectsOn) return;
   try {
     var AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
@@ -13801,7 +13935,7 @@ var bg = null;
 function bgNewState(mode){
   return { mode:mode, s:bgInitial(), turn:1, dice:[], remaining:[], rolled:false,
     selected:null, winner:0, msg:"", mySide:1, code:"", seq:0, busy:false, awarded:false, lbRecorded:false,
-    history:[], awaitingConfirm:false, lastTo:null, turnNo:0 };
+    history:[], awaitingConfirm:false, lastTo:null, turnNo:0, menuOpen:false, rolling:false };
 }
 function bgSerialize(){
   return { points:bg.s.points, bar:bg.s.bar, off:bg.s.off,
@@ -13819,6 +13953,10 @@ function bgDeserialize(st){
   bg.winner = st.winner==="host" ? 1 : st.winner==="guest" ? -1 : 0;
   bg.msg = st.msg||""; bg.seq = st.seq||0; bg.selected = null;
   bg.history=[]; bg.awaitingConfirm=false;
+  if (bg.rolled && bg.dice.length && bg.turn !== bg.mySide){
+    bg.rolling = true; bpSound("dice");
+    bpLater(function(){ if (bg){ bg.rolling=false; bgRender(); } }, 820);
+  }
   if (bg.winner) lbRecordBg(bg.winner);
 }
 function bgIsMyTurn(){ return bg && !bg.winner && bg.turn === bg.mySide; }
@@ -13903,7 +14041,7 @@ function bgRoll(){
   bg.dice = [a,b];
   bg.remaining = a===b ? [a,a,a,a] : [a,b];
   bg.rolled = true; bg.selected = null; bg.history=[]; bg.awaitingConfirm=false; bg.rolling = true; bpSound("dice");
-  bpLater(function(){ if (bg){ bg.rolling=false; bgRender(); } }, 650);
+  bpLater(function(){ if (bg){ bg.rolling=false; bgRender(); } }, 820);
   bg.msg = a===b ? "דאבל "+a+"! ארבעה מהלכים." : "יצא "+a+" ו־"+b+". בחר חייל.";
   if (!bgAllowed(bg.s, bg.turn, bg.remaining).length){
     bg.awaitingConfirm = true;
@@ -13928,7 +14066,7 @@ function bgCpuTurn(){
   if (!bg || bg.mode!=="cpu" || bg.turn!==-1 || bg.winner) return;
   var a = 1+Math.floor(Math.random()*6), b = 1+Math.floor(Math.random()*6);
   bg.dice=[a,b]; bg.remaining = a===b ? [a,a,a,a] : [a,b]; bg.rolled=true; bg.rolling=true; bpSound("dice");
-  bpLater(function(){ if (bg){ bg.rolling=false; bgRender(); } }, 650);
+  bpLater(function(){ if (bg){ bg.rolling=false; bgRender(); } }, 820);
   bg.msg = "למחשב יצא "+a+" ו־"+b+(a===b ? " — דאבל!" : "");
   bgRender();
   var seq = bgCpuSequence(bg.s, bg.remaining.slice());
@@ -13976,7 +14114,7 @@ function bgConfirm(){
   bgEndTurn();
 }
 function bgTap(from){
-  if (!bgIsMyTurn() || !bg.rolled || bg.busy || bg.awaitingConfirm) return;
+  if (!bgIsMyTurn() || !bg.rolled || bg.busy || bg.awaitingConfirm || bg.rolling) return;
   var allowed = bgAllowed(bg.s, bg.turn, bg.remaining);
   if (bg.selected !== null){
     var dest = from===0 ? 25 : from;
@@ -14047,7 +14185,7 @@ function bgRender(){
     var used = bg.remaining.indexOf(d)<0;
     var pips = "";
     for (var q=0;q<9;q++) pips += '<i style="visibility:'+(pipMap[d].indexOf(q)>=0?"visible":"hidden")+'"></i>';
-    return '<span class="bp-die'+(used?" used":"")+(bg.rolling?" rolling":"")+'" aria-label="קובייה '+d+'">'+pips+'</span>';
+    return '<span class="bp-die'+(used?" used":"")+'" aria-label="קובייה '+d+'">'+pips+'</span>';
   }).join("");
   var oppName = bg.mode==="cpu" ? "מחשב" : "חבר";
   function playerBar(side, name, emoji){
@@ -14064,38 +14202,47 @@ function bgRender(){
       '<span class="bp-meter'+(side===bg.mySide?"":" opp")+'"><i style="width:'+
       Math.round(off/15*100)+'%"></i></span></div>';
   }
+  var diceSide = bg.turn===bg.mySide ? "mine" : "opp";
+  var boardDice = bg.dice.length
+    ? '<div class="bg-board-dice '+diceSide+(bg.rolling?" rolling":"")+'" aria-label="קוביות על הלוח">'+diceHtml+'</div>'
+    : "";
+  var boardActions = "";
+  if (bgIsMyTurn() && !bg.rolled && !bg.winner)
+    boardActions += '<button type="button" class="btn bg-roll" id="bgRoll">🎲 הטל קוביה</button>';
+  if (bgIsMyTurn() && bg.rolled && bg.history.length && !bg.busy)
+    boardActions += '<button type="button" class="btn bg-undo" id="bgUndo" aria-label="חזור מהלך אחד אחורה">חזור</button>';
+  if (bgIsMyTurn() && bg.awaitingConfirm && !bg.busy)
+    boardActions += '<button type="button" class="btn bg-confirm" id="bgConfirm" aria-label="אשר מהלך">אשר</button>';
+  if (offDest && !bg.rolling)
+    boardActions += '<button type="button" class="btn bg-off-btn" id="bgOff">הוצא ✓</button>';
+  var menuHtml =
+    '<div class="bg-menu'+(bg.menuOpen?"":" hidden")+'" id="bgMenu" role="menu">' +
+      '<button type="button" class="btn secondary" id="bgVsCpu">משחק חדש מול מחשב</button>' +
+      '<button type="button" class="btn secondary" id="bgVsFriend">מול חבר (קוד)</button>' +
+      '<button type="button" class="btn secondary" data-lb-open="backgammon">🏆 טבלת מובילים</button>' +
+      '<div class="bp-join"><input id="bgJoinCode" placeholder="קוד של חבר" maxlength="6" dir="ltr" aria-label="קוד של חבר">' +
+      '<button type="button" class="btn secondary" id="bgJoin">הצטרף</button></div>' +
+      (bg.mode==="friend" && bg.code
+        ? '<div class="bp-code-line">קוד משחק: <span class="bp-code">'+bpEsc(bg.code)+'</span></div>' : "") +
+    '</div>';
   stage.innerHTML =
     '<div class="bp-wrap'+(bpFs?" game-fs":"")+'" id="bgRoot">' +
-    '<div class="bp-top"><h3>🎲 שש בש</h3><div class="bp-dice">'+diceHtml+'</div>'+bpFsBtnHtml()+'</div>' +
+    '<div class="bp-top"><h3>🎲 שש בש</h3>' +
+      '<button type="button" class="bg-menu-btn" id="bgMenuBtn" aria-label="תפריט משחק" aria-expanded="'+(bg.menuOpen?"true":"false")+'">⋯</button>' +
+      bpFsBtnHtml()+'</div>' +
+    menuHtml +
     playerBar(-bg.mySide, oppName, bg.mode==="cpu" ? "🤖" : "🧑") +
-    '<p class="muted small">אתה הכחול־טורקיז, '+(bg.mode==="cpu"?"המחשב":"החבר")+
-      ' הזהוב. '+(bg.mode==="friend" && bg.code ? 'קוד משחק: <span class="bp-code">'+bpEsc(bg.code)+'</span>' : "")+'</p>' +
     '<div class="bp-msg" role="status">'+bpEsc(bg.msg)+'</div>' +
+    '<div class="bp-board-wrap">' +
     '<div class="bp-board">' +
       topPts.map(function(i){ return bgPointHtml(i,true); }).join("") + bgBarHtml(true) +
       top2.map(function(i){ return bgPointHtml(i,true); }).join("") +
       botPts.map(function(i){ return bgPointHtml(i,false); }).join("") + bgBarHtml(false) +
       bot2.map(function(i){ return bgPointHtml(i,false); }).join("") +
+    '</div>' + boardDice +
+    (boardActions ? '<div class="bg-board-actions">'+boardActions+'</div>' : "") +
     '</div>' +
     playerBar(bg.mySide, "אתה", "🛡️") +
-    '<div class="bp-off"><div>הוצאת: '+bg.s.off[String(bg.mySide)]+'/15</div>' +
-    '<div>'+oppName+' הוציא: '+bg.s.off[String(-bg.mySide)]+'/15</div></div>' +
-    ((bgIsMyTurn() && bg.rolled && (bg.awaitingConfirm || bg.history.length))
-      ? '<div class="bp-actions bg-confirm-row">' +
-        (bg.history.length ? '<button type="button" class="btn bg-undo" id="bgUndo">↩️ חזור מהלך</button>' : "") +
-        (bg.awaitingConfirm ? '<button type="button" class="btn bg-confirm" id="bgConfirm">אשר מהלך ✓</button>' : "") +
-        '</div>' : "") +
-    '<div class="bp-actions">' +
-      (bgIsMyTurn() && !bg.rolled && !bg.winner
-        ? '<button type="button" class="btn" id="bgRoll">🎲 הטל קוביות</button>' : "") +
-      (offDest ? '<button type="button" class="btn" id="bgOff">הוצא חייל החוצה ✓</button>' : "") +
-      '<button type="button" class="btn secondary" id="bgVsCpu">משחק חדש מול מחשב</button>' +
-      '<button type="button" class="btn secondary" id="bgVsFriend">מול חבר (קוד)</button>' +
-      '<button type="button" class="btn secondary" data-lb-open="backgammon">🏆 טבלת מובילים</button>' +
-    '</div>' +
-    '<div class="bp-join"><input id="bgJoinCode" placeholder="קוד של חבר" maxlength="6" dir="ltr">' +
-    '<button type="button" class="btn secondary" id="bgJoin">הצטרף</button></div>' +
-    '<p class="muted small">חוקים רגילים: חייל בודד מוכה לבר, חייבים להיכנס מהבר קודם, דאבל = 4 מהלכים, הוצאה רק כשכל החיילים בבית.</p>' +
     '</div>';
   bpBindFullscreen();
   bgStartTurnTimer();
@@ -14110,6 +14257,13 @@ function bgRender(){
   if (bc) bc.addEventListener("click", bgConfirm);
   var o = document.getElementById("bgOff");
   if (o) o.addEventListener("click", function(){ bgTap(0); });
+  var mb = document.getElementById("bgMenuBtn");
+  if (mb) mb.addEventListener("click", function(){
+    bg.menuOpen = !bg.menuOpen;
+    var menu = document.getElementById("bgMenu");
+    if (menu) menu.classList.toggle("hidden", !bg.menuOpen);
+    mb.setAttribute("aria-expanded", bg.menuOpen ? "true" : "false");
+  });
   document.getElementById("bgVsCpu").addEventListener("click", function(){ bgStartCpu(); });
   document.getElementById("bgVsFriend").addEventListener("click", function(){ bgCreateFriend(); });
   document.getElementById("bgJoin").addEventListener("click", function(){
@@ -14636,7 +14790,9 @@ function pkRender(){
   stage.innerHTML =
     '<div class="bp-wrap'+(bpFs?" game-fs":"")+'" id="pkRoot">' +
     '<div class="bp-top"><h3>🃏 פוקר עם חברים</h3><b style="color:var(--gold)">'+
-      hero.stack+' צ׳יפים</b>'+bpFsBtnHtml()+'</div>' +
+      hero.stack+' צ׳יפים</b>' +
+      '<button type="button" class="bg-menu-btn" data-lb-open="'+pk.variant+'" aria-label="טבלת מובילים" title="טבלת מובילים">🏆</button>' +
+      bpFsBtnHtml()+'</div>' +
     '<p class="muted small">צ׳יפים וירטואליים בלבד — בלי כסף אמיתי ובלי קניית צ׳יפים. שולחן עם 5 חברים־בוטים.</p>' +
     '<div class="pk-variant" role="group" aria-label="סוג משחק">' +
       Object.keys(PK_VARIANTS).map(function(k){
@@ -14654,7 +14810,7 @@ function pkRender(){
         : '<span class="muted">הקלפים שלך יופיעו כאן</span>')+'</div>' +
     (heroHandName ? '<div class="bp-msg" style="text-align:center">'+bpEsc(heroHandName)+'</div>' : "") +
     actions +
-    '<div class="bp-actions"><button type="button" class="btn secondary" data-lb-open="'+pk.variant+'">🏆 טבלת מובילים</button>' +
+    '<div class="bp-actions">' +
     '<button type="button" class="btn" id="pkNewHand">'+
       (pk.street==="done" ? "יד חדשה עכשיו" : pk.street==="idle" ? "יד חדשה" : "יד חדשה (לבטל נוכחית)")+'</button>' +
     (hero.stack<20 ? '<button type="button" class="btn secondary" id="pkRefill">מילוי 1,000 צ׳יפים חינם</button>' : "") +
@@ -14716,7 +14872,7 @@ window.__bpTest = { bgInitial:bgInitial, bgAllowed:bgAllowed, bgApply:bgApply,
   pkSetDeadline:function(ms){ pkTimer.deadline = ms; },
   bgGet:function(){ return bg; }, bgStartCpu:bgStartCpu, bgRoll:bgRoll, bgTap:bgTap, bgUndo:bgUndo, bgConfirm:bgConfirm, bgEndTurn:bgEndTurn, bgTimeout:bgTimeout, bgTimerLeft:bgTimerLeft, bgTimerTick:bgTimerTick, bgSetDeadline:function(ms){ bgTimer.deadline=ms; },
   bgRender:bgRender, bpFsGet:function(){ return bpFs; }, bpSetFs:bpSetFs, bpCloseGame:bpCloseGame,
-  bpOverlayGet:function(){ return bpOverlay; }, bpOpenOverlay:bpOpenOverlay,
+  bpOverlayGet:function(){ return bpOverlay; }, bpOpenOverlay:bpOpenOverlay, bpMutedGet:function(){ return bpMuted; }, bpSoundState:function(){ return {muted:bpMuted,music:bpMusicOn,effects:bpEffectsOn,musicEnabled:bpMusicEnabled()}; },
   lbRecord:lbRecord, lbRows:lbRows, lbRender:lbRender, lbOpen:lbOpen,
   lbState:function(){ return { game:lbGame, period:lbPeriod }; } };
 })();
@@ -14753,9 +14909,13 @@ var CATS = [
    { id:"gold-shield", name:"מגן זהב", price:4.90, sw:"repeating-linear-gradient(45deg,#b45309,#b45309 6px,#451a03 6px,#451a03 12px)", icon:"🛡️" },
    { id:"flame", name:"להבה", price:9.90, sw:"repeating-linear-gradient(45deg,#dc2626,#dc2626 6px,#431407 6px,#431407 12px)", icon:"🔥" }
  ]},
- { id:"board", title:"🎲 סקיני שש בש — לוח", items:[
-   { id:"wood", name:"לוח עץ קלאסי", price:0, sw:"linear-gradient(160deg,#4a2f16,#2c1c0d)", icon:"🎲" },
-   { id:"neon", name:"לוח ניאון", price:9.90, sw:"linear-gradient(160deg,#1e1b4b,#020617)", icon:"💜" }
+ { id:"board", title:"🎲 עיצובי לוח שש בש", items:[
+   { id:"wood", name:"לוח עץ קלאסי", price:0, sw:"linear-gradient(160deg,#6b4423,#241505)", icon:"🎲" },
+   { id:"neon", name:"לוח ניאון", price:9.90, sw:"linear-gradient(160deg,#1e1b4b,#020617)", icon:"💜" },
+   { id:"gold", name:"לוח זהב", price:14.90, sw:"linear-gradient(160deg,#8a6a1f,#3a2703)", icon:"👑" },
+   { id:"base-night", name:"לילה בבסיס", price:19.90, sw:"linear-gradient(160deg,#0b2a4a,#020617)", icon:"🌙" },
+   { id:"marble", name:"שיש לבן", price:14.90, sw:"linear-gradient(160deg,#f8fafc,#cbd5e1)", icon:"🤍" },
+   { id:"camo", name:"הסוואה צבאית", price:9.90, sw:"linear-gradient(160deg,#3f6212,#1a2e05)", icon:"🪖" }
  ]},
  { id:"dice", title:"🎲 סקיני שש בש — קוביות", items:[
    { id:"regular", name:"קוביות רגילות", price:0, sw:"linear-gradient(145deg,#ffffff,#cbd5e1)", icon:"⚄" },
@@ -14793,7 +14953,9 @@ function render(){
     cat.items.forEach(function(it){
       var on = skins[cat.id] === it.id;
       html += '<div class="shop-item' + (on ? " on" : "") + '">' +
-        '<div class="shop-swatch" style="background:' + it.sw + '" aria-hidden="true">' + it.icon + '</div>' +
+        (cat.id === "board"
+          ? '<div class="shop-mini-board" data-board="' + it.id + '" aria-hidden="true">' + "<i></i>".repeat(12) + '</div>'
+          : '<div class="shop-swatch" style="background:' + it.sw + '" aria-hidden="true">' + it.icon + '</div>') +
         '<b>' + it.name + '</b><span class="shop-price">' + priceTxt(it.price) + '</span>' +
         '<div class="shop-actions">' +
         '<button type="button" class="btn' + (on ? " gold" : " secondary") + '" data-shop-try="' + cat.id + ':' + it.id + '">' +
