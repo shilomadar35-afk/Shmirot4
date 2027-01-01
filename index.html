@@ -9656,7 +9656,7 @@ function urlBase64ToUint8Array(base64){
 /* חותמת הגרסה: בכל עדכון שעולה לאתר (GitHub Pages) חייבים להחליף את
    המחרוזת הזו — ככה האפליקציה אצל החיילים מזהה שיש גרסה חדשה ומציעה
    להם לעדכן בלחיצה, באותו קישור ובאותו אייקון. */
-var APP_BUILD = "2027-01-01-ios-keyboard-fix";
+var APP_BUILD = "2027-01-01-visit-counter";
 var pendingBuild = null, updateChecking = false, lastUpdateCheckAt = 0;
 function showUpdateBar(build){
   if (window.self !== window.top) return;
@@ -13838,14 +13838,22 @@ setTimeout(function(){ loadArena(true); }, 350);
   function render(d){
     d = (d && typeof d === "object") ? d : {};
     var c = (d.content && typeof d.content === "object") ? d.content : {};
-    var html = '<div class="admin-grid">' +
-      stat("מחוברים עכשיו", d.online_now, "live") +
-      stat("נכנסו היום", d.active_today) +
-      stat("נכנסו ב־7 הימים האחרונים", d.active_7d) +
+    var v = (d.visits && typeof d.visits === "object") ? d.visits : {};
+    var html = '<div class="admin-sec">כניסות לאפליקציה — כולל מי שרק פתח את הקישור</div>' +
+      '<div class="admin-grid">' +
+      stat("כניסות היום", v.visits_today, "live") +
+      stat("כניסות ב־7 ימים", v.visits_7d) +
+      stat("סה״כ כניסות", v.visits_total) +
       stat("סה״כ משתמשים רשומים", d.users_total) +
       '</div>' +
       '<div class="admin-grid">' +
+      stat("מחוברים עכשיו", d.online_now, "live") +
+      stat("נכנסו היום", d.active_today) +
+      stat("נכנסו ב־7 הימים האחרונים", d.active_7d) +
       stat("נרשמו היום", d.users_new_today) +
+      '</div>' +
+      '<div class="admin-grid">' +
+      stat("תוכן חדש היום", d.content_today) +
       stat("נרשמו ב־7 ימים", d.users_new_7d) +
       stat("סבבים פעילים", d.rotations_total) +
       stat("חיילים בתוך סבבים", d.members_total) +
@@ -13899,9 +13907,14 @@ setTimeout(function(){ loadArena(true); }, 350);
       }).join("");
     }
 
+    var vsrc = Array.isArray(v.visits_sources_7d) ? v.visits_sources_7d : [];
+    if (vsrc.length){
+      html += '<p class="muted small" style="margin:12px 0 0;line-height:1.55">מקורות כניסה ב־7 ימים: ' +
+        vsrc.map(function(x){ return esc(x.source || "ישיר") + " (" + num(x.count) + ")"; }).join(" · ") + '</p>';
+    }
     html += '<p class="muted small" style="margin:16px 0 0;line-height:1.55">' +
-      'נספרים רק חיילים מחוברים לחשבון. מי שרק פתח את הקישור בלי להתחבר לא נספר — ' +
-      'ככה המספרים נשארים אמיתיים ולא מנופחים.</p>';
+      'כניסות נספרות פעם אחת לכל פתיחת אפליקציה, גם בלי הרשמה, בלי IP, בלי מיקום ובלי פרטים אישיים. ' +
+      'משתמשים רשומים נספרים בנפרד.</p>';
     body.innerHTML = html;
     var t = new Date();
     updatedEl.textContent = "עודכן ב־" +
@@ -13925,11 +13938,17 @@ setTimeout(function(){ loadArena(true); }, 350);
     if (!force && Date.now() - lastLoad < 30000) return;
     loading = true;
     if (refreshBtn) refreshBtn.disabled = true;
-    rpc("admin_dashboard", {}).then(function(data){
+    Promise.all([
+      rpc("admin_dashboard", {}),
+      rpc("admin_visit_stats", {}).catch(function(){ return null; })
+    ]).then(function(results){
+      var data = results[0];
+      var vdata = Array.isArray(results[1]) ? results[1][0] : results[1];
+      if (typeof vdata === "string"){ try { vdata = JSON.parse(vdata); } catch(e){ vdata = null; } }
       var d = Array.isArray(data) ? data[0] : data;
       if (typeof d === "string"){ try { d = JSON.parse(d); } catch(e){ d = null; } }
       lastLoad = Date.now();
-      if (d && typeof d === "object") render(d);
+      if (d && typeof d === "object"){ if (vdata && typeof vdata === "object") d.visits = vdata; render(d); }
       else renderError("השרת החזיר תשובה לא צפויה.");
     }).catch(function(err){
       var msg = String((err && err.message) || "");
@@ -17393,5 +17412,30 @@ window.__mishehuTest.ai={parseSse:aiParseSse,loadChats:aiLoadChats,saveChats:aiS
 })();
 </script>
 
+
+<script>
+/* מדידת כניסות אנונימית: פעם אחת לסשן, בלי IP/מיקום/פרטים אישיים.
+   נשלח רק מקור כללי מ-utm_source אם קיים בקישור. */
+(function(){
+  try {
+    if (sessionStorage.getItem("ahm-visit-counted")) return;
+    sessionStorage.setItem("ahm-visit-counted", "1");
+  } catch(e){}
+  var src = null;
+  try {
+    var q = new URLSearchParams(location.search);
+    src = q.get("utm_source") || q.get("src") || null;
+    if (src && !/^[A-Za-z0-9._-]{1,40}$/.test(src)) src = null;
+  } catch(e){}
+  try {
+    fetch(SUPABASE_URL + "/rest/v1/rpc/record_visit", {
+      method: "POST",
+      headers: { "apikey": SUPABASE_KEY, "Content-Type": "application/json" },
+      body: JSON.stringify({ p_source: src }),
+      keepalive: true
+    }).catch(function(){});
+  } catch(e){}
+})();
+</script>
 </body>
 </html>
