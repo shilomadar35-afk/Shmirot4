@@ -9540,7 +9540,7 @@ function urlBase64ToUint8Array(base64){
 /* חותמת הגרסה: בכל עדכון שעולה לאתר (GitHub Pages) חייבים להחליף את
    המחרוזת הזו — ככה האפליקציה אצל החיילים מזהה שיש גרסה חדשה ומציעה
    להם לעדכן בלחיצה, באותו קישור ובאותו אייקון. */
-var APP_BUILD = "2027-01-01-bot-character";
+var APP_BUILD = "2027-01-01-real-solutions";
 var pendingBuild = null, updateChecking = false, lastUpdateCheckAt = 0;
 function showUpdateBar(build){
   if (window.self !== window.top) return;
@@ -15870,15 +15870,78 @@ var LONE_OFFICIAL={
  housing:[["זכויות החייל הבודד — צה״ל","https://www.idf.il/56662"],["האגודה למען החייל ובתי החייל","https://www.ufis.org.il/"]],
  other:[["זכויות החייל הבודד — צה״ל","https://www.idf.il/56662"],["האגודה למען החייל ובתי החייל","https://www.ufis.org.il/"]]
 };
+
+/* פתרונות אמיתיים: גורמים ספציפיים עם פנייה ישירה. נבדק 1.1.2027 מול אתרי הגורמים/לקט/צה"ל.
+   1111 אינו פתרון ראשי, רק גיבוי אחרון. בלי טלפונים פרטיים. */
+var LONE_RESOURCES=[
+ {cats:["food","hosting","laundry","housing","other"],city:"באר שבע",name:"המרכז לחיילים בודדים ע״ש מייקל לוין — באר שבע",area:"מצדה 26, קומה 3, באר שבע",hours:"בימי שישי ארוחות חמות ומפגש; כדאי להתקשר לפני הגעה",phone:"02-502-2211",href:"tel:025022211",what:"מרכז לחיילים בודדים: ארוחות חמות בסופי שבוע, סלי מזון, כביסה, ליווי וקהילה.",ask:"ארוחה/סל מזון לשבת או מקום לאכול",say:"היי, אני חייל בודד בבאר שבע. יש אפשרות לארוחה חמה או סל מזון לשבת הקרובה?"},
+ {cats:["food","hosting"],city:"באר שבע",name:"באר־שובע — המסעדה הקהילתית",area:"הרצל 28 / קק״ל 201, באר שבע",hours:"א׳–ה׳ 08:00–12:30 לארוחה במקום; מגשי לקחת לערב ולשישי־שבת",phone:"08-6412544",href:"tel:086412544",what:"ארוחות חמות יומיות וחבילות מזון. מתאים במיוחד לאוכל היום ולמגש לשבת.",ask:"ארוחה חמה היום או מגש לשישי־שבת",say:"היי, אני חייל בודד בבאר שבע ומחפש ארוחה חמה או מגש לשבת. איך אפשר לקבל עזרה היום?"},
+ {cats:["food","hosting","other"],city:"באר שבע",name:"בית מוריה — מרכז חסד וחלוקת מזון",area:"אברהם אבינו 91, שכונה ד׳, באר שבע",hours:"להתקשר ולתאם; חלוקת מזון לפי זמינות",phone:"08-6288812",href:"tel:086288812",what:"חלוקת חבילות מזון וסיוע קהילתי בבאר שבע.",ask:"חבילת מזון לשבת",say:"היי, אני חייל בודד בבאר שבע. אפשר לקבל חבילת מזון לשבת, ומתי מגיעים?"},
+ {cats:["housing","food","hosting","laundry"],city:"באר שבע",name:"בית החייל באר שבע — האגודה למען החייל",area:"דרך בית לחם 2, באר שבע",hours:"לבדוק זכאות וזמינות לפני הגעה",phone:"דרך אתר האגודה",href:"https://www.ufis.org.il/?categoryId=123860",what:"לינה, ארוחות ושירותים לחיילים, בכפוף לזכאות חייל בודד וזמינות.",ask:"לינה וארוחה לשבת כחייל בודד",say:"שלום, אני חייל בודד ורוצה לבדוק לינה וארוחה בבית החייל באר שבע לשבת."},
+ {cats:["food","hosting","laundry","housing","other"],city:"ירושלים",name:"המרכז לחיילים בודדים ע״ש מייקל לוין — ירושלים",area:"יפו 36, קומה 1, ירושלים",hours:"להתקשר לפני הגעה; ארוחות שבת וקהילה",phone:"02-502-2211",href:"tel:025022211",what:"ארוחות, סלי מזון, כביסה, דיור וליווי לחיילים בודדים.",ask:"ארוחת שבת או סל מזון",say:"היי, אני חייל בודד בירושלים. יש ארוחת שבת או סל מזון השבוע?"},
+ {cats:["food"],city:"ירושלים",name:"מאיר פנים — מסעדת ירושלים",area:"הצבי 11, ירושלים",hours:"א׳–ה׳ 11:00–14:00",phone:"דרך אתר מאיר פנים",href:"https://www.meir-panim.org.il/projects/%d7%97%d7%a0%d7%95%d7%9b%d7%94-%d7%aa%d7%a9%d7%a4%d7%96-26/",what:"ארוחת צהריים חמה במקום, אפשר גם מנות לקחת לפי זמינות.",ask:"ארוחה חמה היום",say:"היי, אני חייל ומחפש ארוחה חמה היום. אפשר להגיע בין 11:00 ל־14:00?"},
+ {cats:["food","hosting","other"],city:"ירושלים",name:"יד עזרא ושולמית — ירושלים",area:"השוק הסיטונאי, גבעת שאול, ירושלים",hours:"להתקשר ולתאם חלוקה",phone:"02-5400111",href:"tel:025400111",what:"סלי מזון וסיוע במזון בירושלים והסביבה.",ask:"סל מזון לשבת",say:"היי, אני חייל בודד בירושלים. אפשר לקבל סל מזון לשבת?"},
+ {cats:["food","hosting","laundry","housing","other"],city:"תל אביב",name:"המרכז לחיילים בודדים ע״ש מייקל לוין — תל אביב",area:"הנציב 39, קומה 4, תל אביב",hours:"להתקשר לפני הגעה; ארוחות וקהילה",phone:"03-560-1931",href:"tel:035601931",what:"ארוחות חמות, סלי מזון, כביסה, דיור וליווי לחיילים בודדים.",ask:"ארוחה או סל מזון לשבת",say:"היי, אני חייל בודד בתל אביב. יש ארוחה או סל מזון לשבת הקרובה?"},
+ {cats:["food","housing"],city:"תל אביב",name:"לשובע — המסעדה, תל אביב",area:"צ׳לנוב 18 פינת מטלון 68, תל אביב",hours:"א׳–ה׳ 09:30–13:00, שישי עד 13:30, שבת 17:30–20:00 לפי פרסום המקום",phone:"03-3731661",href:"tel:033731661",what:"ארוחה חמה בלי שאלות, וגם מחסה ושירותים בסיסיים.",ask:"ארוחה חמה היום",say:"היי, אני חייל ומחפש ארוחה חמה היום. מתי אפשר להגיע?"},
+ {cats:["food","hosting"],city:"חיפה",name:"יד עזר לחבר — חיפה",area:"קסל 6, חיפה",hours:"ארוחות לפי פרסום העמותה 08:00, 12:00, 17:00; להתקשר ולאשר היום",phone:"04-8666988",href:"tel:048666988",what:"ארוחות חמות וחבילות מזון בחיפה.",ask:"ארוחה חמה או חבילת מזון",say:"היי, אני חייל בודד בחיפה. אפשר להגיע לארוחה חמה היום או לקבל חבילת מזון?"},
+ {cats:["food"],city:"טבריה",name:"מאיר פנים — טבריה",area:"הגליל 56, טבריה",hours:"א׳–ה׳ 09:00–14:00",phone:"דרך אתר מאיר פנים",href:"https://www.meir-panim.org/home/",what:"ארוחה חמה במקום.",ask:"ארוחה חמה היום",say:"היי, אני חייל ומחפש ארוחה חמה היום בטבריה."},
+ {cats:["food"],city:"דימונה",name:"מאיר פנים — דימונה",area:"המכבים, מוקד יוספטל, דימונה",hours:"א׳–ה׳ בשעות הצהריים; לאשר לפני הגעה",phone:"דרך אתר מאיר פנים",href:"https://www.meir-panim.org/home/",what:"ארוחות חמות וחלוקת מזון.",ask:"ארוחה חמה או חבילת מזון",say:"היי, אני חייל ומחפש ארוחה חמה או חבילת מזון בדימונה."},
+ {cats:["food"],city:"צפת",name:"מאיר פנים — צפת",area:"ויצמן 7, צפת",hours:"א׳–ה׳ 11:30–14:00",phone:"04-6821704",href:"tel:046821704",what:"ארוחה חמה במקום.",ask:"ארוחה חמה היום",say:"היי, אני חייל ומחפש ארוחה חמה היום בצפת."},
+ {cats:["hosting","food"],city:"",name:"יחד — העמותה לחייל הבודד",area:"משפחות מארחות ברחבי הארץ, המרכז בחיפה",hours:"פנייה דרך האתר ותיאום מראש",phone:"פנייה דרך האתר",href:"https://www.boded.org.il/whatwedo/",what:"משפחות מארחות לשבתות וחגים ומזון מבושל לסוף השבוע.",ask:"אירוח לשבת בעיר שלי",say:"היי, אני חייל בודד ומחפש אירוח לשבת. אפשר לחבר אותי למשפחה באזור שלי?"},
+ {cats:["food"],city:"",name:"לקט ישראל — איתור עמותת מזון לפי עיר",area:"רשימת עמותות ארצית לפי יישוב",hours:"לפי העמותה המקומית",phone:"איתור באתר",href:"https://www.leket.org/food-request/",what:"מחבר לעמותת מזון מקומית עם טלפון וכתובת פעילות.",ask:"עמותת מזון בעיר שלי",say:"שלום, אני חייל בודד ומחפש סיוע במזון בעיר שלי."}
+];
+var LONE_BACKUP={name:"גיבוי אחרון בלבד: מרכז הבודדים 1111 שלוחה 2",phone:"1111 שלוחה 2",href:"tel:1111",wa:"https://wa.me/972529437725",what:"רק אם המקומות הספציפיים לא ענו או אין פתרון בעיר. אפשר גם וואטסאפ 052-9437725.",say:"שלום, אני חייל בודד, ניסיתי פתרונות בעיר שלי ועדיין צריך עזרה היום."};
+function loneNormCity(c){return String(c||"").trim().replace(/\s+/g," ");}
+function loneResourcesFor(cat,city){
+  var c=loneNormCity(city);
+  var exact=LONE_RESOURCES.filter(function(r){return r.city&&r.city===c&&r.cats.indexOf(cat)>-1;});
+  var national=LONE_RESOURCES.filter(function(r){return !r.city&&r.cats.indexOf(cat)>-1;});
+  var near=LONE_RESOURCES.filter(function(r){return r.city&&r.city!==c&&r.cats.indexOf(cat)>-1&&(cat==="hosting"||cat==="housing");}).slice(0,2);
+  var out=exact.concat(national).concat(exact.length?[]:near);
+  var seen={},ded=[];
+  out.forEach(function(r){if(!seen[r.name]){seen[r.name]=1;ded.push(r);}});
+  return ded;
+}
+function loneResourceHtml(r,idx){
+  return '<div class="mh-resource"><b>'+(idx+1)+'. '+esc(r.name)+'</b>'
+   +(r.area?'<p>📍 '+esc(r.area)+'</p>':'')+(r.hours?'<p>🕐 '+esc(r.hours)+'</p>':'')
+   +'<p>'+esc(r.what)+'</p><p><b>מה לבקש:</b> '+esc(r.ask)+'</p>'
+   +'<p><b>משפט מוכן:</b> ״'+esc(r.say)+'״</p>'
+   +'<a href="'+esc(r.href)+'"'+(/^https?:/.test(r.href)?' target="_blank" rel="noopener"':'')+'>'+(/^tel:/.test(r.href)?'📞 חייג ':'↗ פנה ')+esc(r.phone)+'</a></div>';
+}
+function loneSolutionsHtml(cat,city){
+  var list=loneResourcesFor(cat,city);
+  var h='<div class="mh-resources"><div class="mh-dest-k">🎯 אנשים ומקומות ספציפיים לפנות אליהם היום'+(city?' · '+esc(city):'')+'</div>';
+  if(list.length) h+=list.map(loneResourceHtml).join("");
+  else h+='<div class="mh-resource"><b>עדיין אין במאגר מקום מאומת בעיר הזו לקטגוריה הזו</b><p>הבקשה הפרטית שלך פעילה והבוט יתאים אותה בשקט למציעי עזרה שהסכימו. במקביל פנה לגורם הארצי שלמטה.</p></div>';
+  h+='<div class="mh-resource" style="opacity:.82"><b>'+esc(LONE_BACKUP.name)+'</b><p>'+esc(LONE_BACKUP.what)+'</p>'
+    +'<p><b>משפט מוכן:</b> ״'+esc(LONE_BACKUP.say)+'״</p>'
+    +'<a href="tel:1111">📞 חייג 1111</a> <a href="'+LONE_BACKUP.wa+'" target="_blank" rel="noopener">💬 וואטסאפ</a></div></div>';
+  return h;
+}
+function loneDedupePosts(list){
+  var seen={},out=[];
+  (list||[]).forEach(function(p){
+    var key=p&&p.id?("id:"+p.id):"";
+    if(key&&seen[key])return;
+    if(p&&p.is_mine&&p.kind==="request"){
+      var k2="mine:"+p.category+"|"+loneNormCity(p.city)+"|"+String(p.body||"").trim().toLowerCase();
+      if(seen[k2])return; seen[k2]=1;
+    }
+    if(key)seen[key]=1;
+    out.push(p);
+  });
+  return out;
+}
 function loneBotHtml(){
   var opts=Object.keys(LONE_CATS).map(function(k){return '<option value="'+k+'">'+LONE_CATS[k]+'</option>';}).join("");
   return '<div style="border:1px solid rgba(251,191,36,.45);background:rgba(251,191,36,.07);border-radius:18px;padding:15px;margin-bottom:14px">'
-   +'<b>🤖 בוט עזרה שקט</b><p class="muted small" style="line-height:1.6">בחר מה צריך, עיר כללית ודחיפות. הבקשה בעילום שם, והבוט מחבר אותך להצעות מתאימות ולארגונים רשמיים. אף אחד לא רואה את השם שלך.</p>'
+   +'<b>🤖 בוט עזרה שקט</b><p class="muted small" style="line-height:1.6">בחר מה צריך, עיר כללית ודחיפות. הבקשה פרטית ולא מתפרסמת בלוח. הבוט מתאים אותך בשקט למציעי עזרה שהסכימו ולמקומות ספציפיים בעיר שלך. אף אחד לא רואה שאתה מחפש עזרה.</p>'
    +'<div class="row"><label class="field" style="margin:0"><span>מה צריך?</span><select id="botCat">'+opts+'</select></label>'
    +'<label class="field" style="margin:0"><span>דחיפות</span><select id="botUrgency"><option value="normal">רגיל</option><option value="soon">בקרוב</option><option value="urgent">דחוף</option></select></label></div>'
    +'<label class="field"><span>עיר כללית בלבד</span><input id="botCity" maxlength="40" placeholder="למשל: באר שבע" autocomplete="off"></label>'
    +'<label class="field"><span>מה בדיוק צריך? בלי שם, טלפון או בסיס</span><textarea id="botBody" maxlength="280" rows="2" placeholder="למשל: צריך ארוחה חמה לשישי בערב"></textarea></label>'
-   +'<button class="btn block" id="botPublish">בקש בעילום שם וחבר אותי לעזרה</button><div id="botResult"></div></div>';
+   +'<button class="btn block" id="botPublish">מצא לי פתרון בשקט</button><div id="botResult"></div></div>';
 }
 var LONE_DEST={
  food:{title:"מרכז הבודדים — 1111 שלוחה 2",why:"זה הגורם שיכול לחבר אותך היום לארוחות, תווי מזון ובית החייל, בלי שתצטרך להסביר את עצמך מול כל היחידה.",say:"שלום, אני חייל בודד וצריך עזרה באוכל. אפשר לחבר אותי לפתרון להיום או לשבת?",href:"tel:1111",label:"📞 התקשר עכשיו 1111",wa:"https://wa.me/972529437725"},
@@ -15889,39 +15952,35 @@ var LONE_DEST={
  other:{title:"מרכז הבודדים — 1111 שלוחה 2",why:"אם לא ברור לאן לפנות, הם הכתובת שממיינת ומחברת לגורם הנכון לחיילים בודדים.",say:"שלום, אני חייל בודד וצריך עזרה. אפשר לכוון אותי לגורם המתאים?",href:"tel:1111",label:"📞 התקשר עכשיו 1111",wa:"https://wa.me/972529437725"}
 };
 function loneDestHtml(cat,city,urgency){
-  var d=LONE_DEST[cat]||LONE_DEST.other;
-  var links=(LONE_OFFICIAL[cat]||LONE_OFFICIAL.other).map(function(l){return '<a href="'+l[1]+'" target="_blank" rel="noopener">'+esc(l[0])+' ↗</a>';}).join(" · ");
-  return '<div class="mh-dest"><div class="mh-dest-k">היעד המדויק שלך עכשיו'+(city?' · '+esc(city):'')+(urgency==="urgent"?' · דחוף':'')+'</div>'
-   +'<b>'+esc(d.title)+'</b><p>'+esc(d.why)+'</p>'
-   +'<p><b>מה להגיד:</b> ״'+esc(d.say)+'״</p>'
-   +'<div class="mh-actions"><a href="'+d.href+'">'+esc(d.label)+'</a>'
-   +(d.wa?'<a href="'+d.wa+'" target="_blank" rel="noopener">💬 וואטסאפ מרכז הבודדים</a>':'')
-   +'</div><p class="small" style="line-height:1.8;margin-top:10px">'+links+'</p></div>';
+  return '<div class="mh-dest"><div class="mh-dest-k">פתרונות ישירים עכשיו'+(city?' · '+esc(city):'')+(urgency==="urgent"?' · דחוף':'')+'</div>'
+   +'<b>לא מחכים ללוח ולא מפרסמים אותך</b><p>אלה אנשים ומקומות ספציפיים שאפשר לפנות אליהם ישירות היום. 1111 רק גיבוי אחרון.</p>'
+   +loneSolutionsHtml(cat,city)+'</div>';
 }
 function loneBotResult(cat,matches,city,urgency){
-  var has=matches&&matches.length;
+  matches=(matches||[]).slice().sort(function(a,b){return (b.same_city?1:0)-(a.same_city?1:0);});
+  var has=matches.length;
   var m=has?matches.map(function(x){
     return '<div class="lone-post"><b>'+esc(x.display_name||"מציע עזרה")+'</b> <span class="muted small">📍 '+esc(x.city)+(x.same_city?" · אותה עיר":"")+'</span><p>'+esc(x.body)+'</p>'
       +'<button class="btn small-btn" data-bot-contact="'+esc(x.id)+'">דבר בעילום שם</button><div id="loneContactBox-'+esc(x.id)+'"></div></div>';
   }).join(""):'';
-  return '<div class="lone-status" role="status"><b>הבקשה שלך פעילה ובעילום שם 🫂</b>'
-   +'<div class="mh-step"><i>1</i><span><b>סטטוס:</b> '+esc(LONE_CATS[cat]||cat)+(city?' ב'+esc(city):'')+' · '+(has?'נמצאה הצעה מתאימה, אפשר לדבר בעילום שם למטה':'עדיין אין הצעה מתאימה בלוח, הבקשה נשארת פתוחה ומי שיכול לעזור יפנה אליך דרך האפליקציה')+'.</span></div>'
-   +'<div class="mh-step"><i>2</i><span><b>לא מחכים בלי מענה:</b> פנה עכשיו ליעד הרשמי שלמטה, עם המשפט המוכן.</span></div>'
-   +'<div class="mh-step"><i>3</i><span><b>מעקב:</b> כשתגיע פנייה חדשה תקבל התראה באפליקציה, והיא תופיע ב״פניות אליי״ ובסטטוס הבקשה כאן. הבקשה פתוחה עד 14 יום או עד שתמחק אותה.</span></div>'
+  return '<div class="lone-status" role="status"><b>מצאתי לך כיוון לפתרון, בלי לפרסם אותך 🫂</b>'
+   +'<div class="mh-step"><i>1</i><span><b>סטטוס:</b> '+esc(LONE_CATS[cat]||cat)+(city?' ב'+esc(city):'')+' · '+(has?'נמצאה הצעה מתאימה, אפשר לדבר בעילום שם למטה':'עדיין אין מציע עזרה מתאים באפליקציה. הבקשה הפרטית פעילה, הבוט יתאים אותה בשקט למציעים שהסכימו, ותקבל התראה כשמישהו יפנה. בינתיים אלה המקומות הספציפיים לפנות אליהם היום')+'.</span></div>'
+   +'<div class="mh-step"><i>2</i><span><b>מה הבוט עושה עכשיו:</b> שומר את הבקשה פרטית, מתאים אותה בשקט למציעי עזרה שהסכימו, ומציג לך מקומות ספציפיים לפנייה ישירה היום.</span></div>'
+   +'<div class="mh-step"><i>3</i><span><b>מעקב:</b> כשתגיע פנייה חדשה תקבל התראה באפליקציה, והיא תופיע ב״פניות אליי״ ובסטטוס הבקשה כאן. הבקשה פרטית עד 14 יום או עד שתמחק אותה, ולא מופיעה בלוח הפומבי.</span></div>'
    +'<div class="mh-actions"><button type="button" data-lone-refresh>🔄 בדוק אם הגיעה פנייה</button></div></div>'
-   +(has?'<b>הצעות שהבוט מצא בשבילך</b>'+m:'')
+   +(has?'<b>מציעי עזרה שהסכימו, קודם מהעיר שלך</b>'+m:'')
    +loneDestHtml(cat,city,urgency);
 }
 function loneMyStatusHtml(){
-  var mine=lonePosts.filter(function(p){return p.is_mine&&p.kind==="request";});
+  var mine=loneDedupePosts(lonePosts.filter(function(p){return p.is_mine&&p.kind==="request";}));
   if(!mine.length) return "";
-  return '<div class="lone-status" role="status"><b>📌 סטטוס הבקשות שלי</b>'+mine.map(function(p){
+  return '<div class="lone-status" role="status"><b>📌 הסטטוס הפרטי שלי</b><p class="muted small">הבקשות שלך לא מתפרסמות בלוח. רק אתה רואה את הכרטיס הזה.</p>'+mine.map(function(p){
     var incoming=loneContacts.filter(function(c){return c.post_id===p.id&&!c.is_mine;}).length;
-    var d=LONE_DEST[p.category]||LONE_DEST.other;
     return '<div class="mh-step"><i>'+(incoming?'💌':'⏳')+'</i><span><b>'+esc(LONE_CATS[p.category]||p.category)+' · '+esc(p.city)+'</b> — '
-      +(incoming?('הגיעו '+incoming+' פניות. הן מחכות לך ב״פניות אליי״ למטה.'):'ממתינה להצעה או לפנייה. תקבל התראה באפליקציה כשמישהו יפנה.')
-      +'<br><span class="muted small">בינתיים, היעד הרשמי: '+esc(d.title)+'</span></span></div>'
-      +'<div class="mh-actions"><a href="'+d.href+'">'+esc(d.label)+'</a><button type="button" data-lone-refresh>🔄 רענן סטטוס</button></div>';
+      +(incoming?('הגיעו '+incoming+' פניות אנונימיות. הן מחכות לך ב״פניות אליי״ למטה.'):'הבוט מחפש בשקט מציע עזרה מתאים שהסכים לעזור. תקבל התראה כשמישהו יפנה.')
+      +'</span></div>'
+      +loneSolutionsHtml(p.category,p.city)
+      +'<div class="mh-actions"><button type="button" data-lone-refresh>🔄 בדוק אם הגיעה פנייה</button></div>';
   }).join("")+'</div>';
 }
 function renderRights(){
@@ -15945,14 +16004,16 @@ function renderRights(){
 function loneFormHtml(){
   var opts=Object.keys(LONE_CATS).map(function(k){return '<option value="'+k+'">'+LONE_CATS[k]+'</option>';}).join("");
   return '<div style="border:1px solid rgba(45,212,191,.35);border-radius:18px;padding:15px;margin-bottom:14px">'
-   +'<b>פרסום בקשה או הצעה</b>'
-   +'<div class="row" style="margin-top:10px"><label class="field" style="margin:0"><span>סוג</span><select id="loneKind"><option value="request">🙋 בקשת עזרה</option><option value="offer">💙 הצעת עזרה</option></select></label>'
+   +'<b>בקשה פרטית או הצעת עזרה</b><p class="muted small" style="line-height:1.6">בקשות צורך לא מתפרסמות בלוח בכלל. רק הצעות עזרה יכולות להופיע, ורק אם המציע בוחר לפרסם.</p>'
+   +'<div class="row" style="margin-top:10px"><label class="field" style="margin:0"><span>סוג</span><select id="loneKind"><option value="request">🤫 בקשה פרטית, לא מתפרסמת</option><option value="offer">💙 הצעת עזרה</option></select></label>'
    +'<label class="field" style="margin:0"><span>קטגוריה</span><select id="loneCat">'+opts+'</select></label></div>'
    +'<label class="field"><span>עיר כללית בלבד, בלי כתובת</span><input id="loneCity" maxlength="40" placeholder="למשל: באר שבע" autocomplete="off"></label>'
    +'<label class="field"><span>דחיפות</span><select id="loneUrgency"><option value="normal">רגיל</option><option value="soon">בקרוב</option><option value="urgent">דחוף</option></select></label>'
-   +'<label class="lone-check"><input type="checkbox" id="loneShowName"><span>בהצעת עזרה בלבד: להראות את השם שלי. בקשות תמיד בעילום שם.</span></label>'
+   +'<label class="lone-check"><input type="checkbox" id="loneShowName"><span>בהצעת עזרה בלבד: להראות את השם שלי למי שהבוט מתאים לי.</span></label>'
+   +'<label class="lone-check"><input type="checkbox" id="lonePublishOffer" checked><span>בהצעת עזרה: לפרסם את ההצעה בלוח הצעות העזרה</span></label>'
+   +'<label class="lone-check"><input type="checkbox" id="loneMatchConsent" checked><span>בהצעת עזרה: אני מסכים שהבוט יתאים אותי בשקט לבקשות פרטיות מתאימות</span></label>'
    +'<label class="field"><span>תיאור קצר, בלי טלפון ובלי בסיס</span><textarea id="loneBody" maxlength="280" rows="3" placeholder="למשל: מחפש אירוח לארוחת שישי הקרובה, או: יכול לארח חייל בודד לשבת"></textarea></label>'
-   +'<button class="btn block" id="lonePublish">פרסם בלוח</button></div>';
+   +'<button class="btn block" id="lonePublish">שלח בשקט / פרסם הצעה</button></div>';
 }
 function renderBoard(){
   var el=document.getElementById("loneBoardBody"); if(!el) return;
@@ -15969,15 +16030,15 @@ function renderBoard(){
     }).join("");
   }
   h+='<div class="lone-filters">'
-    +[["all","הכול"],["request","🙋 בקשות"],["offer","💙 הצעות"]].map(function(f){
+    +[["all","💙 הצעות עזרה בלבד"]].map(function(f){
       return '<button class="chip-btn'+(loneFilter.kind===f[0]?" on":"")+'" data-lone-fkind="'+f[0]+'">'+f[1]+'</button>';}).join("")
     +Object.keys(LONE_CATS).map(function(k){
       return '<button class="chip-btn'+(loneFilter.cat===k?" on":"")+'" data-lone-fcat="'+k+'">'+LONE_CATS[k]+'</button>';}).join("")
     +'</div>';
-  var list=lonePosts.filter(function(p){
-    return (loneFilter.kind==="all"||p.kind===loneFilter.kind)&&(loneFilter.cat==="all"||p.category===loneFilter.cat);
+  var list=loneDedupePosts(lonePosts).filter(function(p){
+    return p.kind==="offer"&&p.publish_offer!==false&&(loneFilter.cat==="all"||p.category===loneFilter.cat);
   });
-  if(!list.length) h+='<div class="muted" style="line-height:1.6">אין עדיין פוסטים בקטגוריה הזו. אפשר להיות הראשונים לפרסם בקשה או הצעה.</div>';
+  if(!list.length) h+='<div class="muted" style="line-height:1.6">אין עדיין הצעות עזרה בקטגוריה הזו. בקשות צורך לא מוצגות כאן אף פעם, הן פרטיות ומטופלות בשקט דרך הבוט.</div>';
   h+=list.map(function(p){
     var mine=!!p.is_mine;
     return '<div class="lone-post"><div class="lp-head">'
@@ -16048,11 +16109,16 @@ function publishLone(){
   if(body.length<3){toast("כתוב תיאור קצר");return;}
   if(lonePhone(city)||lonePhone(body)){toast("בלי טלפון בפומבי, יצירת קשר דרך האפליקציה");return;}
   if(/\d{1,3}\s*(רחוב|רח׳|שדרות|דרך)\b/.test(city+" "+body)){toast("בלי כתובת מדויקת, עיר כללית בלבד");return;}
-  var done=busyBtn(btn,"מפרסם…"); if(!done) return;
+  if(kind==="request"&&loneDedupePosts(lonePosts).some(function(p){return p.is_mine&&p.kind==="request"&&p.category===cat&&loneNormCity(p.city)===loneNormCity(city)&&String(p.body||"").trim().toLowerCase()===body.toLowerCase();})){
+    toast("הבקשה הפרטית הזו כבר פעילה, לא פתחתי כפילות"); return;
+  }
+  var done=busyBtn(btn,kind==="offer"?"מפרסם הצעה…":"מחפש פתרון בשקט…"); if(!done) return;
   rest("lone_help_posts","POST","",{author_name:myName(),kind:kind,category:cat,city:city,body:body,
       urgency:(document.getElementById("loneUrgency")||{}).value||"normal",
-      show_name:kind==="offer"&&!!(document.getElementById("loneShowName")||{}).checked,revealed:false})
-    .then(function(){toast(kind==="offer"?"ההצעה פורסמה, כל הכבוד 💙":"הבקשה פורסמה 🫂");loadLoneBoard(true);})
+      show_name:kind==="offer"&&!!(document.getElementById("loneShowName")||{}).checked,revealed:false,
+      publish_offer:kind==="offer"&&!!(document.getElementById("lonePublishOffer")||{}).checked,
+      match_consent:kind==="offer"&&!!(document.getElementById("loneMatchConsent")||{}).checked})
+    .then(function(){toast(kind==="offer"?"ההצעה נשמרה, כל הכבוד 💙":"הבקשה פרטית ופעילה, הבוט מחפש פתרון בשקט 🫂");loadLoneBoard(true);})
     .catch(function(e){toast(e.message||"הפרסום נכשל");}).then(done);
 }
 function publishBot(){
@@ -16065,14 +16131,15 @@ function publishBot(){
   if(body.length<3){toast("כתוב מה צריך");return;}
   if(lonePhone(city)||lonePhone(body)){toast("בלי טלפון, מדברים בעילום שם דרך האפליקציה");return;}
   if(/\d{1,3}\s*(רחוב|רח׳|שדרות|דרך)\b/.test(city+" "+body)){toast("בלי כתובת מדויקת, עיר כללית בלבד");return;}
-  var done=busyBtn(btn,"הבוט מחבר אותך בשקט…"); if(!done) return;
-  rest("lone_help_posts","POST","",{author_name:myName(),kind:"request",category:cat,city:city,body:body,urgency:urg,show_name:false,revealed:false})
+  var existing=loneDedupePosts(lonePosts).filter(function(p){return p.is_mine&&p.kind==="request"&&p.category===cat&&loneNormCity(p.city)===loneNormCity(city)&&String(p.body||"").trim().toLowerCase()===body.toLowerCase();})[0];
+  var done=busyBtn(btn,"הבוט מחפש פתרון בשקט…"); if(!done) return;
+  (existing?Promise.resolve():rest("lone_help_posts","POST","",{author_name:myName(),kind:"request",category:cat,city:city,body:body,urgency:urg,show_name:false,revealed:false,publish_offer:false,match_consent:false}))
     .then(function(){return rpc("lone_bot_matches",{p_category:cat,p_city:city}).catch(function(){return [];});})
     .then(function(matches){
-      toast("הבקשה פורסמה בעילום שם 🫂");
+      toast(existing?"הבקשה הפרטית כבר פעילה, לא פתחתי כפילות":"הבקשה פרטית, הבוט מחפש פתרון בשקט 🫂");
       loneLoaded=false;
       return Promise.all([rpc("lone_board",{}),rpc("lone_my_contacts",{}).catch(function(){return [];})]).then(function(r){
-        lonePosts=Array.isArray(r[0])?r[0]:[]; loneContacts=Array.isArray(r[1])?r[1]:[]; loneLoaded=true; renderBoard();
+        lonePosts=loneDedupePosts(Array.isArray(r[0])?r[0]:[]); loneContacts=Array.isArray(r[1])?r[1]:[]; loneLoaded=true; renderBoard();
         var res=document.getElementById("botResult");
         if(res){res.innerHTML=loneBotResult(cat,Array.isArray(matches)?matches:[],city,urg);
           $$("[data-lone-refresh]",res).forEach(function(b){b.addEventListener("click",function(){loadLoneBoard(true);toast("בודק פניות חדשות…");});});
@@ -16096,7 +16163,7 @@ window.loadLoneBoard=function(force){
     rpc("lone_board",{}),
     rpc("lone_my_contacts",{}).catch(function(){return [];})
   ]).then(function(r){
-    lonePosts=Array.isArray(r[0])?r[0]:[]; loneContacts=Array.isArray(r[1])?r[1]:[]; loneLoaded=true; loneNoteContacts(loneContacts,false); renderBoard();
+    lonePosts=loneDedupePosts(Array.isArray(r[0])?r[0]:[]); loneContacts=Array.isArray(r[1])?r[1]:[]; loneLoaded=true; loneNoteContacts(loneContacts,false); renderBoard();
   }).catch(function(e){
     el.innerHTML='<div class="alert err show">לוח העזרה לא נטען כרגע. '+esc(e.message||"")+'</div><button class="btn secondary block" id="loneRetry">נסה שוב</button>';
     var rb=document.getElementById("loneRetry"); if(rb) rb.addEventListener("click",function(){loadLoneBoard(true);});
@@ -16132,7 +16199,7 @@ setInterval(function(){
   }).catch(function(){});
 },30000);
 window.__loneTest={renderBoard:renderBoard,phone:lonePhone,rights:LONE_RIGHTS,botResult:loneBotResult,botHtml:loneBotHtml,dest:LONE_DEST,statusHtml:loneMyStatusHtml,noteContacts:loneNoteContacts,
-  setPosts:function(p){lonePosts=p;loneLoaded=true;renderBoard();}};
+  setPosts:function(p){lonePosts=loneDedupePosts(p);loneLoaded=true;renderBoard();},resourcesFor:loneResourcesFor,solutionsHtml:loneSolutionsHtml,dedupe:loneDedupePosts,resources:LONE_RESOURCES};
 })();
 </script>
 
@@ -16376,8 +16443,8 @@ var DEST={
  sahar:{title:"סה״ר — צ׳אט אנונימי בכתב",why:"אם קשה לדבר בקול, מתנדב עונה בכתב בלי שם ובלי טלפון, בכל שעה.",how:"פתח את הצ׳אט וכתוב מה עובר עליך, בקצב שלך.",say:"היי, קשה לי ואני צריך מישהו שיקשיב.",actions:[A("💬 לצ׳אט סה״ר",SAHAR),A("💬 וואטסאפ סה״ר","https://wa.me/972559571399")]},
  kaban:{title:"קב״ן דרך מפקד או מש״קית ת״ש",why:"זה המסלול הצבאי לטיפול והכוונה נפשית. אפשר לבקש פגישה בלי לפרט למה.",how:"אמור למפקד או למש״קית ת״ש: ״אני מבקש פגישה עם קב״ן״. בכל שעה אפשר גם מוקד מקול הלב *6690 שלוחה 4.",say:"אני מבקש פגישה עם קב״ן.",actions:[A("📞 מקול הלב *6690","tel:*6690"),A("📞 ער״ן 1201 בינתיים","tel:1201")]},
  mahut:{title:"מהו״ת — 03-9482600",why:"הגורם הצבאי הסודי לפגיעה והטרדה. בלי הפניה ממפקד, ולא מחייב הגשת תלונה.",how:"התקשר 03-9482600 או 1111 שלוחה 5 ואז 2. אפשר רק לדבר ולקבל ליווי. מחוץ לצבא: 1202 לנשים, 1203 לגברים, אנונימי 24/7.",say:"אני חייל ורוצה לדבר בסוד על פגיעה שעברתי.",actions:[A("📞 מהו״ת 03-9482600","tel:039482600"),A("📞 מרכז סיוע 1202","tel:1202"),A("📞 מרכז סיוע 1203","tel:1203")]},
- lonebot:{title:"בוט העזרה האנונימי במדור חיילים בודדים",why:"הבקשה מתפרסמת בעילום שם, הבוט מחבר להצעות מהקהילה, ותקבל התראה באפליקציה כשמישהו יפנה.",how:"בחר קטגוריה, עיר כללית ודחיפות. בלי שם, בלי טלפון, בלי בסיס.",actions:[G("🫂 פתח את בוט העזרה","lone","loneBoardCard")]},
- lonecenter:{title:"מרכז הבודדים — 1111 שלוחה 2",why:"הגורם שמטפל בזכויות, דיור, הטבות וחיבור לעמותות לחיילים בודדים, ועובד מול היחידה בשבילך.",how:"התקשר 1111 שלוחה 2 או וואטסאפ 052-9437725, ואמור: ״אני חייל בודד וצריך עזרה ב…״",say:"שלום, אני חייל בודד וצריך עזרה. אפשר לכוון אותי לפתרון היום?",actions:[A("📞 התקשר 1111","tel:1111"),A("💬 וואטסאפ מרכז הבודדים","https://wa.me/972529437725")]},
+ lonebot:{title:"בוט העזרה האנונימי במדור חיילים בודדים",why:"הבקשה פרטית ולא מתפרסמת. הבוט מתאים אותך בשקט למציעי עזרה שהסכימו, ומציג לך אנשים ומקומות ספציפיים לפנות אליהם ישירות.",how:"בחר קטגוריה, עיר כללית ודחיפות. אף אחד לא רואה שאתה מחפש עזרה.",actions:[G("🫂 פתח את בוט העזרה","lone","loneBoardCard")]},
+ lonecenter:{title:"אנשים ומקומות ספציפיים בעיר שלך",why:"קודם פונים לגורם ספציפי שיכול לתת פתרון היום. 1111 נשאר גיבוי אחרון בלבד.",how:"בחר מהרשימה שלמטה וחייג ישירות, או פתח בקשה פרטית והבוט יתאים מציע עזרה בשקט.",say:"",actions:[]},
  rights:{title:"צ׳קליסט הזכויות + מש״קית ת״ש",why:"קודם רואים מה מגיע לך, ואז פונים לכתובת הראשונה ביחידה עם בקשה ברורה.",how:"עבור על הצ׳קליסט במדור, סמן מה רלוונטי, ובקש ממש״קית ת״ש תשובה. אם לא מקבלים מענה: 1111, ולחייל בודד שלוחה 2.",say:"שלום, אני רוצה לבדוק מה מגיע לי ולקבל תשובה ברורה.",actions:[G("🫂 לצ׳קליסט הזכויות","lone","loneRightsCard"),A("📞 מוקד צה״ל 1111","tel:1111")]},
  nakhal:{title:"נציב קבילות החיילים — 03-6977374",why:"כשיש פגיעה בזכויות או יחס משפיל והיחידה לא פותרת, זה הגורם שמברר מול הצבא.",how:"לפני הפנייה רשום לעצמך תאריכים ומה נאמר. אפשר גם קצינת פניות הציבור דרך 1111.",say:"שלום, אני רוצה לברר פגיעה בזכויות שלי ביחידה.",actions:[A("📞 נציב קבילות","tel:036977374"),A("📞 מוקד צה״ל 1111","tel:1111")]},
  wall:{title:"קיר התמיכה — אף חייל לא נשאר לבד ❤️",why:"לפעמים הצעד הראשון הוא מילים טובות מחיילים שמבינים, בלי להיחשף ובלי להתחייב לכלום.",how:"קרא ברכות, שלח לב, או פרסם מילה טובה. אפשר גם לבקש עידוד אישי.",actions:[G("❤️ לקיר התמיכה","lone","aloneWallCard")]},
@@ -16431,21 +16498,32 @@ function freqOf(t){t=String(t||"").toLowerCase();
   return "";}
 /* מאגר משאבים מאומת, גורמים ציבוריים ועמותות בלבד. נבדק 1.1.2027 מול אתרי הגורמים וצה"ל. */
 var RESOURCES={
- beerShevaFood:[
-  {name:"מרכז הבודדים של צה״ל",phone:"1111 שלוחה 2",href:"tel:1111",what:"הכתובת הצבאית הרשמית: זכויות, דיור, הטבות וחיבור לעמותות. אפשר גם וואטסאפ 052-9437725.",say:"שלום, אני חייל בודד בבאר שבע וצריך אוכל לשבת. אפשר לחבר אותי לפתרון?"},
-  {name:"המרכז לחיילים בודדים ע״ש מייקל לוין, מרכז באר שבע",phone:"02-502-2211",href:"tel:025022211",what:"מרכז קהילתי לחיילים בודדים בבאר שבע, עם ארוחות חמות, סלי מזון, ליווי וקהילה.",say:"היי, אני חייל בודד בבאר שבע. יש אפשרות לארוחה או סל מזון לשבת?"},
-  {name:"באר־שובע, באר שבע",phone:"08-6412544",href:"tel:086412544",what:"עמותת ביטחון תזונתי בבאר שבע: ארוחות חמות יומיות וחבילות מזון למשפחות. המסעדה הקהילתית ברחוב הרצל 28.",say:"היי, אני חייל בודד בבאר שבע ומחפש ארוחה חמה או חבילת מזון לשבת. איך אפשר לקבל עזרה?"},
-  {name:"תמיכה וסיוע לישראל, מרכז באר שבע",phone:"02-623-3924",href:"tel:026233924",what:"עמותה שמסייעת לחיילים בודדים במזון וסיוע כספי. שים לב: הם מבקשים מסמכי צורך כלכלי, אז זה מתאים יותר לעזרה קבועה מאשר לשבת הקרובה.",say:"היי, אני חייל בודד בבאר שבע. איך מגישים בקשה לסיוע במזון?"}
+ /* ספציפי קודם. 1111 רק גיבוי אחרון, לא פתרון ראשי. */
+ specific:[
+  {cats:["food","hosting","laundry","housing","other"],city:"באר שבע",name:"המרכז לחיילים בודדים ע״ש מייקל לוין — באר שבע",area:"מצדה 26, קומה 3, באר שבע",hours:"בימי שישי ארוחות חמות ומפגש; להתקשר לפני הגעה",phone:"02-502-2211",href:"tel:025022211",what:"ארוחות חמות בסופי שבוע, סלי מזון, כביסה, ליווי וקהילה לחיילים בודדים.",ask:"ארוחה/סל מזון לשבת",say:"היי, אני חייל בודד בבאר שבע. יש אפשרות לארוחה חמה או סל מזון לשבת הקרובה?"},
+  {cats:["food","hosting"],city:"באר שבע",name:"באר־שובע — המסעדה הקהילתית",area:"הרצל 28 / קק״ל 201, באר שבע",hours:"א׳–ה׳ 08:00–12:30 במקום; מגשי לקחת לערב ולשישי־שבת",phone:"08-6412544",href:"tel:086412544",what:"ארוחות חמות יומיות וחבילות מזון.",ask:"ארוחה חמה היום או מגש לשבת",say:"היי, אני חייל בודד בבאר שבע ומחפש ארוחה חמה או מגש לשבת. איך אפשר לקבל עזרה היום?"},
+  {cats:["food","hosting","other"],city:"באר שבע",name:"בית מוריה — מרכז חסד וחלוקת מזון",area:"אברהם אבינו 91, שכונה ד׳, באר שבע",hours:"להתקשר ולתאם חלוקה",phone:"08-6288812",href:"tel:086288812",what:"חלוקת חבילות מזון וסיוע קהילתי בבאר שבע.",ask:"חבילת מזון לשבת",say:"היי, אני חייל בודד בבאר שבע. אפשר לקבל חבילת מזון לשבת, ומתי מגיעים?"},
+  {cats:["housing","food","hosting","laundry"],city:"באר שבע",name:"בית החייל באר שבע — האגודה למען החייל",area:"דרך בית לחם 2, באר שבע",hours:"לבדוק זכאות וזמינות לפני הגעה",phone:"דרך אתר האגודה",href:"https://www.ufis.org.il/?categoryId=123860",what:"לינה, ארוחות ושירותים לחיילים בכפוף לזכאות וזמינות.",ask:"לינה וארוחה לשבת",say:"שלום, אני חייל בודד ורוצה לבדוק לינה וארוחה בבית החייל באר שבע לשבת."},
+  {cats:["food","hosting","laundry","housing","other"],city:"ירושלים",name:"המרכז לחיילים בודדים ע״ש מייקל לוין — ירושלים",area:"יפו 36, קומה 1, ירושלים",hours:"להתקשר לפני הגעה",phone:"02-502-2211",href:"tel:025022211",what:"ארוחות שבת, סלי מזון, כביסה, דיור וליווי.",ask:"ארוחת שבת או סל מזון",say:"היי, אני חייל בודד בירושלים. יש ארוחת שבת או סל מזון השבוע?"},
+  {cats:["food"],city:"ירושלים",name:"מאיר פנים — ירושלים",area:"הצבי 11, ירושלים",hours:"א׳–ה׳ 11:00–14:00",phone:"דרך אתר מאיר פנים",href:"https://www.meir-panim.org.il/projects/%d7%97%d7%a0%d7%95%d7%9b%d7%94-%d7%aa%d7%a9%d7%a4%d7%96-26/",what:"ארוחת צהריים חמה במקום.",ask:"ארוחה חמה היום",say:"היי, אני חייל ומחפש ארוחה חמה היום בירושלים."},
+  {cats:["food","hosting","other"],city:"ירושלים",name:"יד עזרא ושולמית — ירושלים",area:"השוק הסיטונאי, גבעת שאול",hours:"להתקשר ולתאם",phone:"02-5400111",href:"tel:025400111",what:"סלי מזון וסיוע במזון.",ask:"סל מזון לשבת",say:"היי, אני חייל בודד בירושלים. אפשר לקבל סל מזון לשבת?"},
+  {cats:["food","hosting","laundry","housing","other"],city:"תל אביב",name:"המרכז לחיילים בודדים ע״ש מייקל לוין — תל אביב",area:"הנציב 39, קומה 4, תל אביב",hours:"להתקשר לפני הגעה",phone:"03-560-1931",href:"tel:035601931",what:"ארוחות, סלי מזון, כביסה, דיור וליווי.",ask:"ארוחה או סל מזון לשבת",say:"היי, אני חייל בודד בתל אביב. יש ארוחה או סל מזון לשבת הקרובה?"},
+  {cats:["food","housing"],city:"תל אביב",name:"לשובע — המסעדה, תל אביב",area:"צ׳לנוב 18 פינת מטלון 68",hours:"א׳–ה׳ 09:30–13:00, שישי עד 13:30, שבת 17:30–20:00 לפי פרסום המקום",phone:"03-3731661",href:"tel:033731661",what:"ארוחה חמה בלי שאלות, מחסה ושירותים בסיסיים.",ask:"ארוחה חמה היום",say:"היי, אני חייל ומחפש ארוחה חמה היום. מתי אפשר להגיע?"},
+  {cats:["food","hosting"],city:"חיפה",name:"יד עזר לחבר — חיפה",area:"קסל 6, חיפה",hours:"ארוחות 08:00, 12:00, 17:00 לפי פרסום העמותה; לאשר היום",phone:"04-8666988",href:"tel:048666988",what:"ארוחות חמות וחבילות מזון.",ask:"ארוחה חמה או חבילת מזון",say:"היי, אני חייל בודד בחיפה. אפשר להגיע לארוחה חמה היום?"},
+  {cats:["food"],city:"טבריה",name:"מאיר פנים — טבריה",area:"הגליל 56, טבריה",hours:"א׳–ה׳ 09:00–14:00",phone:"דרך אתר מאיר פנים",href:"https://www.meir-panim.org/home/",what:"ארוחה חמה במקום.",ask:"ארוחה חמה היום",say:"היי, אני חייל ומחפש ארוחה חמה היום בטבריה."},
+  {cats:["food"],city:"דימונה",name:"מאיר פנים — דימונה",area:"המכבים, מוקד יוספטל, דימונה",hours:"א׳–ה׳ בצהריים; לאשר לפני הגעה",phone:"דרך אתר מאיר פנים",href:"https://www.meir-panim.org/home/",what:"ארוחות חמות וחלוקת מזון.",ask:"ארוחה חמה או חבילת מזון",say:"היי, אני חייל ומחפש ארוחה חמה בדימונה."},
+  {cats:["food"],city:"צפת",name:"מאיר פנים — צפת",area:"ויצמן 7, צפת",hours:"א׳–ה׳ 11:30–14:00",phone:"04-6821704",href:"tel:046821704",what:"ארוחה חמה במקום.",ask:"ארוחה חמה היום",say:"היי, אני חייל ומחפש ארוחה חמה היום בצפת."},
+  {cats:["hosting","food"],city:"",name:"יחד — העמותה לחייל הבודד",area:"משפחות מארחות ברחבי הארץ",hours:"פנייה באתר ותיאום מראש",phone:"פנייה דרך האתר",href:"https://www.boded.org.il/whatwedo/",what:"משפחות מארחות לשבתות וחגים ומזון מבושל לסוף השבוע.",ask:"אירוח לשבת בעיר שלי",say:"היי, אני חייל בודד ומחפש אירוח לשבת באזור שלי."},
+  {cats:["food"],city:"",name:"לקט ישראל — איתור עמותת מזון לפי עיר",area:"רשימה ארצית לפי יישוב",hours:"לפי העמותה המקומית",phone:"איתור באתר",href:"https://www.leket.org/food-request/",what:"עמותת מזון מקומית עם טלפון וכתובת פעילות.",ask:"עמותת מזון בעיר שלי",say:"שלום, אני חייל בודד ומחפש סיוע במזון בעיר שלי."}
  ],
- nationalHosting:[
-  {name:"יחד, העמותה לחייל הבודד",phone:"דרך האתר",href:"https://www.boded.org.il/whatwedo/",what:"משפחות מארחות לשבתות וחגים ומזון מבושל לסוף השבוע. המרכז בחיפה, אז בבאר שבע עדיף קודם מרכז הבודדים ומייקל לוין.",say:"היי, אני חייל בודד ומחפש אירוח לשבת. אפשר לכוון אותי?"}
- ]
+ backup:{name:"גיבוי אחרון בלבד: מרכז הבודדים 1111 שלוחה 2",area:"",hours:"",phone:"1111 שלוחה 2",href:"tel:1111",what:"רק אם המקומות הספציפיים לא ענו. וואטסאפ 052-9437725.",ask:"חיבור לפתרון היום",say:"שלום, אני חייל בודד, ניסיתי מקומות בעיר שלי ועדיין צריך עזרה היום."}
 };
 function resourcesFor(cat,city){
-  var list=[];
-  if(city==="באר שבע"&&(cat==="food"||cat==="hosting"||cat==="housing"||cat==="other")) list=list.concat(RESOURCES.beerShevaFood);
-  if(cat==="hosting") list=list.concat(RESOURCES.nationalHosting);
-  if(!list.length) list=[RESOURCES.beerShevaFood[0]];
+  var exact=RESOURCES.specific.filter(function(r){return r.city&&r.city===city&&r.cats.indexOf(cat)>-1;});
+  var national=RESOURCES.specific.filter(function(r){return !r.city&&r.cats.indexOf(cat)>-1;});
+  var list=exact.concat(national);
+  /* 1111 תמיד אחרון, רק גיבוי */
+  list.push(RESOURCES.backup);
   return list;
 }
 function warmSummary(ctxLike){
@@ -16459,25 +16537,25 @@ function destReply(topic,destId,intro,extra){
   if(destId==="lonebot"&&cat){
     var pre={cat:cat,urgency:urg,body:extra.body||""};
     d.title="בוט העזרה האנונימי — "+(CAT_LABEL[cat]||"עזרה");
-    d.how="הקטגוריה כבר ממולאת בשבילך ("+(CAT_LABEL[cat]||cat)+"). נשאר לכתוב עיר כללית וללחוץ בקש בעילום שם. בלי שם, בלי טלפון, בלי בסיס.";
+    d.how="הקטגוריה כבר ממולאת בשבילך ("+(CAT_LABEL[cat]||cat)+"). נשאר לכתוב עיר כללית וללחוץ מצא לי פתרון בשקט. הבקשה לא מתפרסמת.";
     d.say="";
-    d.actions=[G("🫂 פתח בקשה אנונימית ממולאת","lone","loneBoardCard",pre)];
+    d.actions=[G("🫂 מצא לי פתרון בשקט","lone","loneBoardCard",pre)];
     if(urg==="urgent"){
-      d.actions.push(A("📞 מרכז הבודדים 1111 עכשיו","tel:1111"));
-      d.why="זה דחוף, אז לא מחכים רק ללוח: פותחים בקשה אנונימית וגם מתקשרים עכשיו למרכז הבודדים.";
-      d.say="שלום, אני חייל בודד וצריך עזרה דחופה ב"+(CAT_LABEL[cat]||"עזרה")+". אפשר לחבר אותי לפתרון היום?";
+      d.why="זה דחוף, אז לא מחכים: פונים עכשיו לאנשים ולמקומות הספציפיים שלמטה, והבוט במקביל מחפש מציע עזרה בשקט. 1111 רק אם אף אחד לא ענה.";
+      d.say="";
+      if(!extra.resources) d.resources=resourcesFor(cat,extra.city||"");
     }
   }
   if(destId==="lonecenter"&&cat){
     var pre2={cat:cat,urgency:urg,body:extra.body||""};
-    d.actions=base.actions.concat([G("🫂 גם בקשה אנונימית בלוח","lone","loneBoardCard",pre2)]);
-    if(cat==="housing") d.say="שלום, אני חייל בודד ואין לי איפה לישון. אפשר לחבר אותי לפתרון לינה היום?";
+    d.actions=[G("🫂 מצא לי פתרון בשקט","lone","loneBoardCard",pre2)]; if(!extra.resources)d.resources=resourcesFor(cat,extra.city||"");
+    if(cat==="housing"){d.title="מקומות לינה ספציפיים לפנות אליהם עכשיו";d.say="";}
   }
   if(extra.resources) d.resources=extra.resources;
   var resText="";
   if(d.resources&&d.resources.length){
     resText="\n\nפתרונות אמיתיים שאפשר לפנות אליהם עכשיו:";
-    d.resources.forEach(function(r,i){resText+="\n"+(i+1)+". "+r.name+" — "+r.phone+"\n   "+r.what+(r.say?"\n   אפשר להגיד: ״"+r.say+"״":"");});
+    d.resources.forEach(function(r,i){resText+="\n"+(i+1)+". "+r.name+" — "+r.phone+(r.area?"\n   📍 "+r.area:"")+(r.hours?"\n   🕐 "+r.hours:"")+"\n   "+r.what+(r.ask?"\n   מה לבקש: "+r.ask:"")+(r.say?"\n   אפשר להגיד: ״"+r.say+"״":"");});
   }
   return {topic:topic,dest:d,destId:destId,actions:d.actions,stage:"",
     ctx:{topic:topic,stage:"",cat:cat,urgency:urg,city:extra.city||"",frequency:extra.frequency||"",lastDest:destId,alt:extra.alt||0},
@@ -16486,7 +16564,7 @@ function destReply(topic,destId,intro,extra){
 }
 function askUrgency(topic,cat,body){
   return {topic:topic,stage:"urgency",actions:[],
-    ctx:{topic:topic,stage:"urgency",cat:cat,body:body||"",alt:0},
+    ctx:{topic:topic,stage:"urgency",cat:cat,body:body||"",city:cityOf(body||""),alt:0},
     text:"הבנתי — "+(CAT_LABEL[cat]||"עזרה")+". "+URGENCY_Q,
     chips:URGENCY_OPTS.map(function(o){return o[0];}).concat(["התחל מחדש"])};
 }
@@ -16501,7 +16579,7 @@ function askFrequency(topic,cat,city,body){
 function foodSolutions(topic,cat,city,frequency,body){
   var recurring=frequency==="recurring";
   var intro="היי אחי ❤️ "+(recurring?"הבנתי, עזרה קבועה. אז בונים לך מסלול שיחזיק כל שבוע, לא רק פתרון חד־פעמי.":"סגור, מתמקדים בשבת הקרובה. בוא נדאג שלא תישאר בלי ארוחה לשבת.");
-  intro+="\n\nלא נסתפק בעצות. הנה פתרונות אמיתיים"+(city?" ב"+city:"")+": בקשה אנונימית כאן באפליקציה, וגורמים עם טלפון שאפשר לפנות אליהם עכשיו.";
+  intro+="\n\nלא פותחים פנייה ולא מפרסמים אותך. הנה אנשים ומקומות ספציפיים"+(city?" ב"+city:"")+" עם חיוג ישיר, ובמקביל הבוט יכול להתאים אותך בשקט למציע עזרה שהסכים.";
   return destReply(topic,"lonebot",intro,{cat:cat,urgency:recurring?"normal":"soon",city:city,frequency:frequency,body:body||"",
     resources:resourcesFor(cat,city)});
 }
@@ -16541,7 +16619,7 @@ function reply(text,ctx){
     var urg=urgencyOf(t)||"soon";
     var cat=ctx.cat||inferCat(t)||"other";
     var dest=(cat==="housing"&&urg==="urgent")?"lonecenter":"lonebot";
-    return destReply(ctx.topic||"food",dest,"היי אחי ❤️ סגור, לא שואל עוד שאלות. הנה פתרון מעשי.",{cat:cat,urgency:urg,body:ctx.body||t});
+    return destReply(ctx.topic||"food",dest,"היי אחי ❤️ סגור, לא שואל עוד שאלות. הנה אנשים ומקומות ספציפיים לפנות אליהם עכשיו.",{cat:cat,urgency:urg,body:ctx.body||t,city:ctx.city||cityOf(t),resources:resourcesFor(cat,ctx.city||cityOf(t))});
   }
   /* תשובה לשאלת הנושא — כפתור מדויק או כתיבה חופשית, תמיד יעד */
   if(ctx.stage&&FLOW[ctx.stage]){
@@ -16552,7 +16630,7 @@ function reply(text,ctx){
     }
     if(chosen){
       return destReply(ctx.stage,chosen[1],"היי אחי ❤️ הבנתי אותך. לא נשאיר את זה באוויר, הנה צעד מעשי.",
-        {cat:chosen[2]||ctx.cat||"",urgency:urgencyOf(t)||(chosen[2]==="housing"?"urgent":"soon"),body:t});
+        {cat:chosen[2]||ctx.cat||"",urgency:urgencyOf(t)||(chosen[2]==="housing"?"urgent":"soon"),body:t,city:cityOf(t)||ctx.city||"",resources:(chosen[2]?resourcesFor(chosen[2],cityOf(t)||ctx.city||""):null)});
     }
     /* תשובה שלא זוהתה במצב פתוח: לא חוזרים על השאלה, מנתבים לברירת המחדל של הנושא */
     var c2=inferCat(t)||ctx.cat||"";
@@ -16582,11 +16660,11 @@ function reply(text,ctx){
       if(city2) return foodSolutions("food",cat2,city2,fr2||"once",t);
     }
     if(cat2==="housing"){
-      return destReply("food","lonecenter","אין איפה לישון זה דחוף, ומטפלים בזה עכשיו, לא מחר.",{cat:"housing",urgency:"urgent",body:t});
+      return destReply("food","lonecenter","אין איפה לישון זה דחוף, ומטפלים בזה עכשיו, לא מחר.",{cat:"housing",urgency:"urgent",body:t,city:cityOf(t),resources:resourcesFor("housing",cityOf(t))});
     }
     if(cat2){
       var u=urgencyOf(t);
-      if(u) return destReply("food","lonebot","הבנתי, מחבר אותך ישר לעזרה.",{cat:cat2,urgency:u,body:t});
+      if(u) return destReply("food","lonebot","הבנתי, מחבר אותך ישר לאנשים שיכולים לעזור.",{cat:cat2,urgency:u,body:t,city:cityOf(t),resources:resourcesFor(cat2,cityOf(t))});
       return askUrgency("food",cat2,t);
     }
     return {topic:"food",stage:"food",actions:[],ctx:{topic:"food",stage:"food",alt:0},
@@ -16608,7 +16686,7 @@ function reply(text,ctx){
     text:"אני שומע אותך. כדי לחבר אותך ליעד הנכון ולא לתת תשובה כללית, מה הכי קרוב למה שעובר עליך?",
     chips:CHIPS};
 }
-window.__mishehuTest={detect:detect,reply:reply,chips:CHIPS,dest:DEST,flow:FLOW,resources:RESOURCES,cityOf:cityOf,freqOf:freqOf};
+window.__mishehuTest={detect:detect,reply:reply,chips:CHIPS,dest:DEST,flow:FLOW,resources:RESOURCES,resourcesFor:resourcesFor,cityOf:cityOf,freqOf:freqOf};
 
 /* --- ממשק --- */
 var chat=document.getElementById("mhChat"); if(!chat) return;
@@ -16627,7 +16705,7 @@ function addMsg(who,text,actions,dest){
       rh.innerHTML='<div class="mh-dest-k">📞 פתרונות אמיתיים לפנות אליהם</div>';
       dest.resources.forEach(function(r){
         var item=document.createElement("div"); item.className="mh-resource";
-        item.innerHTML='<b>'+esc(r.name)+'</b><p>'+esc(r.what)+'</p>'+(r.say?'<p><b>אפשר להגיד:</b> ״'+esc(r.say)+'״</p>':'');
+        item.innerHTML='<b>'+esc(r.name)+'</b>'+(r.area?'<p>📍 '+esc(r.area)+'</p>':'')+(r.hours?'<p>🕐 '+esc(r.hours)+'</p>':'')+'<p>'+esc(r.what)+'</p>'+(r.ask?'<p><b>מה לבקש:</b> '+esc(r.ask)+'</p>':'')+(r.say?'<p><b>אפשר להגיד:</b> ״'+esc(r.say)+'״</p>':'');
         if(r.href){var a=document.createElement("a");a.href=r.href;a.textContent="📞 "+r.phone;
           if(/^https?:/.test(r.href)){a.target="_blank";a.rel="noopener";}
           item.appendChild(a);}
