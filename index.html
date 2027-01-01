@@ -2396,6 +2396,29 @@ h2.screen-title{font-size:26px;margin:0 0 2px}
 .feed-drag-text{position:absolute;transform:translate(-50%,-50%);width:88%;text-align:center;font-size:20px;font-weight:800;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.9);white-space:pre-wrap;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;padding:10px 6px;border:1.5px dashed rgba(255,255,255,.55);border-radius:14px;background:rgba(0,0,0,.18);z-index:3}
 .feed-drag-text:empty{display:none}
 </style>
+
+<style>
+/* חיילים בודדים */
+.lone-entry{display:flex;gap:14px;align-items:center;width:100%;text-align:right;cursor:pointer;border:1px solid rgba(45,212,191,.45);background:linear-gradient(135deg,rgba(8,145,178,.28),rgba(13,148,136,.16));color:var(--text);border-radius:var(--radius);padding:18px;margin:14px 0;font:inherit}
+.lone-entry .le-ico{font-size:34px;flex:0 0 auto}
+.lone-entry b{font-size:20px;display:block}
+.lone-entry small{color:var(--muted);line-height:1.5}
+.lone-hero{background:linear-gradient(135deg,rgba(8,145,178,.35),rgba(13,148,136,.18));border:1px solid rgba(45,212,191,.4)}
+.lone-cat{margin:16px 0 8px;font-weight:900;color:var(--accent2)}
+.lone-check{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.07);line-height:1.55}
+.lone-check input{width:22px;height:22px;flex:0 0 auto;accent-color:#2dd4bf}
+.lone-links{display:grid;gap:10px;margin-top:12px}
+.lone-links a{display:block;padding:13px 15px;border-radius:14px;background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.35);color:var(--text);text-decoration:none;font-weight:800}
+.lone-filters{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.lone-post{border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:15px;margin:12px 0;background:rgba(255,255,255,.04)}
+.lone-post .lp-head{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.lone-tag{padding:3px 10px;border-radius:999px;font-size:12px;font-weight:900;background:rgba(34,211,238,.16);color:#67e8f9}
+.lone-tag.offer{background:rgba(45,212,191,.18);color:#5eead4}
+.lone-post p{margin:6px 0;line-height:1.6}
+.lone-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.lone-safety{border:1px solid rgba(251,191,36,.45);background:rgba(251,191,36,.08)}
+.lone-safety li{line-height:1.7}
+</style>
 </head>
 <body>
 <div class="splash" id="splash" aria-hidden="true">
@@ -2466,6 +2489,12 @@ h2.screen-title{font-size:26px;margin:0 0 2px}
       <button class="shortcut" data-goto="guards" data-target="boardCard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>סבב שלי</button>
       <button class="shortcut" data-goto="people"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/><circle cx="17.5" cy="9" r="2.8"/><path d="M16.5 15.2c2.6.2 4.4 1.7 5 4.3"/></svg>חברים</button>
     </div>
+
+    
+    <button type="button" class="lone-entry" data-goto="lone">
+      <span class="le-ico" aria-hidden="true">🫂</span>
+      <span><b>חיילים בודדים</b><small>זכויות, אוכל, אירוח שבת וחג, כביסה, הסעות ועזרה מהקהילה. אתם לא לבד.</small></span>
+    </button>
 
     <div class="sec-label sl-prog">ההתקדמות שלך</div>
     <div class="card" id="serviceCard">
@@ -2685,7 +2714,7 @@ h2.screen-title{font-size:26px;margin:0 0 2px}
   <section class="screen" id="screen-friends">
     <h2 class="screen-title">הקהילה</h2>
     <p class="screen-sub">הסבב המשותף והעדכונים מהחברים בסבב.</p>
-    <div class="subnav" role="navigation" aria-label="קפיצה לחלק במסך"><button type="button" data-jump="sharedCard" class="on">הסבב</button><button type="button" data-jump="feedCard">פיד</button><button type="button" data-jump="pollsCard">סקרים</button><button type="button" data-jump="weeklyCard">דירוג</button><button type="button" data-goto="people">חברים</button></div>
+    <div class="subnav" role="navigation" aria-label="קפיצה לחלק במסך"><button type="button" data-jump="sharedCard" class="on">הסבב</button><button type="button" data-jump="feedCard">פיד</button><button type="button" data-jump="pollsCard">סקרים</button><button type="button" data-jump="weeklyCard">דירוג</button><button type="button" data-goto="people">חברים</button><button type="button" data-goto="lone">חיילים בודדים</button></div>
 
     <div class="card" id="sharedCard">
       <h3>הסבב המשותף</h3>
@@ -2804,6 +2833,47 @@ h2.screen-title{font-size:26px;margin:0 0 2px}
       <h3>מהסבב שלך</h3>
       <p>חברים מהסבב המשותף שעוד לא ברשימת החברים. אם תוסיף אותם כאן, הם יישארו חברים שלך גם בלי הסבב.</p>
       <div id="peopleRotBody"></div>
+    </div>
+  </section>
+
+
+  <!-- ===== חיילים בודדים ===== -->
+  <section class="screen" id="screen-lone">
+    <h2 class="screen-title">חיילים בודדים 🫂</h2>
+    <p class="screen-sub">זכויות במקום אחד, ולוח עזרה שמחבר בין בקשות להצעות בקהילה. האפליקציה לא מספקת אוכל או אירוח בעצמה — היא מחברת בין חיילים ואנשים שרוצים לעזור.</p>
+    <div class="subnav" role="navigation" aria-label="קפיצה לחלק במדור"><button type="button" data-jump="loneBoardCard" class="on">לוח עזרה</button><button type="button" data-jump="loneRightsCard">זכויות</button><button type="button" data-jump="loneSafetyCard">בטיחות</button><button type="button" data-goto="friends">חזרה לקהילה</button></div>
+
+    <div class="card lone-hero">
+      <h3>איך זה עובד?</h3>
+      <p style="line-height:1.7">צריך ארוחת שבת, אירוח לחג, כביסה או הסעה? פרסם בקשה עם עיר כללית בלבד. יכול לעזור? פרסם הצעה. יצירת הקשר נעשית דרך האפליקציה, בלי טלפון ובלי כתובת בפומבי.</p>
+    </div>
+
+    <div class="card" id="loneBoardCard">
+      <h3>לוח עזרה</h3>
+      <div id="loneBoardBody"><div class="muted">טוען…</div></div>
+    </div>
+
+    <div class="card" id="loneRightsCard">
+      <h3>צ׳קליסט זכויות והטבות</h3>
+      <p class="muted" style="line-height:1.6">מידע כללי בלבד, בלי סכומים ובלי הבטחת זכאות. הזכאות תלויה בהכרה ובמצב האישי — תמיד לבדוק מול מש״קית ת״ש או גורם רשמי. סמן מה שכבר בדקת, הסימון נשמר במכשיר.</p>
+      <div id="loneRightsBody"></div>
+      <div class="lone-links">
+        <a href="https://www.idf.il/56662" target="_blank" rel="noopener">זכויות החייל הבודד בסדיר — אתר צה״ל ↗</a>
+        <a href="https://www.ufis.org.il/" target="_blank" rel="noopener">האגודה למען החייל ובתי החייל ↗</a>
+        <a href="https://www.miluim.idf.il/articles-list/%D7%97%D7%99%D7%99%D7%9C%D7%99%D7%9D-%D7%91%D7%95%D7%93%D7%93%D7%99%D7%9D-%D7%91%D7%9E%D7%99%D7%9C%D7%95%D7%90%D7%99%D7%9D-%D7%90%D7%AA%D7%9D-%D7%9C%D7%90-%D7%9C%D7%91%D7%93" target="_blank" rel="noopener">חיילים בודדים במילואים — אתר צה״ל ↗</a>
+      </div>
+      <p class="small muted" style="margin-top:12px;line-height:1.6">לשאלות על זכויות: מש״קית ת״ש ביחידה, או מרכז הבודדים במוקד צה״ל 1111 שלוחה 2.</p>
+    </div>
+
+    <div class="card lone-safety" id="loneSafetyCard">
+      <h3>כללי בטיחות ופרטיות</h3>
+      <ul style="margin:8px 0;padding-inline-start:20px">
+        <li>לא לפרסם כתובת מדויקת, בסיס, יחידה או לוח שמירה. עיר כללית בלבד.</li>
+        <li>לא לפרסם טלפון בפומבי. מתחילים לדבר דרך האפליקציה.</li>
+        <li>מפגש ראשון במקום ציבורי, ומספרים לחבר לאן הולכים.</li>
+        <li>לא מעבירים כסף מראש ולא מוסרים פרטי חשבון.</li>
+        <li>פוסט חשוד או מטריד? לוחצים דיווח ומוחקים את הפוסט שלי בכל רגע.</li>
+      </ul>
     </div>
   </section>
 
@@ -3753,11 +3823,12 @@ function loadStateFromUser(user){
 function gotoScreen(name){
   if (!name || !document.getElementById("screen-" + name)) return;
   $$(".screen").forEach(function(s){ s.classList.toggle("active", s.id === "screen-" + name); });
-  var navName = name === "people" ? "friends" : name; /* חברים חיים בתוך אזור הקהילה */
+  var navName = (name === "people" || name === "lone") ? "friends" : name; /* חברים חיים בתוך אזור הקהילה */
   $$("nav.bottom button[data-nav]").forEach(function(b){ b.classList.toggle("active", b.dataset.nav === navName); });
   window.scrollTo({ top: 0 });
   if (name !== "games") stopGames();
   if (name === "profile" && !session) checkConnection();
+  if (name === "lone" && typeof loadLoneBoard === "function") loadLoneBoard();
 }
 $$("nav.bottom button[data-nav]").forEach(function(b){
   b.addEventListener("click", function(){ gotoScreen(b.dataset.nav); });
@@ -9322,7 +9393,7 @@ function urlBase64ToUint8Array(base64){
 /* חותמת הגרסה: בכל עדכון שעולה לאתר (GitHub Pages) חייבים להחליף את
    המחרוזת הזו — ככה האפליקציה אצל החיילים מזהה שיש גרסה חדשה ומציעה
    להם לעדכן בלחיצה, באותו קישור ובאותו אייקון. */
-var APP_BUILD = "2027-01-01-safe-top";
+var APP_BUILD = "2027-01-01-lone-soldiers";
 var pendingBuild = null, updateChecking = false, lastUpdateCheckAt = 0;
 function showUpdateBar(build){
   if (window.self !== window.top) return;
@@ -15627,5 +15698,158 @@ window.__shopTest = { open:openShop, close:closeShop, isAdmin:isShopAdmin, sync:
   set:function(cat,id){ skins[cat]=id; save(); apply(); render(); } };
 })();
 </script>
+
+<script>
+/* ===== חיילים בודדים: זכויות + לוח עזרה ===== */
+(function(){
+var LONE_CATS={food:"🍲 אוכל",hosting:"🕯️ אירוח שבת/חג",laundry:"🧺 כביסה",ride:"🚗 הסעה",housing:"🏠 דיור",other:"🤝 אחר"};
+var LONE_RIGHTS=[
+ ["🏠 דיור",["לבדוק אפשרות לינה בבית החייל או בפתרון דיור מוכר","לבדוק סיוע בשכר דירה אם שוכרים דירה","לבדוק מה קורה עם הדיור בחופשות ובחגים"]],
+ ["🍲 מזון",["לבדוק תווי קנייה או הטבות מזון לחיילים בודדים","לבדוק ארוחות בבית החייל בימי חופשה","לבדוק הטבות מזון סביב חגים"]],
+ ["🧺 כביסה",["לבדוק שירותי כביסה בבית החייל או בפתרון הדיור","לבדוק פתרון כביסה לסופי שבוע בבית"]],
+ ["🚗 הסעות",["לבדוק יציאה מוקדמת בסופי שבוע ובחגים כדי להגיע למקום הלינה בזמן","לבדוק ימי סידורים אישיים","לבדוק סיוע בנסיעות מיוחדות מול מש״קית ת״ש"]],
+ ["🕯️ חגים ושבתות",["לבדוק לינה וארוחות בבית החייל בחגים ובסופי שבוע","לבדוק אירועים וארוחות חג לחיילים בודדים","לפרסם בקשת אירוח בלוח העזרה כאן, עם עיר כללית בלבד"]],
+ ["💙 מענקים והטבות",["לבדוק תוספת חודשית לחייל בודד בתלוש","לבדוק הטבות ממשרדי ממשלה, כמו הנחות וסיוע בדיור","לבדוק סיוע כלכלי חריג דרך היחידה אם יש קושי"]],
+ ["🎓 שחרור",["לבדוק הכוונה לחיילים משוחררים לפני השחרור","לבדוק מענק שחרור ופיקדון אישי","לבדוק המשך לינה או סיוע בשכר דירה אחרי השחרור"]]
+];
+var lonePosts=[], loneContacts=[], loneFilter={kind:"all",cat:"all"}, loneLoaded=false;
+function lonePhone(t){ return /(\+?972|0)5[0-9][ -]?[0-9]{3}[ -]?[0-9]{4}/.test(String(t||"")); }
+function renderRights(){
+  var el=document.getElementById("loneRightsBody"); if(!el) return;
+  var saved={}; try{ saved=JSON.parse(localStorage.getItem("ahm-lone-checks")||"{}"); }catch(e){}
+  var h="",i=0;
+  LONE_RIGHTS.forEach(function(g){
+    h+='<div class="lone-cat">'+esc(g[0])+'</div>';
+    g[1].forEach(function(item){
+      var id="lc"+(i++);
+      h+='<label class="lone-check"><input type="checkbox" data-lone-check="'+id+'"'+(saved[id]?" checked":"")+'><span>'+esc(item)+'</span></label>';
+    });
+  });
+  el.innerHTML=h;
+  $$("[data-lone-check]",el).forEach(function(c){
+    c.addEventListener("change",function(){
+      try{ var s2=JSON.parse(localStorage.getItem("ahm-lone-checks")||"{}"); s2[c.dataset.loneCheck]=c.checked; localStorage.setItem("ahm-lone-checks",JSON.stringify(s2)); }catch(e){}
+    });
+  });
+}
+function loneFormHtml(){
+  var opts=Object.keys(LONE_CATS).map(function(k){return '<option value="'+k+'">'+LONE_CATS[k]+'</option>';}).join("");
+  return '<div style="border:1px solid rgba(45,212,191,.35);border-radius:18px;padding:15px;margin-bottom:14px">'
+   +'<b>פרסום בקשה או הצעה</b>'
+   +'<div class="row" style="margin-top:10px"><label class="field" style="margin:0"><span>סוג</span><select id="loneKind"><option value="request">🙋 בקשת עזרה</option><option value="offer">💙 הצעת עזרה</option></select></label>'
+   +'<label class="field" style="margin:0"><span>קטגוריה</span><select id="loneCat">'+opts+'</select></label></div>'
+   +'<label class="field"><span>עיר כללית בלבד, בלי כתובת</span><input id="loneCity" maxlength="40" placeholder="למשל: באר שבע" autocomplete="off"></label>'
+   +'<label class="field"><span>תיאור קצר, בלי טלפון ובלי בסיס</span><textarea id="loneBody" maxlength="280" rows="3" placeholder="למשל: מחפש אירוח לארוחת שישי הקרובה, או: יכול לארח חייל בודד לשבת"></textarea></label>'
+   +'<button class="btn block" id="lonePublish">פרסם בלוח</button></div>';
+}
+function renderBoard(){
+  var el=document.getElementById("loneBoardBody"); if(!el) return;
+  if(!session){
+    el.innerHTML='<div class="muted" style="line-height:1.6">כדי לפרסם בקשה או הצעה וליצור קשר דרך האפליקציה צריך להתחבר.</div><button class="btn block" data-lone-login style="margin-top:12px">להתחברות</button>';
+    var b=el.querySelector("[data-lone-login]"); if(b) b.addEventListener("click",function(){gotoScreen("profile");});
+    return;
+  }
+  var me=session.user.id;
+  var h=loneFormHtml();
+  if(loneContacts.length){
+    h+='<div class="lone-cat">📩 פניות אליי</div>'+loneContacts.map(function(c){
+      return '<div class="lone-post"><b>'+esc(c.from_name)+'</b> <span class="muted small">'+esc(relTime(c.created_at))+'</span><p>'+esc(c.message)+'</p></div>';
+    }).join("");
+  }
+  h+='<div class="lone-filters">'
+    +[["all","הכול"],["request","🙋 בקשות"],["offer","💙 הצעות"]].map(function(f){
+      return '<button class="chip-btn'+(loneFilter.kind===f[0]?" on":"")+'" data-lone-fkind="'+f[0]+'">'+f[1]+'</button>';}).join("")
+    +Object.keys(LONE_CATS).map(function(k){
+      return '<button class="chip-btn'+(loneFilter.cat===k?" on":"")+'" data-lone-fcat="'+k+'">'+LONE_CATS[k]+'</button>';}).join("")
+    +'</div>';
+  var list=lonePosts.filter(function(p){
+    return (loneFilter.kind==="all"||p.kind===loneFilter.kind)&&(loneFilter.cat==="all"||p.category===loneFilter.cat);
+  });
+  if(!list.length) h+='<div class="muted" style="line-height:1.6">אין עדיין פוסטים בקטגוריה הזו. אפשר להיות הראשונים לפרסם בקשה או הצעה.</div>';
+  h+=list.map(function(p){
+    var mine=p.author_id===me;
+    return '<div class="lone-post"><div class="lp-head">'
+      +'<span class="lone-tag'+(p.kind==="offer"?" offer":"")+'">'+(p.kind==="offer"?"💙 הצעה":"🙋 בקשה")+'</span>'
+      +'<span class="lone-tag">'+esc(LONE_CATS[p.category]||"אחר")+'</span>'
+      +'<span class="muted small">📍 '+esc(p.city)+' · '+esc(relTime(p.created_at))+'</span></div>'
+      +'<b>'+esc(p.author_name)+(mine?' <span class="pill gold">אתה</span>':"")+'</b>'
+      +'<p>'+esc(p.body)+'</p>'
+      +'<div class="lone-actions">'
+      +(mine?'<button class="btn danger small-btn" data-lone-del="'+esc(p.id)+'">מחק את הפוסט שלי</button>'
+            :'<button class="btn small-btn" data-lone-contact="'+esc(p.id)+'" data-lone-to="'+esc(p.author_id)+'">יצירת קשר דרך האפליקציה</button>'
+             +'<button class="chip-btn" data-lone-report="'+esc(p.id)+'">דווח</button>')
+      +'</div><div id="loneContactBox-'+esc(p.id)+'"></div></div>';
+  }).join("");
+  el.innerHTML=h;
+  var pub=document.getElementById("lonePublish");
+  if(pub) pub.addEventListener("click",publishLone);
+  $$("[data-lone-fkind]",el).forEach(function(b){b.addEventListener("click",function(){loneFilter.kind=b.dataset.loneFkind;renderBoard();});});
+  $$("[data-lone-fcat]",el).forEach(function(b){b.addEventListener("click",function(){loneFilter.cat=(loneFilter.cat===b.dataset.loneFcat?"all":b.dataset.loneFcat);renderBoard();});});
+  $$("[data-lone-del]",el).forEach(function(b){b.addEventListener("click",function(){
+    if(!armConfirm(b,"בטוח? לחץ שוב למחיקה")) return;
+    rest("lone_help_posts","DELETE","id=eq."+encodeURIComponent(b.dataset.loneDel)).then(function(){
+      toast("הפוסט נמחק"); loadLoneBoard(true);
+    }).catch(function(e){toast(e.message||"המחיקה נכשלה");});
+  });});
+  $$("[data-lone-report]",el).forEach(function(b){b.addEventListener("click",function(){
+    if(!armConfirm(b,"לדווח? לחץ שוב")) return;
+    rest("lone_help_reports","POST","",{post_id:b.dataset.loneReport,reason:"דיווח מהאפליקציה"}).then(function(){
+      toast("הדיווח נשלח, תודה");
+    }).catch(function(){toast("כבר דיווחת על הפוסט הזה");});
+  });});
+  $$("[data-lone-contact]",el).forEach(function(b){b.addEventListener("click",function(){
+    var box=document.getElementById("loneContactBox-"+b.dataset.loneContact); if(!box) return;
+    box.innerHTML='<label class="field" style="margin-top:12px"><span>הודעה דרך האפליקציה, בלי טלפון</span>'
+      +'<textarea id="loneMsg-'+esc(b.dataset.loneContact)+'" maxlength="280" rows="2" placeholder="היי, ראיתי את הפוסט שלך במדור חיילים בודדים ואשמח לעזור"></textarea></label>'
+      +'<button class="btn block" id="loneSend-'+esc(b.dataset.loneContact)+'">שלח פנייה</button>';
+    var send=document.getElementById("loneSend-"+b.dataset.loneContact);
+    send.addEventListener("click",function(){
+      var msg=(document.getElementById("loneMsg-"+b.dataset.loneContact).value||"").trim();
+      if(msg.length<3){toast("כתוב הודעה קצרה");return;}
+      if(lonePhone(msg)){toast("בלי טלפון בהודעה, מדברים קודם דרך האפליקציה");return;}
+      var done=busyBtn(send,"שולח…"); if(!done) return;
+      rest("lone_help_contacts","POST","",{post_id:b.dataset.loneContact,from_name:myName(),to_id:b.dataset.loneTo,message:msg})
+        .then(function(){toast("הפנייה נשלחה דרך האפליקציה ✓");box.innerHTML="";})
+        .catch(function(e){toast(e.message||"השליחה נכשלה");}).then(done);
+    });
+  });});
+}
+function publishLone(){
+  var btn=document.getElementById("lonePublish");
+  var kind=document.getElementById("loneKind").value;
+  var cat=document.getElementById("loneCat").value;
+  var city=(document.getElementById("loneCity").value||"").trim();
+  var body=(document.getElementById("loneBody").value||"").trim();
+  if(city.length<2){toast("כתוב עיר כללית");return;}
+  if(body.length<3){toast("כתוב תיאור קצר");return;}
+  if(lonePhone(city)||lonePhone(body)){toast("בלי טלפון בפומבי, יצירת קשר דרך האפליקציה");return;}
+  if(/\d{1,3}\s*(רחוב|רח׳|שדרות|דרך)\b/.test(city+" "+body)){toast("בלי כתובת מדויקת, עיר כללית בלבד");return;}
+  var done=busyBtn(btn,"מפרסם…"); if(!done) return;
+  rest("lone_help_posts","POST","",{author_name:myName(),kind:kind,category:cat,city:city,body:body})
+    .then(function(){toast(kind==="offer"?"ההצעה פורסמה, כל הכבוד 💙":"הבקשה פורסמה 🫂");loadLoneBoard(true);})
+    .catch(function(e){toast(e.message||"הפרסום נכשל");}).then(done);
+}
+window.loadLoneBoard=function(force){
+  renderRights();
+  var el=document.getElementById("loneBoardBody"); if(!el) return;
+  if(!session){renderBoard();return;}
+  if(loneLoaded&&!force){renderBoard();return;}
+  el.innerHTML='<div class="muted">טוען את לוח העזרה…</div>';
+  Promise.all([
+    rest("lone_help_posts","GET","select=*&order=created_at.desc&limit=50"),
+    rest("lone_help_contacts","GET","select=*&to_id=eq."+encodeURIComponent(session.user.id)+"&order=created_at.desc&limit=20").catch(function(){return [];})
+  ]).then(function(r){
+    lonePosts=r[0]||[]; loneContacts=r[1]||[]; loneLoaded=true; renderBoard();
+  }).catch(function(e){
+    el.innerHTML='<div class="alert err show">לוח העזרה לא נטען כרגע. '+esc(e.message||"")+'</div><button class="btn secondary block" id="loneRetry">נסה שוב</button>';
+    var rb=document.getElementById("loneRetry"); if(rb) rb.addEventListener("click",function(){loadLoneBoard(true);});
+  });
+};
+renderRights();
+window.__loneTest={renderBoard:renderBoard,phone:lonePhone,rights:LONE_RIGHTS,
+  setPosts:function(p){lonePosts=p;loneLoaded=true;renderBoard();}};
+})();
+</script>
+
 </body>
 </html>
