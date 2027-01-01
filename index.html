@@ -3572,6 +3572,18 @@ html.mh-kb-open #screen-mishehu.active{top:var(--mh-vv-top);height:var(--mh-vv-h
       </div>
       <p class="muted small" id="adminMsgStatus" role="status" style="margin:10px 0 0;line-height:1.55"></p>
     </div>
+    <div class="card" id="guardianCard" style="margin-top:16px">
+      <div class="admin-head">
+        <h3>🛡️ GUARDIAN — ניטור ואבטחה</h3>
+        <span class="pill online">רק מנהלים</span>
+      </div>
+      <p class="muted small" style="margin:8px 0 0;line-height:1.55">תקינות השרת, תקלות מהאפליקציה והיסטוריית אירועים. בלי מידע פרטי ובלי שיחות. אירוע קריטי שולח לך התראה, עם מניעת הצפה.</p>
+      <div id="guardianBody"><div class="muted" style="margin-top:14px">טוען מצב מערכת…</div></div>
+      <div class="row" style="margin-top:16px">
+        <button class="btn secondary" id="guardianRefresh" type="button">בדוק תקינות עכשיו</button>
+        <span class="muted small" id="guardianUpdated" role="status"></span>
+      </div>
+    </div>
   </section>
 </div>
 
@@ -9810,7 +9822,7 @@ function urlBase64ToUint8Array(base64){
 /* חותמת הגרסה: בכל עדכון שעולה לאתר (GitHub Pages) חייבים להחליף את
    המחרוזת הזו — ככה האפליקציה אצל החיילים מזהה שיש גרסה חדשה ומציעה
    להם לעדכן בלחיצה, באותו קישור ובאותו אייקון. */
-var APP_BUILD = "2027-01-01-refresh-10";
+var APP_BUILD = "2027-01-01-guardian";
 var pendingBuild = null, updateChecking = false, lastUpdateCheckAt = 0;
 function showUpdateBar(build){
   if (window.self !== window.top) return;
@@ -18716,6 +18728,90 @@ html.mh-chat-open .nav-drawer-back,body.game-overlay-lock .nav-drawer-back{displ
   syncHandle();
   window.__ahmNavDrawerTest={open:function(){setOpen(true);},
     close:function(){setOpen(false);},isOpen:isOpen};
+})();
+</script>
+<script>
+/* ===== GUARDIAN: ניטור והתראות בלבד =====
+   אוסף שגיאות JS בלי תוכן פרטי (רק הודעת שגיאה מקוצרת ומנוקה),
+   ומציג למנהל מצב תקינות והיסטוריית אירועים מהשרת. */
+(function(){
+  var sent = {};
+  function clean(t){
+    return String(t || "").replace(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g,"[email]")
+      .replace(/(\+?972|0)5[0-9][-\s]?[0-9]{3}[-\s]?[0-9]{4}/g,"[phone]").slice(0,200);
+  }
+  function report(title, detail){
+    try{
+      var fp = "js:" + clean(title).slice(0,80);
+      if (sent[fp] && Date.now() - sent[fp] < 1800000) return;
+      sent[fp] = Date.now();
+      if (typeof rpc === "function")
+        rpc("guardian_log_event", {p_severity:"warning", p_category:"js_error",
+          p_title: clean(title) || "שגיאת אפליקציה", p_detail: clean(detail), p_fingerprint: fp}).catch(function(){});
+    }catch(e){}
+  }
+  window.addEventListener("error", function(ev){
+    if (ev && ev.message) report(ev.message, (ev.filename||"").split("/").pop() + ":" + (ev.lineno||""));
+  });
+  window.addEventListener("unhandledrejection", function(ev){
+    var r = ev && ev.reason;
+    report((r && r.message) || "unhandled rejection", "");
+  });
+
+  var body = document.getElementById("guardianBody");
+  if (!body) return;
+  var btn = document.getElementById("guardianRefresh");
+  var upd = document.getElementById("guardianUpdated");
+  var loading = false;
+  function isAdmin(){
+    return !!(typeof session !== "undefined" && session && session.user &&
+      typeof isOwner === "function" && isOwner());
+  }
+  function sevLabel(v){ return v==="critical" ? "🚨 קריטי" : (v==="warning" ? "⚠️ אזהרה" : "ℹ️ מידע"); }
+  function render(d){
+    var h = (d && d.health) || {};
+    var ok = h.status === "ok";
+    var html = '<div class="admin-grid" style="margin-top:14px">' +
+      '<div class="admin-stat ' + (ok ? "live" : "warn") + '"><b>' + (ok ? "תקין ✓" : "מדורדר") + '</b><span>מצב שרת</span></div>' +
+      '<div class="admin-stat"><b>' + (+d.open_events||0) + '</b><span>אירועים פתוחים</span></div>' +
+      '<div class="admin-stat' + ((+d.open_critical>0) ? " warn" : "") + '"><b>' + (+d.open_critical||0) + '</b><span>קריטיים פתוחים</span></div>' +
+      '</div>';
+    var evs = Array.isArray(d.events) ? d.events : [];
+    html += '<div class="admin-sec">אירועים אחרונים</div>';
+    if (!evs.length) html += '<p class="muted small">אין אירועים. המערכת שקטה ✓</p>';
+    html += evs.map(function(e){
+      var when = e.last_seen_at && typeof relTime === "function" ? relTime(e.last_seen_at) : "";
+      var done = e.status === "resolved";
+      return '<div class="admin-row"><div class="info"><b>' + sevLabel(e.severity) + " · " + esc(e.title||"") + '</b>' +
+        '<div class="muted small">' + esc(e.detail||"") + (e.detail ? " · " : "") +
+        esc(when) + " · הופיע " + (+e.count||1) + " פעמים" + (done ? " · טופל ✓" : "") + '</div></div>' +
+        (done ? "" : '<button class="btn secondary guardian-resolve" type="button" data-id="' + esc(e.id) + '">סמן כטופל</button>') +
+        '</div>';
+    }).join("");
+    body.innerHTML = html;
+    var t = new Date();
+    upd.textContent = "עודכן ב־" + String(t.getHours()).padStart(2,"0") + ":" + String(t.getMinutes()).padStart(2,"0");
+  }
+  function load(){
+    if (loading || !isAdmin() || typeof rpc !== "function") return;
+    loading = true;
+    rpc("guardian_admin_dashboard", {}).then(function(d){ render(d || {}); })
+      .catch(function(){ body.innerHTML = '<div class="muted" style="margin-top:14px">לא הצלחנו לטעון את GUARDIAN כרגע.</div>'; })
+      .then(function(){ loading = false; });
+  }
+  if (btn) btn.addEventListener("click", load);
+  body.addEventListener("click", function(ev){
+    var b = ev.target.closest ? ev.target.closest(".guardian-resolve") : null;
+    if (!b) return;
+    b.disabled = true;
+    rpc("guardian_resolve_event", {p_id: b.getAttribute("data-id")})
+      .then(load).catch(function(){ b.disabled = false; });
+  });
+  setInterval(function(){
+    var scr = document.getElementById("screen-admin");
+    if (scr && scr.classList.contains("active") && document.visibilityState === "visible") load();
+  }, 30000);
+  setTimeout(load, 4000);
 })();
 </script>
 </body>
