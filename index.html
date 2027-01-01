@@ -9659,7 +9659,7 @@ function urlBase64ToUint8Array(base64){
 /* חותמת הגרסה: בכל עדכון שעולה לאתר (GitHub Pages) חייבים להחליף את
    המחרוזת הזו — ככה האפליקציה אצל החיילים מזהה שיש גרסה חדשה ומציעה
    להם לעדכן בלחיצה, באותו קישור ובאותו אייקון. */
-var APP_BUILD = "2027-01-01-guest-view-only";
+var APP_BUILD = "2027-01-01-guest-browse";
 var pendingBuild = null, updateChecking = false, lastUpdateCheckAt = 0;
 function showUpdateBar(build){
   if (window.self !== window.top) return;
@@ -17486,14 +17486,14 @@ window.__mishehuTest.ai={parseSse:aiParseSse,loadChats:aiLoadChats,saveChats:aiS
       <button type="button" class="gg-guest" id="ggGuestBtn">כניסה כאורח 👀 לצפייה בלבד</button>
       <!-- כפתורי Google/Facebook מוכנים עם סמלים, מוסתרים עד הגדרת הספקים בשרת --><div id="ggSocial" hidden aria-hidden="true" style="display:none"><button type="button" class="gg-guest gg-social gg-google" id="ggGoogleBtn"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.7-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.7-.4-3.9z"/></svg><span>המשך עם Google</span></button>
       <button type="button" class="gg-guest gg-social gg-facebook" id="ggFacebookBtn"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#fff" d="M13.5 21.9v-7.4h2.5l.4-2.9h-2.9V9.7c0-.8.2-1.4 1.5-1.4h1.5V5.7c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.2H8.1v2.9h2.5v7.4h2.9z"/></svg><span>המשך עם Facebook</span></button></div>
-      <p class="gg-note">אורח יכול לצפות בבית ובקהילה בלבד. משחקים, בוט ופעולות אישיות פתוחים רק למי שמחובר — במייל וסיסמה.<br>מתחברים פעם אחת: האפליקציה זוכרת אותך עד יציאה, והאייפון יכול לשמור את הסיסמה בסיסמאות אם תאשר.</p>
+      <p class="gg-note">אורח יכול לנווט ולצפות בכל המסכים — בית, שמירות, זירה, קהילה, יש איתך ופרופיל. לשחק, לדבר עם הבוט ולבצע פעולות אפשר רק אחרי התחברות במייל וסיסמה.<br>מתחברים פעם אחת: האפליקציה זוכרת אותך עד יציאה, והאייפון יכול לשמור את הסיסמה בסיסמאות אם תאשר.</p>
     </div>
   </div>
 </div>
 <script>
 /* ===== שער כניסה: התחברות / הרשמה / אורח =====
    מי שלא מחובר ולא בחר אורח לא נכנס לאפליקציה. משתמש מחובר לא רואה
-   את השער. אורח צופה בבית ובקהילה בלבד; משחקים ופעולות אישיות מפנים להתחברות.
+   את השער. אורח מנווט וצופה בכל המסכים; פעולות דורשות התחברות.
    יציאה מהחשבון או מאורח מחזירה לשער. */
 (function(){
   var LS_GUEST = "ahm-guest-mode";
@@ -17570,7 +17570,7 @@ window.__mishehuTest.ai={parseSse:aiParseSse,loadChats:aiLoadChats,saveChats:aiS
   document.getElementById("ggGuestBtn").addEventListener("click", function(){
     setGuest(true); sync();
     if (typeof gotoScreen === "function") gotoScreen("home");
-    if (typeof toast === "function") toast("נכנסת כאורח 👀 אפשר לצפות, כדי לשחק צריך להתחבר");
+    if (typeof toast === "function") toast("נכנסת כאורח 👀 אפשר להסתובב ולצפות בכל המסכים");
   });
   function oauth(provider){
     var err = document.getElementById("ggErr");
@@ -17606,7 +17606,7 @@ window.__mishehuTest.ai={parseSse:aiParseSse,loadChats:aiLoadChats,saveChats:aiS
     if (!banner){
       banner = document.createElement("div");
       banner.id = "guestBanner";
-      banner.innerHTML = '<p style="margin:0 0 10px"><b>אתה במצב אורח 👀</b><br><span class="muted small">אפשר לצפות בבית ובקהילה בלבד. כדי לשחק במשחקים, לדבר עם הבוט, ליצור סבב, לפרסם ולהוסיף חברים — צריך חשבון.</span></p>' +
+      banner.innerHTML = '<p style="margin:0 0 10px"><b>אתה במצב אורח 👀</b><br><span class="muted small">אפשר לנווט ולצפות בכל המסכים. כדי לשחק, לדבר עם הבוט, לרשום שמירות, לפרסם ולהוסיף חברים — צריך חשבון.</span></p>' +
         '<div class="row"><button type="button" class="btn" id="guestSignupBtn">הרשמה</button>' +
         '<button type="button" class="btn secondary" id="guestExitBtn">יציאה מאורח</button></div>';
       card.insertBefore(banner, card.firstChild);
@@ -17619,28 +17619,66 @@ window.__mishehuTest.ai={parseSse:aiParseSse,loadChats:aiLoadChats,saveChats:aiS
     }
     banner.style.display = (!isLogged() && isGuest()) ? "block" : "none";
   }
-  /* אורח = צפייה בלבד בבית ובקהילה. כל פעולה אחרת חסומה כברירת
-     מחדל: בוט, משחקים, כפתור פעולות, שמירות/סבב, פרסום, לייק,
-     תגובה, חברים וכל כפתור/שדה אחר. ניסיון מציג "צריך להתחבר"
-     ומפנה לשער. מותר רק ניווט בית/קהילה וגלילת צפייה בתוך המסך. */
+  /* אורח = סיור חופשי וצפייה בכל המסכים: בית, שמירות, זירה,
+     קהילה, חברים, חיילים בודדים, יש איתך ופרופיל. מותר לנווט,
+     לגלול, לקפוץ בין חלקים, לסנן/למיין תצוגות, לפתוח מידע,
+     סטוריז ותגובות לצפייה, ולהתחבר מהפרופיל. אסור לבצע פעולות:
+     לשחק, לשלוח הודעה לבוט, לרשום/לערוך שמירות, לפרסם, לתת לייק,
+     להגיב, להצביע, להוסיף חברים או להשתמש בתפריט הפעולות.
+     ניסיון פעולה מציג "צריך להתחבר" בלי להוציא את האורח מהסיור. */
+  var GUEST_BROWSE_SCREENS = {
+    home:1, guards:1, games:1, friends:1, people:1, lone:1,
+    mishehu:1, profile:1
+  };
   function guestBlocked(msg){
     if (typeof toast === "function") toast(msg || "צריך להתחבר 🛡️");
-    window.__ahmRequireLogin(msg || "צריך להתחבר 🛡️");
   }
   function guestAllowedClick(t){
     if (!t || !t.closest) return false;
     if (t.closest("#guestGate")) return true;
     if (t.closest("#guestSignupBtn,#guestExitBtn")) return true;
+    /* התחברות/הרשמה מתוך הפרופיל היא הדרך לצאת ממצב אורח */
+    if (t.closest("#authForm,#tabLogin,#tabSignup,#forgotBtn")) return true;
+    /* ניווט תחתון לכל מסכי הצפייה (לא מנהלים, לא כפתור פעולות) */
     var nav = t.closest("nav.bottom button[data-nav]");
-    if (nav) return nav.dataset.nav === "home" || nav.dataset.nav === "friends";
-    var go = t.closest("[data-goto]");
-    if (go) return go.dataset.goto === "home" || go.dataset.goto === "friends";
-    /* גלילה/מיון לצפייה בלבד בתוך בית או קהילה */
-    var jump = t.closest("[data-jump]");
-    if (jump && jump.closest("#screen-home,#screen-friends")) return true;
-    var cat = t.closest("[data-cat]");
-    if (cat && cat.closest("#screen-friends")) return true;
+    if (nav) return !!GUEST_BROWSE_SCREENS[nav.dataset.nav];
+    var go = t.closest("[data-goto],[data-goto2],[data-goto3]");
+    if (go) return !!GUEST_BROWSE_SCREENS[go.dataset.goto || go.dataset.goto2 || go.dataset.goto3];
+    /* קפיצה/גלילה, טאבים, סינון ומיון תצוגה בלבד */
+    if (t.closest("[data-jump],[data-cat],[data-lb-game],[data-lb-period],[data-lb-open]," +
+                  "[data-lone-fkind],[data-lone-fcat],[data-alone-hosting],[data-info]," +
+                  "[data-story-group],[data-post-comments],[data-feed-img],[data-author]," +
+                  "[data-cal-day]")) return true;
+    var arena = t.closest("[data-arena-action]");
+    if (arena && arena.dataset.arenaAction === "board-period") return true;
+    /* פתיחה/סגירה/חזרה של תצוגות, מידע, סטוריז ומגירת הבוט */
+    var ctl = t.closest("button,a,summary,[role='button']");
+    if (ctl && ctl.id && /^(bellBtn|calPrev|calNext|mhMenuBtn|mhDrawerClose|mhScrim|mhBackBtn|mhDown|storyPrev|storyNext|storyClose|viewsClose|infoClose|nightClose|updateNowBtn|updateLaterBtn|profileUpdateBtn|checkUpdateBtn)$/.test(ctl.id)) return true;
+    if (t.closest("summary")) return true;
+    /* קישורי עזרה/חירום ומידע רשמי הם צפייה, לא פעולה באפליקציה */
+    var link = t.closest("a[href]");
+    if (link){
+      var href = link.getAttribute("href") || "";
+      if (/^(tel:|mailto:)/.test(href)) return true;
+      if (/^https:\/\//.test(href) && link.closest("#screen-mishehu,#screen-lone")) return true;
+    }
     return false;
+  }
+  function guestActionMessage(interactive){
+    if (!interactive || !interactive.closest) return "צריך להתחבר 🛡️";
+    if (interactive.closest("#screen-mishehu,#mhForm,#mhChips"))
+      return "כדי לדבר עם הבוט צריך להתחבר 🛡️";
+    if (interactive.id === "fabBtn" || interactive.closest("#actionBack"))
+      return "כדי להשתמש בפעולות צריך להתחבר 🛡️";
+    if (interactive.closest("#screen-games,#gamesGrid,[data-game],[data-arena-action]"))
+      return "כדי לשחק צריך להתחבר 🛡️";
+    if (interactive.closest("#screen-guards,#editorCard,#personalCycleCard"))
+      return "כדי לרשום או לערוך שמירות צריך להתחבר 🛡️";
+    if (interactive.closest("[data-post-like],[data-comment-send],[data-poll-vote],[data-sug-vote]"))
+      return "כדי להגיב ולהצביע צריך להתחבר 🛡️";
+    if (interactive.closest("#screen-people,[data-people-action],[data-people-accept],[data-people-add-id],[data-people-add-name]"))
+      return "כדי להוסיף חברים צריך להתחבר 🛡️";
+    return "צריך להתחבר 🛡️";
   }
   document.addEventListener("click", function(ev){
     if (isLogged() || !isGuest()) return;
@@ -17649,47 +17687,42 @@ window.__mishehuTest.ai={parseSse:aiParseSse,loadChats:aiLoadChats,saveChats:aiS
       ev.target.closest("button,a,input,select,textarea,label,[role='button'],.game-card,[onclick],[data-nav],[data-goto],[data-act-goto],[data-game],[data-arena-action],[data-post-like],[data-comment-send],[data-poll-vote]") : null;
     if (!interactive && ev.target){
       var node = ev.target;
+      var viewKeys = ["jump","cat","goto","goto2","goto3","nav","lbGame","lbPeriod","lbOpen",
+        "loneFkind","loneFcat","aloneHosting","info","storyGroup","postComments",
+        "feedImg","author","calDay","target","actTarget","arenaTarget"];
       for (var depth = 0; node && depth < 7; depth++, node = node.parentElement){
         if (!node.dataset) continue;
-        var keys = Object.keys(node.dataset).filter(function(k){ return ["jump","cat","goto","nav"].indexOf(k) < 0; });
+        var keys = Object.keys(node.dataset).filter(function(k){ return viewKeys.indexOf(k) < 0; });
         if (keys.length){ interactive = node; break; }
       }
     }
     if (!interactive) return;
     ev.preventDefault(); ev.stopPropagation(); ev.stopImmediatePropagation();
-    var msg = "צריך להתחבר 🛡️";
-    if (interactive.closest && interactive.closest("#screen-mishehu,#mhForm")) msg = "כדי לדבר עם הבוט צריך להתחבר 🛡️";
-    else if (interactive.id === "fabBtn" || (interactive.closest && interactive.closest("#actionBack"))) msg = "כדי להשתמש בפעולות צריך להתחבר 🛡️";
-    else if (interactive.closest && interactive.closest("#screen-games,#gamesGrid")) msg = "כדי לשחק צריך להתחבר 🛡️";
-    else if (interactive.closest && interactive.closest("#screen-guards")) msg = "כדי לרשום או לערוך שמירות צריך להתחבר 🛡️";
-    guestBlocked(msg);
+    guestBlocked(guestActionMessage(interactive));
   }, true);
   ["submit","change","input"].forEach(function(type){
     document.addEventListener(type, function(ev){
       if (isLogged() || !isGuest()) return;
-      if (ev.target && ev.target.closest && ev.target.closest("#guestGate")) return;
+      if (ev.target && ev.target.closest &&
+          ev.target.closest("#guestGate,#authForm")) return;
       ev.preventDefault(); ev.stopPropagation(); ev.stopImmediatePropagation();
-      guestBlocked("צריך להתחבר 🛡️");
+      guestBlocked(guestActionMessage(ev.target));
     }, true);
   });
   document.addEventListener("focusin", function(ev){
     if (isLogged() || !isGuest()) return;
     var f = ev.target;
     if (!f || !/^(INPUT|TEXTAREA|SELECT)$/.test(f.tagName || "")) return;
-    if (f.closest && f.closest("#guestGate")) return;
+    if (f.closest && f.closest("#guestGate,#authForm")) return;
     f.blur();
-    guestBlocked(f.closest && f.closest("#screen-mishehu") ?
-      "כדי לדבר עם הבוט צריך להתחבר 🛡️" : "צריך להתחבר 🛡️");
+    guestBlocked(guestActionMessage(f));
   }, true);
-  /* גם ניווט תוכנתי לא מוציא אורח מבית/קהילה */
+  /* ניווט תוכנתי מותר לכל מסכי הצפייה; מנהלים ומסכים אחרים חסומים */
   if (typeof gotoScreen === "function" && !gotoScreen.__ahmGuestWrapped){
     var _gotoGuest = gotoScreen;
     gotoScreen = function(name){
-      if (!isLogged() && isGuest() && name !== "home" && name !== "friends"){
-        guestBlocked(name === "mishehu" ? "כדי לדבר עם הבוט צריך להתחבר 🛡️" :
-          name === "games" ? "כדי לשחק צריך להתחבר 🛡️" :
-          name === "guards" ? "כדי לרשום או לערוך שמירות צריך להתחבר 🛡️" :
-          "צריך להתחבר 🛡️");
+      if (!isLogged() && isGuest() && !GUEST_BROWSE_SCREENS[name]){
+        guestBlocked("צריך להתחבר 🛡️");
         return;
       }
       return _gotoGuest(name);
