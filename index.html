@@ -3254,17 +3254,17 @@ html.mh-kb-open #screen-mishehu.active{top:var(--mh-vv-top);height:var(--mh-vv-h
 
     <div class="card" id="authCard">
       <h3>חשבון ו־Premium</h3>
-      <p>הרשמה או התחברות עם אימייל וסיסמה — מתחברים פעם אחת — האפליקציה זוכרת אותך במכשיר הזה עד שתלחץ יציאה. הפרופיל, הסבב המשותף והרגעים נשמרים בחשבון שלך.</p>
+      <p>הרשמה או התחברות עם אימייל וסיסמה — מתחברים פעם אחת — האפליקציה זוכרת אותך במכשיר הזה עד שתלחץ יציאה. הפרופיל, הסבב המשותף והרגעים נשמרים בחשבון שלך. בהתחברות האייפון/הדפדפן יכול להציע לשמור את הסיסמה בסיסמאות (iCloud Keychain) — אשר, ובפעם הבאה היא תתמלא לבד.</p>
       <p id="connStatus" style="font-size:13px;color:var(--muted);margin:0 0 10px" role="status"></p>
       <div class="alert" id="authAlert" role="alert"></div>
       <div class="auth-toggle">
         <button id="tabLogin" type="button" class="active">התחברות</button>
         <button id="tabSignup" type="button">הרשמה</button>
       </div>
-      <form id="authForm" novalidate>
-      <label class="field hidden" id="nameField"><span>שם או כינוי</span><input id="authName" name="name" autocomplete="name" placeholder="איך לקרוא לך?"></label>
-      <label class="field"><span>אימייל</span><input id="authEmail" name="username" type="email" autocomplete="username" placeholder="name@example.com" dir="ltr" style="text-align:right"></label>
-      <label class="field"><span>סיסמה</span><input id="authPassword" name="password" type="password" autocomplete="current-password" placeholder="לפחות 6 תווים"></label>
+      <form id="authForm" method="post" action="#" autocomplete="on" novalidate>
+      <label class="field hidden" id="nameField"><span>שם או כינוי</span><input id="authName" name="name" autocomplete="name" autocapitalize="words" placeholder="איך לקרוא לך?"></label>
+      <label class="field"><span>אימייל</span><input id="authEmail" name="username" type="email" autocomplete="username" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="name@example.com" dir="ltr" style="text-align:right"></label>
+      <label class="field"><span>סיסמה</span><input id="authPassword" name="password" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="לפחות 6 תווים"></label>
       <button class="btn block" id="authSubmit" type="submit">התחברות</button>
       </form>
       <button type="button" class="link-btn" id="forgotBtn">שכחתי סיסמה</button>
@@ -3595,8 +3595,11 @@ html.mh-kb-open #screen-mishehu.active{top:var(--mh-vv-top);height:var(--mh-vv-h
     <h3 id="resetTitle">בחירת סיסמה חדשה</h3>
     <div class="info-body"><p>הגעת מקישור שחזור הסיסמה. בחר סיסמה חדשה לחשבון שלך:</p></div>
     <div class="alert" id="resetAlert" role="alert"></div>
-    <label class="field" style="text-align:right"><span>סיסמה חדשה (לפחות 6 תווים)</span><input id="resetPassword" type="password" autocomplete="new-password" placeholder="סיסמה חדשה"></label>
-    <button class="btn block" id="resetSubmit" type="button">שמור סיסמה חדשה</button>
+    <form id="resetForm" method="post" action="#" autocomplete="on" novalidate>
+    <input id="resetUsername" name="username" type="email" autocomplete="username" style="display:none" aria-hidden="true" tabindex="-1">
+    <label class="field" style="text-align:right"><span>סיסמה חדשה (לפחות 6 תווים)</span><input id="resetPassword" name="password" type="password" autocomplete="new-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="סיסמה חדשה"></label>
+    <button class="btn block" id="resetSubmit" type="submit">שמור סיסמה חדשה</button>
+    </form>
     <button class="btn secondary block" id="resetCancel" type="button" style="margin-top:10px">ביטול</button>
   </div>
 </div>
@@ -9656,7 +9659,7 @@ function urlBase64ToUint8Array(base64){
 /* חותמת הגרסה: בכל עדכון שעולה לאתר (GitHub Pages) חייבים להחליף את
    המחרוזת הזו — ככה האפליקציה אצל החיילים מזהה שיש גרסה חדשה ומציעה
    להם לעדכן בלחיצה, באותו קישור ובאותו אייקון. */
-var APP_BUILD = "2027-01-01-social-login";
+var APP_BUILD = "2027-01-01-facebook-login";
 var pendingBuild = null, updateChecking = false, lastUpdateCheckAt = 0;
 function showUpdateBar(build){
   if (window.self !== window.top) return;
@@ -17447,16 +17450,17 @@ window.__mishehuTest.ai={parseSse:aiParseSse,loadChats:aiLoadChats,saveChats:aiS
         <button type="button" id="ggTabSignup">הרשמה</button>
       </div>
       <div class="gg-err" id="ggErr" role="alert"></div>
-      <form id="ggForm" novalidate>
-        <label id="ggNameField" style="display:none"><span>שם או כינוי</span><input id="ggName" autocomplete="name" placeholder="איך לקרוא לך?"></label>
-        <label><span>אימייל</span><input id="ggEmail" type="email" autocomplete="username" placeholder="name@example.com" dir="ltr" style="text-align:right"></label>
-        <label><span>סיסמה</span><input id="ggPassword" type="password" autocomplete="current-password" placeholder="לפחות 6 תווים"></label>
+      <form id="ggForm" method="post" action="#" autocomplete="on" novalidate>
+        <label id="ggNameField" style="display:none"><span>שם או כינוי</span><input id="ggName" name="name" autocomplete="name" autocapitalize="words" placeholder="איך לקרוא לך?"></label>
+        <label><span>אימייל</span><input id="ggEmail" name="username" type="email" autocomplete="username" inputmode="email" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="name@example.com" dir="ltr" style="text-align:right"></label>
+        <label><span>סיסמה</span><input id="ggPassword" name="password" type="password" autocomplete="current-password" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="לפחות 6 תווים"></label>
         <button class="gg-main" id="ggSubmit" type="submit">התחברות</button>
       </form>
       <button type="button" class="gg-forgot" id="ggForgot">שכחתי סיסמה</button>
       <button type="button" class="gg-guest" id="ggGoogleBtn">המשך עם Google</button>
       <button type="button" class="gg-guest" id="ggAppleBtn">המשך עם Apple / iCloud</button>
-      <p class="gg-note">אין כניסת אורח. משחקים, קהילה והכול פתוחים רק למי שמחובר — במייל, Google או Apple.</p>
+      <button type="button" class="gg-guest" id="ggFacebookBtn" style="background:#1877f2;border-color:#1877f2;color:#fff">המשך עם Facebook</button>
+      <p class="gg-note">אין כניסת אורח. משחקים, קהילה והכול פתוחים רק למי שמחובר — במייל, Google, Apple או Facebook.<br>מתחברים פעם אחת: האפליקציה זוכרת אותך עד יציאה, והאייפון יכול לשמור את הסיסמה בסיסמאות אם תאשר.</p>
     </div>
   </div>
 </div>
@@ -17534,14 +17538,15 @@ window.__mishehuTest.ai={parseSse:aiParseSse,loadChats:aiLoadChats,saveChats:aiS
   });
   function oauth(provider){
     var err = document.getElementById("ggErr");
-    err.textContent = "מעביר אותך להתחברות עם " + (provider === "google" ? "Google" : "Apple") + "… אם הספק עוד לא הופעל בשרת, חזור והתחבר במייל.";
+    err.textContent = "מעביר אותך להתחברות עם " + (provider === "google" ? "Google" : provider === "apple" ? "Apple" : "Facebook") + "… אם הספק עוד לא הופעל בשרת, חזור והתחבר במייל.";
     err.classList.add("show");
     var redirect = location.origin + location.pathname;
     location.href = SUPABASE_URL + "/auth/v1/authorize?provider=" + provider + "&redirect_to=" + encodeURIComponent(redirect);
   }
   document.getElementById("ggGoogleBtn").addEventListener("click", function(){ oauth("google"); });
   document.getElementById("ggAppleBtn").addEventListener("click", function(){ oauth("apple"); });
-  /* חזרה מ-Google/Apple: שומרים session מה-hash ומנקים את הכתובת */
+  document.getElementById("ggFacebookBtn").addEventListener("click", function(){ oauth("facebook"); });
+  /* חזרה מ-Google/Apple/Facebook: שומרים session מה-hash ומנקים את הכתובת */
   (function oauthCallback(){
     var h = String(location.hash || "");
     if (h.indexOf("access_token=") < 0 || h.indexOf("type=recovery") >= 0) return;
@@ -17631,6 +17636,152 @@ window.__mishehuTest.ai={parseSse:aiParseSse,loadChats:aiLoadChats,saveChats:aiS
       keepalive: true
     }).catch(function(){});
   } catch(e){}
+})();
+</script>
+
+<script>
+/* ===== זכירת התחברות ושמירת סיסמה בסיסמאות של המכשיר =====
+   - הטפסים (שער + פרופיל) הם form אמיתי עם name/autocomplete תקניים
+     (username / current-password / new-password), כדי ש-iCloud Keychain
+     באייפון ומנהלי סיסמאות בדפדפן יציעו לשמור ולמלא לבד.
+   - Credential Management API: בדפדפנים שתומכים (Chrome/Android)
+     שומרים את ההתחברות במנהל הסיסמאות אחרי כניסה מוצלחת, וממלאים
+     אותה בפתיחה הבאה. הסיסמה עצמה לא נשמרת בקוד ולא ב-localStorage.
+   - ה-session עצמו נשמר במכשיר ומתחדש אוטומטית (persistSession/
+     refreshSession הקיימים): פתיחה חוזרת בלי התחברות, עד יציאה ידנית. */
+(function(){
+  function el(id){ return document.getElementById(id); }
+  var pairs = [
+    { form: "ggForm",   name: "ggName",   email: "ggEmail",   pass: "ggPassword" },
+    { form: "authForm", name: "authName", email: "authEmail", pass: "authPassword" }
+  ];
+  /* סנכרון מצב התחברות/הרשמה בין השער לפרופיל: autocomplete של הסיסמה
+     חייב להתאים למצב בשני הטפסים, אחרת מנהל הסיסמאות מתבלבל */
+  function syncMode(mode){
+    var ac = mode === "signup" ? "new-password" : "current-password";
+    pairs.forEach(function(pr){ var p = el(pr.pass); if (p) p.autocomplete = ac; });
+    var gt = el("ggTabLogin"), gs = el("ggTabSignup"), sub = el("ggSubmit"), nf = el("ggNameField");
+    if (gt) gt.classList.toggle("active", mode === "login");
+    if (gs) gs.classList.toggle("active", mode === "signup");
+    if (sub) sub.textContent = mode === "login" ? "התחברות" : "הרשמה";
+    if (nf) nf.style.display = mode === "signup" ? "block" : "none";
+  }
+  [["tabLogin","login"],["tabSignup","signup"],["ggTabLogin","login"],["ggTabSignup","signup"]]
+  .forEach(function(t){
+    var b = el(t[0]);
+    if (b) b.addEventListener("click", function(){ syncMode(t[1]); });
+  });
+
+  var pending = null; /* {id,password,name,at} בזיכרון בלבד, עד אישור הצלחה */
+  function storeCredential(cred){
+    try {
+      if (window.PasswordCredential && navigator.credentials && navigator.credentials.store){
+        var pc = new PasswordCredential({ id: cred.id, password: cred.password, name: cred.name || cred.id });
+        var pr = navigator.credentials.store(pc);
+        if (pr && pr.catch) pr.catch(function(){});
+        return true;
+      }
+    } catch(e){}
+    return false;
+  }
+  function finishSuccess(){
+    if (!pending) return;
+    var cred = pending; pending = null;
+    storeCredential(cred);
+    /* אות ניווט ל-Safari: אחרי submit מוצלח הכתובת מתקדמת ל-#home,
+       וזה מה שמפעיל את הצעת "שמור סיסמה" של iCloud Keychain */
+    try {
+      if (location.hash !== "#home") history.pushState(null, "", location.pathname + location.search + "#home");
+    } catch(e){}
+    /* מנקים את שדות הסיסמה אחרי שהמכשיר קרא אותם */
+    setTimeout(function(){
+      pairs.forEach(function(pr){ var p = el(pr.pass); if (p) p.value = ""; });
+      var rp = el("resetPassword"); if (rp) rp.value = "";
+    }, 1200);
+  }
+  function watchPending(){
+    var tries = 0;
+    var alertEl0 = el("authAlert");
+    var alertAtStart = alertEl0 ? alertEl0.className + "|" + alertEl0.textContent : "";
+    var iv = setInterval(function(){
+      tries++;
+      if (!pending){ clearInterval(iv); return; }
+      var logged = false;
+      try { logged = !!(typeof session !== "undefined" && session && session.user); } catch(e){}
+      if (logged){ clearInterval(iv); finishSuccess(); return; }
+      /* הרשמה עם אישור אימייל: אין session עדיין, אבל החשבון נוצר */
+      var alertEl = el("authAlert");
+      var alertChanged = alertEl && (alertEl.className + "|" + alertEl.textContent) !== alertAtStart;
+      if (alertChanged && alertEl.classList.contains("show") && alertEl.classList.contains("ok") &&
+          /נרשמת/.test(alertEl.textContent)){ clearInterval(iv); finishSuccess(); return; }
+      if (alertChanged && alertEl.classList.contains("show") && !alertEl.classList.contains("ok")){
+        pending = null; clearInterval(iv); return; /* נכשל: לא שומרים סיסמה שגויה */
+      }
+      if (tries > 75){ pending = null; clearInterval(iv); }
+    }, 400);
+  }
+  pairs.forEach(function(pr){
+    var form = el(pr.form);
+    if (!form) return;
+    form.addEventListener("submit", function(){
+      var email = el(pr.email), pass = el(pr.pass), name = el(pr.name);
+      if (email && pass && email.value.trim() && pass.value){
+        pending = { id: email.value.trim().toLowerCase(), password: pass.value,
+                    name: name ? name.value.trim() : "", at: Date.now() };
+        watchPending();
+      }
+    });
+  });
+  /* איפוס סיסמה: אותו מנגנון, כדי שהסיסמה החדשה תתעדכן בסיסמאות */
+  var resetForm = el("resetForm");
+  if (resetForm) resetForm.addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var pw = el("resetPassword"), un = el("resetUsername");
+    var email = "";
+    try { email = localStorage.getItem("al-hamishmar-last-email") || ""; } catch(e){}
+    if (un && email) un.value = email;
+    if (pw && pw.value && email){
+      pending = { id: email, password: pw.value, name: "", at: Date.now() };
+      var tries = 0;
+      var iv = setInterval(function(){
+        tries++;
+        var modal = el("resetModal");
+        if (modal && !modal.classList.contains("show")){ clearInterval(iv); finishSuccess(); return; }
+        if (tries > 75){ pending = null; clearInterval(iv); }
+      }, 400);
+    }
+    var btn = el("resetSubmit");
+    if (btn && ev.submitter !== btn) btn.click();
+  });
+  /* מילוי אוטומטי מהמכשיר בפתיחה (Chrome/Android): בלי להציק בחלון */
+  (function autofill(){
+    try {
+      if (typeof session !== "undefined" && session && session.user) return;
+    } catch(e){}
+    try {
+      if (localStorage.getItem("al-hamishmar-session")) return; /* כבר זכור */
+    } catch(e){}
+    if (!window.PasswordCredential || !navigator.credentials || !navigator.credentials.get) return;
+    navigator.credentials.get({ password: true, mediation: "optional" }).then(function(cred){
+      if (!cred || !cred.id || !cred.password) return;
+      pairs.forEach(function(pr){
+        var e = el(pr.email), p = el(pr.pass);
+        if (e && !e.value) e.value = cred.id;
+        if (p && !p.value) p.value = cred.password;
+      });
+    }).catch(function(){});
+  })();
+  /* יציאה: מנקים session (קיים) ומבטלים כניסה שקטה במנהל הסיסמאות */
+  var logout = el("logoutBtn");
+  if (logout) logout.addEventListener("click", function(){
+    pending = null;
+    try {
+      if (navigator.credentials && navigator.credentials.preventSilentAccess)
+        navigator.credentials.preventSilentAccess();
+    } catch(e){}
+  });
+  window.__ahmRememberTest = { syncMode: syncMode, store: storeCredential,
+    pending: function(){ return !!pending; } };
 })();
 </script>
 </body>
