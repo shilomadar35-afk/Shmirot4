@@ -1990,7 +1990,104 @@ html[data-bg-dice="burning"] .bp-die{background:linear-gradient(145deg,#fb923c,#
 /* מסגרות פרופיל */
 html[data-frame="base-champion"] #profileAvatar,html[data-frame="base-champion"] #greetAvatar{outline:4px solid #f5c542;outline-offset:2px;box-shadow:0 0 22px rgba(245,197,66,.75)}
 html[data-frame="guard-king"] #profileAvatar,html[data-frame="guard-king"] #greetAvatar{outline:4px solid #22d3ee;outline-offset:2px;box-shadow:0 0 22px rgba(34,211,238,.75)}
+/* ===== משחקים פרימיום: שש בש ופוקר (סגנון מקורי) ===== */
+.bp-fs-btn{flex:0 0 auto;border:1px solid rgba(245,197,66,.65);background:linear-gradient(145deg,#3a2a08,#14264d);color:#fde68a;border-radius:12px;padding:9px 13px;font-weight:900;font-size:14px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.bp-fs-btn:active{transform:scale(.97)}
+#gameStage.game-fs-stage{position:fixed;inset:0;z-index:300;background:radial-gradient(120% 90% at 50% 0%,#14264d,#050b1d 70%);overflow-y:auto;padding:calc(10px + env(safe-area-inset-top)) 10px calc(16px + env(safe-area-inset-bottom));margin:0}
+.bp-wrap.game-fs{max-width:760px;margin:0 auto;min-height:calc(100dvh - 30px)}
+.bp-wrap.game-fs .bp-board{padding:10px;border-width:6px}
+.bp-wrap.game-fs .bp-pt{height:min(34dvh,210px)}
+.bp-wrap.game-fs .bp-checker{width:30px;height:30px;font-size:13px}
+.bp-wrap.game-fs .pk-table{height:min(62dvh,620px)}
+.bp-wrap.game-fs .pk-hero-cards .pk-card{width:72px;height:102px;font-size:28px}
+.bp-wrap.game-fs .pk-hero-cards.many .pk-card{width:58px;height:84px;font-size:22px}
+/* שש בש פרימיום */
+.bp-player{display:flex;align-items:center;gap:10px;background:linear-gradient(145deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid rgba(245,197,66,.35);border-radius:16px;padding:7px 11px;margin:8px 0}
+.bp-player.turn{border-color:var(--gold);box-shadow:0 0 0 2px rgba(245,197,66,.35),0 6px 18px rgba(0,0,0,.35)}
+.bp-avatar{flex:0 0 auto;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:21px;background:radial-gradient(circle at 35% 30%,#fde68a,#b45309 75%);border:2px solid #fef3c7;box-shadow:0 4px 10px rgba(0,0,0,.45)}
+.bp-avatar.me{background:radial-gradient(circle at 35% 30%,#a5f3fc,#0369a1 75%);border-color:#cffafe}
+.bp-player .who{flex:1;min-width:0;font-weight:900}
+.bp-player .who small{display:block;color:var(--muted);font-weight:800}
+.bp-meter{flex:0 0 92px;height:10px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden;border:1px solid rgba(255,255,255,.2)}
+.bp-meter i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#22d3ee,#34d399);transition:width .5s ease}
+.bp-meter.opp i{background:linear-gradient(90deg,#f59e0b,#f5c542)}
+.bp-board{background:radial-gradient(120% 100% at 50% 0%,rgba(255,220,160,.16),transparent 55%),repeating-linear-gradient(93deg,rgba(0,0,0,.10) 0 7px,transparent 7px 15px),linear-gradient(160deg,#6b4423,#3a2410 55%,#241505);border:5px solid #8a6a2f;outline:2px solid #2c1c0d;border-radius:20px;padding:8px;box-shadow:inset 0 0 0 3px rgba(245,197,66,.25),inset 0 0 46px rgba(0,0,0,.65),0 16px 34px rgba(0,0,0,.5)}
+.bp-pt{background:linear-gradient(180deg,rgba(255,235,200,.13),rgba(0,0,0,.16));border-radius:8px}
+.bp-pt.top::before{border-top-width:112px;border-left-width:13px;border-right-width:13px;filter:drop-shadow(0 3px 3px rgba(0,0,0,.4))}
+.bp-pt.bot::before{border-bottom-width:112px;border-left-width:13px;border-right-width:13px;filter:drop-shadow(0 -3px 3px rgba(0,0,0,.4))}
+.bp-pt.can{box-shadow:inset 0 0 0 2px rgba(103,232,249,.75),inset 0 0 18px rgba(34,211,238,.35)}
+.bp-pt.dest{animation:bpDest 0.9s ease-in-out infinite alternate}
+@keyframes bpDest{from{box-shadow:inset 0 0 0 2px rgba(52,211,153,.55)}to{box-shadow:inset 0 0 0 4px rgba(52,211,153,1),inset 0 0 24px rgba(52,211,153,.65)}}
+.bp-pt.moved .bp-stack{animation:bpPop .45s ease}
+@keyframes bpPop{0%{transform:translateX(-50%) scale(1.35)}100%{transform:translateX(-50%) scale(1)}}
+.bp-checker{width:23px;height:23px;position:relative;box-shadow:0 4px 7px rgba(0,0,0,.6),inset 0 -3px 5px rgba(0,0,0,.35),inset 0 3px 4px rgba(255,255,255,.55)}
+.bp-checker::after{content:"";position:absolute;inset:4px;border-radius:50%;border:2px solid rgba(255,255,255,.55);box-shadow:inset 0 2px 3px rgba(0,0,0,.3)}
+.bp-barcol{background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.3));border:1px solid rgba(245,197,66,.35);border-radius:9px}
+.bp-die{width:50px;height:50px;border-radius:13px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:7px;background:linear-gradient(145deg,#ffffff,#d7dee9);box-shadow:0 6px 14px rgba(0,0,0,.5),inset 0 -4px 7px rgba(0,0,0,.18),inset 0 3px 5px #fff}
+.bp-die i{width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#475569,#0f172a 75%);place-self:center;visibility:hidden}
+.bp-die.rolling{animation:bpRoll .6s ease}
+@keyframes bpRoll{0%{transform:rotate(0) translateY(0)}25%{transform:rotate(140deg) translateY(-9px)}55%{transform:rotate(250deg) translateY(3px)}100%{transform:rotate(360deg) translateY(0)}}
+/* פוקר פרימיום */
+.pk-table{height:480px;border:14px solid #5b3a1a;outline:3px solid #2c1c0d;background:radial-gradient(ellipse at center,rgba(255,255,255,.13),transparent 52%),repeating-linear-gradient(45deg,rgba(255,255,255,.025) 0 5px,transparent 5px 11px),radial-gradient(ellipse at center,#178a64,#06402f 74%);box-shadow:inset 0 0 0 4px rgba(245,197,66,.35),inset 0 0 70px rgba(0,0,0,.65),0 18px 38px rgba(0,0,0,.55)}
+.pk-table::before{content:"";position:absolute;inset:26px;border:2px solid rgba(255,255,255,.22);border-radius:50%/42%;pointer-events:none}
+.pk-pot{font-size:21px}
+.pk-chips{display:inline-flex;gap:2px;vertical-align:middle;margin-inline-start:6px;direction:ltr}
+.pk-chips i{width:15px;height:15px;border-radius:50%;border:2px dashed rgba(255,255,255,.9);box-shadow:0 2px 4px rgba(0,0,0,.5)}
+.pk-card{border-radius:9px;background:linear-gradient(160deg,#ffffff,#e8edf5);box-shadow:0 5px 12px rgba(0,0,0,.5),inset 0 0 0 1px rgba(15,23,42,.14);animation:pkDeal .45s ease both}
+.pk-board .pk-card:nth-child(2){animation-delay:.08s}.pk-board .pk-card:nth-child(3){animation-delay:.16s}
+.pk-board .pk-card:nth-child(4){animation-delay:.24s}.pk-board .pk-card:nth-child(5){animation-delay:.32s}
+.pk-hero-cards .pk-card:nth-child(2){animation-delay:.07s}.pk-hero-cards .pk-card:nth-child(3){animation-delay:.14s}
+.pk-hero-cards .pk-card:nth-child(4){animation-delay:.21s}.pk-hero-cards .pk-card:nth-child(5){animation-delay:.28s}
+.pk-hero-cards .pk-card:nth-child(6){animation-delay:.35s}
+@keyframes pkDeal{from{opacity:0;transform:translateY(-16px) rotate(-5deg) scale(.85)}to{opacity:1;transform:none}}
+.pk-card.back{animation:none}
+.pk-seat{width:88px}
+.pk-seat .avatar{width:44px;height:44px;margin:0 auto 2px;border-radius:50%;display:grid;place-items:center;font-size:20px;font-weight:900;color:#fff;background:radial-gradient(circle at 35% 30%,#67e8f9,#155e75 78%);border:3px solid rgba(255,255,255,.75);box-shadow:0 5px 12px rgba(0,0,0,.55)}
+.pk-seat.turn .avatar{border-color:var(--gold);box-shadow:0 0 0 4px rgba(245,197,66,.45),0 0 22px rgba(245,197,66,.75);animation:pkTurn 1s ease-in-out infinite alternate}
+.pk-seat.turn.warn .avatar{border-color:#f87171;box-shadow:0 0 0 4px rgba(248,113,113,.55),0 0 24px rgba(248,113,113,.9)}
+@keyframes pkTurn{from{transform:scale(1)}to{transform:scale(1.09)}}
+.pk-seat .who{border-radius:13px;padding:5px 3px;box-shadow:0 5px 12px rgba(0,0,0,.45)}
+.pk-hero-cards .pk-card{width:62px;height:88px;font-size:25px}
+.pk-actions .btn{min-height:58px;font-size:17px;border-radius:16px}
+.pk-actions .pk-fold{background:linear-gradient(145deg,#7f1d1d,#450a0a);color:#fecaca;border:1px solid #f87171}
+.pk-actions .pk-call{background:linear-gradient(145deg,#16a34a,#14532d);color:#dcfce7;border:1px solid #4ade80}
+.pk-actions .pk-raise-btn{background:linear-gradient(145deg,#f5c542,#b45309);color:#2b1503;border:1px solid #fde68a}
+.pk-raise{background:rgba(255,255,255,.06);border:1px solid rgba(245,197,66,.4);border-radius:16px;padding:10px 12px}
+.pk-raise input[type=range]{height:34px;accent-color:#f5c542}
+.pk-timer{margin:10px 0;background:rgba(3,10,8,.72);border:1px solid rgba(245,197,66,.45);border-radius:16px;padding:9px 12px}
+.pk-timer .row{display:flex;justify-content:space-between;font-weight:900;margin-bottom:6px}
+.pk-timer .bar{height:12px;border-radius:99px;background:rgba(255,255,255,.15);overflow:hidden}
+.pk-timer .bar i{display:block;height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,#22d3ee,#34d399);transition:width .25s linear}
+.pk-timer.warn{border-color:#f87171}
+.pk-timer.warn .bar i{background:linear-gradient(90deg,#f87171,#dc2626)}
+.pk-timer.warn .row{color:#fca5a5}
+@media (max-width:420px){.bp-checker{width:20px;height:20px}.pk-table{height:450px}.bp-wrap.game-fs .bp-checker{width:26px;height:26px}}
 
+
+
+/* ===== טבלאות מובילים למשחקים ===== */
+.lb-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:10px 0}
+.lb-tabs button,.lb-periods button{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:13px;padding:10px 3px;font-weight:900;font-size:13px;cursor:pointer}
+.lb-tabs button.on,.lb-periods button.on{border-color:var(--gold);color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.lb-periods{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:0 0 12px}
+.lb-winner{background:linear-gradient(135deg,#4a2c00,#14264d 60%,#3b1454);border:1px solid var(--gold);border-radius:18px;padding:14px;margin:0 0 12px;text-align:center}
+.lb-winner .cup{font-size:34px}
+.lb-winner b{display:block;font-size:19px;margin:4px 0}
+.lb-winner span{color:var(--muted);font-size:13px;font-weight:800}
+.lb-row{display:flex;align-items:center;gap:10px;padding:11px 10px;border:1px solid var(--line);border-radius:15px;margin:0 0 8px;background:rgba(255,255,255,.04)}
+.lb-row.top1{border-color:var(--gold);background:linear-gradient(135deg,rgba(245,197,66,.22),rgba(255,255,255,.04));box-shadow:0 0 18px rgba(245,197,66,.25)}
+.lb-row.top2{border-color:#cbd5e1}.lb-row.top3{border-color:#d97706}
+.lb-row.me{outline:2px solid var(--accent2);outline-offset:-2px}
+.lb-rank{flex:0 0 38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:900;background:var(--surface);border:1px solid var(--line)}
+.lb-row.top1 .lb-rank{background:linear-gradient(145deg,#fde68a,#b45309);color:#2b1503;font-size:19px}
+.lb-who{flex:1;min-width:0;font-weight:900}
+.lb-who small{display:block;color:var(--muted);font-weight:800;font-size:12px}
+.lb-val{text-align:center;min-width:62px}
+.lb-val b{display:block;font-size:18px;color:var(--gold)}
+.lb-val span{font-size:11px;color:var(--muted);font-weight:800}
+.lb-bot{font-size:11px;border:1px solid var(--line);border-radius:99px;padding:1px 7px;color:var(--muted);vertical-align:middle}
+.lb-empty{text-align:center;color:var(--muted);font-weight:800;padding:18px 8px;line-height:1.7}
+@media (max-width:420px){.lb-tabs{grid-template-columns:repeat(2,1fr)}.lb-val{min-width:52px}}
 
 </style>
 </head>
@@ -2414,6 +2511,7 @@ html[data-frame="guard-king"] #profileAvatar,html[data-frame="guard-king"] #gree
       <button type="button" data-jump="arenaGamesHead">משחקים</button>
       <button type="button" data-jump="arenaDailyCard">יומי</button>
       <button type="button" data-jump="arenaBoardCard">מובילים</button>
+      <button type="button" data-jump="gameBoardsCard">טבלאות משחקים</button>
     </div>
 
     <div class="card arena-hero" id="arenaHero">
@@ -2462,6 +2560,15 @@ html[data-frame="guard-king"] #profileAvatar,html[data-frame="guard-king"] #gree
         <div><h3>טבלת מובילים</h3><p>נקודות מקרבות ומהאתגר היומי. המקום הראשון השבועי הוא אלוף הבסיס.</p></div>
       </div>
       <div id="arenaBoardBody"><div class="muted">טוען דירוג…</div></div>
+    </div>
+
+
+    <div class="card arena-card" id="gameBoardsCard">
+      <div class="arena-card-head">
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a2 2 0 0 0 2 4h1M17 6h3a2 2 0 0 1-2 4h-1"/></svg></span>
+        <div><h3>🏆 טבלאות מובילים למשחקים</h3><p>טבלה נפרדת לכל משחק: פוקר טקסס, אומהה 4, אומהה 6 ושש בש. שבועי, חודשי וכל הזמנים.</p></div>
+      </div>
+      <div id="gameBoardsBody"><div class="muted">טוען טבלאות…</div></div>
     </div>
 
     <div class="card arena-card" id="arenaProfileCard">
@@ -8858,7 +8965,7 @@ function urlBase64ToUint8Array(base64){
 /* חותמת הגרסה: בכל עדכון שעולה לאתר (GitHub Pages) חייבים להחליף את
    המחרוזת הזו — ככה האפליקציה אצל החיילים מזהה שיש גרסה חדשה ומציעה
    להם לעדכן בלחיצה, באותו קישור ובאותו אייקון. */
-var APP_BUILD = "2027-01-01-shop";
+var APP_BUILD = "2027-01-01-leaderboards";
 var pendingBuild = null, updateChecking = false, lastUpdateCheckAt = 0;
 function showUpdateBar(build){
   if (window.self !== window.top) return;
@@ -13154,11 +13261,209 @@ setTimeout(function(){ loadArena(true); }, 350);
 (function(){
 var bpGen = 0, bpTimers = [];
 function bpLater(fn, ms){ var id = setTimeout(fn, ms); bpTimers.push(id); return id; }
-function bpStop(){ bpGen++; bpTimers.forEach(clearTimeout); bpTimers = []; }
+function bpStop(){ bpGen++; bpTimers.forEach(clearTimeout); bpTimers = [];
+  if (typeof window.__pkClearTimer === "function") window.__pkClearTimer(); }
+var bpFs = false;
+function bpFsBtnHtml(){ return '<button type="button" class="bp-fs-btn" id="bpFsBtn" aria-label="מסך מלא">'+
+  (bpFs ? "✕ יציאה ממסך מלא" : "⛶ מסך מלא")+'</button>'; }
+function bpBindFullscreen(){
+  var btn = document.getElementById("bpFsBtn"), stage = bpStage();
+  if (!btn || !stage) return;
+  btn.addEventListener("click", function(){
+    bpFs = !bpFs;
+    stage.classList.toggle("game-fs-stage", bpFs);
+    var root = stage.querySelector(".bp-wrap");
+    if (root) root.classList.toggle("game-fs", bpFs);
+    btn.textContent = bpFs ? "✕ יציאה ממסך מלא" : "⛶ מסך מלא";
+    try {
+      if (bpFs && stage.requestFullscreen) stage.requestFullscreen().catch(function(){});
+      else if (!bpFs && document.fullscreenElement && document.exitFullscreen) document.exitFullscreen();
+    } catch(e){}
+    bpSound("click");
+  });
+}
+var bpAudio = null;
+function bpSound(kind){
+  try {
+    var AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!bpAudio) bpAudio = new AC();
+    if (bpAudio.state === "suspended") bpAudio.resume();
+    var t = bpAudio.currentTime;
+    function tone(freq, at, dur, type, vol){
+      var o = bpAudio.createOscillator(), g = bpAudio.createGain();
+      o.type = type || "sine"; o.frequency.value = freq;
+      g.gain.setValueAtTime(vol || 0.06, t + at);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + at + dur);
+      o.connect(g); g.connect(bpAudio.destination);
+      o.start(t + at); o.stop(t + at + dur + 0.02);
+    }
+    if (kind === "dice"){ tone(180,0,.07,"square",.05); tone(140,.09,.07,"square",.05); tone(210,.18,.08,"square",.05); }
+    else if (kind === "move") tone(320,0,.09,"triangle",.06);
+    else if (kind === "hit"){ tone(110,0,.16,"sawtooth",.07); tone(440,.05,.12,"triangle",.06); }
+    else if (kind === "chip"){ tone(1250,0,.06,"square",.035); tone(1650,.06,.07,"square",.035); }
+    else if (kind === "card") tone(720,0,.06,"triangle",.04);
+    else if (kind === "warn") tone(880,0,.14,"square",.05);
+    else if (kind === "win"){ [523,659,784,1046].forEach(function(f,i){ tone(f,i*.11,.22,"triangle",.07); }); }
+    else tone(520,0,.06,"triangle",.04);
+  } catch(e){}
+}
 function bpStage(){ return document.getElementById("gameStage"); }
 function bpEsc(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){
   return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
 function bpPoints(n, why){ if (typeof addPoints === "function") addPoints(n, why); }
+
+/* ---------- טבלאות מובילים: פוקר / אומהה / שש בש ---------- */
+var LB_GAMES = {
+  holdem:{ name:"פוקר טקסס", icon:"🃏", poker:true },
+  omaha4:{ name:"אומהה 4", icon:"🃏", poker:true },
+  omaha6:{ name:"אומהה 6", icon:"🃏", poker:true },
+  backgammon:{ name:"שש בש", icon:"🎲", poker:false }
+};
+var lbGame = "holdem", lbPeriod = "week";
+function lbLoad(){
+  try { var a = JSON.parse(localStorage.getItem("ahm-game-results-v1") || "[]");
+    return Array.isArray(a) ? a : []; } catch(e){ return []; }
+}
+function lbSave(a){
+  try { localStorage.setItem("ahm-game-results-v1", JSON.stringify(a.slice(-2000))); } catch(e){}
+}
+function lbHeroName(){
+  try { var n = (typeof myName === "function") ? myName() : "";
+    if (n && n !== "אני") return n; } catch(e){}
+  return "אתה";
+}
+function lbRecord(game, entries){
+  if (!LB_GAMES[game] || !entries || !entries.length) return;
+  var now = Date.now(), all = lbLoad();
+  entries.forEach(function(e){
+    all.push({ g:game, t:now, name:String(e.name||"שחקן").slice(0,40),
+      me:!!e.me, bot:!!e.bot, win:e.win?1:0,
+      pts:Math.max(0, Math.round(e.pts||0)), chips:Math.round(e.chips||0) });
+  });
+  lbSave(all);
+  /* כתיבה שקטה לשרת אם טבלת game_results קיימת (אחרי הרצת SQL).
+     אם הטבלה עוד לא קיימת, נכשל בשקט והטבלה המקומית ממשיכה לעבוד. */
+  try {
+    var me = entries.filter(function(e){ return e.me; })[0];
+    if (me && typeof rest === "function" && typeof myId === "function" && myId()){
+      rest("game_results","POST","",{ user_id:myId(), game_type:game,
+        display_name:lbHeroName(), win:!!me.win,
+        points:Math.max(0, Math.round(me.pts||0)),
+        chips_net:Math.round(me.chips||0) }).catch(function(){});
+    }
+  } catch(e){}
+  lbRender();
+}
+function lbSince(period){
+  var now = new Date();
+  if (period === "week") return Date.now() - 7*24*3600*1000;
+  if (period === "month") return new Date(now.getFullYear(), now.getMonth(), 1).getTime();
+  return 0;
+}
+function lbRows(game, period){
+  var since = lbSince(period), map = {};
+  lbLoad().forEach(function(e){
+    if (e.g !== game || e.t < since) return;
+    var key = e.me ? "__me__" : (e.bot ? "bot:" : "p:") + e.name;
+    if (!map[key]) map[key] = { name:e.me ? lbHeroName() : e.name,
+      me:!!e.me, bot:!!e.bot, wins:0, games:0, pts:0, chips:0 };
+    map[key].wins += e.win||0; map[key].games++;
+    map[key].pts += e.pts||0; map[key].chips += e.chips||0;
+  });
+  return Object.keys(map).map(function(k){ return map[k]; })
+    .sort(function(a,b){ return b.pts-a.pts || b.wins-a.wins || b.chips-a.chips; });
+}
+function lbWinner(game, period){
+  var rows = lbRows(game, period);
+  return rows.length && rows[0].pts > 0 ? rows[0] : null;
+}
+function lbRender(){
+  var el = document.getElementById("gameBoardsBody");
+  if (!el) return;
+  var rows = lbRows(lbGame, lbPeriod);
+  var wk = lbWinner(lbGame, "week"), mo = lbWinner(lbGame, "month");
+  var periodName = lbPeriod==="week" ? "השבוע" : lbPeriod==="month" ? "החודש" : "בכל הזמנים";
+  var winnerHtml =
+    '<div class="lb-winner"><div class="cup">🏆</div>' +
+    '<b>' + (wk ? "מנצח שבועי ב" + LB_GAMES[lbGame].name + ": " + bpEsc(wk.name)
+                : "עוד אין מנצח שבועי ב" + LB_GAMES[lbGame].name) + '</b>' +
+    '<span>' + (mo ? "מנצח חודשי: " + bpEsc(mo.name) + " · " : "") +
+    'פרסים למנצחים השבועיים והחודשיים — בקרוב 🎁</span></div>';
+  var rowsHtml = rows.length ? rows.map(function(r,i){
+    return '<div class="lb-row' + (i===0?" top1":i===1?" top2":i===2?" top3":"") +
+      (r.me?" me":"") + '">' +
+      '<div class="lb-rank">' + (i===0 ? "🏆" : (i+1)) + '</div>' +
+      '<div class="lb-who">' + bpEsc(r.name) +
+      (r.me ? ' <span class="lb-bot">אתה</span>' : "") +
+      (r.bot ? ' <span class="lb-bot">בוט</span>' : "") +
+      '<small>' + r.wins + ' ניצחונות מתוך ' + r.games + ' משחקים' +
+      (LB_GAMES[lbGame].poker ? ' · רווח נקי ' + (r.chips>0?"+":"") + r.chips + " צ׳יפים" : "") +
+      '</small></div>' +
+      '<div class="lb-val"><b>' + r.pts + '</b><span>נקודות</span></div></div>';
+  }).join("")
+  : '<div class="lb-empty">עוד אין תוצאות ב' + LB_GAMES[lbGame].name + ' ' + periodName +
+    '.<br>שחק משחק אחד והטבלה תיפתח עם השם שלך בראש 🏆</div>';
+  el.innerHTML =
+    '<div class="lb-tabs" role="tablist" aria-label="בחירת משחק">' +
+    Object.keys(LB_GAMES).map(function(k){
+      return '<button type="button" data-lb-game="' + k + '" class="' +
+        (lbGame===k?"on":"") + '">' + LB_GAMES[k].icon + " " + LB_GAMES[k].name + '</button>';
+    }).join("") + '</div>' +
+    '<div class="lb-periods" role="tablist" aria-label="בחירת תקופה">' +
+    [["week","שבועי"],["month","חודשי"],["all","כל הזמנים"]].map(function(pr){
+      return '<button type="button" data-lb-period="' + pr[0] + '" class="' +
+        (lbPeriod===pr[0]?"on":"") + '">' + pr[1] + '</button>';
+    }).join("") + '</div>' +
+    winnerHtml + rowsHtml +
+    '<p class="muted small" style="margin:10px 0 0">הטבלה נשמרת במכשיר הזה מהיום, ' +
+    'והבוטים מסומנים כבוטים. דירוג בין חיילים אמיתיים ייפתח אחרי חיבור השרת ובדיקה עם חבר.</p>';
+}
+function lbOpen(game){
+  if (LB_GAMES[game]) lbGame = game;
+  bpFs = false;
+  var stage = bpStage();
+  if (stage){ stage.classList.remove("game-fs-stage");
+    var wrap = stage.querySelector(".bp-wrap");
+    if (wrap) wrap.classList.remove("game-fs"); }
+  lbRender();
+  var card = document.getElementById("gameBoardsCard");
+  if (card) card.scrollIntoView({ behavior:"smooth", block:"start" });
+}
+document.addEventListener("click", function(ev){
+  var g = ev.target.closest ? ev.target.closest("[data-lb-game]") : null;
+  var pr = ev.target.closest ? ev.target.closest("[data-lb-period]") : null;
+  var op = ev.target.closest ? ev.target.closest("[data-lb-open]") : null;
+  if (g){ lbGame = g.dataset.lbGame; lbRender(); }
+  else if (pr){ lbPeriod = pr.dataset.lbPeriod; lbRender(); }
+  else if (op){ lbOpen(op.dataset.lbOpen); }
+});
+function lbRecordBg(winnerSide){
+  if (!bg || bg.lbRecorded || !winnerSide) return;
+  bg.lbRecorded = true;
+  var heroWin = winnerSide === bg.mySide;
+  var oppName = bg.mode === "cpu" ? "מחשב" : "חבר";
+  lbRecord("backgammon", [
+    { name:lbHeroName(), me:true, win:heroWin, pts:heroWin?50:0 },
+    { name:oppName, bot:bg.mode==="cpu", win:!heroWin, pts:heroWin?0:50 }
+  ]);
+}
+function lbRecordPoker(results){
+  if (!pk || pk.lbRecorded) return;
+  pk.lbRecorded = true;
+  var won = {};
+  results.forEach(function(r){ won[r.name] = (won[r.name]||0) + r.amount; });
+  var entries = pk.players.filter(function(p){ return p.total>0 || p.hero; })
+    .map(function(p){
+      var w = won[p.name] || 0;
+      return { name:p.hero ? lbHeroName() : p.name, me:!!p.hero, bot:!p.hero,
+        win:w>0, pts:w>0 ? Math.min(60, 10 + Math.floor(w/50)) : 0,
+        chips:w - p.total };
+    });
+  lbRecord(pk.variant, entries);
+}
+lbRender();
+
 
 /* ---------- מנוע שש בש ---------- */
 function bgInitial(){
@@ -13282,7 +13587,7 @@ function bgCpuSequence(s, dice){
 var bg = null;
 function bgNewState(mode){
   return { mode:mode, s:bgInitial(), turn:1, dice:[], remaining:[], rolled:false,
-    selected:null, winner:0, msg:"", mySide:1, code:"", seq:0, busy:false, awarded:false };
+    selected:null, winner:0, msg:"", mySide:1, code:"", seq:0, busy:false, awarded:false, lbRecorded:false };
 }
 function bgSerialize(){
   return { points:bg.s.points, bar:bg.s.bar, off:bg.s.off,
@@ -13297,6 +13602,7 @@ function bgDeserialize(st){
   bg.rolled = !!st.rolled;
   bg.winner = st.winner==="host" ? 1 : st.winner==="guest" ? -1 : 0;
   bg.msg = st.msg||""; bg.seq = st.seq||0; bg.selected = null;
+  if (bg.winner) lbRecordBg(bg.winner);
 }
 function bgIsMyTurn(){ return bg && !bg.winner && bg.turn === bg.mySide; }
 function bgPush(){
@@ -13327,7 +13633,8 @@ function bgRoll(){
   var a = 1+Math.floor(Math.random()*6), b = 1+Math.floor(Math.random()*6);
   bg.dice = [a,b];
   bg.remaining = a===b ? [a,a,a,a] : [a,b];
-  bg.rolled = true; bg.selected = null;
+  bg.rolled = true; bg.selected = null; bg.rolling = true; bpSound("dice");
+  bpLater(function(){ if (bg){ bg.rolling=false; bgRender(); } }, 650);
   bg.msg = a===b ? "דאבל "+a+"! ארבעה מהלכים." : "יצא "+a+" ו־"+b+". בחר חייל.";
   if (!bgAllowed(bg.s, bg.turn, bg.remaining).length){
     bg.msg = "אין מהלך אפשרי עם "+a+" ו־"+b+". התור עובר.";
@@ -13349,7 +13656,8 @@ function bgEndTurn(){
 function bgCpuTurn(){
   if (!bg || bg.mode!=="cpu" || bg.turn!==-1 || bg.winner) return;
   var a = 1+Math.floor(Math.random()*6), b = 1+Math.floor(Math.random()*6);
-  bg.dice=[a,b]; bg.remaining = a===b ? [a,a,a,a] : [a,b]; bg.rolled=true;
+  bg.dice=[a,b]; bg.remaining = a===b ? [a,a,a,a] : [a,b]; bg.rolled=true; bg.rolling=true; bpSound("dice");
+  bpLater(function(){ if (bg){ bg.rolling=false; bgRender(); } }, 650);
   bg.msg = "למחשב יצא "+a+" ו־"+b+(a===b ? " — דאבל!" : "");
   bgRender();
   var seq = bgCpuSequence(bg.s, bg.remaining.slice());
@@ -13362,14 +13670,14 @@ function bgCpuTurn(){
   bg.busy = true;
   seq.forEach(function(m, i){
     bpLater(function(){
-      bg.s = bgApply(bg.s, -1, m);
+      bg.s = bgApply(bg.s, -1, m); bg.lastTo = m.to; bpSound(m.hit ? "hit" : "move");
       var idx = bg.remaining.indexOf(m.die);
       if (idx>=0) bg.remaining.splice(idx,1);
       if (m.hit) bg.msg = "המחשב הכה חייל שלך!";
       bgRender();
       if (i===seq.length-1){
         bg.busy=false;
-        if (bg.s.off["-1"]>=15){ bg.winner=-1; bg.msg="המחשב ניצח. נקמה במשחק הבא?"; bgRender(); return; }
+        if (bg.s.off["-1"]>=15){ bg.winner=-1; bg.msg="המחשב ניצח. נקמה במשחק הבא?"; lbRecordBg(-1); bgRender(); return; }
         bpLater(function(){ bgEndTurn(); }, 550);
       }
     }, 750*(i+1));
@@ -13383,14 +13691,15 @@ function bgTap(from){
     var cand = allowed.filter(function(m){ return m.from===bg.selected && m.to===dest; });
     if (cand.length){
       var m = cand[0];
-      bg.s = bgApply(bg.s, bg.turn, m);
+      bg.s = bgApply(bg.s, bg.turn, m); bg.lastTo = m.to; bpSound(m.hit ? "hit" : "move");
       bg.remaining.splice(bg.remaining.indexOf(m.die),1);
       bg.selected = null;
       bg.msg = m.hit ? "הכית את החייל שלו! 💥" : m.to===25 ? "חייל יצא מהלוח ✓" : "מהלך טוב.";
       if (bg.s.off[String(bg.turn)]>=15){
         bg.winner = bg.turn;
-        bg.msg = "ניצחת בשש בש! 🏆 +50 נקודות";
+        bg.msg = "ניצחת בשש בש! 🏆 +50 נקודות"; bpSound("win");
         if (!bg.awarded){ bg.awarded=true; bpPoints(50,"ניצחון בשש בש"); }
+        lbRecordBg(bg.winner);
         bgRender(); bgPush(); return;
       }
       if (!bg.remaining.length || !bgAllowed(bg.s, bg.turn, bg.remaining).length){
@@ -13410,13 +13719,15 @@ function bgPointHtml(i, top){
   var mine = bg.mySide===1 ? v>0 : v<0;
   var allowed = (bgIsMyTurn() && bg.rolled) ? bgAllowed(bg.s, bg.turn, bg.remaining) : [];
   var isDest = bg.selected!==null && allowed.some(function(m){ return m.from===bg.selected && m.to===i; });
+  var canMove = allowed.some(function(m){ return m.from===i; });
   var stack = "";
   var shown = Math.min(n,5);
   for (var k=0;k<shown;k++)
     stack += '<span class="bp-checker '+(mine?"me":"opp")+'">'+
       (k===shown-1 && n>5 ? n : "")+'</span>';
   return '<button type="button" class="bp-pt '+(top?"top":"bot")+(i%2?" alt":"")+
-    (bg.selected===i?" sel":"")+(isDest?" dest":"")+'" data-bg-pt="'+i+
+    (bg.selected===i?" sel":"")+(isDest?" dest":"")+(canMove?" can":"")+
+    (bg.lastTo===i?" moved":"")+'" data-bg-pt="'+i+
     '" aria-label="נקודה '+i+'"><span class="num">'+i+'</span>'+
     '<span class="bp-stack">'+stack+'</span></button>';
 }
@@ -13439,14 +13750,27 @@ function bgRender(){
   var botPts = [12,11,10,9,8,7], bot2=[6,5,4,3,2,1];
   var allowed = (bgIsMyTurn() && bg.rolled) ? bgAllowed(bg.s, bg.turn, bg.remaining) : [];
   var offDest = bg.selected!==null && allowed.some(function(m){ return m.from===bg.selected && m.to===25; });
+  var pipMap = {1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
   var diceHtml = bg.dice.map(function(d){
     var used = bg.remaining.indexOf(d)<0;
-    return '<span class="bp-die'+(used?" used":"")+'">'+d+'</span>';
+    var pips = "";
+    for (var q=0;q<9;q++) pips += '<i style="visibility:'+(pipMap[d].indexOf(q)>=0?"visible":"hidden")+'"></i>';
+    return '<span class="bp-die'+(used?" used":"")+(bg.rolling?" rolling":"")+'" aria-label="קובייה '+d+'">'+pips+'</span>';
   }).join("");
   var oppName = bg.mode==="cpu" ? "מחשב" : "חבר";
+  function playerBar(side, name, emoji){
+    var off = bg.s.off[String(side)];
+    return '<div class="bp-player'+(bg.turn===side && !bg.winner ? " turn":"")+'">'+
+      '<span class="bp-avatar'+(side===bg.mySide?" me":"")+'">'+emoji+'</span>'+
+      '<span class="who">'+bpEsc(name)+'<small>הוציא '+off+'/15'+
+      (bg.turn===side && !bg.winner ? " · התור שלו" : "")+'</small></span>'+
+      '<span class="bp-meter'+(side===bg.mySide?"":" opp")+'"><i style="width:'+
+      Math.round(off/15*100)+'%"></i></span></div>';
+  }
   stage.innerHTML =
-    '<div class="bp-wrap" id="bgRoot">' +
-    '<div class="bp-top"><h3>🎲 שש בש</h3><div class="bp-dice">'+diceHtml+'</div></div>' +
+    '<div class="bp-wrap'+(bpFs?" game-fs":"")+'" id="bgRoot">' +
+    '<div class="bp-top"><h3>🎲 שש בש</h3><div class="bp-dice">'+diceHtml+'</div>'+bpFsBtnHtml()+'</div>' +
+    playerBar(-bg.mySide, oppName, bg.mode==="cpu" ? "🤖" : "🧑") +
     '<p class="muted small">אתה הכחול־טורקיז, '+(bg.mode==="cpu"?"המחשב":"החבר")+
       ' הזהוב. '+(bg.mode==="friend" && bg.code ? 'קוד משחק: <span class="bp-code">'+bpEsc(bg.code)+'</span>' : "")+'</p>' +
     '<div class="bp-msg" role="status">'+bpEsc(bg.msg)+'</div>' +
@@ -13456,6 +13780,7 @@ function bgRender(){
       botPts.map(function(i){ return bgPointHtml(i,false); }).join("") + bgBarHtml(false) +
       bot2.map(function(i){ return bgPointHtml(i,false); }).join("") +
     '</div>' +
+    playerBar(bg.mySide, "אתה", "🛡️") +
     '<div class="bp-off"><div>הוצאת: '+bg.s.off[String(bg.mySide)]+'/15</div>' +
     '<div>'+oppName+' הוציא: '+bg.s.off[String(-bg.mySide)]+'/15</div></div>' +
     '<div class="bp-actions">' +
@@ -13464,11 +13789,13 @@ function bgRender(){
       (offDest ? '<button type="button" class="btn" id="bgOff">הוצא חייל החוצה ✓</button>' : "") +
       '<button type="button" class="btn secondary" id="bgVsCpu">משחק חדש מול מחשב</button>' +
       '<button type="button" class="btn secondary" id="bgVsFriend">מול חבר (קוד)</button>' +
+      '<button type="button" class="btn secondary" data-lb-open="backgammon">🏆 טבלת מובילים</button>' +
     '</div>' +
     '<div class="bp-join"><input id="bgJoinCode" placeholder="קוד של חבר" maxlength="6" dir="ltr">' +
     '<button type="button" class="btn secondary" id="bgJoin">הצטרף</button></div>' +
     '<p class="muted small">חוקים רגילים: חייל בודד מוכה לבר, חייבים להיכנס מהבר קודם, דאבל = 4 מהלכים, הוצאה רק כשכל החיילים בבית.</p>' +
     '</div>';
+  bpBindFullscreen();
   stage.querySelectorAll("[data-bg-pt]").forEach(function(el){
     el.addEventListener("click", function(){ bgTap(parseInt(el.dataset.bgPt,10)); });
   });
@@ -13526,6 +13853,7 @@ function bgJoinFriend(code){
         bg.msg="המשחק הזה כבר מלא."; bgRender(); return null; }
       bg = bgNewState("friend");
       bg.mySide = -1; bg.code = code;
+      if (row.state && row.state.winner) bg.lbRecorded = true;
       bgDeserialize(row.state);
       return rest("table_games","PATCH","code=eq."+encodeURIComponent(code),
         { guest_id:myId(), updated_at:new Date().toISOString() });
@@ -13612,10 +13940,52 @@ function pkNewTable(variant){
   var names = ["אתה","דני","יוסי","אבי","רון","תומר"];
   return { variant:variant||"holdem", button:5, handNo:0, street:"idle",
     board:[], deck:[], currentBet:0, minRaise:20, actor:-1, msg:"בחר סוג משחק ולחץ יד חדשה.",
-    lastWinners:[], awarded:false, busy:false,
+    lastWinners:[], awarded:false, busy:false, turnSeq:0, lbRecorded:false,
     players:names.map(function(n,i){ return { name:n, hero:i===0,
       stack:i===0?heroChips:1000, hole:[], folded:false, bet:0, total:0, acted:false,
       agg:0.35+Math.random()*0.5 }; }) };
+}
+var pkTimer = { id:null, deadline:0, key:"", warned:false };
+function pkClearTimer(){
+  if (pkTimer.id) clearInterval(pkTimer.id);
+  pkTimer.id = null; pkTimer.deadline = 0; pkTimer.key = ""; pkTimer.warned = false;
+}
+window.__pkClearTimer = pkClearTimer;
+function pkTimerLeft(){
+  return pkTimer.deadline ? Math.max(0, Math.ceil((pkTimer.deadline - Date.now())/1000)) : 30;
+}
+function pkTimerTick(){
+  if (!pk || pk.street==="done" || pk.street==="idle" || pk.actor<0){ pkClearTimer(); return; }
+  if (!document.getElementById("pkRoot")){ pkClearTimer(); return; }
+  var left = pkTimerLeft();
+  var bar = document.getElementById("pkTimerFill");
+  var txt = document.getElementById("pkTimerText");
+  var box = document.getElementById("pkTimerBox");
+  if (bar) bar.style.width = Math.round(left/30*100)+"%";
+  if (txt) txt.textContent = left+" שניות";
+  if (box) box.classList.toggle("warn", left<=10);
+  var seat = document.querySelector(".pk-seat.turn");
+  if (seat) seat.classList.toggle("warn", left<=10);
+  if (left<=10 && left>0 && !pkTimer.warned){ pkTimer.warned = true; bpSound("warn"); }
+  if (left<=0) pkTimeout();
+}
+function pkTimeout(){
+  if (!pk || pk.actor<0 || pk.street==="done" || pk.street==="idle") return;
+  var i = pk.actor, p = pk.players[i];
+  var toCall = pk.currentBet - p.bet;
+  pkClearTimer();
+  pkDoAction(i, toCall===0 ? "check" : "fold");
+  pk.msg = "נגמר הזמן (30 שניות) — "+p.name+(toCall===0 ? " צ׳ק אוטומטי." : " פולד אוטומטי.");
+  pkRender();
+}
+function pkStartTurnTimer(){
+  if (!pk || pk.actor<0 || pk.street==="done" || pk.street==="idle"){ pkClearTimer(); return; }
+  var key = pk.handNo+":"+pk.street+":"+(pk.turnSeq||0)+":"+pk.actor;
+  if (pkTimer.key === key && pkTimer.id) return;
+  pkClearTimer();
+  pkTimer.key = key;
+  pkTimer.deadline = Date.now() + 30000;
+  pkTimer.id = setInterval(pkTimerTick, 250);
 }
 function pkSaveChips(){
   try { localStorage.setItem("ahm-poker-chips", String(pk.players[0].stack)); } catch(e){}
@@ -13632,12 +14002,13 @@ function pkPost(p, amount){
   p.stack-=a; p.bet+=a; p.total+=a; return a;
 }
 function pkStartHand(){
+  pkClearTimer(); pk.turnSeq = (pk.turnSeq||0)+1; bpSound("card");
   pk.players.forEach(function(p){
     if (!p.hero && p.stack<20) p.stack=1000;
     p.hole=[]; p.folded=p.stack<=0; p.bet=0; p.total=0; p.acted=false;
   });
   if (pk.players[0].stack<20){ pk.players[0].stack=1000; pk.msg="קיבלת 1,000 צ'יפים וירטואליים חדשים."; }
-  pk.handNo++; pk.awarded=false; pk.lastWinners=[];
+  pk.handNo++; pk.awarded=false; pk.lbRecorded=false; pk.lastWinners=[];
   pk.button = pkNextIdx(pk.button);
   if (pk.button<0) pk.button=0;
   pk.deck = pkDeck(); pk.board=[]; pk.street="preflop";
@@ -13675,6 +14046,7 @@ function pkAdvance(){
     if (pk.actor<0){ pkRunout(); return; }
   }
   pkRender();
+  pkStartTurnTimer();
   var p = pk.players[pk.actor];
   if (!p.hero){
     pk.busy=true;
@@ -13683,6 +14055,7 @@ function pkAdvance(){
   }
 }
 function pkNextStreet(){
+  pkClearTimer(); pk.turnSeq = (pk.turnSeq||0)+1; bpSound("card");
   pk.players.forEach(function(p){ p.bet=0; p.acted=false; });
   pk.currentBet=0; pk.minRaise=20;
   if (pk.street==="preflop"){ pk.street="flop";
@@ -13699,7 +14072,9 @@ function pkRunout(){
   bpLater(function(){ pkAward(true); }, 900);
 }
 function pkDoAction(i, type, raiseTo){
+  pkClearTimer(); pk.turnSeq = (pk.turnSeq||0)+1;
   var p = pk.players[i];
+  bpSound(type==="fold" ? "click" : "chip");
   var toCall = pk.currentBet - p.bet;
   if (type==="fold"){ p.folded=true; p.acted=true; pk.msg=p.name+" פולד."; }
   else if (type==="check"){ p.acted=true; pk.msg=p.name+" צ'ק."; }
@@ -13765,6 +14140,7 @@ function pkBotAct(){
   pkDoAction(i,"call");
 }
 function pkAward(showdown){
+  pkClearTimer();
   pk.street="done"; pk.actor=-1; pk.busy=false;
   var live = pkActive();
   var results = [];
@@ -13804,12 +14180,13 @@ function pkAward(showdown){
     });
   }
   pk.lastWinners = results;
+  lbRecordPoker(results);
   var heroWon = results.filter(function(r){ return r.hero || r.name==="אתה"; });
   if (heroWon.length && !pk.awarded){
     pk.awarded=true;
     var pts = Math.min(60, 10 + Math.floor(heroWon.reduce(function(a,r){return a+r.amount;},0)/50));
     bpPoints(pts,"ניצחון בפוקר");
-    pk.msg = "ניצחת "+heroWon.reduce(function(a,r){return a+r.amount;},0)+
+    bpSound("win"); pk.msg = "ניצחת "+heroWon.reduce(function(a,r){return a+r.amount;},0)+
       " צ'יפים! ("+heroWon[0].hand+") +"+pts+" נקודות 🏆";
   } else {
     var agg={};
@@ -13834,7 +14211,7 @@ function pkRender(){
   var stage = bpStage();
   if (!stage || !pk) return;
   var hero = pk.players[0];
-  var pos = [[50,94],[8,68],[10,24],[50,7],[90,24],[92,68]];
+  var pos = [[50,89],[8,68],[10,24],[50,10],[90,24],[92,68]];
   var seats = pk.players.map(function(p,i){
     var cards = "";
     if (p.hole.length && !p.hero){
@@ -13842,10 +14219,15 @@ function pkRender(){
       cards = '<div class="cards">'+p.hole.map(function(c){
         return pkCardHtml(c,true,!reveal); }).join("")+'</div>';
     }
+    var chipCols = ["#dc2626","#2563eb","#16a34a","#111827","#f5c542"];
+    var chipDots = "";
+    if (p.bet) for (var cd=0; cd<Math.min(5,1+Math.floor(p.bet/40)); cd++)
+      chipDots += '<i style="background:'+chipCols[cd%5]+'"></i>';
     return '<div class="pk-seat'+(pk.actor===i?" turn":"")+(p.folded?" folded":"")+
       '" style="left:'+pos[i][0]+'%;top:'+pos[i][1]+'%">' + cards +
+      '<div class="avatar">'+(p.hero ? "🛡️" : bpEsc(p.name.charAt(0)))+'</div>' +
       '<div class="who">'+bpEsc(p.name)+(pk.button===i?" Ⓑ":"")+'<br>'+p.stack+' צ׳יפים</div>' +
-      '<div class="bet">'+(p.bet?("הימר "+p.bet):"")+'</div></div>';
+      '<div class="bet">'+(p.bet?("הימר "+p.bet+'<span class="pk-chips">'+chipDots+'</span>'):"")+'</div></div>';
   }).join("");
   var boardHtml = [0,1,2,3,4].map(function(i){ return pkCardHtml(pk.board[i]); }).join("");
   var heroTurn = pk.actor===0 && pk.street!=="done" && pk.street!=="idle" && !hero.folded;
@@ -13854,13 +14236,13 @@ function pkRender(){
   var maxRaiseTo = hero.bet + hero.stack;
   var actions = "";
   if (heroTurn){
-    actions = '<div class="bp-actions">' +
+    actions = '<div class="bp-actions pk-actions">' +
       (toCall===0
-        ? '<button type="button" class="btn" id="pkCheck">צ׳ק</button>'
-        : '<button type="button" class="btn" id="pkCall">קול '+Math.min(toCall,hero.stack)+'</button>') +
-      '<button type="button" class="btn secondary" id="pkFold">פולד</button>' +
+        ? '<button type="button" class="btn pk-call" id="pkCheck">צ׳ק ✓</button>'
+        : '<button type="button" class="btn pk-call" id="pkCall">קול '+Math.min(toCall,hero.stack)+'</button>') +
+      '<button type="button" class="btn pk-fold" id="pkFold">פולד ✕</button>' +
       (maxRaiseTo>pk.currentBet
-        ? '<button type="button" class="btn" id="pkRaise">רייז</button>' : "") +
+        ? '<button type="button" class="btn pk-raise-btn" id="pkRaise">רייז ⬆</button>' : "") +
       '<button type="button" class="btn secondary" id="pkAllin">אול־אין '+hero.stack+'</button></div>' +
       (maxRaiseTo>pk.currentBet
         ? '<div class="pk-raise"><span>רייז ל־</span><input type="range" id="pkRaiseRange" min="'+
@@ -13871,10 +14253,16 @@ function pkRender(){
   if (hero.hole.length && pk.board.length>=3 && !hero.folded)
     heroHandName = "היד שלך כרגע: "+pkBestHand(hero.hole,pk.board,pk.variant).name+
       (pk.variant!=="holdem" ? " (בדיוק 2 מהיד + 3 מהלוח)" : "");
+  var timerHtml = (pk.actor>=0 && pk.street!=="done" && pk.street!=="idle")
+    ? '<div class="pk-timer'+(pkTimerLeft()<=10?" warn":"")+'" id="pkTimerBox">' +
+      '<div class="row"><span>⏱️ זמן לתור של '+bpEsc(pk.players[pk.actor].name)+
+      ' (מקסימום 30 שניות)</span><span id="pkTimerText">'+pkTimerLeft()+' שניות</span></div>' +
+      '<div class="bar"><i id="pkTimerFill" style="width:'+Math.round(pkTimerLeft()/30*100)+'%"></i></div></div>'
+    : "";
   stage.innerHTML =
-    '<div class="bp-wrap" id="pkRoot">' +
+    '<div class="bp-wrap'+(bpFs?" game-fs":"")+'" id="pkRoot">' +
     '<div class="bp-top"><h3>🃏 פוקר עם חברים</h3><b style="color:var(--gold)">'+
-      hero.stack+' צ׳יפים</b></div>' +
+      hero.stack+' צ׳יפים</b>'+bpFsBtnHtml()+'</div>' +
     '<p class="muted small">צ׳יפים וירטואליים בלבד — בלי כסף אמיתי ובלי קניית צ׳יפים. שולחן עם 5 חברים־בוטים.</p>' +
     '<div class="pk-variant" role="group" aria-label="סוג משחק">' +
       Object.keys(PK_VARIANTS).map(function(k){
@@ -13882,22 +14270,27 @@ function pkRender(){
           (pk.variant===k?"on":"")+'">'+PK_VARIANTS[k].name+'</button>'; }).join("") +
     '</div>' +
     '<div class="bp-msg" role="status">'+bpEsc(pk.msg)+'</div>' +
-    '<div class="pk-table"><div class="pk-center"><div class="pk-pot">פוט: '+pkPot()+'</div>' +
+    timerHtml +
+    '<div class="pk-table"><div class="pk-center"><div class="pk-pot">פוט: '+pkPot()+
+    (pkPot()?'<span class="pk-chips"><i style="background:#dc2626"></i><i style="background:#2563eb"></i><i style="background:#f5c542"></i></span>':"")+'</div>' +
     '<div class="pk-board">'+boardHtml+'</div></div>'+seats+'</div>' +
     '<div class="pk-hero-cards'+(hero.hole.length>4?" many":"")+'">'+
       (hero.hole.length ? hero.hole.map(function(c){ return pkCardHtml(c); }).join("")
         : '<span class="muted">הקלפים שלך יופיעו כאן</span>')+'</div>' +
     (heroHandName ? '<div class="bp-msg" style="text-align:center">'+bpEsc(heroHandName)+'</div>' : "") +
     actions +
-    '<div class="bp-actions"><button type="button" class="btn" id="pkNewHand">'+
+    '<div class="bp-actions"><button type="button" class="btn secondary" data-lb-open="'+pk.variant+'">🏆 טבלת מובילים</button>' +
+    '<button type="button" class="btn" id="pkNewHand">'+
       (pk.street==="idle"||pk.street==="done" ? "יד חדשה" : "יד חדשה (לבטל נוכחית)")+'</button>' +
     (hero.stack<20 ? '<button type="button" class="btn secondary" id="pkRefill">מילוי 1,000 צ׳יפים חינם</button>' : "") +
     '</div>' +
     '<p class="muted small">טקסס: 2 קלפים. אומהה 4/6: חובה בדיוק 2 קלפי יד ו־3 קלפי לוח. פוט צדדי מחושב אוטומטית באול־אין.</p>' +
     '</div>';
+  bpBindFullscreen();
   stage.querySelectorAll("[data-pk-variant]").forEach(function(btn){
     btn.addEventListener("click", function(){
       if (pk.variant===btn.dataset.pkVariant) return;
+      pkClearTimer();
       var keepStacks = pk.players.map(function(p){ return p.stack; });
       pk = pkNewTable(btn.dataset.pkVariant);
       pk.players.forEach(function(p,i){ p.stack=keepStacks[i]; });
@@ -13942,7 +14335,14 @@ document.querySelectorAll("#gamesGrid .game-card").forEach(function(card){
   });
 });
 window.__bpTest = { bgInitial:bgInitial, bgAllowed:bgAllowed, bgApply:bgApply,
-  bgCpuSequence:bgCpuSequence, pkBestHand:pkBestHand, pkEval5:pkEval5, pkCmp:pkCmp };
+  bgCpuSequence:bgCpuSequence, pkBestHand:pkBestHand, pkEval5:pkEval5, pkCmp:pkCmp,
+  pkGet:function(){ return pk; }, pkStart:pkStart, pkStartHand:pkStartHand, pkRender:pkRender, pkDoAction:pkDoAction,
+  pkTimerTick:pkTimerTick, pkTimeout:pkTimeout, pkTimerLeft:pkTimerLeft,
+  pkSetDeadline:function(ms){ pkTimer.deadline = ms; },
+  bgGet:function(){ return bg; }, bgStartCpu:bgStartCpu, bgRoll:bgRoll, bgTap:bgTap,
+  bgRender:bgRender, bpFsGet:function(){ return bpFs; },
+  lbRecord:lbRecord, lbRows:lbRows, lbRender:lbRender, lbOpen:lbOpen,
+  lbState:function(){ return { game:lbGame, period:lbPeriod }; } };
 })();
 </script>
 
