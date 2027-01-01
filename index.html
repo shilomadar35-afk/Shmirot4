@@ -2418,6 +2418,47 @@ h2.screen-title{font-size:26px;margin:0 0 2px}
 .lone-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .lone-safety{border:1px solid rgba(251,191,36,.45);background:rgba(251,191,36,.08)}
 .lone-safety li{line-height:1.7}
+
+/* אף חייל לא נשאר לבד */
+.alone-entry{display:flex;gap:14px;align-items:center;width:100%;text-align:right;cursor:pointer;border:1px solid rgba(251,146,60,.55);background:linear-gradient(135deg,rgba(124,45,18,.55),rgba(190,24,93,.28),rgba(8,145,178,.22));color:var(--text);border-radius:var(--radius);padding:18px;margin:14px 0;font:inherit;box-shadow:0 12px 34px rgba(190,24,93,.18)}
+.alone-entry .le-ico{font-size:34px;flex:0 0 auto;animation:alonePulse 2.6s ease-in-out infinite}
+.alone-entry b{font-size:20px;display:block}.alone-entry small{color:#fde68a;line-height:1.5}
+@keyframes alonePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+.alone-hero{position:relative;overflow:hidden;border:1px solid rgba(251,146,60,.55);background:radial-gradient(circle at 85% 0%,rgba(251,191,36,.35),transparent 42%),radial-gradient(circle at 8% 100%,rgba(236,72,153,.30),transparent 46%),linear-gradient(145deg,rgba(69,26,3,.88),rgba(80,7,36,.72),rgba(8,47,73,.88))}
+.alone-hero h3{font-size:25px;line-height:1.3}.alone-quote{font-size:18px;line-height:1.75;font-weight:800;color:#fff7ed}
+.alone-daily{margin-top:14px;padding:15px;border-radius:18px;background:rgba(255,247,237,.10);border:1px solid rgba(253,186,116,.45);line-height:1.7}
+.alone-daily b{color:#fde68a}.alone-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.alone-grid button{border:1px solid rgba(253,186,116,.45);background:rgba(255,247,237,.09);color:var(--text);border-radius:16px;padding:13px 10px;font:inherit;font-weight:900;cursor:pointer}
+.alone-card{border:1px solid rgba(251,146,60,.38);background:linear-gradient(160deg,rgba(124,45,18,.24),rgba(8,145,178,.10))}
+.wall-post{border:1px solid rgba(253,186,116,.30);border-radius:18px;padding:15px;margin:12px 0;background:rgba(255,247,237,.055);animation:aloneIn .45s ease both}
+@keyframes aloneIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.wall-post p{line-height:1.7;font-size:16px}.heart-btn.loved{background:rgba(236,72,153,.28);border-color:rgba(236,72,153,.7);color:#fbcfe8}
+.alone-private{border:1px solid rgba(167,139,250,.5);background:linear-gradient(160deg,rgba(76,29,149,.30),rgba(8,145,178,.12))}
+@media (prefers-reduced-motion:reduce){.alone-entry .le-ico,.wall-post{animation:none}}
+
+/* יש לך מישהו */
+.mishehu-entry{display:flex;gap:14px;align-items:center;width:100%;text-align:right;cursor:pointer;border:1px solid rgba(244,114,182,.55);background:linear-gradient(135deg,rgba(80,7,36,.72),rgba(124,45,18,.55),rgba(8,47,73,.75));color:var(--text);border-radius:var(--radius);padding:18px;margin:14px 0;font:inherit;box-shadow:0 12px 34px rgba(190,24,93,.20)}
+.mishehu-entry .le-ico{font-size:34px;flex:0 0 auto;animation:alonePulse 2.6s ease-in-out infinite}
+.mishehu-entry b{font-size:20px;display:block}.mishehu-entry small{color:#fbcfe8;line-height:1.5}
+.mishehu-hero{position:relative;overflow:hidden;text-align:center;border:1px solid rgba(244,114,182,.55);background:radial-gradient(circle at 85% 0%,rgba(251,191,36,.35),transparent 42%),radial-gradient(circle at 8% 100%,rgba(236,72,153,.32),transparent 46%),linear-gradient(145deg,rgba(69,26,3,.90),rgba(80,7,36,.78),rgba(8,47,73,.90))}
+.mishehu-hero h3{font-size:30px;line-height:1.25;margin:6px 0}
+.mishehu-hero .mh-sub{font-size:17px;line-height:1.75;font-weight:800;color:#fff7ed}
+.mishehu-note{margin-top:14px;padding:13px 15px;border-radius:16px;background:rgba(255,247,237,.10);border:1px solid rgba(253,186,116,.45);line-height:1.7;text-align:right;font-size:14px}
+.mishehu-chat{display:flex;flex-direction:column;gap:10px;min-height:220px;max-height:52vh;overflow-y:auto;padding:6px 2px;scroll-behavior:smooth}
+.mh-msg{max-width:88%;padding:12px 15px;border-radius:20px;line-height:1.7;font-size:15.5px;white-space:pre-wrap;animation:aloneIn .35s ease both}
+.mh-msg.bot{align-self:flex-start;background:linear-gradient(150deg,rgba(124,45,18,.45),rgba(80,7,36,.40));border:1px solid rgba(253,186,116,.45);border-bottom-right-radius:6px}
+.mh-msg.me{align-self:flex-end;background:rgba(8,145,178,.35);border:1px solid rgba(45,212,191,.45);border-bottom-left-radius:6px}
+.mh-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.mh-actions a,.mh-actions button{display:inline-block;padding:11px 15px;border-radius:999px;background:rgba(255,247,237,.14);border:1px solid rgba(253,186,116,.6);color:#fff7ed;text-decoration:none;font:inherit;font-weight:900;cursor:pointer}
+.mh-actions a.danger,.mh-actions button.danger{background:rgba(220,38,38,.35);border-color:rgba(248,113,113,.8)}
+.mh-chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.mh-chips button{padding:10px 14px;border-radius:999px;background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.4);color:var(--text);font:inherit;font-weight:800;cursor:pointer}
+.mh-inputrow{display:flex;gap:8px;align-items:flex-end;margin-top:10px}
+.mh-inputrow textarea{flex:1;min-height:52px;max-height:120px;resize:vertical;border-radius:16px;padding:13px 15px;font:inherit;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);color:var(--text)}
+.mh-refs{display:grid;gap:10px;margin-top:12px}
+.mh-ref{border:1px solid rgba(253,186,116,.35);border-radius:16px;padding:13px 15px;background:rgba(255,247,237,.05);line-height:1.65}
+.mh-ref b{color:#fde68a}.mh-ref a{color:#67e8f9;font-weight:900}
+@media (prefers-reduced-motion:reduce){.mishehu-entry .le-ico,.mh-msg{animation:none}.mishehu-chat{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -2494,6 +2535,14 @@ h2.screen-title{font-size:26px;margin:0 0 2px}
     <button type="button" class="lone-entry" data-goto="lone">
       <span class="le-ico" aria-hidden="true">🫂</span>
       <span><b>חיילים בודדים</b><small>זכויות, אוכל, אירוח שבת וחג, כביסה, הסעות ועזרה מהקהילה. אתם לא לבד.</small></span>
+    </button>
+    <button type="button" class="alone-entry" data-goto="lone">
+      <span class="le-ico" aria-hidden="true">❤️</span>
+      <span><b>אף חייל לא נשאר לבד ❤️</b><small>קיר תמיכה, מילים טובות, אירוח לשבת ועזרה דיסקרטית. בית בתוך האפליקציה.</small></span>
+    </button>
+    <button type="button" class="mishehu-entry" data-goto="mishehu">
+      <span class="le-ico" aria-hidden="true">💬</span>
+      <span><b>יש לך מישהו ❤️</b><small>מקום אנונימי לדבר על כל מה שמעסיק אותך. בלי שיפוטיות. בלי בושה.</small></span>
     </button>
 
     <div class="sec-label sl-prog">ההתקדמות שלך</div>
@@ -2845,7 +2894,37 @@ h2.screen-title{font-size:26px;margin:0 0 2px}
 
     <div class="card lone-hero">
       <h3>איך זה עובד?</h3>
-      <p style="line-height:1.7">צריך ארוחת שבת, אירוח לחג, כביסה או הסעה? פרסם בקשה עם עיר כללית בלבד. יכול לעזור? פרסם הצעה. יצירת הקשר נעשית דרך האפליקציה, בלי טלפון ובלי כתובת בפומבי.</p>
+      <p style="line-height:1.7">צריך ארוחת שבת, אירוח לחג, כביסה או הסעה? בקשות עזרה מתפרסמות בעילום שם — בלי שם ובלי תמונה. הבוט מחבר אותך בשקט להצעות מתאימות ולארגונים רשמיים. רק אם תבחר, תוכל לחשוף את עצמך.</p>
+    </div>
+
+    <div class="card alone-hero" id="aloneHeroCard">
+      <h3>אף חייל לא נשאר לבד ❤️</h3>
+      <p class="alone-quote">אולי אנחנו משרתים בבסיסים שונים, אבל אף אחד מאיתנו לא צריך להרגיש לבד. ❤️</p>
+      <div class="alone-daily" id="aloneDaily"></div>
+      <div class="alone-grid">
+        <button type="button" data-jump="aloneWallCard">💌 קיר תמיכה</button>
+        <button type="button" data-jump="aloneEncourageCard">🌅 עידוד אישי</button>
+        <button type="button" data-alone-hosting>🕯️ אירוח שבת וחג</button>
+        <button type="button" data-jump="aloneDiscreetCard">🤫 עזרה דיסקרטית</button>
+      </div>
+    </div>
+
+    <div class="card alone-card" id="aloneWallCard">
+      <h3>קיר תמיכה 💌</h3>
+      <p class="muted" style="line-height:1.6">מילים טובות וברכות מכל חייל באפליקציה. בלי טלפונים ובלי פרטים אישיים.</p>
+      <div id="aloneWallBody"><div class="muted">טוען…</div></div>
+    </div>
+
+    <div class="card alone-card" id="aloneEncourageCard">
+      <h3>הודעות עידוד 🌅</h3>
+      <p class="muted" style="line-height:1.6">שלח עידוד לחייל מהקיר, או השאר הודעה בלוח העידוד למי שצריך אותה היום.</p>
+      <div id="aloneEncourageBody"><div class="muted">טוען…</div></div>
+    </div>
+
+    <div class="card alone-private" id="aloneDiscreetCard">
+      <h3>בקשת עזרה דיסקרטית 🤫</h3>
+      <p class="muted" style="line-height:1.6">הבקשה לא מתפרסמת בפומבי. רק אתה והנהלת האפליקציה יכולים לראות אותה.</p>
+      <div id="aloneDiscreetBody"><div class="muted">טוען…</div></div>
     </div>
 
     <div class="card" id="loneBoardCard">
@@ -2874,6 +2953,50 @@ h2.screen-title{font-size:26px;margin:0 0 2px}
         <li>לא מעבירים כסף מראש ולא מוסרים פרטי חשבון.</li>
         <li>פוסט חשוד או מטריד? לוחצים דיווח ומוחקים את הפוסט שלי בכל רגע.</li>
       </ul>
+    </div>
+  </section>
+
+  <!-- ===== יש לך מישהו ===== -->
+  <section class="screen" id="screen-mishehu" aria-label="יש לך מישהו">
+    <div class="subnav" role="navigation" aria-label="חזרה"><button type="button" data-goto="home">חזרה לבית</button><button type="button" data-goto="lone">חיילים בודדים</button><button type="button" data-goto="friends">הקהילה</button></div>
+    <div class="card mishehu-hero">
+      <div style="font-size:44px" aria-hidden="true">❤️</div>
+      <h3>יש לך מישהו ❤️</h3>
+      <p class="mh-sub">לא משנה מה עובר עליך, לא חייבים להתמודד עם הכול לבד.<br>בלי שיפוטיות. בלי בושה. מקום לדבר ולהתחיל למצוא דרך.</p>
+      <div class="mishehu-note">
+        <b>כמה דברים חשובים, בכנות:</b><br>
+        זה בוט הכוונה ותמיכה בתוך האפליקציה — לא מטפל, לא איש מקצוע, ולא מודל AI חי בשרת. הוא כאן כדי להקשיב, לסדר מחשבות ולהפנות לגורמים אמיתיים כשצריך.<br>
+        השיחה לא נשמרת בשרת ולא נשלחת לאף גורם בלי הסכמה מפורשת שלך. היא נשארת במכשיר שלך, ואפשר למחוק אותה בכל רגע. מול משתמשים אחרים אתה אנונימי לגמרי.
+      </div>
+    </div>
+
+    <div class="card alone-card" id="mishehuChatCard">
+      <h3>דבר איתי 💬</h3>
+      <p class="muted" style="line-height:1.6">אפשר לכתוב חופשי, או לבחור נושא. אין תשובה נכונה ואין שיפוטיות.</p>
+      <div class="mh-chips" id="mhChips" role="group" aria-label="נושאים מהירים"></div>
+      <div class="mishehu-chat" id="mhChat" aria-live="polite" aria-label="שיחה עם הבוט"></div>
+      <form class="mh-inputrow" id="mhForm">
+        <label class="hidden" for="mhInput">כתוב מה עובר עליך</label>
+        <textarea id="mhInput" rows="2" maxlength="1200" placeholder="כתוב כאן מה עובר עליך…" autocomplete="off"></textarea>
+        <button type="submit" class="btn" id="mhSend">שלח</button>
+      </form>
+      <div class="lone-actions">
+        <button type="button" class="btn secondary small-btn" id="mhClear">🗑️ מחיקת שיחה</button>
+        <a class="btn danger small-btn" href="tel:101" style="text-decoration:none">🚨 סכנה מיידית? 101</a>
+      </div>
+    </div>
+
+    <div class="card alone-card">
+      <h3>גורמים אמיתיים שיכולים לעזור</h3>
+      <p class="muted" style="line-height:1.6">הפרטים נבדקו מול מקורות רשמיים. אתה מחליט אם ומתי לפנות — שום דבר לא נשלח מכאן בלי הסכמה שלך.</p>
+      <div class="mh-refs">
+        <div class="mh-ref"><b>ער״ן — עזרה ראשונה נפשית</b><br>אנונימי, 24/7, לכל מצוקה. <a href="tel:1201">חיוג 1201</a> · קו לחיילים <a href="tel:*2201">*2201</a> · וואטסאפ <a href="https://wa.me/972528451201" target="_blank" rel="noopener">052-8451201</a> · <a href="https://www.eran.org.il" target="_blank" rel="noopener">eran.org.il</a></div>
+        <div class="mh-ref"><b>סה״ר — סיוע והקשבה ברשת</b><br>צ׳אט אנונימי בכתב עם מתנדב, 24/7, בלי שם ובלי טלפון. <a href="https://sahar.org.il/%d7%a6%d7%90%d7%98-%d7%90%d7%a0%d7%95%d7%99%d7%9e%d7%99/" target="_blank" rel="noopener">לצ׳אט האנונימי</a> · וואטסאפ <a href="https://wa.me/972559571399" target="_blank" rel="noopener">055-9571399</a></div>
+        <div class="mh-ref"><b>קב״ן ובריאות הנפש בצה״ל</b><br>אפשר לבקש מהמפקד או ממש״קית ת״ש לפגוש קב״ן, בלי לפרט למה. מוקד ״מקול הלב״ <a href="tel:*6690">*6690</a> שלוחה 4, בכל שעות היממה.</div>
+        <div class="mh-ref"><b>מהו״ת — מרכז התמודדות ותמיכה</b><br>לפגיעה או הטרדה מינית, אלימות במשפחה או בזוגיות. פנייה סודית, בלי הפניה ממפקד, ולא מחייבת הגשת תלונה. <a href="tel:039482600">03-9482600</a> או 1111 שלוחה 5 ואז 2. מרכזי סיוע אזרחיים: <a href="tel:1202">1202</a> לנשים, <a href="tel:1203">1203</a> לגברים.</div>
+        <div class="mh-ref"><b>מרכז הבודדים</b><br>זכויות, דיור, הטבות וחיבור לעמותות לחיילים בודדים. מוקד צה״ל <a href="tel:1111">1111</a> שלוחה 2 · וואטסאפ <a href="https://wa.me/972529437725" target="_blank" rel="noopener">052-9437725</a></div>
+        <div class="mh-ref"><b>חירום</b><br>סכנה מיידית לחיים: מד״א <a href="tel:101">101</a> · משטרה <a href="tel:100">100</a>. אל תחכה לצ׳אט.</div>
+      </div>
     </div>
   </section>
 
@@ -3823,7 +3946,7 @@ function loadStateFromUser(user){
 function gotoScreen(name){
   if (!name || !document.getElementById("screen-" + name)) return;
   $$(".screen").forEach(function(s){ s.classList.toggle("active", s.id === "screen-" + name); });
-  var navName = (name === "people" || name === "lone") ? "friends" : name; /* חברים חיים בתוך אזור הקהילה */
+  var navName = (name === "people" || name === "lone" || name === "mishehu") ? "friends" : name; /* חברים חיים בתוך אזור הקהילה */
   $$("nav.bottom button[data-nav]").forEach(function(b){ b.classList.toggle("active", b.dataset.nav === navName); });
   window.scrollTo({ top: 0 });
   if (name !== "games") stopGames();
@@ -9393,7 +9516,7 @@ function urlBase64ToUint8Array(base64){
 /* חותמת הגרסה: בכל עדכון שעולה לאתר (GitHub Pages) חייבים להחליף את
    המחרוזת הזו — ככה האפליקציה אצל החיילים מזהה שיש גרסה חדשה ומציעה
    להם לעדכן בלחיצה, באותו קישור ובאותו אייקון. */
-var APP_BUILD = "2027-01-01-lone-soldiers";
+var APP_BUILD = "2027-01-01-yesh-lecha-mishehu";
 var pendingBuild = null, updateChecking = false, lastUpdateCheckAt = 0;
 function showUpdateBar(build){
   if (window.self !== window.top) return;
@@ -15714,6 +15837,33 @@ var LONE_RIGHTS=[
 ];
 var lonePosts=[], loneContacts=[], loneFilter={kind:"all",cat:"all"}, loneLoaded=false;
 function lonePhone(t){ return /(\+?972|0)5[0-9][ -]?[0-9]{3}[ -]?[0-9]{4}/.test(String(t||"")); }
+var LONE_URG={normal:"רגיל",soon:"בקרוב",urgent:"דחוף"};
+var LONE_OFFICIAL={
+ food:[["זכויות החייל הבודד — צה״ל","https://www.idf.il/56662"],["האגודה למען החייל ובתי החייל","https://www.ufis.org.il/"]],
+ hosting:[["האגודה למען החייל ובתי החייל","https://www.ufis.org.il/"],["זכויות החייל הבודד — צה״ל","https://www.idf.il/56662"]],
+ laundry:[["האגודה למען החייל ובתי החייל","https://www.ufis.org.il/"]],
+ ride:[["זכויות החייל הבודד — צה״ל","https://www.idf.il/56662"]],
+ housing:[["זכויות החייל הבודד — צה״ל","https://www.idf.il/56662"],["האגודה למען החייל ובתי החייל","https://www.ufis.org.il/"]],
+ other:[["זכויות החייל הבודד — צה״ל","https://www.idf.il/56662"],["האגודה למען החייל ובתי החייל","https://www.ufis.org.il/"]]
+};
+function loneBotHtml(){
+  var opts=Object.keys(LONE_CATS).map(function(k){return '<option value="'+k+'">'+LONE_CATS[k]+'</option>';}).join("");
+  return '<div style="border:1px solid rgba(251,191,36,.45);background:rgba(251,191,36,.07);border-radius:18px;padding:15px;margin-bottom:14px">'
+   +'<b>🤖 בוט עזרה שקט</b><p class="muted small" style="line-height:1.6">בחר מה צריך, עיר כללית ודחיפות. הבקשה בעילום שם, והבוט מחבר אותך להצעות מתאימות ולארגונים רשמיים. אף אחד לא רואה את השם שלך.</p>'
+   +'<div class="row"><label class="field" style="margin:0"><span>מה צריך?</span><select id="botCat">'+opts+'</select></label>'
+   +'<label class="field" style="margin:0"><span>דחיפות</span><select id="botUrgency"><option value="normal">רגיל</option><option value="soon">בקרוב</option><option value="urgent">דחוף</option></select></label></div>'
+   +'<label class="field"><span>עיר כללית בלבד</span><input id="botCity" maxlength="40" placeholder="למשל: באר שבע" autocomplete="off"></label>'
+   +'<label class="field"><span>מה בדיוק צריך? בלי שם, טלפון או בסיס</span><textarea id="botBody" maxlength="280" rows="2" placeholder="למשל: צריך ארוחה חמה לשישי בערב"></textarea></label>'
+   +'<button class="btn block" id="botPublish">בקש בעילום שם וחבר אותי לעזרה</button><div id="botResult"></div></div>';
+}
+function loneBotResult(cat,matches){
+  var links=(LONE_OFFICIAL[cat]||LONE_OFFICIAL.other).map(function(l){return '<a href="'+l[1]+'" target="_blank" rel="noopener">'+esc(l[0])+' ↗</a>';}).join("<br>");
+  var m=matches&&matches.length?matches.map(function(x){
+    return '<div class="lone-post"><b>'+esc(x.display_name||"מציע עזרה")+'</b> <span class="muted small">📍 '+esc(x.city)+(x.same_city?" · אותה עיר":"")+'</span><p>'+esc(x.body)+'</p>'
+      +'<button class="btn small-btn" data-bot-contact="'+esc(x.id)+'">דבר בעילום שם</button><div id="loneContactBox-'+esc(x.id)+'"></div></div>';
+  }).join(""):'<p class="muted small">עדיין אין הצעה מתאימה בלוח. הבקשה שלך פורסמה בעילום שם, ומי שיכול לעזור יפנה אליך דרך האפליקציה.</p>';
+  return '<div style="margin-top:12px"><b>הבוט חיבר אותך בשקט 🫂</b>'+m+'<p class="small" style="line-height:1.8">אפשר גם לפנות ישירות:<br>'+links+'<br>מרכז הבודדים: 1111 שלוחה 2</p></div>';
+}
 function renderRights(){
   var el=document.getElementById("loneRightsBody"); if(!el) return;
   var saved={}; try{ saved=JSON.parse(localStorage.getItem("ahm-lone-checks")||"{}"); }catch(e){}
@@ -15739,6 +15889,8 @@ function loneFormHtml(){
    +'<div class="row" style="margin-top:10px"><label class="field" style="margin:0"><span>סוג</span><select id="loneKind"><option value="request">🙋 בקשת עזרה</option><option value="offer">💙 הצעת עזרה</option></select></label>'
    +'<label class="field" style="margin:0"><span>קטגוריה</span><select id="loneCat">'+opts+'</select></label></div>'
    +'<label class="field"><span>עיר כללית בלבד, בלי כתובת</span><input id="loneCity" maxlength="40" placeholder="למשל: באר שבע" autocomplete="off"></label>'
+   +'<label class="field"><span>דחיפות</span><select id="loneUrgency"><option value="normal">רגיל</option><option value="soon">בקרוב</option><option value="urgent">דחוף</option></select></label>'
+   +'<label class="lone-check"><input type="checkbox" id="loneShowName"><span>בהצעת עזרה בלבד: להראות את השם שלי. בקשות תמיד בעילום שם.</span></label>'
    +'<label class="field"><span>תיאור קצר, בלי טלפון ובלי בסיס</span><textarea id="loneBody" maxlength="280" rows="3" placeholder="למשל: מחפש אירוח לארוחת שישי הקרובה, או: יכול לארח חייל בודד לשבת"></textarea></label>'
    +'<button class="btn block" id="lonePublish">פרסם בלוח</button></div>';
 }
@@ -15750,10 +15902,10 @@ function renderBoard(){
     return;
   }
   var me=session.user.id;
-  var h=loneFormHtml();
+  var h=loneBotHtml()+loneFormHtml();
   if(loneContacts.length){
     h+='<div class="lone-cat">📩 פניות אליי</div>'+loneContacts.map(function(c){
-      return '<div class="lone-post"><b>'+esc(c.from_name)+'</b> <span class="muted small">'+esc(relTime(c.created_at))+'</span><p>'+esc(c.message)+'</p></div>';
+      return '<div class="lone-post"><b>'+esc(c.display_name||"חייל בודד")+'</b> <span class="muted small">'+esc(LONE_CATS[c.category]||"")+' · '+esc(relTime(c.created_at))+'</span><p>'+esc(c.message)+'</p></div>';
     }).join("");
   }
   h+='<div class="lone-filters">'
@@ -15767,22 +15919,31 @@ function renderBoard(){
   });
   if(!list.length) h+='<div class="muted" style="line-height:1.6">אין עדיין פוסטים בקטגוריה הזו. אפשר להיות הראשונים לפרסם בקשה או הצעה.</div>';
   h+=list.map(function(p){
-    var mine=p.author_id===me;
+    var mine=!!p.is_mine;
     return '<div class="lone-post"><div class="lp-head">'
       +'<span class="lone-tag'+(p.kind==="offer"?" offer":"")+'">'+(p.kind==="offer"?"💙 הצעה":"🙋 בקשה")+'</span>'
       +'<span class="lone-tag">'+esc(LONE_CATS[p.category]||"אחר")+'</span>'
+      +(p.urgency&&p.urgency!=="normal"?'<span class="lone-tag">'+esc(LONE_URG[p.urgency]||"")+'</span>':"")
       +'<span class="muted small">📍 '+esc(p.city)+' · '+esc(relTime(p.created_at))+'</span></div>'
-      +'<b>'+esc(p.author_name)+(mine?' <span class="pill gold">אתה</span>':"")+'</b>'
+      +'<b>'+esc(p.display_name||(p.kind==="request"?"חייל בודד":"מציע עזרה"))+(mine?' <span class="pill gold">אתה</span>':"")+'</b>'
       +'<p>'+esc(p.body)+'</p>'
       +'<div class="lone-actions">'
       +(mine?'<button class="btn danger small-btn" data-lone-del="'+esc(p.id)+'">מחק את הפוסט שלי</button>'
-            :'<button class="btn small-btn" data-lone-contact="'+esc(p.id)+'" data-lone-to="'+esc(p.author_id)+'">יצירת קשר דרך האפליקציה</button>'
+              +(p.kind==="request"&&!p.revealed?'<button class="chip-btn" data-lone-reveal="'+esc(p.id)+'">לחשוף את השם שלי</button>':"")
+            :'<button class="btn small-btn" data-lone-contact="'+esc(p.id)+'">דבר בעילום שם</button>'
              +'<button class="chip-btn" data-lone-report="'+esc(p.id)+'">דווח</button>')
       +'</div><div id="loneContactBox-'+esc(p.id)+'"></div></div>';
   }).join("");
   el.innerHTML=h;
   var pub=document.getElementById("lonePublish");
   if(pub) pub.addEventListener("click",publishLone);
+  var bp=document.getElementById("botPublish");
+  if(bp) bp.addEventListener("click",publishBot);
+  $$("[data-lone-reveal]",el).forEach(function(b){b.addEventListener("click",function(){
+    if(!armConfirm(b,"בטוח? השם שלך יוצג. לחץ שוב")) return;
+    rpc("lone_reveal_post",{p_post_id:b.dataset.loneReveal}).then(function(){toast("השם שלך נחשף לבחירתך");loadLoneBoard(true);})
+      .catch(function(e){toast(e.message||"החשיפה נכשלה");});
+  });});
   $$("[data-lone-fkind]",el).forEach(function(b){b.addEventListener("click",function(){loneFilter.kind=b.dataset.loneFkind;renderBoard();});});
   $$("[data-lone-fcat]",el).forEach(function(b){b.addEventListener("click",function(){loneFilter.cat=(loneFilter.cat===b.dataset.loneFcat?"all":b.dataset.loneFcat);renderBoard();});});
   $$("[data-lone-del]",el).forEach(function(b){b.addEventListener("click",function(){
@@ -15797,18 +15958,20 @@ function renderBoard(){
       toast("הדיווח נשלח, תודה");
     }).catch(function(){toast("כבר דיווחת על הפוסט הזה");});
   });});
-  $$("[data-lone-contact]",el).forEach(function(b){b.addEventListener("click",function(){
+  $$("[data-lone-contact],[data-bot-contact]",el).forEach(function(b){b.addEventListener("click",function(){
+    b.dataset.loneContact=b.dataset.loneContact||b.dataset.botContact;
     var box=document.getElementById("loneContactBox-"+b.dataset.loneContact); if(!box) return;
     box.innerHTML='<label class="field" style="margin-top:12px"><span>הודעה דרך האפליקציה, בלי טלפון</span>'
       +'<textarea id="loneMsg-'+esc(b.dataset.loneContact)+'" maxlength="280" rows="2" placeholder="היי, ראיתי את הפוסט שלך במדור חיילים בודדים ואשמח לעזור"></textarea></label>'
-      +'<button class="btn block" id="loneSend-'+esc(b.dataset.loneContact)+'">שלח פנייה</button>';
+      +'<label class="lone-check"><input type="checkbox" id="loneReveal-'+esc(b.dataset.loneContact)+'"><span>לחשוף את השם שלי בהודעה הזו (רק אם אני בוחר)</span></label>'
+      +'<button class="btn block" id="loneSend-'+esc(b.dataset.loneContact)+'">שלח בעילום שם</button>';
     var send=document.getElementById("loneSend-"+b.dataset.loneContact);
     send.addEventListener("click",function(){
       var msg=(document.getElementById("loneMsg-"+b.dataset.loneContact).value||"").trim();
       if(msg.length<3){toast("כתוב הודעה קצרה");return;}
       if(lonePhone(msg)){toast("בלי טלפון בהודעה, מדברים קודם דרך האפליקציה");return;}
       var done=busyBtn(send,"שולח…"); if(!done) return;
-      rest("lone_help_contacts","POST","",{post_id:b.dataset.loneContact,from_name:myName(),to_id:b.dataset.loneTo,message:msg})
+      rpc("lone_send_contact",{p_post_id:b.dataset.loneContact,p_message:msg,p_reveal:!!(document.getElementById("loneReveal-"+b.dataset.loneContact)||{}).checked})
         .then(function(){toast("הפנייה נשלחה דרך האפליקציה ✓");box.innerHTML="";})
         .catch(function(e){toast(e.message||"השליחה נכשלה");}).then(done);
     });
@@ -15825,9 +15988,40 @@ function publishLone(){
   if(lonePhone(city)||lonePhone(body)){toast("בלי טלפון בפומבי, יצירת קשר דרך האפליקציה");return;}
   if(/\d{1,3}\s*(רחוב|רח׳|שדרות|דרך)\b/.test(city+" "+body)){toast("בלי כתובת מדויקת, עיר כללית בלבד");return;}
   var done=busyBtn(btn,"מפרסם…"); if(!done) return;
-  rest("lone_help_posts","POST","",{author_name:myName(),kind:kind,category:cat,city:city,body:body})
+  rest("lone_help_posts","POST","",{author_name:myName(),kind:kind,category:cat,city:city,body:body,
+      urgency:(document.getElementById("loneUrgency")||{}).value||"normal",
+      show_name:kind==="offer"&&!!(document.getElementById("loneShowName")||{}).checked,revealed:false})
     .then(function(){toast(kind==="offer"?"ההצעה פורסמה, כל הכבוד 💙":"הבקשה פורסמה 🫂");loadLoneBoard(true);})
     .catch(function(e){toast(e.message||"הפרסום נכשל");}).then(done);
+}
+function publishBot(){
+  var btn=document.getElementById("botPublish");
+  var cat=document.getElementById("botCat").value;
+  var city=(document.getElementById("botCity").value||"").trim();
+  var body=(document.getElementById("botBody").value||"").trim();
+  var urg=document.getElementById("botUrgency").value;
+  if(city.length<2){toast("כתוב עיר כללית");return;}
+  if(body.length<3){toast("כתוב מה צריך");return;}
+  if(lonePhone(city)||lonePhone(body)){toast("בלי טלפון, מדברים בעילום שם דרך האפליקציה");return;}
+  if(/\d{1,3}\s*(רחוב|רח׳|שדרות|דרך)\b/.test(city+" "+body)){toast("בלי כתובת מדויקת, עיר כללית בלבד");return;}
+  var done=busyBtn(btn,"הבוט מחבר אותך בשקט…"); if(!done) return;
+  rest("lone_help_posts","POST","",{author_name:myName(),kind:"request",category:cat,city:city,body:body,urgency:urg,show_name:false,revealed:false})
+    .then(function(){return rpc("lone_bot_matches",{p_category:cat,p_city:city}).catch(function(){return [];});})
+    .then(function(matches){
+      toast("הבקשה פורסמה בעילום שם 🫂");
+      loneLoaded=false;
+      return Promise.all([rpc("lone_board",{}),rpc("lone_my_contacts",{}).catch(function(){return [];})]).then(function(r){
+        lonePosts=Array.isArray(r[0])?r[0]:[]; loneContacts=Array.isArray(r[1])?r[1]:[]; loneLoaded=true; renderBoard();
+        var res=document.getElementById("botResult");
+        if(res){res.innerHTML=loneBotResult(cat,Array.isArray(matches)?matches:[]);
+          $$("[data-bot-contact]",res).forEach(function(b){b.addEventListener("click",function(){
+            var target=document.querySelector('[data-lone-contact="'+b.dataset.botContact+'"]');
+            if(target){target.scrollIntoView({behavior:"smooth",block:"center"});target.click();}
+          });});
+        }
+      });
+    })
+    .catch(function(e){toast(e.message||"הבקשה נכשלה");}).then(done);
 }
 window.loadLoneBoard=function(force){
   renderRights();
@@ -15836,18 +16030,369 @@ window.loadLoneBoard=function(force){
   if(loneLoaded&&!force){renderBoard();return;}
   el.innerHTML='<div class="muted">טוען את לוח העזרה…</div>';
   Promise.all([
-    rest("lone_help_posts","GET","select=*&order=created_at.desc&limit=50"),
-    rest("lone_help_contacts","GET","select=*&to_id=eq."+encodeURIComponent(session.user.id)+"&order=created_at.desc&limit=20").catch(function(){return [];})
+    rpc("lone_board",{}),
+    rpc("lone_my_contacts",{}).catch(function(){return [];})
   ]).then(function(r){
-    lonePosts=r[0]||[]; loneContacts=r[1]||[]; loneLoaded=true; renderBoard();
+    lonePosts=Array.isArray(r[0])?r[0]:[]; loneContacts=Array.isArray(r[1])?r[1]:[]; loneLoaded=true; renderBoard();
   }).catch(function(e){
     el.innerHTML='<div class="alert err show">לוח העזרה לא נטען כרגע. '+esc(e.message||"")+'</div><button class="btn secondary block" id="loneRetry">נסה שוב</button>';
     var rb=document.getElementById("loneRetry"); if(rb) rb.addEventListener("click",function(){loadLoneBoard(true);});
   });
 };
 renderRights();
-window.__loneTest={renderBoard:renderBoard,phone:lonePhone,rights:LONE_RIGHTS,
+window.setLoneFilter=function(kind,cat){loneFilter.kind=kind||"all";loneFilter.cat=cat||"all";renderBoard();};
+window.__loneTest={renderBoard:renderBoard,phone:lonePhone,rights:LONE_RIGHTS,botResult:loneBotResult,botHtml:loneBotHtml,
   setPosts:function(p){lonePosts=p;loneLoaded=true;renderBoard();}};
+})();
+</script>
+
+<script>
+/* ===== אף חייל לא נשאר לבד ❤️ ===== */
+(function(){
+var DAILY=[
+"היום מישהו בבסיס אחר חושב עליך ומאחל לך שמירה קלה. אתה חלק ממשפחה גדולה.",
+"גם לילה ארוך נגמר. קח נשימה, אתה עושה משהו חשוב ואתה לא לבד בו.",
+"בית הוא גם אנשים שמבינים אותך בלי הסברים. כאן יש כאלה.",
+"אם היום קשה, זה לא אומר שאתה חלש. זה אומר שאתה אנושי, ויש מי שיחזיק איתך.",
+"שבת מתקרבת ויש שולחנות שמחכים לחייל כמוך. אל תתבייש לבקש אירוח.",
+"החיוך שלך בשמירה יכול להציל למישהו את הלילה. תודה שאתה שם.",
+"אתה לא צריך לסחוב הכול לבד. בקשה קטנה היא לא חולשה, היא חיבור.",
+"ממשמר למשמר, מיום ליום, אתה מתקרב הביתה. אנחנו איתך בדרך.",
+"יש חברים שלא פגשת עדיין ומחכים להכיר אותך בקהילה כאן.",
+"גם כשכולם ישנים, מישהו ער בשביל כולם. הלילה זה אתה, ורואים אותך.",
+"אוכל חם, מילה טובה ומקום לשבת. לפעמים זה כל מה שצריך, וזה מגיע לך.",
+"המשפחה שבחרת בצבא יכולה להיות בית אמיתי. תן לה להיות שם בשבילך.",
+"יום חדש, הזדמנות חדשה שמישהו יפתיע אותך בטוב. השאר את הלב פתוח.",
+"אתה חשוב לא רק כשאתה על המשמר. אתה חשוב תמיד."
+];
+var wall=[],hearts=[],pool=[],inbox=[],mine=[],loaded=false;
+function phone(t){return /(\+?972|0)5[0-9][ -]?[0-9]{3}[ -]?[0-9]{4}/.test(String(t||""));}
+function daily(){
+  var el=document.getElementById("aloneDaily"); if(!el) return;
+  var now=new Date(), start=new Date(now.getFullYear(),0,0);
+  var day=Math.floor((now-start)/86400000);
+  el.innerHTML="<b>🌅 הודעת העידוד של היום</b><div>"+esc(DAILY[day%DAILY.length])+"</div>";
+}
+function loginBox(el,txt){
+  el.innerHTML='<div class="muted" style="line-height:1.6">'+esc(txt)+'</div><button class="btn block" data-alone-login style="margin-top:12px">להתחברות</button>';
+  var b=el.querySelector("[data-alone-login]"); if(b)b.addEventListener("click",function(){gotoScreen("profile");});
+}
+function renderWall(){
+  var el=document.getElementById("aloneWallBody"); if(!el)return;
+  if(!session){loginBox(el,"כדי לפרסם בקיר התמיכה ולתת לב צריך להתחבר.");return;}
+  var me=session.user.id;
+  var h='<label class="field"><span>מילה טובה לחיילים בודדים</span><textarea id="wallBody" maxlength="280" rows="3" placeholder="למשל: אחי, אתה לא לבד. השבת הזאת יש לך בית."></textarea></label>'
+    +'<button class="btn block" id="wallPublish">פרסם בקיר ❤️</button>';
+  if(!wall.length)h+='<div class="muted" style="margin-top:12px;line-height:1.6">הקיר עוד ריק. המילה הטובה הראשונה יכולה להיות שלך.</div>';
+  h+=wall.map(function(p){
+    var hs=hearts.filter(function(x){return x.post_id===p.id;});
+    var loved=hs.some(function(x){return x.user_id===me;});
+    var own=p.author_id===me;
+    return '<div class="wall-post"><b>'+esc(p.author_name)+(own?' <span class="pill gold">אתה</span>':"")+'</b> <span class="muted small">'+esc(relTime(p.created_at))+'</span>'
+      +'<p>'+esc(p.body)+'</p><div class="lone-actions">'
+      +'<button class="chip-btn heart-btn'+(loved?" loved":"")+'" data-wall-heart="'+esc(p.id)+'">'+(loved?"❤️":"🤍")+" "+hs.length+'</button>'
+      +(own?'<button class="btn danger small-btn" data-wall-del="'+esc(p.id)+'">מחק את שלי</button>'
+           :'<button class="btn small-btn" data-wall-encourage="'+esc(p.author_id)+'" data-wall-name="'+esc(p.author_name)+'">שלח עידוד אישי</button>'
+            +'<button class="chip-btn" data-support-report="wall:'+esc(p.id)+'">דווח</button>')
+      +'</div><div id="encBox-'+esc(p.author_id)+'"></div></div>';
+  }).join("");
+  el.innerHTML=h;
+  document.getElementById("wallPublish").addEventListener("click",function(){
+    var btn=this,body=(document.getElementById("wallBody").value||"").trim();
+    if(body.length<2){toast("כתוב מילה טובה");return;}
+    if(phone(body)){toast("בלי טלפון בקיר, שומרים על פרטיות");return;}
+    var done=busyBtn(btn,"מפרסם…"); if(!done)return;
+    rest("support_wall_posts","POST","",{author_name:myName(),body:body})
+      .then(function(){toast("המילה הטובה פורסמה ❤️");loadAlone(true);})
+      .catch(function(e){toast(e.message||"הפרסום נכשל");}).then(done);
+  });
+  $$("[data-wall-heart]",el).forEach(function(b){b.addEventListener("click",function(){
+    var id=b.dataset.wallHeart, loved=hearts.some(function(x){return x.post_id===id&&x.user_id===me;});
+    var req=loved?rest("support_wall_hearts","DELETE","post_id=eq."+encodeURIComponent(id)+"&user_id=eq."+encodeURIComponent(me))
+                 :rest("support_wall_hearts","POST","",{post_id:id});
+    req.then(function(){loadAlone(true);}).catch(function(e){toast(e.message||"הלב לא נשמר");});
+  });});
+  $$("[data-wall-del]",el).forEach(function(b){b.addEventListener("click",function(){
+    if(!armConfirm(b,"בטוח? לחץ שוב למחיקה"))return;
+    rest("support_wall_posts","DELETE","id=eq."+encodeURIComponent(b.dataset.wallDel))
+      .then(function(){toast("נמחק מהקיר");loadAlone(true);}).catch(function(e){toast(e.message||"המחיקה נכשלה");});
+  });});
+  $$("[data-wall-encourage]",el).forEach(function(b){b.addEventListener("click",function(){
+    var box=document.getElementById("encBox-"+b.dataset.wallEncourage); if(!box)return;
+    box.innerHTML='<label class="field" style="margin-top:12px"><span>עידוד אישי ל'+esc(b.dataset.wallName)+', בלי טלפון</span>'
+      +'<textarea id="encMsg-'+esc(b.dataset.wallEncourage)+'" maxlength="280" rows="2" placeholder="אחי, ראיתי את מה שכתבת. אתה לא לבד."></textarea></label>'
+      +'<button class="btn block" id="encSend-'+esc(b.dataset.wallEncourage)+'">שלח עידוד ❤️</button>';
+    document.getElementById("encSend-"+b.dataset.wallEncourage).addEventListener("click",function(){
+      var btn=this,msg=(document.getElementById("encMsg-"+b.dataset.wallEncourage).value||"").trim();
+      if(msg.length<2){toast("כתוב הודעת עידוד");return;}
+      if(phone(msg)){toast("בלי טלפון בהודעה");return;}
+      var done=busyBtn(btn,"שולח…"); if(!done)return;
+      rest("encouragement_messages","POST","",{from_name:myName(),to_id:b.dataset.wallEncourage,kind:"personal",body:msg})
+        .then(function(){toast("העידוד נשלח ❤️");box.innerHTML="";})
+        .catch(function(e){toast(e.message||"השליחה נכשלה");}).then(done);
+    });
+  });});
+  bindReports(el);
+}
+function bindReports(el){
+  $$("[data-support-report]",el).forEach(function(b){b.addEventListener("click",function(){
+    if(!armConfirm(b,"לדווח? לחץ שוב"))return;
+    var parts=b.dataset.supportReport.split(":");
+    rest("support_reports","POST","",{target_type:parts[0],target_id:parts[1],reason:"דיווח מהאפליקציה"})
+      .then(function(){toast("הדיווח נשלח, תודה");})
+      .catch(function(){toast("כבר דיווחת על זה");});
+  });});
+}
+function renderEncourage(){
+  var el=document.getElementById("aloneEncourageBody"); if(!el)return;
+  if(!session){loginBox(el,"כדי לשלוח ולקבל הודעות עידוד צריך להתחבר.");return;}
+  var h="";
+  if(inbox.length){
+    h+='<div class="lone-cat">💌 עידוד שהגיע אליך</div>'+inbox.map(function(m){
+      return '<div class="wall-post"><b>'+esc(m.from_name)+'</b> <span class="muted small">'+esc(relTime(m.created_at))+'</span><p>'+esc(m.body)+'</p></div>';
+    }).join("");
+  }
+  h+='<label class="field"><span>השאר עידוד בלוח למי שצריך היום</span><textarea id="poolBody" maxlength="280" rows="3" placeholder="למי שקורא את זה בשמירה: אתה לא לבד, אנחנו איתך."></textarea></label>'
+    +'<button class="btn block" id="poolPublish">השאר בלוח העידוד 🌅</button>';
+  if(pool.length){
+    h+='<div class="lone-cat">🌅 לוח העידוד</div>'+pool.map(function(m){
+      var own=m.from_id===session.user.id;
+      return '<div class="wall-post"><b>'+esc(m.from_name)+'</b> <span class="muted small">'+esc(relTime(m.created_at))+'</span><p>'+esc(m.body)+'</p>'
+        +'<div class="lone-actions">'+(own?'<button class="btn danger small-btn" data-pool-del="'+esc(m.id)+'">מחק את שלי</button>'
+          :'<button class="chip-btn" data-support-report="encouragement:'+esc(m.id)+'">דווח</button>')+'</div></div>';
+    }).join("");
+  }
+  el.innerHTML=h;
+  document.getElementById("poolPublish").addEventListener("click",function(){
+    var btn=this,body=(document.getElementById("poolBody").value||"").trim();
+    if(body.length<2){toast("כתוב הודעת עידוד");return;}
+    if(phone(body)){toast("בלי טלפון בלוח העידוד");return;}
+    var done=busyBtn(btn,"שולח…"); if(!done)return;
+    rest("encouragement_messages","POST","",{from_name:myName(),kind:"pool",body:body})
+      .then(function(){toast("העידוד נשאר בלוח 🌅");loadAlone(true);})
+      .catch(function(e){toast(e.message||"השליחה נכשלה");}).then(done);
+  });
+  $$("[data-pool-del]",el).forEach(function(b){b.addEventListener("click",function(){
+    if(!armConfirm(b,"בטוח? לחץ שוב למחיקה"))return;
+    rest("encouragement_messages","DELETE","id=eq."+encodeURIComponent(b.dataset.poolDel))
+      .then(function(){toast("נמחק");loadAlone(true);}).catch(function(e){toast(e.message||"המחיקה נכשלה");});
+  });});
+  bindReports(el);
+}
+function renderDiscreet(){
+  var el=document.getElementById("aloneDiscreetBody"); if(!el)return;
+  if(!session){loginBox(el,"בקשה דיסקרטית נשמרת בחשבון שלך, לכן צריך להתחבר.");return;}
+  var cats={food:"🍲 אוכל",hosting:"🕯️ אירוח שבת/חג",laundry:"🧺 כביסה",ride:"🚗 הסעה",housing:"🏠 דיור",emotional:"💙 תמיכה רגשית",other:"🤝 אחר"};
+  var opts=Object.keys(cats).map(function(k){return '<option value="'+k+'">'+cats[k]+'</option>';}).join("");
+  var h='<div class="row"><label class="field" style="margin:0"><span>סוג עזרה</span><select id="discCat">'+opts+'</select></label>'
+    +'<label class="field" style="margin:0"><span>עיר כללית בלבד</span><input id="discCity" maxlength="40" placeholder="למשל: באר שבע" autocomplete="off"></label></div>'
+    +'<label class="field"><span>מה אתה צריך, בלי טלפון ובלי כתובת</span><textarea id="discBody" maxlength="500" rows="3" placeholder="כתוב בחופשיות, זה לא מתפרסם בפומבי"></textarea></label>'
+    +'<button class="btn block" id="discSend">שלח בקשה דיסקרטית 🤫</button>';
+  if(mine.length){
+    h+='<div class="lone-cat">הבקשות שלי</div>'+mine.map(function(r){
+      return '<div class="wall-post"><span class="lone-tag">'+esc(cats[r.category]||"אחר")+'</span> <span class="muted small">📍 '+esc(r.city)+' · '+esc(relTime(r.created_at))+' · '+(r.status==="open"?"פתוחה":r.status==="handled"?"בטיפול":"סגורה")+'</span>'
+        +'<p>'+esc(r.body)+'</p><div class="lone-actions"><button class="btn danger small-btn" data-disc-del="'+esc(r.id)+'">מחק בקשה</button></div></div>';
+    }).join("");
+  }
+  el.innerHTML=h;
+  document.getElementById("discSend").addEventListener("click",function(){
+    var btn=this,cat=document.getElementById("discCat").value;
+    var city=(document.getElementById("discCity").value||"").trim();
+    var body=(document.getElementById("discBody").value||"").trim();
+    if(city.length<2){toast("כתוב עיר כללית");return;}
+    if(body.length<3){toast("כתוב מה אתה צריך");return;}
+    if(phone(city)||phone(body)){toast("בלי טלפון גם בבקשה דיסקרטית");return;}
+    var done=busyBtn(btn,"שולח…"); if(!done)return;
+    rest("discreet_help_requests","POST","",{author_name:myName(),category:cat,city:city,body:body})
+      .then(function(){toast("הבקשה נשלחה בדיסקרטיות 🤫");loadAlone(true);})
+      .catch(function(e){toast(e.message||"השליחה נכשלה");}).then(done);
+  });
+  $$("[data-disc-del]",el).forEach(function(b){b.addEventListener("click",function(){
+    if(!armConfirm(b,"בטוח? לחץ שוב למחיקה"))return;
+    rest("discreet_help_requests","DELETE","id=eq."+encodeURIComponent(b.dataset.discDel))
+      .then(function(){toast("הבקשה נמחקה");loadAlone(true);}).catch(function(e){toast(e.message||"המחיקה נכשלה");});
+  });});
+}
+function renderAll(){daily();renderWall();renderEncourage();renderDiscreet();}
+window.loadAlone=function(force){
+  daily();
+  if(!session){renderAll();return;}
+  if(loaded&&!force){renderAll();return;}
+  Promise.all([
+    rest("support_wall_posts","GET","select=*&order=created_at.desc&limit=50"),
+    rest("support_wall_hearts","GET","select=*&limit=500").catch(function(){return[];}),
+    rest("encouragement_messages","GET","select=*&kind=eq.pool&order=created_at.desc&limit=30").catch(function(){return[];}),
+    rest("encouragement_messages","GET","select=*&kind=eq.personal&to_id=eq."+encodeURIComponent(session.user.id)+"&order=created_at.desc&limit=20").catch(function(){return[];}),
+    rest("discreet_help_requests","GET","select=*&order=created_at.desc&limit=20").catch(function(){return[];})
+  ]).then(function(r){
+    wall=r[0]||[];hearts=r[1]||[];pool=r[2]||[];inbox=r[3]||[];mine=r[4]||[];loaded=true;renderAll();
+  }).catch(function(e){
+    var el=document.getElementById("aloneWallBody");
+    if(el)el.innerHTML='<div class="alert err show">קיר התמיכה לא נטען כרגע. '+esc(e.message||"")+'</div><button class="btn secondary block" id="aloneRetry">נסה שוב</button>';
+    var rb=document.getElementById("aloneRetry"); if(rb)rb.addEventListener("click",function(){loadAlone(true);});
+    renderEncourage();renderDiscreet();
+  });
+};
+document.querySelectorAll("[data-alone-hosting]").forEach(function(b){
+  b.addEventListener("click",function(){
+    if(typeof loadLoneBoard==="function")loadLoneBoard();
+    setTimeout(function(){
+      if(typeof setLoneFilter==="function")setLoneFilter("all","hosting");
+      var card=document.getElementById("loneBoardCard");
+      if(card)card.scrollIntoView({behavior:"smooth"});
+      var cat=document.getElementById("loneCat"); if(cat)cat.value="hosting";
+    },350);
+  });
+});
+document.querySelectorAll('[data-goto="lone"]').forEach(function(b){
+  b.addEventListener("click",function(){setTimeout(function(){loadAlone();},50);});
+});
+daily();
+window.__aloneTest={daily:daily,messages:DAILY,renderAll:renderAll,
+  setData:function(d){wall=d.wall||[];hearts=d.hearts||[];pool=d.pool||[];inbox=d.inbox||[];mine=d.mine||[];loaded=true;renderAll();}};
+})();
+</script>
+
+<script>
+/* יש לך מישהו — בוט הכוונה ותמיכה בלקוח בלבד.
+   השיחה נשמרת בזיכרון המכשיר בלבד, לא נשלחת לשרת ולא לאף גורם. */
+(function(){
+"use strict";
+var TOPICS=[
+ {id:"crisis",words:["להתאבד","אובדני","למות","לפגוע בעצמי","לגמור עם החיים","אין טעם לחיות","לא רוצה לחיות","חותך את עצמי","פוגע בעצמי","לשים קץ","אין לי כוח לחיות"]},
+ {id:"harass",words:["הטרדה","מטריד","נגע בי","תקיפה מינית","אונס","פגיעה מינית","הטריד","נוגע בי","שולח לי תמונות","אלימות בבית","מכה אותי"]},
+ {id:"food",words:["אוכל","רעב","ארוחה","אירוח","לישון","דיור","כביסה","הסעה","שבת","חג","אין לי איפה"]},
+ {id:"lone",words:["חייל בודד","בודד בצבא","כסף","חובות","שכר דירה","משכורת","קושי כלכלי","אין לי כסף","הלוואה"]},
+ {id:"commander",words:["מפקד","מפקדת","רס\"ר","צועק עליי","משפיל","עונש","שבת בבסיס","לא נותנים לי לצאת","יחס","מתעלל","מקלל"]},
+ {id:"rights",words:["זכויות","חופשה","ימי חופש","פרופיל","ת\"ש","הטבות","מגיע לי","פטור","גימלים"]},
+ {id:"future",words:["להשתחרר","לעזוב את הצבא","תפקיד","מעבר יחידה","עתיד","לימודים","לא יודע מה לעשות אחרי","שינוי שיבוץ"]},
+ {id:"mind",words:["בודד","לבד","עצוב","חרדה","דיכאון","לא ישן","מוטיבציה","משמעות","בוכה","לחץ","נשבר","קשה לי","רע לי","לא טוב לי","עייף מהכל","שחוק"]}
+];
+function detect(text){
+  var t=" "+String(text||"").toLowerCase()+" ";
+  for(var i=0;i<TOPICS.length;i++){
+    var ws=TOPICS[i].words;
+    for(var j=0;j<ws.length;j++){ if(t.indexOf(ws[j])>-1) return TOPICS[i].id; }
+  }
+  return "open";
+}
+function A(label,href,danger){return {label:label,href:href,danger:!!danger};}
+function G(label,goto,target){return {label:label,goto:goto,target:target||""};}
+var CHIPS=["קשה לי נפשית","מרגיש בודד","בעיה עם מפקד","הטרדה או פגיעה","צריך אוכל או אירוח","חייל בודד וקשה כלכלית","שאלה על זכויות","מתלבט לגבי השירות"];
+function reply(text,ctx){
+  ctx=ctx||{}; var topic=detect(text);
+  if(topic==="open"&&ctx.topic&&String(text||"").length<40) topic=ctx.topic;
+  var r={topic:topic,actions:[],chips:CHIPS.slice(0,4)};
+  if(topic==="crisis"){
+    r.text="אני שומע אותך, וזה נשמע כבד מאוד עכשיו. תודה שכתבת את זה כאן ולא נשארת עם זה לבד.\n\nאני בוט, לא איש מקצוע, ובמצב כזה חשוב לדבר עכשיו עם אדם אמיתי. אם יש סכנה מיידית — התקשר עכשיו ל־101 או 100, או לך לאדם קרוב ובקש שיישאר איתך. אם אפשר, הרחק ממך אמצעים מסוכנים.\n\nגם בלי סכנה מיידית, ער״ן ב־1201 (או קו החיילים *2201) עונים אנונימית בכל שעה, וסה״ר נותנים צ׳אט אנונימי בכתב. אתה לא חייב להסביר הכול, רק להתחיל.\n\nאתה בטוח עכשיו? יש מישהו לידך?";
+    r.actions=[A("🚨 חיוג 101","tel:101",true),A("🚨 חיוג 100","tel:100",true),A("ער״ן 1201","tel:1201"),A("קו חיילים *2201","tel:*2201"),A("צ׳אט סה״ר","https://sahar.org.il/%d7%a6%d7%90%d7%98-%d7%90%d7%a0%d7%95%d7%99%d7%9e%d7%99/")];
+    r.chips=["אני בטוח עכשיו","אין אף אחד לידי","רוצה לדבר עם אדם"];
+  } else if(topic==="harass"){
+    r.text="אני מאמין לך, ומצטער שעברת את זה. זו לא אשמתך, ולא משנה מה לבשת, אמרת או עשית קודם.\n\nיש גורם בצה״ל שנועד בדיוק לזה: מהו״ת, מרכז התמודדות ותמיכה. הפנייה סודית, לא צריך הפניה ממפקד, והיא לא מחייבת הגשת תלונה. אפשר רק לדבר, לקבל טיפול רגשי, סיוע רפואי וליווי משפטי אם תרצה. הטלפון 03-9482600, או 1111 שלוחה 5 ואז 2.\n\nמחוץ לצבא, מרכזי הסיוע עונים אנונימית 24/7: 1202 לנשים, 1203 לגברים.\n\nאם נוח לך, שמור הודעות או פרטים שזוכרים מה קרה ומתי — רק בשבילך, אתה מחליט אם להשתמש בזה. רוצה שאסביר מה קורה כשמתקשרים למהו״ת?";
+    r.actions=[A("מהו״ת 03-9482600","tel:039482600"),A("מרכז סיוע 1202","tel:1202"),A("מרכז סיוע 1203","tel:1203")];
+    r.chips=["מה קורה כשמתקשרים?","מפחד שיידעו","זה המפקד שלי"];
+  } else if(topic==="food"){
+    r.text="זה צורך בסיסי, ואין שום בושה לבקש אותו. בוא נמצא לך פתרון בלי שכולם יראו את השם שלך.\n\nבאפליקציה יש בוט עזרה אנונימי לחיילים בודדים: בוחרים מה צריך (אוכל, אירוח שבת או חג, כביסה, הסעה, דיור), עיר כללית ודחיפות, והוא מחבר בשקט להצעות מהקהילה ולארגונים רשמיים. הבקשה מתפרסמת בעילום שם.\n\nבמקביל, מרכז הבודדים ב־1111 שלוחה 2 יכול לעזור בדיור, הטבות וחיבור לעמותות, ומש״קית ת״ש ביחידה היא כתובת לזכויות.\n\nמה הכי דחוף עכשיו — אוכל להיום, מקום לשבת, או משהו אחר?";
+    r.actions=[G("🫂 לבוט העזרה האנונימי","lone","loneBoardCard"),A("מרכז הבודדים 1111","tel:1111")];
+    r.chips=["אוכל להיום","אירוח לשבת","אין לי איפה לישון"];
+  } else if(topic==="lone"){
+    r.text="להיות חייל בודד זה לשאת על הגב גם את השירות וגם את החיים עצמם. הגיוני שזה כבד, במיוחד כשגם הכסף לוחץ.\n\nצעדים מעשיים: מש״קית ת״ש ביחידה היא הכתובת הראשונה לזכויות והטבות. אם לא מקבלים מענה, מרכז הבודדים ב־1111 שלוחה 2 (גם וואטסאפ 052-9437725) עובד בשבילך מול היחידה. במדור חיילים בודדים באפליקציה יש צ׳קליסט זכויות ולוח עזרה אנונימי.\n\nאל תיקח הלוואות בשוק האפור ואל תחתום על משהו בלחץ. אם יש חוב דחוף, ספר לי ונחשוב יחד על סדר פעולות.\n\nמה הכי לוחץ עכשיו — כסף, דיור, או תחושת הלבד?";
+    r.actions=[G("🫂 מדור חיילים בודדים","lone",""),A("מרכז הבודדים 1111","tel:1111"),A("וואטסאפ מרכז הבודדים","https://wa.me/972529437725")];
+    r.chips=["לוחץ הכסף","אין לי דיור יציב","מרגיש לבד"];
+  } else if(topic==="commander"){
+    r.text="יחס קשה ממפקד יכול לשבור גם חייל חזק. בוא נפרק את זה: מה קורה בפועל, ומה אפשר לעשות בלי להסתכן יותר.\n\nצעדים שעוזרים בדרך כלל: לתעד לעצמך תאריכים ומה נאמר, לדבר עם מש״קית ת״ש או קב״ן (אפשר לבקש פגישה בלי לפרט למה), ולנסות שיחה רגועה עם המפקד בזמן מתאים אם זה בטוח. אם יש השפלות, קללות או פגיעה בזכויות — אפשר לפנות לקצינת פניות הציבור דרך 1111, ולנציב קבילות החיילים ב־03-6977374.\n\nאם מדובר בהטרדה או פגיעה, מהו״ת ב־03-9482600 הוא הכתובת הסודית.\n\nספר לי מה קרה לאחרונה, ונחשוב יחד על הצעד הבא.";
+    r.actions=[A("מוקד צה״ל 1111","tel:1111"),A("נציב קבילות 03-6977374","tel:036977374"),A("מהו״ת 03-9482600","tel:039482600")];
+    r.chips=["הוא צועק ומשפיל","לא נותנים לי לצאת הביתה","מפחד להתלונן"];
+  } else if(topic==="rights"){
+    r.text="טוב ששאלת, זכויות זה לא טובה שעושים לך. אני לא יכול לקבוע זכאות אישית, אבל יכול לכוון אותך למי שכן.\n\nהכתובת הראשונה היא מש״קית ת״ש ביחידה. לחיילים בודדים יש צ׳קליסט זכויות במדור באפליקציה וקישורים רשמיים של צה״ל, ומרכז הבודדים ב־1111 שלוחה 2 עונה על זכויות, דיור והטבות. לשאלות כלליות על שירות אפשר לפנות למוקד צה״ל 1111.\n\nטיפ: בקש תשובות בכתב או רשום לעצמך מי אמר מה ומתי. זה עוזר אם צריך לערער.\n\nעל איזו זכות מדובר — חופשה, דיור, כסף, או משהו אחר?";
+    r.actions=[G("🫂 צ׳קליסט זכויות","lone","loneRightsCard"),A("מוקד צה״ל 1111","tel:1111")];
+    r.chips=["חופשה ויציאות","דיור וכסף","פרופיל ובריאות"];
+  } else if(topic==="future"){
+    r.text="התלבטות לגבי השירות והעתיד היא לא חולשה, היא סימן שאכפת לך מהחיים שלך.\n\nבוא נשים את זה על השולחן: מה הכי קשה עכשיו, מה היית רוצה שייראה אחרת, ומה האפשרויות האמיתיות — שינוי תפקיד, מעבר יחידה, שיחה עם מפקד או מש״קית ת״ש, או תכנון ליום שאחרי השחרור. לפעמים צעד קטן אחד משנה את התמונה.\n\nאם הקושי נפשי ומתמשך, קב״ן יכול לעזור גם בהכוונה, ואפשר לבקש פגישה דרך המפקד או מש״קית ת״ש בלי לפרט.\n\nמה מושך אותך לעזוב, ומה בכל זאת מחזיק אותך?";
+    r.actions=[A("מקול הלב *6690","tel:*6690"),A("ער״ן 1201","tel:1201")];
+    r.chips=["רוצה לשנות תפקיד","חושב על השחרור","אין לי מוטיבציה"];
+  } else if(topic==="mind"){
+    r.text="תודה שכתבת. להרגיש ככה בתוך שירות, רחוק מהבית ועם עומס, זה אנושי לגמרי — וזה לא אומר שמשהו לא בסדר איתך.\n\nאני בוט הכוונה, לא מטפל, אבל אפשר להתחיל כאן: מה הכי כבד עכשיו? לפעמים עוזר צעד קטן אחד — מים, נשימה איטית, הליכה קצרה, הודעה לאדם אחד שסומכים עליו, ושינה כמה שאפשר.\n\nאם זה נמשך או מחמיר, יש אנשים אמיתיים שמקשיבים אנונימית בכל שעה: ער״ן 1201 (קו חיילים *2201) וצ׳אט סה״ר בכתב. בצבא אפשר לבקש קב״ן דרך המפקד או מש״קית ת״ש, בלי לפרט למה.\n\nספר לי קצת יותר — ממתי אתה מרגיש ככה, ומה קרה היום?";
+    r.actions=[A("ער״ן 1201","tel:1201"),A("צ׳אט סה״ר","https://sahar.org.il/%d7%a6%d7%90%d7%98-%d7%90%d7%a0%d7%95%d7%99%d7%9e%d7%99/"),A("מקול הלב *6690","tel:*6690")];
+    r.chips=["מרגיש בודד","אין לי מוטיבציה","לא ישן טוב","רוצה לדבר עם אדם"];
+  } else {
+    var low=String(text||"").toLowerCase();
+    if(/שלום|היי|אהלן|מה נשמע/.test(low)){
+      r.text="שלום, טוב שבאת. אני כאן, בלי שיפוטיות ובלי בושה.\n\nאפשר לדבר על כל מה שמעסיק אותך — נפש, מפקדים, בדידות, כסף, אוכל, זכויות או התלבטות לגבי השירות. כתוב חופשי או בחר נושא למטה.";
+    } else if(/תודה/.test(low)){
+      r.text="בשמחה, באמת. מגיע לך שמישהו יקשיב.\n\nאני כאן גם מחר וגם באמצע הלילה. אם תרצה, אפשר לחשוב יחד על צעד קטן אחד להמשך, או פשוט להמשיך לדבר.";
+    } else if(/אדם|בן אדם|מישהו אמיתי|לדבר עם/.test(low)){
+      r.text="בטח. לפעמים צריך אדם אמיתי, לא בוט.\n\nער״ן ב־1201 (קו חיילים *2201) עונים אנונימית בכל שעה בטלפון ובוואטסאפ 052-8451201. סה״ר נותנים צ׳אט אנונימי בכתב עם מתנדב, בלי שם ובלי טלפון. בצבא, קב״ן דרך המפקד או מש״קית ת״ש, ומוקד מקול הלב *6690 שלוחה 4.\n\nאתה מחליט למי לפנות ומתי. שום דבר מהשיחה כאן לא נשלח לאף אחד.";
+      r.actions=[A("ער״ן 1201","tel:1201"),A("צ׳אט סה״ר","https://sahar.org.il/%d7%a6%d7%90%d7%98-%d7%90%d7%a0%d7%95%d7%99%d7%9e%d7%99/"),A("מקול הלב *6690","tel:*6690")];
+    } else {
+      r.text="אני שומע אותך. ספר לי עוד קצת, בקצב שלך — מה הכי מעסיק אותך עכשיו?\n\nאפשר לדבר על נפש ובדידות, מפקדים ובסיס, הטרדה או פגיעה, כסף ודיור, אוכל ואירוח, זכויות, או התלבטות לגבי השירות והעתיד. אני אנסה להבין ולהציע צעדים מעשיים, ובסוף אתה מחליט.";
+    }
+  }
+  return r;
+}
+window.__mishehuTest={detect:detect,reply:reply,chips:CHIPS};
+
+/* --- ממשק --- */
+var chat=document.getElementById("mhChat"); if(!chat) return;
+var chipsEl=document.getElementById("mhChips"),form=document.getElementById("mhForm"),
+    input=document.getElementById("mhInput"),clearBtn=document.getElementById("mhClear");
+var ctx={topic:""},started=false;
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function addMsg(who,text,actions){
+  var d=document.createElement("div"); d.className="mh-msg "+who;
+  d.innerHTML=esc(text);
+  if(actions&&actions.length){
+    var row=document.createElement("div"); row.className="mh-actions";
+    actions.forEach(function(a){
+      if(a.goto){
+        var b=document.createElement("button"); b.type="button"; b.textContent=a.label;
+        b.addEventListener("click",function(){
+          if(typeof gotoScreen==="function") gotoScreen(a.goto);
+          if(a.goto==="lone"&&typeof loadLoneBoard==="function") loadLoneBoard();
+          if(a.target) setTimeout(function(){var el=document.getElementById(a.target); if(el) el.scrollIntoView({behavior:"smooth"});},350);
+        });
+        row.appendChild(b);
+      } else {
+        var link=document.createElement("a"); link.href=a.href; link.textContent=a.label;
+        if(a.danger) link.className="danger";
+        if(/^https?:/.test(a.href)){link.target="_blank";link.rel="noopener";}
+        row.appendChild(link);
+      }
+    });
+    d.appendChild(row);
+  }
+  chat.appendChild(d); chat.scrollTop=chat.scrollHeight;
+}
+function renderChips(list){
+  chipsEl.innerHTML="";
+  (list||CHIPS).forEach(function(c){
+    var b=document.createElement("button"); b.type="button"; b.textContent=c;
+    b.addEventListener("click",function(){send(c);});
+    chipsEl.appendChild(b);
+  });
+}
+function send(text){
+  text=String(text||"").trim(); if(!text) return;
+  addMsg("me",text);
+  var r=reply(text,ctx); ctx.topic=r.topic;
+  setTimeout(function(){addMsg("bot",r.text,r.actions);renderChips(r.chips);},250);
+}
+function start(){
+  if(started) return; started=true;
+  addMsg("bot","היי, אני כאן איתך. ❤️\nלא משנה מה עובר עליך, לא חייבים להתמודד עם הכול לבד.\n\nכתוב חופשי מה מעסיק אותך, או בחר נושא. השיחה נשארת במכשיר שלך ולא נשלחת לשום מקום.");
+  renderChips(CHIPS);
+}
+form.addEventListener("submit",function(e){e.preventDefault();var v=input.value;input.value="";send(v);});
+clearBtn.addEventListener("click",function(){
+  chat.innerHTML=""; ctx={topic:""}; started=false; start();
+  if(typeof toast==="function") toast("השיחה נמחקה מהמכשיר");
+});
+document.querySelectorAll('[data-goto="mishehu"]').forEach(function(b){
+  b.addEventListener("click",function(){setTimeout(start,60);});
+});
+window.__mishehuTest.send=send;
+window.__mishehuTest.clear=function(){clearBtn.click();};
+window.__mishehuTest.count=function(){return chat.children.length;};
 })();
 </script>
 
