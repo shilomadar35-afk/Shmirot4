@@ -2587,6 +2587,12 @@ html.mh-kb-open #screen-mishehu.active{bottom:var(--mh-kb);padding-bottom:6px}
 .mh-newbig{width:100%;min-height:56px;border:0;border-radius:16px;background:linear-gradient(135deg,#f59e0b,#ec4899);color:#fff;font:inherit;font-size:18px;font-weight:900;cursor:pointer;box-shadow:0 12px 28px rgba(236,72,153,.4)}
 .mh-newbig:active{transform:scale(.98)}
 @media (prefers-reduced-motion:reduce){.mh-drawer{transition:none}}
+/* ===== iOS מקלדת+סרגל אביזרים: הצ'אט מקובע בדיוק לאזור הנראה (visualViewport) ===== */
+:root{--mh-vv-top:0px;--mh-vv-height:100dvh}
+#screen-mishehu.active{top:var(--mh-vv-top);height:var(--mh-vv-height);bottom:auto;max-height:none}
+html.mh-kb-open #screen-mishehu.active{top:var(--mh-vv-top);height:var(--mh-vv-height);bottom:auto;padding-bottom:6px}
+#screen-mishehu.active .mh-head{flex:0 0 auto}
+#screen-mishehu.active .mh-inputrow{flex:0 0 auto}
 </style>
 </head>
 <body>
@@ -9650,7 +9656,7 @@ function urlBase64ToUint8Array(base64){
 /* חותמת הגרסה: בכל עדכון שעולה לאתר (GitHub Pages) חייבים להחליף את
    המחרוזת הזו — ככה האפליקציה אצל החיילים מזהה שיש גרסה חדשה ומציעה
    להם לעדכן בלחיצה, באותו קישור ובאותו אייקון. */
-var APP_BUILD = "2027-01-01-chat-sidebar";
+var APP_BUILD = "2027-01-01-ios-keyboard-fix";
 var pendingBuild = null, updateChecking = false, lastUpdateCheckAt = 0;
 function showUpdateBar(build){
   if (window.self !== window.top) return;
@@ -17144,7 +17150,7 @@ function start(){
   renderChips(AI_STARTERS);
 }
 form.addEventListener("submit",function(e){e.preventDefault();var v=input.value;input.value="";send(v);try{input.focus({preventScroll:true});}catch(err){}});
-var mhKbLast=-1,mhKbRaf=0,mhPrevScreen="home",mhSavedScrollY=0,mhChatLocked=false;
+var mhKbLast=-1,mhKbRaf=0,mhVvLast="",mhPrevScreen="home",mhSavedScrollY=0,mhChatLocked=false;
 function mhSyncChatOpen(){
   var screen=document.getElementById("screen-mishehu");
   var open=!!(screen&&screen.classList.contains("active"));
@@ -17158,7 +17164,9 @@ function mhSyncChatOpen(){
     document.documentElement.classList.remove("mh-chat-open");
     document.documentElement.classList.remove("mh-kb-open");
     document.documentElement.style.setProperty("--mh-kb","0px");
-    mhKbLast=0;
+    document.documentElement.style.setProperty("--mh-vv-top","0px");
+    document.documentElement.style.setProperty("--mh-vv-height","100dvh");
+    mhKbLast=0;mhVvLast="";
     if(input&&document.activeElement===input)input.blur();
     var y=mhSavedScrollY;mhSavedScrollY=0;
     requestAnimationFrame(function(){window.scrollTo(0,y);});
@@ -17179,15 +17187,31 @@ function mhKbApply(){
   var vv=window.visualViewport;
   var screen=document.getElementById("screen-mishehu");
   var onChat=!!(screen&&screen.classList.contains("active"));
-  var kb=0;
-  if(vv&&onChat)kb=Math.max(0,Math.round(window.innerHeight-vv.height-vv.offsetTop));
-  if(kb<80)kb=0;
-  if(Math.abs(kb-mhKbLast)<=1&&kb!==0)return;
+  var root=document.documentElement;
+  if(!onChat){
+    root.style.setProperty("--mh-kb","0px");
+    root.style.setProperty("--mh-vv-top","0px");
+    root.style.setProperty("--mh-vv-height","100dvh");
+    root.classList.remove("mh-kb-open");
+    mhKbLast=0;mhVvLast="";
+    return;
+  }
+  /* iOS: כשהמקלדת+סרגל האביזרים פתוחים, האזור הנראה קטן ומוסט (offsetTop>0).
+     מקבעים את מסך הצ'אט בדיוק לאזור הנראה: כותרת למעלה הנראה, כתיבה מעל המקלדת. */
+  var top=vv?Math.max(0,Math.round(vv.offsetTop)):0;
+  var height=vv?Math.round(vv.height):window.innerHeight;
+  var kb=Math.max(0,Math.round(window.innerHeight-height));
+  var focused=!!(input&&document.activeElement===input);
+  var kbOpen=kb>80||focused;
+  var key=top+"|"+height+"|"+(kbOpen?1:0);
   var keepTop=chat?chat.scrollTop:0, wasStick=mhStick;
-  mhKbLast=kb;
-  document.documentElement.style.setProperty("--mh-kb",kb+"px");
-  document.documentElement.classList.toggle("mh-kb-open",kb>0);
-  if(window.scrollY)window.scrollTo(0,0);
+  root.style.setProperty("--mh-vv-top",top+"px");
+  root.style.setProperty("--mh-vv-height",height+"px");
+  root.style.setProperty("--mh-kb",(kbOpen?kb:0)+"px");
+  root.classList.toggle("mh-kb-open",kbOpen);
+  mhKbLast=kbOpen?kb:0;
+  if(key===mhVvLast)return;
+  mhVvLast=key;
   requestAnimationFrame(function(){
     if(!chat)return;
     if(wasStick)chat.scrollTop=chat.scrollHeight;
@@ -17198,7 +17222,7 @@ function mhKbUpdate(){
   if(mhKbRaf)return;
   mhKbRaf=requestAnimationFrame(mhKbApply);
 }
-if(window.visualViewport){window.visualViewport.addEventListener("resize",mhKbUpdate);}
+if(window.visualViewport){window.visualViewport.addEventListener("resize",mhKbUpdate);window.visualViewport.addEventListener("scroll",mhKbUpdate);}
 window.addEventListener("orientationchange",function(){setTimeout(mhKbUpdate,250);});
 (function(){
   var screen=document.getElementById("screen-mishehu");
@@ -17223,20 +17247,19 @@ window.addEventListener("orientationchange",function(){setTimeout(mhKbUpdate,250
 if(input){
   input.addEventListener("focus",function(){
     var keepTop=chat?chat.scrollTop:0, wasStick=mhStick;
-    [0,60,180,350].forEach(function(ms){setTimeout(function(){
-      if(window.scrollY)window.scrollTo(0,0);
+    [0,60,180,350,600].forEach(function(ms){setTimeout(function(){
+      mhKbApply();
       if(chat){if(wasStick)chat.scrollTop=chat.scrollHeight;else chat.scrollTop=keepTop;}
-      mhKbUpdate();
     },ms);});
   });
   input.addEventListener("blur",function(){
     setTimeout(mhKbUpdate,120);
     setTimeout(function(){
       if(document.activeElement!==input){
-        mhKbLast=0;
+        mhKbLast=0;mhVvLast="";
         document.documentElement.style.setProperty("--mh-kb","0px");
         document.documentElement.classList.remove("mh-kb-open");
-        if(window.scrollY&&mhChatLocked)window.scrollTo(0,0);
+        mhKbApply();
       }
     },650);
   });
@@ -17361,6 +17384,7 @@ window.__mishehuTest.send=send;
 window.__mishehuTest.clear=clearChat;
 window.__mishehuTest.count=function(){return chat.children.length;};
 window.__mishehuTest.scroll={near:mhNearBottom,stick:function(){return mhStick;},toBottom:scrollChatToBottom,chat:chat,down:mhDownBtn};
+window.__mishehuTest.kb={apply:mhKbApply};
 window.__mishehuTest.kb={update:mhKbUpdate,apply:mhKbApply,last:function(){return mhKbLast;}};
 window.__mishehuTest.fullscreen={sync:mhSyncChatOpen,locked:function(){return mhChatLocked;},prev:function(){return mhPrevScreen;}};
 window.__mishehuTest.ai={parseSse:aiParseSse,loadChats:aiLoadChats,saveChats:aiSaveChats,
