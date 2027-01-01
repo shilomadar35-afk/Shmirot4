@@ -2448,6 +2448,9 @@ h2.screen-title{font-size:26px;margin:0 0 2px}
 .mh-msg{max-width:min(92%,520px);min-width:0;box-sizing:border-box;padding:12px 15px;border-radius:20px;line-height:1.7;font-size:15.5px;white-space:pre-wrap;overflow-wrap:anywhere;scroll-margin-bottom:calc(var(--nav-h) + 150px + env(safe-area-inset-bottom,0px));animation:aloneIn .35s ease both}
 .mh-msg.bot{align-self:flex-start;background:linear-gradient(150deg,rgba(124,45,18,.45),rgba(80,7,36,.40));border:1px solid rgba(253,186,116,.45);border-bottom-right-radius:6px}
 .mh-msg.me{align-self:flex-end;background:rgba(8,145,178,.35);border:1px solid rgba(45,212,191,.45);border-bottom-left-radius:6px}
+.mh-phone{display:inline-flex;align-items:center;gap:5px;direction:ltr;unicode-bidi:embed;padding:3px 11px;margin:2px 1px;border-radius:999px;background:linear-gradient(135deg,#f59e0b,#ec4899);border:1px solid rgba(255,255,255,.55);color:#fff!important;text-decoration:none;font-weight:900;white-space:nowrap;box-shadow:0 4px 14px rgba(236,72,153,.35)}
+.mh-phone:active{transform:scale(.97)}
+.mh-wa{display:inline-flex;align-items:center;gap:4px;padding:3px 10px;margin:2px 1px;border-radius:999px;background:#128c4a;border:1px solid rgba(255,255,255,.5);color:#fff!important;text-decoration:none;font-weight:900;white-space:nowrap}
 .mh-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .mh-actions a,.mh-actions button{display:inline-block;max-width:100%;box-sizing:border-box;overflow-wrap:anywhere;padding:11px 15px;border-radius:999px;background:rgba(255,247,237,.14);border:1px solid rgba(253,186,116,.6);color:#fff7ed;text-decoration:none;font:inherit;font-weight:900;cursor:pointer}
 .mh-actions a.danger,.mh-actions button.danger{background:rgba(220,38,38,.35);border-color:rgba(248,113,113,.8)}
@@ -2507,7 +2510,7 @@ nav.bottom button[data-nav="mishehu"].active{color:#500724;background:linear-gra
 
 /* ===== צ'אט נקי במסך מלא: בלי חפיפות, בלי כפילויות, בלי גלילת עמוד ===== */
 html:has(#screen-mishehu.active),body:has(#screen-mishehu.active){overflow:hidden;height:100%}
-#screen-mishehu.active{position:fixed;z-index:30;top:0;bottom:max(calc(var(--nav-h) + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))),var(--mh-kb));left:50%;transform:translateX(-50%);width:min(560px,100%);padding:calc(8px + var(--safe-top)) 12px 10px;overflow:hidden;background:linear-gradient(180deg,rgba(2,6,23,.97),rgba(4,16,42,.97));animation:none}
+#screen-mishehu.active{position:fixed;z-index:30;top:0;bottom:var(--mh-kb);left:50%;transform:translateX(-50%);width:min(560px,100%);padding:calc(8px + var(--safe-top)) 12px 10px;overflow:hidden;background:linear-gradient(180deg,rgba(2,6,23,.97),rgba(4,16,42,.97));animation:none}
 #screen-mishehu.active>*{animation:none}
 #screen-mishehu .subnav,#screen-mishehu .mishehu-hero{display:none!important}
 #mishehuChatCard{position:relative;height:100%;min-height:0;margin:0;padding:12px;overflow:hidden}
@@ -2542,6 +2545,48 @@ html.mh-kb-open #mishehuChatCard,html.mh-kb-open .mh-inputrow,html.mh-kb-open .m
 html.mh-kb-open .mh-inputrow{backdrop-filter:none;-webkit-backdrop-filter:none;background:#081426}
 html.mh-kb-open .mishehu-chat{scroll-behavior:auto}
 html.mh-kb-open .mh-chips{display:none}
+
+/* ===== צ'אט מסך מלא כמו וואטסאפ: בלי ניווט תחתון בכלל, בלי גלילת עמוד ===== */
+html.mh-chat-open,html.mh-chat-open body{overflow:hidden!important;height:100dvh;overscroll-behavior:none}
+html.mh-chat-open body{position:fixed;inset:0;width:100%}
+html.mh-chat-open nav.bottom{display:none!important}
+#screen-mishehu.active{z-index:60;bottom:var(--mh-kb);padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+html.mh-kb-open #screen-mishehu.active{bottom:var(--mh-kb);padding-bottom:6px}
+.mh-back{flex:0 0 auto;min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid rgba(253,186,116,.65);background:rgba(255,247,237,.12);color:var(--text);font:inherit;font-size:15px;font-weight:900;cursor:pointer}
+.mh-back:active{transform:scale(.97)}
+
+/* ===== כותרת ומגירת צד כמו ChatGPT: ☰ היסטוריה, ✎ שיחה חדשה בולטת ===== */
+.mh-head{gap:6px}
+.mh-head h3{font-size:17px}
+.mh-head small{font-size:11px}
+.mh-hbtn{flex:0 0 auto;min-width:44px;min-height:44px;padding:8px 10px;border-radius:14px;border:1px solid rgba(253,186,116,.5);background:rgba(255,247,237,.09);color:var(--text);font:inherit;font-size:19px;font-weight:900;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;text-decoration:none}
+.mh-hbtn:active{transform:scale(.96)}
+.mh-hbtn.danger{background:rgba(220,38,38,.28);border-color:rgba(248,113,113,.7);color:#fecdd3;font-size:13px}
+.mh-newhead{background:linear-gradient(135deg,#f59e0b,#ec4899);border-color:rgba(255,255,255,.55);color:#fff;font-size:14px;padding:8px 13px;box-shadow:0 8px 20px rgba(236,72,153,.35)}
+.mh-back{min-height:44px;padding:8px 11px;font-size:14px;border-radius:14px}
+.mh-scrim{position:absolute;z-index:19;inset:0;background:rgba(2,6,23,.62);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+.mh-scrim[hidden]{display:none!important}
+.mh-drawer{top:0;bottom:0;inset-inline:0 auto;width:min(86vw,348px);border-radius:0 22px 22px 0;border-inline-start:0;padding:0;display:flex;flex-direction:column;overflow:hidden;transform:translateX(105%);transition:transform .28s ease}
+[dir="rtl"] .mh-drawer{border-radius:22px 0 0 22px}
+.mh-drawer.open{transform:none}
+.mh-drawer[hidden]{display:none!important}
+.mh-side-head{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:calc(12px + var(--safe-top)) 14px 10px;border-bottom:1px solid rgba(253,186,116,.25)}
+.mh-side-head b{flex:1;font-size:19px}
+.mh-side-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:12px 14px}
+.mh-search{width:100%;box-sizing:border-box;min-height:48px;padding:12px 14px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:var(--text);font:inherit;font-size:16px}
+.mh-search::placeholder{color:var(--muted)}
+.mh-histlist{display:grid;gap:6px;margin-top:10px}
+.mh-histrow{display:flex;align-items:stretch;gap:4px;border-radius:14px;border:1px solid transparent}
+.mh-histrow.active{background:rgba(236,72,153,.16);border-color:rgba(244,114,182,.55)}
+.mh-histopen{flex:1;min-width:0;text-align:right;padding:11px 12px;border:0;background:transparent;color:var(--text);font:inherit;cursor:pointer;border-radius:14px}
+.mh-histopen b{display:block;font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mh-histopen small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.mh-histdel{flex:0 0 auto;width:42px;border:0;background:transparent;color:#fda4af;font-size:16px;cursor:pointer;border-radius:14px}
+.mh-histempty{color:var(--muted);font-size:14px;line-height:1.6;padding:12px 4px}
+.mh-side-foot{flex:0 0 auto;padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid rgba(253,186,116,.25);background:rgba(5,13,32,.98)}
+.mh-newbig{width:100%;min-height:56px;border:0;border-radius:16px;background:linear-gradient(135deg,#f59e0b,#ec4899);color:#fff;font:inherit;font-size:18px;font-weight:900;cursor:pointer;box-shadow:0 12px 28px rgba(236,72,153,.4)}
+.mh-newbig:active{transform:scale(.98)}
+@media (prefers-reduced-motion:reduce){.mh-drawer{transition:none}}
 </style>
 </head>
 <body>
@@ -3043,20 +3088,20 @@ html.mh-kb-open .mh-chips{display:none}
   <section class="screen" id="screen-mishehu" aria-label="יש איתך מישהו">
     <div class="card alone-card" id="mishehuChatCard">
       <div class="mh-head">
-        <div class="mh-title"><h3>יש איתך מישהו ❤️</h3><small>בן שיח AI · השיחה נשמרת במכשיר שלך בלבד</small></div>
-        <a class="mh-iconbtn danger" href="tel:101" style="text-decoration:none">🚨 101</a>
-        <button type="button" class="mh-iconbtn" id="mhRefsBtn" aria-haspopup="dialog" aria-controls="mhDrawer">גורמים</button>
-        <button type="button" class="mh-iconbtn" id="mhMenuBtn" aria-haspopup="dialog" aria-controls="mhDrawer" aria-expanded="false">⋯</button>
+        <button type="button" class="mh-hbtn" id="mhMenuBtn" aria-haspopup="dialog" aria-controls="mhDrawer" aria-expanded="false" aria-label="פתיחת היסטוריית שיחות">☰</button>
+        <div class="mh-title"><h3>יש איתך מישהו ❤️</h3><small>בן שיח AI · נשמר במכשיר שלך בלבד</small></div>
+        <button type="button" class="mh-hbtn mh-newhead" id="mhNewChatHead" aria-label="שיחה חדשה">✎ חדשה</button>
+        <a class="mh-hbtn danger" href="tel:101" aria-label="חיוג חירום 101">🚨101</a>
+        <button type="button" class="mh-back" id="mhBackBtn" aria-label="חזרה לאפליקציה">חזרה ›</button>
       </div>
-      <div class="mh-drawer" id="mhDrawer" role="dialog" aria-label="אפשרויות שיחה וגורמי עזרה" hidden>
+      <div class="mh-scrim" id="mhScrim" hidden></div>
+      <div class="mh-drawer" id="mhDrawer" role="dialog" aria-label="היסטוריית שיחות, זיכרון וגורמי עזרה" hidden>
+        <div class="mh-side-head"><b>השיחות שלי</b><button type="button" class="mh-hbtn" id="mhDrawerClose" aria-label="סגירת התפריט">✕</button></div>
+        <div class="mh-side-scroll" id="mhSideScroll">
+        <input type="search" class="mh-search" id="mhSearch" placeholder="🔍 חיפוש שיחות…" aria-label="חיפוש שיחות" autocomplete="off">
+        <div class="mh-histlist" id="mhHistoryList" role="list" aria-label="שיחות קודמות במכשיר"></div>
         <h4>שיחה וזיכרון</h4>
         <p class="mh-note">בן שיח AI, לא מטפל ולא איש מקצוע. השיחה לא נשמרת בשרת שלנו ולא נשלחת לאף גורם בלי הסכמה מפורשת שלך. מול משתמשים אחרים אתה אנונימי לגמרי.</p>
-      <div class="mh-history">
-        <label for="mhHistory">שיחות קודמות במכשיר</label>
-        <select id="mhHistory" aria-label="בחירת שיחה קודמת"></select>
-        <button type="button" class="btn secondary small-btn" id="mhNewChat">➕ שיחה חדשה</button>
-        <button type="button" class="btn secondary small-btn" id="mhDeleteAll">מחק היסטוריה</button>
-      </div>
       <div class="mh-memory">
         <label><input type="checkbox" id="mhMemoryConsent"> אני מסכים שהבוט יזכור העדפות שאכתוב כאן</label>
         <textarea id="mhMemoryText" rows="2" maxlength="1500" placeholder="למשל: קוראים לי... אני אוהב תשובות קצרות. גר בעיר..."></textarea>
@@ -3072,7 +3117,9 @@ html.mh-kb-open .mh-chips{display:none}
         <div class="mh-ref"><b>מרכז הבודדים</b><br>זכויות, דיור, הטבות וחיבור לעמותות לחיילים בודדים. מוקד צה״ל <a href="tel:1111">1111</a> שלוחה 2 · וואטסאפ <a href="https://wa.me/972529437725" target="_blank" rel="noopener">052-9437725</a></div>
         <div class="mh-ref"><b>חירום</b><br>סכנה מיידית לחיים: מד״א <a href="tel:101">101</a> · משטרה <a href="tel:100">100</a>. אל תחכה לצ׳אט.</div>
         </div>
-        <div class="lone-actions"><button type="button" class="btn secondary small-btn" id="mhClear">🗑️ מחיקת שיחה</button><button type="button" class="btn secondary small-btn" id="mhDrawerClose">סגור</button></div>
+        <div class="lone-actions"><button type="button" class="btn secondary small-btn" id="mhClear">🗑️ מחיקת שיחה</button><button type="button" class="btn secondary small-btn" id="mhDeleteAll">מחק כל ההיסטוריה</button></div>
+        </div>
+        <div class="mh-side-foot"><button type="button" class="mh-newbig" id="mhNewChat">✎ שיחה חדשה</button></div>
       </div>
       <div class="mh-chips" id="mhChips" role="group" aria-label="פתיחי שיחה"></div>
       <div class="mh-shell" id="mhShell"><div class="mishehu-chat" id="mhChat" aria-live="polite" aria-label="שיחה עם הבוט"></div><button type="button" class="mh-down" id="mhDown" aria-label="חזרה להודעה האחרונה">↓</button>
@@ -9603,7 +9650,7 @@ function urlBase64ToUint8Array(base64){
 /* חותמת הגרסה: בכל עדכון שעולה לאתר (GitHub Pages) חייבים להחליף את
    המחרוזת הזו — ככה האפליקציה אצל החיילים מזהה שיש גרסה חדשה ומציעה
    להם לעדכן בלחיצה, באותו קישור ובאותו אייקון. */
-var APP_BUILD = "2027-01-01-keyboard-fix";
+var APP_BUILD = "2027-01-01-chat-sidebar";
 var pendingBuild = null, updateChecking = false, lastUpdateCheckAt = 0;
 function showUpdateBar(build){
   if (window.self !== window.top) return;
@@ -16845,6 +16892,27 @@ var chipsEl=document.getElementById("mhChips"),form=document.getElementById("mhF
     input=document.getElementById("mhInput"),clearBtn=document.getElementById("mhClear");
 var ctx={topic:"",stage:"",cat:"",urgency:"",body:"",alt:0,lastDest:"",lastText:"",solutions:[],solutionIndex:0},started=false,chatGen=0,pendingReply=null;
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+var MH_WA_VERIFIED={"0528451201":1,"0559571399":1,"0529437725":1};
+function mhPhoneHtml(raw){
+  var digits=raw.replace(/\D/g,"");
+  var tel=raw.replace(/[^0-9*+]/g,"");
+  if(tel.indexOf("+972")===0){tel="0"+tel.slice(4);digits=tel;}
+  var html='<a class="mh-phone" href="tel:'+tel+'" aria-label="חיוג ל'+esc(raw)+'">📞 '+esc(raw)+'</a>';
+  if(MH_WA_VERIFIED[digits])html+=' <a class="mh-wa" href="https://wa.me/972'+digits.slice(1)+'" target="_blank" rel="noopener">💬 וואטסאפ</a>';
+  return html;
+}
+function linkifyPhones(text){
+  var src=String(text==null?"":text);
+  var re=/(\+972[- ]?5\d[- ]?\d{3}[- ]?\d{4}|\*\d{4}|05\d[- ]\d{3}[- ]\d{4}|05\d[- ]\d{7}|05\d{8}|0[23489][- ]\d{3}[- ]\d{4}|0[23489][- ]\d{7}|0[23489]\d{7}|1[- ]?800[- ]\d{3}[- ]\d{3}|(?<![\d:.\/-])(?:1111|1201|1202|1203|101|100)(?![\d:.\/-]|\s*(?:שקל|₪|%|דולר|אחוז)))/g;
+  var out="",last=0,m;
+  while((m=re.exec(src))!==null){
+    out+=esc(src.slice(last,m.index))+mhPhoneHtml(m[0]);
+    last=m.index+m[0].length;
+  }
+  out+=esc(src.slice(last));
+  return out;
+}
+window.__mishehuPhoneLinks={linkify:linkifyPhones};
 var mhStick=true,mhDownBtn=document.getElementById("mhDown");
 function mhNearBottom(){return chat.scrollHeight-chat.scrollTop-chat.clientHeight<90;}
 function mhUpdateDown(){if(mhDownBtn)mhDownBtn.classList.toggle("show",!mhStick);}
@@ -16861,10 +16929,10 @@ function scrollChatToBottom(force,smooth){
 }
 function addMsg(who,text,actions,dest){
   var d=document.createElement("div"); d.className="mh-msg "+who;
-  d.innerHTML=esc(text);
+  d.innerHTML=(who==="bot"?linkifyPhones(text):esc(text));
   if(dest){
     var card=document.createElement("div"); card.className="mh-dest";
-    card.innerHTML='<div class="mh-dest-k">🎯 היעד המדויק שלך</div><b>'+esc(dest.title)+'</b><p>'+esc(dest.why)+'</p><p><b>איך פונים:</b> '+esc(dest.how)+'</p>'+(dest.say?'<p><b>משפט מוכן להגיד:</b> ״'+esc(dest.say)+'״</p>':'');
+    card.innerHTML='<div class="mh-dest-k">🎯 היעד המדויק שלך</div><b>'+esc(dest.title)+'</b><p>'+linkifyPhones(dest.why)+'</p><p><b>איך פונים:</b> '+linkifyPhones(dest.how)+'</p>'+(dest.say?'<p><b>משפט מוכן להגיד:</b> ״'+esc(dest.say)+'״</p>':'');
     if(dest.resources&&dest.resources.length){
       var rh=document.createElement("div"); rh.className="mh-resources";
       rh.innerHTML='<div class="mh-dest-k">📞 פתרונות אמיתיים לפנות אליהם</div>';
@@ -16937,13 +17005,30 @@ function aiNewConversation(){
   aiChats.unshift(c);aiCurrentId=c.id;aiSaveChats();aiRenderHistory();return c;
 }
 function aiRenderHistory(){
-  var sel=document.getElementById("mhHistory");if(!sel)return;
-  sel.innerHTML="";
-  if(!aiChats.length){var o=document.createElement("option");o.value="";o.textContent="אין שיחות קודמות";sel.appendChild(o);return;}
-  aiChats.forEach(function(c){
-    var o=document.createElement("option");o.value=c.id;
-    o.textContent=(c.title||"שיחה")+" · "+new Date(c.updated||Date.now()).toLocaleDateString("he-IL");
-    if(c.id===aiCurrentId)o.selected=true;sel.appendChild(o);
+  var list=document.getElementById("mhHistoryList");if(!list)return;
+  var qEl=document.getElementById("mhSearch");
+  var q=qEl?String(qEl.value||"").trim().toLowerCase():"";
+  list.innerHTML="";
+  var shown=aiChats.filter(function(c){
+    if(!q)return true;
+    if(String(c.title||"").toLowerCase().indexOf(q)>-1)return true;
+    return (c.messages||[]).some(function(m){return String(m.content||"").toLowerCase().indexOf(q)>-1;});
+  });
+  if(!shown.length){
+    var e=document.createElement("div");e.className="mh-histempty";
+    e.textContent=q?"לא נמצאו שיחות שמתאימות לחיפוש.":"עוד אין שיחות קודמות. לחץ ✎ שיחה חדשה ותתחיל לדבר.";
+    list.appendChild(e);return;
+  }
+  shown.forEach(function(c){
+    var row=document.createElement("div");row.className="mh-histrow"+(c.id===aiCurrentId?" active":"");row.setAttribute("role","listitem");
+    var open=document.createElement("button");open.type="button";open.className="mh-histopen";open.dataset.chatId=c.id;
+    var b=document.createElement("b");b.textContent=c.title||"שיחה";
+    var s=document.createElement("small");
+    s.textContent=new Date(c.updated||Date.now()).toLocaleDateString("he-IL")+" · "+(c.messages?c.messages.length:0)+" הודעות";
+    open.appendChild(b);open.appendChild(s);
+    var del=document.createElement("button");del.type="button";del.className="mh-histdel";del.dataset.delId=c.id;
+    del.textContent="🗑️";del.setAttribute("aria-label","מחיקת השיחה "+(c.title||""));
+    row.appendChild(open);row.appendChild(del);list.appendChild(row);
   });
 }
 function aiPush(role,content){
@@ -17019,7 +17104,7 @@ function aiSend(text,gen){
           if(buffer)aiParseSse(buffer+"\n\n",function(t){answer+=t;});
           aiBusy=false;
           if(answer.trim()){
-            bubble.textContent=answer;scrollChatToBottom(false,true);aiPush("assistant",answer);
+            bubble.innerHTML=linkifyPhones(answer);scrollChatToBottom(false,true);aiPush("assistant",answer);
             renderChips(["ספר לי עוד","מה אתה מציע?","בוא נצחק קצת","צריך עזרה מעשית"]);
           }else{
             if(bubble.parentNode)bubble.parentNode.removeChild(bubble);
@@ -17028,7 +17113,7 @@ function aiSend(text,gen){
           return;
         }
         buffer+=decoder.decode(chunk.value,{stream:true});
-        buffer=aiParseSse(buffer,function(t){answer+=t;bubble.textContent=answer;scrollChatToBottom(false,false);});
+        buffer=aiParseSse(buffer,function(t){answer+=t;bubble.innerHTML=linkifyPhones(answer);scrollChatToBottom(false,false);});
         return pump();
       });
     }
@@ -17059,7 +17144,36 @@ function start(){
   renderChips(AI_STARTERS);
 }
 form.addEventListener("submit",function(e){e.preventDefault();var v=input.value;input.value="";send(v);try{input.focus({preventScroll:true});}catch(err){}});
-var mhKbLast=-1,mhKbRaf=0;
+var mhKbLast=-1,mhKbRaf=0,mhPrevScreen="home",mhSavedScrollY=0,mhChatLocked=false;
+function mhSyncChatOpen(){
+  var screen=document.getElementById("screen-mishehu");
+  var open=!!(screen&&screen.classList.contains("active"));
+  if(open&&!mhChatLocked){
+    mhChatLocked=true;
+    if(!mhSavedScrollY)mhSavedScrollY=window.scrollY||window.pageYOffset||0;
+    document.documentElement.classList.add("mh-chat-open");
+    if(window.scrollY)window.scrollTo(0,0);
+  }else if(!open&&mhChatLocked){
+    mhChatLocked=false;
+    document.documentElement.classList.remove("mh-chat-open");
+    document.documentElement.classList.remove("mh-kb-open");
+    document.documentElement.style.setProperty("--mh-kb","0px");
+    mhKbLast=0;
+    if(input&&document.activeElement===input)input.blur();
+    var y=mhSavedScrollY;mhSavedScrollY=0;
+    requestAnimationFrame(function(){window.scrollTo(0,y);});
+  }
+  return open;
+}
+document.addEventListener("click",function(e){
+  var b=e.target&&e.target.closest?e.target.closest("[data-nav],[data-goto],[data-act-goto]"):null;
+  if(!b)return;
+  var dest=b.dataset.nav||b.dataset.goto||b.dataset.actGoto;
+  if(dest==="mishehu"){
+    var cur=document.querySelector(".screen.active");
+    if(cur&&cur.id!=="screen-mishehu"){mhPrevScreen=cur.id.replace("screen-","");mhSavedScrollY=window.scrollY||window.pageYOffset||0;}
+  }
+},true);
 function mhKbApply(){
   mhKbRaf=0;
   var vv=window.visualViewport;
@@ -17069,11 +17183,16 @@ function mhKbApply(){
   if(vv&&onChat)kb=Math.max(0,Math.round(window.innerHeight-vv.height-vv.offsetTop));
   if(kb<80)kb=0;
   if(Math.abs(kb-mhKbLast)<=1&&kb!==0)return;
-  var wasOpen=document.documentElement.classList.contains("mh-kb-open");
+  var keepTop=chat?chat.scrollTop:0, wasStick=mhStick;
   mhKbLast=kb;
   document.documentElement.style.setProperty("--mh-kb",kb+"px");
   document.documentElement.classList.toggle("mh-kb-open",kb>0);
-  if(kb>0&&!wasOpen)scrollChatToBottom(false,false);
+  if(window.scrollY)window.scrollTo(0,0);
+  requestAnimationFrame(function(){
+    if(!chat)return;
+    if(wasStick)chat.scrollTop=chat.scrollHeight;
+    else chat.scrollTop=keepTop;
+  });
 }
 function mhKbUpdate(){
   if(mhKbRaf)return;
@@ -17083,21 +17202,32 @@ if(window.visualViewport){window.visualViewport.addEventListener("resize",mhKbUp
 window.addEventListener("orientationchange",function(){setTimeout(mhKbUpdate,250);});
 (function(){
   var screen=document.getElementById("screen-mishehu");
-  if(screen&&window.MutationObserver){
-    new MutationObserver(function(){
-      if(!screen.classList.contains("active")){
-        mhKbLast=0;
-        document.documentElement.style.setProperty("--mh-kb","0px");
-        document.documentElement.classList.remove("mh-kb-open");
-        if(input&&document.activeElement===input)input.blur();
-      }
-    }).observe(screen,{attributes:true,attributeFilter:["class"]});
+  if(screen){
+    screen.addEventListener("touchmove",function(e){
+      var t=e.target;
+      if(t&&t.closest&&t.closest(".mishehu-chat,.mh-drawer,textarea,select,.mh-chips"))return;
+      e.preventDefault();
+    },{passive:false});
+    if(window.MutationObserver){
+      new MutationObserver(function(){mhSyncChatOpen();})
+        .observe(screen,{attributes:true,attributeFilter:["class"]});
+    }
   }
+  var back=document.getElementById("mhBackBtn");
+  if(back)back.addEventListener("click",function(){
+    if(input&&document.activeElement===input)input.blur();
+    if(typeof gotoScreen==="function")gotoScreen(mhPrevScreen&&mhPrevScreen!=="mishehu"?mhPrevScreen:"home");
+  });
+  mhSyncChatOpen();
 })();
 if(input){
   input.addEventListener("focus",function(){
-    setTimeout(mhKbUpdate,60);
-    setTimeout(mhKbUpdate,350);
+    var keepTop=chat?chat.scrollTop:0, wasStick=mhStick;
+    [0,60,180,350].forEach(function(ms){setTimeout(function(){
+      if(window.scrollY)window.scrollTo(0,0);
+      if(chat){if(wasStick)chat.scrollTop=chat.scrollHeight;else chat.scrollTop=keepTop;}
+      mhKbUpdate();
+    },ms);});
   });
   input.addEventListener("blur",function(){
     setTimeout(mhKbUpdate,120);
@@ -17106,6 +17236,7 @@ if(input){
         mhKbLast=0;
         document.documentElement.style.setProperty("--mh-kb","0px");
         document.documentElement.classList.remove("mh-kb-open");
+        if(window.scrollY&&mhChatLocked)window.scrollTo(0,0);
       }
     },650);
   });
@@ -17134,10 +17265,36 @@ function aiOpenConversation(id){
   aiRenderHistory(); renderChips(AI_STARTERS);
 }
 (function(){
-  var sel=document.getElementById("mhHistory"),nw=document.getElementById("mhNewChat"),del=document.getElementById("mhDeleteAll");
-  if(sel)sel.addEventListener("change",function(){if(sel.value)aiOpenConversation(sel.value);});
-  if(nw)nw.addEventListener("click",function(){var c=aiNewConversation();aiOpenConversation(c.id);});
+  var histList=document.getElementById("mhHistoryList"),search=document.getElementById("mhSearch"),
+      nw=document.getElementById("mhNewChat"),nwHead=document.getElementById("mhNewChatHead"),del=document.getElementById("mhDeleteAll");
+  function mhStartNew(){
+    if(window.__mishehuTest.drawer)window.__mishehuTest.drawer.set(false);
+    var c=aiNewConversation();aiOpenConversation(c.id);
+    if(input)try{input.focus({preventScroll:true});}catch(e){}
+  }
+  if(nw)nw.addEventListener("click",mhStartNew);
+  if(nwHead)nwHead.addEventListener("click",mhStartNew);
+  if(search)search.addEventListener("input",aiRenderHistory);
+  if(histList)histList.addEventListener("click",function(e){
+    var t=e.target&&e.target.closest?e.target:null;if(!t)return;
+    var delBtn=t.closest("[data-del-id]"),openBtn=t.closest("[data-chat-id]");
+    if(delBtn){
+      var delId=delBtn.dataset.delId,wasCurrent=delId===aiCurrentId;
+      aiChats=aiChats.filter(function(c){return c.id!==delId;});
+      if(wasCurrent)aiCurrentId="";
+      aiSaveChats();
+      if(wasCurrent){chat.innerHTML="";started=false;start();}
+      else aiRenderHistory();
+      if(typeof toast==="function")toast("השיחה נמחקה מהמכשיר");
+      return;
+    }
+    if(openBtn&&openBtn.dataset.chatId){
+      if(window.__mishehuTest.drawer)window.__mishehuTest.drawer.set(false);
+      aiOpenConversation(openBtn.dataset.chatId);
+    }
+  });
   if(del)del.addEventListener("click",function(){
+    if(window.__mishehuTest.drawer)window.__mishehuTest.drawer.set(false);
     chatGen++;aiBusy=false;aiChats=[];aiCurrentId="";aiSaveChats();chat.innerHTML="";started=false;start();
     if(typeof toast==="function")toast("כל היסטוריית השיחות נמחקה מהמכשיר");
   });
@@ -17163,23 +17320,38 @@ function aiOpenConversation(id){
 
 (function(){
   var drawer=document.getElementById("mhDrawer"),menu=document.getElementById("mhMenuBtn"),
-      refsBtn=document.getElementById("mhRefsBtn"),closeBtn=document.getElementById("mhDrawerClose"),
-      refsHead=document.getElementById("mhRefsHead");
-  function setDrawer(open,toRefs){
+      scrim=document.getElementById("mhScrim"),closeBtn=document.getElementById("mhDrawerClose"),
+      sideScroll=document.getElementById("mhSideScroll");
+  function setDrawer(open){
     if(!drawer)return;
-    drawer.hidden=!open;
+    if(open){
+      if(input&&document.activeElement===input)input.blur();
+      aiRenderHistory();
+      drawer.hidden=false;if(scrim)scrim.hidden=false;
+      requestAnimationFrame(function(){drawer.classList.add("open");});
+      if(sideScroll)sideScroll.scrollTop=0;
+    }else{
+      drawer.classList.remove("open");
+      if(scrim)scrim.hidden=true;
+      setTimeout(function(){if(!drawer.classList.contains("open"))drawer.hidden=true;},300);
+    }
     if(menu)menu.setAttribute("aria-expanded",open?"true":"false");
-    if(open){drawer.scrollTop=toRefs&&refsHead?Math.max(0,refsHead.offsetTop-12):0;}
   }
-  if(menu)menu.addEventListener("click",function(){setDrawer(drawer.hidden,false);});
-  if(refsBtn)refsBtn.addEventListener("click",function(){setDrawer(true,true);});
-  if(closeBtn)closeBtn.addEventListener("click",function(){setDrawer(false,false);});
+  if(menu)menu.addEventListener("click",function(){setDrawer(drawer.hidden||!drawer.classList.contains("open"));});
+  if(scrim)scrim.addEventListener("click",function(){setDrawer(false);});
+  if(closeBtn)closeBtn.addEventListener("click",function(){setDrawer(false);});
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"&&drawer&&drawer.classList.contains("open"))setDrawer(false);
+  });
   document.querySelectorAll('[data-nav]:not([data-nav="mishehu"])').forEach(function(b){
     b.addEventListener("click",function(){setDrawer(false,false);});
   });
   window.__mishehuTest.drawer={set:setDrawer,el:drawer};
 })();
-clearBtn.addEventListener("click",clearChat);
+clearBtn.addEventListener("click",function(){
+  if(window.__mishehuTest.drawer)window.__mishehuTest.drawer.set(false);
+  clearChat();
+});
 var restartBtn=document.getElementById("mhRestart");
 if(restartBtn) restartBtn.addEventListener("click",function(){clearBtn.click();});
 document.querySelectorAll('[data-goto="mishehu"],[data-nav="mishehu"],[data-act-goto="mishehu"]').forEach(function(b){
@@ -17190,6 +17362,7 @@ window.__mishehuTest.clear=clearChat;
 window.__mishehuTest.count=function(){return chat.children.length;};
 window.__mishehuTest.scroll={near:mhNearBottom,stick:function(){return mhStick;},toBottom:scrollChatToBottom,chat:chat,down:mhDownBtn};
 window.__mishehuTest.kb={update:mhKbUpdate,apply:mhKbApply,last:function(){return mhKbLast;}};
+window.__mishehuTest.fullscreen={sync:mhSyncChatOpen,locked:function(){return mhChatLocked;},prev:function(){return mhPrevScreen;}};
 window.__mishehuTest.ai={parseSse:aiParseSse,loadChats:aiLoadChats,saveChats:aiSaveChats,
   chats:function(){return aiChats;},current:aiCurrent,memory:aiMemory,
   setChats:function(list,id){aiChats=list||[];aiCurrentId=id||(aiChats[0]&&aiChats[0].id)||"";aiSaveChats();aiRenderHistory();}};
