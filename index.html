@@ -2499,10 +2499,10 @@ h2.screen-title{font-size:26px;margin:0 0 2px}
 /* יש איתך מישהו — עמדה בולטת וניתוב ליעד */
 .mishehu-entry{padding:22px 20px;border-width:2px;background:radial-gradient(circle at 88% 0%,rgba(251,191,36,.42),transparent 45%),linear-gradient(135deg,rgba(136,19,55,.92),rgba(124,45,18,.78),rgba(8,47,73,.88));box-shadow:0 18px 44px rgba(190,24,93,.38)}
 .mishehu-entry .le-ico{font-size:46px}.mishehu-entry b{font-size:25px}.mishehu-entry small{font-size:15px;color:#ffe4e6}
-nav.bottom{grid-template-columns:repeat(8,1fr)}
-nav.bottom.has-admin{grid-template-columns:repeat(9,1fr);width:min(680px,calc(100% - 8px))}
-nav.bottom button{font-size:11px;padding-inline:0}nav.bottom button svg{width:21px;height:21px}nav.bottom button[data-nav="shekem"]{color:#fbbf24;font-weight:900}nav.bottom button[data-nav="shekem"] .nav-ico{font-size:21px;line-height:1}nav.bottom button[data-nav="shekem"].active{color:#451a03;background:linear-gradient(160deg,#fde68a,#f59e0b);box-shadow:0 10px 26px rgba(245,158,11,.4)}
-nav.bottom.has-admin button{font-size:10.5px}nav.bottom.has-admin button svg{width:20px;height:20px}
+nav.bottom{grid-template-columns:repeat(7,1fr)}
+nav.bottom.has-admin{grid-template-columns:repeat(8,1fr);width:min(640px,calc(100% - 12px))}
+nav.bottom button{font-size:11.5px;padding-inline:0}nav.bottom button svg{width:22px;height:22px}
+nav.bottom.has-admin button{font-size:11px}nav.bottom.has-admin button svg{width:21px;height:21px}
 nav.bottom button[data-nav="mishehu"]{color:#fda4af;font-weight:900}
 nav.bottom button[data-nav="mishehu"] .nav-ico{font-size:23px;line-height:1;animation:alonePulse 2.6s ease-in-out infinite}
 nav.bottom button[data-nav="mishehu"].active{color:#500724;background:linear-gradient(160deg,#fecdd3,#fb7185 55%,#f59e0b);box-shadow:0 10px 26px rgba(244,63,94,.45)}
@@ -3543,7 +3543,7 @@ html.mh-kb-open #screen-mishehu.active{top:var(--mh-vv-top);height:var(--mh-vv-h
         <h3>🛠 פאנל מנהלים</h3>
         <span class="pill online">רק מנהלים</span>
       </div>
-      <p class="muted small" style="margin:8px 0 0;line-height:1.55">כמה חיילים נכנסו לאפליקציה, כמה נרשמו, ומה קורה בתוכן — מספרים אמיתיים מהשרת, מתעדכנים בלחיצה. העמדה הזאת מופיעה בסרגל רק בחשבון שלך; חייל שפותח את הקישור לא רואה אותה בכלל.</p>
+      <p class="muted small" style="margin:8px 0 0;line-height:1.55">כמה חיילים נכנסו לאפליקציה, כמה נרשמו, ומה קורה בתוכן — מספרים אמיתיים מהשרת, מתעדכנים בלחיצה. העמדה הזאת מופיעה במגירת העמדות רק בחשבון שלך; חייל שפותח את הקישור לא רואה אותה בכלל.</p>
       <div id="adminBody"><div class="muted" style="margin-top:14px">טוען נתונים מהשרת…</div></div>
       <div class="row" style="margin-top:16px">
         <button class="btn secondary" id="adminRefresh" type="button">רענן נתונים</button>
@@ -3553,17 +3553,28 @@ html.mh-kb-open #screen-mishehu.active{top:var(--mh-vv-top);height:var(--mh-vv-h
   </section>
 </div>
 
+<div class="nav-drawer-back" id="navDrawerBack" hidden></div>
+<div class="nav-wrap" id="navWrap">
+  <div class="nav-drawer" id="navDrawer" role="dialog" aria-label="עוד עמדות" aria-hidden="true">
+    <div class="nd-head"><b>עוד עמדות</b><span>גרור למטה או לחץ בחוץ לסגירה</span></div>
+    <div class="nd-grid">
+      <button data-nav="shekem" class="drawer-tile dt-shekem" aria-label="שקם, מבצעי כוורת והזמנה לבסיס"><span class="nav-ico" aria-hidden="true">🛒</span>שקם<small class="dt-sub">מבצעים והזמנה לבסיס</small></button>
+      <button data-nav="mishehu" class="drawer-tile dt-mishehu" aria-label="יש איתך מישהו, עמדת תמיכה אנונימית"><span class="nav-ico" aria-hidden="true">❤️</span>יש איתך<small class="dt-sub">תמיכה אנונימית</small></button>
+      <button data-nav="friends" class="drawer-tile dt-friends"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/><circle cx="17.5" cy="9" r="2.8"/><path d="M16.5 15.2c2.6.2 4.4 1.7 5 4.3"/></svg></span>קהילה<span class="badge people-nav-badge hidden" id="peopleBadge">0</span><small class="dt-sub">חברים ופיד הסבב</small></button>
+      <button data-nav="admin" id="adminNavBtn" class="drawer-tile dt-admin hidden"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>מנהלים<small class="dt-sub">רק בשבילך</small></button>
+    </div>
+  </div>
+  <button type="button" class="nav-drawer-handle" id="navDrawerHandle" aria-haspopup="dialog" aria-expanded="false" aria-controls="navDrawer" aria-label="עוד עמדות: שקם, יש איתך, קהילה. לחץ או גרור למעלה לפתיחה">
+    <span class="ndh-pill"><span class="ndh-chev" aria-hidden="true">⌃</span> עוד עמדות · שקם<span class="ndh-dot" id="navDrawerDot" hidden></span></span>
+  </button>
 <nav class="bottom" aria-label="ניווט ראשי">
   <button data-nav="home" class="active"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg></span>בית</button>
   <button data-nav="guards"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l7 2.5V11c0 5-3 8.4-7 10-4-1.6-7-5-7-10V5.5z"/><path d="M9 12l2 2 4-4.5" stroke-linecap="round"/></svg></span>שמירות</button>
-  <button data-nav="admin" id="adminNavBtn" class="hidden"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>מנהלים</button>
   <button type="button" class="nav-fab" id="fabBtn" aria-label="פעולות מהירות" aria-haspopup="dialog" aria-expanded="false"><span class="fab-circle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><span class="fab-label">פעולות</span></button>
-  <button data-nav="mishehu" aria-label="יש איתך מישהו, עמדת תמיכה אנונימית"><span class="nav-ico" aria-hidden="true">❤️</span>יש איתך</button>
   <button data-nav="games"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9h12a4 4 0 0 1 4 4v2a3 3 0 0 1-5.4 1.8L15 15H9l-1.6 1.8A3 3 0 0 1 2 15v-2a4 4 0 0 1 4-4z"/><path d="M7 12v3M5.5 13.5h3"/><circle cx="16.5" cy="12" r=".6" fill="currentColor"/><circle cx="18.5" cy="14" r=".6" fill="currentColor"/></svg></span>זירה<span class="badge arena-nav-badge hidden" id="arenaBadge">0</span></button>
-  <button data-nav="shekem" aria-label="שקם וכוורת"><span class="nav-ico" aria-hidden="true">🛒</span>שקם</button>
-  <button data-nav="friends"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.4 3.4-5 6.5-5s5.7 1.6 6.5 5"/><circle cx="17.5" cy="9" r="2.8"/><path d="M16.5 15.2c2.6.2 4.4 1.7 5 4.3"/></svg></span>קהילה<span class="badge people-nav-badge hidden" id="peopleBadge">0</span></button>
   <button data-nav="profile"><span class="nav-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.2-6 8-6s7 2 8 6"/></svg></span>פרופיל</button>
 </nav>
+</div>
 
 <div class="action-back" id="actionBack" hidden>
   <div class="action-sheet" role="dialog" aria-modal="true" aria-label="פעולות מהירות">
@@ -4204,13 +4215,13 @@ function gotoScreen(name){
   if (!name || !document.getElementById("screen-" + name)) return;
   $$(".screen").forEach(function(s){ s.classList.toggle("active", s.id === "screen-" + name); });
   var navName = (name === "people" || name === "lone") ? "friends" : name; /* חברים חיים בתוך אזור הקהילה */
-  $$("nav.bottom button[data-nav]").forEach(function(b){ b.classList.toggle("active", b.dataset.nav === navName); });
+  $$("nav.bottom button[data-nav], .nav-drawer button[data-nav]").forEach(function(b){ b.classList.toggle("active", b.dataset.nav === navName); });
   window.scrollTo({ top: 0 });
   if (name !== "games") stopGames();
   if (name === "profile" && !session) checkConnection();
   if (name === "lone" && typeof loadLoneBoard === "function") loadLoneBoard();
 }
-$$("nav.bottom button[data-nav]").forEach(function(b){
+$$("nav.bottom button[data-nav], .nav-drawer button[data-nav]").forEach(function(b){
   b.addEventListener("click", function(){ gotoScreen(b.dataset.nav); });
 });
 $$("[data-goto]").forEach(function(b){
@@ -9776,7 +9787,7 @@ function urlBase64ToUint8Array(base64){
 /* חותמת הגרסה: בכל עדכון שעולה לאתר (GitHub Pages) חייבים להחליף את
    המחרוזת הזו — ככה האפליקציה אצל החיילים מזהה שיש גרסה חדשה ומציעה
    להם לעדכן בלחיצה, באותו קישור ובאותו אייקון. */
-var APP_BUILD = "2027-01-01-shekem-clocks";
+var APP_BUILD = "2027-01-01-nav-drawer";
 var pendingBuild = null, updateChecking = false, lastUpdateCheckAt = 0;
 function showUpdateBar(build){
   if (window.self !== window.top) return;
@@ -17864,7 +17875,7 @@ window.__mishehuTest.ai={parseSse:aiParseSse,loadChats:aiLoadChats,saveChats:aiS
     /* התחברות/הרשמה מתוך הפרופיל היא הדרך לצאת ממצב אורח */
     if (t.closest("#authForm,#tabLogin,#tabSignup,#forgotBtn")) return true;
     /* ניווט תחתון לכל מסכי הצפייה (לא מנהלים, לא כפתור פעולות) */
-    var nav = t.closest("nav.bottom button[data-nav]");
+    var nav = t.closest("nav.bottom button[data-nav], .nav-drawer button[data-nav]");
     if (nav) return !!GUEST_BROWSE_SCREENS[nav.dataset.nav];
     var go = t.closest("[data-goto],[data-goto2],[data-goto3]");
     if (go) return !!GUEST_BROWSE_SCREENS[go.dataset.goto || go.dataset.goto2 || go.dataset.goto3];
@@ -17877,7 +17888,7 @@ window.__mishehuTest.ai={parseSse:aiParseSse,loadChats:aiLoadChats,saveChats:aiS
     if (arena && arena.dataset.arenaAction === "board-period") return true;
     /* פתיחה/סגירה/חזרה של תצוגות, מידע, סטוריז ומגירת הבוט */
     var ctl = t.closest("button,a,summary,[role='button']");
-    if (ctl && ctl.id && /^(bellBtn|calPrev|calNext|mhMenuBtn|mhDrawerClose|mhScrim|mhBackBtn|mhDown|storyPrev|storyNext|storyClose|viewsClose|infoClose|nightClose|updateNowBtn|updateLaterBtn|profileUpdateBtn|checkUpdateBtn)$/.test(ctl.id)) return true;
+    if (ctl && ctl.id && /^(bellBtn|calPrev|calNext|mhMenuBtn|mhDrawerClose|mhScrim|mhBackBtn|mhDown|navDrawerHandle|navDrawerBack|storyPrev|storyNext|storyClose|viewsClose|infoClose|nightClose|updateNowBtn|updateLaterBtn|profileUpdateBtn|checkUpdateBtn)$/.test(ctl.id)) return true;
     if (t.closest("summary")) return true;
     /* קישורי עזרה/חירום ומידע רשמי הם צפייה, לא פעולה באפליקציה */
     var link = t.closest("a[href]");
@@ -18352,6 +18363,192 @@ window.__mishehuTest.ai={parseSse:aiParseSse,loadChats:aiLoadChats,saveChats:aiS
   loadBoard();
   setInterval(loadBoard,60000);
   window.__ahmShekemGameTest={start:start,end:end,state:function(){return{playing:playing,score:score,timeLeft:timeLeft,best:best,items:items.length};}};
+})();
+</script>
+
+<style>
+/* ===== סרגל תחתון נגלל (1.1.2027) =====
+   רעיון של שילה: הסרגל הראשי לא עמוס — בית / שמירות / פעולות /
+   זירה / פרופיל. גרירה למעלה מהסרגל (או לחיצה על הידית) פותחת
+   מגירה עם שאר העמדות מסודרות: שקם, יש איתך, קהילה,
+   ומנהלים (רק למנהל). */
+.nav-wrap{position:fixed;z-index:50;left:50%;transform:translateX(-50%);
+  width:min(548px,calc(100% - 20px));
+  bottom:calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  display:flex;flex-direction:column;align-items:stretch}
+.nav-wrap nav.bottom{position:relative;left:auto;transform:none;width:100%;
+  bottom:auto;grid-template-columns:repeat(5,1fr)}
+.nav-wrap nav.bottom.has-admin{grid-template-columns:repeat(5,1fr);width:100%}
+.nav-wrap nav.bottom button{font-size:12.5px}
+.nav-wrap nav.bottom button svg{width:24px;height:24px}
+@media(max-width:380px){.nav-wrap nav.bottom button{font-size:11.5px}
+  .nav-wrap nav.bottom button svg{width:22px;height:22px}}
+/* ידית גרירה מעל הסרגל */
+.nav-drawer-handle{position:relative;z-index:1;align-self:flex-start;
+  background:none;border:0;padding:2px 4px 6px;cursor:pointer;
+  font:inherit;-webkit-tap-highlight-color:transparent;touch-action:none}
+.ndh-pill{display:inline-flex;align-items:center;gap:6px;
+  padding:5px 13px;border-radius:999px;font-size:12px;font-weight:900;
+  color:#a5f3fc;background:rgba(4,14,40,.82);
+  border:1px solid rgba(140,220,255,.38);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:0 10px 26px rgba(0,2,16,.55),inset 0 1px 0 rgba(190,240,255,.16);
+  transition:background .2s ease,color .2s ease}
+.ndh-chev{font-size:15px;line-height:1;transition:transform .3s ease}
+.nav-wrap.drawer-open .ndh-chev{transform:rotate(180deg)}
+.nav-drawer-handle.has-active .ndh-pill{color:#03222e;
+  background:linear-gradient(160deg,#a5f3fc,var(--accent) 55%,#2dd4bf);
+  box-shadow:0 10px 26px rgba(34,211,238,.42)}
+.ndh-dot{width:9px;height:9px;border-radius:50%;background:#fb7185;
+  box-shadow:0 0 0 3px rgba(251,113,133,.28)}
+.ndh-dot[hidden]{display:none!important}
+/* מגירת העמדות */
+.nav-drawer-back{position:fixed;inset:0;z-index:49;background:rgba(1,5,22,.55);
+  backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);
+  opacity:0;transition:opacity .25s ease}
+.nav-drawer-back[hidden]{display:none!important}
+.nav-drawer-back.show{opacity:1}
+.nav-drawer{margin-bottom:2px;padding:14px 14px 12px;border-radius:28px;
+  background:linear-gradient(170deg,rgba(18,48,108,.94),rgba(5,16,44,.97));
+  border:1px solid rgba(140,220,255,.34);
+  box-shadow:0 34px 80px rgba(0,2,16,.78),0 0 44px rgba(34,211,238,.16);
+  backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);
+  opacity:0;visibility:hidden;transform:translateY(26px) scale(.98);
+  max-height:0;padding-top:0;padding-bottom:0;margin-bottom:0;overflow:hidden;
+  transition:opacity .28s ease,transform .32s cubic-bezier(.2,1.2,.4,1),
+    max-height .32s ease,padding .32s ease,margin .32s ease,visibility 0s linear .32s}
+.nav-wrap.drawer-open .nav-drawer{opacity:1;visibility:visible;transform:none;
+  max-height:340px;padding:14px 14px 12px;margin-bottom:8px;
+  transition:opacity .28s ease,transform .32s cubic-bezier(.2,1.2,.4,1),
+    max-height .32s ease,padding .32s ease,margin .32s ease}
+.nd-head{display:flex;align-items:baseline;gap:10px;margin:0 4px 12px}
+.nd-head b{font-family:"Rubik",sans-serif;font-size:19px;font-weight:900;color:var(--text)}
+.nd-head span{font-size:12px;font-weight:700;color:var(--muted)}
+.nd-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:11px}
+.nav-drawer .drawer-tile{position:relative;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:3px;text-align:center;
+  min-height:96px;padding:14px 8px 12px;border-radius:22px;cursor:pointer;
+  font:inherit;font-size:16px;font-weight:900;color:var(--text);
+  background:rgba(10,30,72,.66);border:1px solid var(--glass-line);
+  transition:transform .18s ease,border-color .18s ease,background .18s ease}
+.nav-drawer .drawer-tile:active{transform:scale(.96)}
+.nav-drawer .drawer-tile .nav-ico{font-size:30px;line-height:1.1;padding:0}
+.nav-drawer .drawer-tile svg{width:30px;height:30px}
+.nav-drawer .drawer-tile .dt-sub{font-size:11.5px;font-weight:700;color:var(--muted);line-height:1.35}
+.nav-drawer .dt-shekem{background:linear-gradient(160deg,rgba(245,197,66,.24),rgba(10,30,72,.72));
+  border-color:rgba(245,197,66,.55)}
+.nav-drawer .dt-mishehu{color:#fda4af;
+  background:linear-gradient(160deg,rgba(136,19,55,.55),rgba(10,30,72,.72));
+  border-color:rgba(251,113,133,.55)}
+.nav-drawer .dt-mishehu .nav-ico{animation:alonePulse 2.6s ease-in-out infinite}
+.nav-drawer .dt-admin{color:#fcd34d;border-color:rgba(245,197,66,.5)}
+.nav-drawer .drawer-tile.active{color:#03222e;
+  background:linear-gradient(160deg,#a5f3fc,var(--accent) 55%,#2dd4bf);
+  box-shadow:0 10px 26px rgba(34,211,238,.42)}
+.nav-drawer .drawer-tile.active .dt-sub{color:#0b3a4a}
+.nav-drawer .dt-mishehu.active{color:#500724;
+  background:linear-gradient(160deg,#fecdd3,#fb7185 55%,#f59e0b);
+  box-shadow:0 10px 26px rgba(244,63,94,.45)}
+.nav-drawer .people-nav-badge{top:8px;inset-inline-start:auto;inset-inline-end:10px}
+/* הסתרת כל העטיפה יחד עם הסרגל: צ'אט מלא, מקלדת, משחק במסך מלא */
+html.mh-chat-open .nav-wrap,html.mh-kb-open .nav-wrap,
+body.game-fs-on .nav-wrap,body.game-overlay-lock .nav-wrap,
+html.mh-chat-open .nav-drawer-back,body.game-overlay-lock .nav-drawer-back{display:none!important}
+@media(prefers-reduced-motion:reduce){
+  .nav-drawer,.ndh-chev,.nav-drawer-back{transition:none}
+  .nav-drawer .dt-mishehu .nav-ico{animation:none}}
+</style>
+<script>
+(function(){
+  "use strict";
+  var wrap=document.getElementById("navWrap"),
+      drawer=document.getElementById("navDrawer"),
+      handle=document.getElementById("navDrawerHandle"),
+      back=document.getElementById("navDrawerBack"),
+      dot=document.getElementById("navDrawerDot");
+  if(!wrap||!drawer||!handle)return;
+  function isOpen(){return wrap.classList.contains("drawer-open");}
+  function setOpen(open){
+    wrap.classList.toggle("drawer-open",!!open);
+    handle.setAttribute("aria-expanded",open?"true":"false");
+    drawer.setAttribute("aria-hidden",open?"false":"true");
+    if(back){
+      if(open){back.hidden=false;
+        requestAnimationFrame(function(){back.classList.add("show");});}
+      else{back.classList.remove("show");
+        setTimeout(function(){if(!isOpen())back.hidden=true;},260);}
+    }
+  }
+  handle.addEventListener("click",function(){
+    if(suppressClick){suppressClick=false;return;}
+    setOpen(!isOpen());
+  });
+  if(back)back.addEventListener("click",function(){setOpen(false);});
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"&&isOpen())setOpen(false);
+  });
+  /* בחירת עמדה מהמגירה סוגרת אותה; כפתור הפעולות גם */
+  drawer.querySelectorAll("button[data-nav]").forEach(function(b){
+    b.addEventListener("click",function(){setOpen(false);});
+  });
+  var fab=document.getElementById("fabBtn");
+  if(fab)fab.addEventListener("click",function(){setOpen(false);});
+  /* גרירה למעלה מהסרגל/מהידית פותחת, גרירה למטה סוגרת.
+     גרירה אמיתית לא תפעיל גם לחיצה על הכפתור שמתחת לאצבע. */
+  var startY=null,startX=null,dragged=false,suppressClick=false;
+  function onDown(e){
+    var t=e.touches?e.touches[0]:e;
+    startY=t.clientY;startX=t.clientX;dragged=false;
+  }
+  function onMove(e){
+    if(startY===null)return;
+    var t=e.touches?e.touches[0]:e;
+    var dy=t.clientY-startY,dx=t.clientX-startX;
+    if(Math.abs(dy)>14&&Math.abs(dy)>Math.abs(dx)){
+      dragged=true;
+      if(e.cancelable)e.preventDefault();
+    }
+  }
+  function onUp(e){
+    if(startY===null)return;
+    var t=(e.changedTouches&&e.changedTouches[0])||e;
+    var dy=t.clientY-startY;
+    startY=null;startX=null;
+    if(dragged&&dy<-24){setOpen(true);suppressClick=true;}
+    else if(dragged&&dy>24&&isOpen()){setOpen(false);suppressClick=true;}
+    else if(dragged){suppressClick=true;}
+    if(suppressClick)setTimeout(function(){suppressClick=false;},350);
+    dragged=false;
+  }
+  [wrap].forEach(function(el){
+    el.addEventListener("touchstart",onDown,{passive:true});
+    el.addEventListener("touchmove",onMove,{passive:false});
+    el.addEventListener("touchend",onUp,{passive:true});
+    el.addEventListener("touchcancel",function(){startY=null;dragged=false;},{passive:true});
+    el.addEventListener("mousedown",onDown);
+    el.addEventListener("mousemove",onMove);
+    el.addEventListener("mouseup",onUp);
+  });
+  /* לחיצה שנולדה מגרירה לא תנווט בטעות */
+  wrap.addEventListener("click",function(e){
+    if(suppressClick&&e.target!==handle){
+      e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+    }
+  },true);
+  /* ידית מוארת כשעומדים בעמדה מהמגירה; נקודה כשיש התראת קהילה */
+  function syncHandle(){
+    var active=drawer.querySelector("button[data-nav].active");
+    handle.classList.toggle("has-active",!!active);
+    var badge=document.getElementById("peopleBadge");
+    if(dot&&badge)dot.hidden=badge.classList.contains("hidden");
+  }
+  if(window.MutationObserver){
+    new MutationObserver(syncHandle).observe(drawer,
+      {attributes:true,attributeFilter:["class"],subtree:true});
+  }
+  syncHandle();
+  window.__ahmNavDrawerTest={open:function(){setOpen(true);},
+    close:function(){setOpen(false);},isOpen:isOpen};
 })();
 </script>
 </body>
