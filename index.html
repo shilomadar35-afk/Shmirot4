@@ -9849,7 +9849,7 @@ function urlBase64ToUint8Array(base64){
 /* חותמת הגרסה: בכל עדכון שעולה לאתר (GitHub Pages) חייבים להחליף את
    המחרוזת הזו — ככה האפליקציה אצל החיילים מזהה שיש גרסה חדשה ומציעה
    להם לעדכן בלחיצה, באותו קישור ובאותו אייקון. */
-var APP_BUILD = "2027-01-01-guardian-tap";
+var APP_BUILD = "2027-01-01-guardian-fix";
 var pendingBuild = null, updateChecking = false, lastUpdateCheckAt = 0;
 function showUpdateBar(build){
   if (window.self !== window.top) return;
@@ -14149,7 +14149,6 @@ setTimeout(function(){ loadArena(true); }, 350);
       'כניסות נספרות פעם אחת לכל פתיחת אפליקציה, גם בלי הרשמה, בלי IP, בלי מיקום ובלי פרטים אישיים. ' +
       'משתמשים רשומים נספרים בנפרד.</p>';
     body.innerHTML = html;
-    if (pendingTitle) highlightEvent(pendingTitle);
     var t = new Date();
     updatedEl.textContent = "עודכן ב־" +
       String(t.getHours()).padStart(2, "0") + ":" + String(t.getMinutes()).padStart(2, "0");
@@ -18844,6 +18843,7 @@ html.mh-chat-open .nav-drawer-back,body.game-overlay-lock .nav-drawer-back{displ
         '</div>';
     }).join("");
     body.innerHTML = html;
+    if (pendingTitle) highlightEvent(pendingTitle);
     var t = new Date();
     upd.textContent = "עודכן ב־" + String(t.getHours()).padStart(2,"0") + ":" + String(t.getMinutes()).padStart(2,"0");
   }
