@@ -9810,7 +9810,7 @@ function urlBase64ToUint8Array(base64){
 /* חותמת הגרסה: בכל עדכון שעולה לאתר (GitHub Pages) חייבים להחליף את
    המחרוזת הזו — ככה האפליקציה אצל החיילים מזהה שיש גרסה חדשה ומציעה
    להם לעדכן בלחיצה, באותו קישור ובאותו אייקון. */
-var APP_BUILD = "2027-01-01-welcome-contact";
+var APP_BUILD = "2027-01-01-refresh-10";
 var pendingBuild = null, updateChecking = false, lastUpdateCheckAt = 0;
 function showUpdateBar(build){
   if (window.self !== window.top) return;
@@ -9941,6 +9941,40 @@ function initUpdateChecks(){
     checkForFreshBuild(true);
   });
   if (window.self !== window.top) return;
+  /* רענון אחרי היעדרות: אם האפליקציה הייתה ברקע/סגורה מעל 10 דקות
+     וחוזרים אליה, המסך עולה מחדש כמו כניסה חדשה — נתונים טריים,
+     בלי לאבד התחברות (החשבון נשמר במכשיר ולא נמחק ברענון). */
+  var AWAY_REFRESH_MS = 10 * 60 * 1000;
+  var awaySince = 0, awayRefreshing = false;
+  try { localStorage.removeItem("hm_away_since"); } catch (e) {}
+  function markAway(){
+    if (!awaySince) awaySince = Date.now();
+    try { localStorage.setItem("hm_away_since", String(awaySince)); } catch (e) {}
+  }
+  function checkAwayRefresh(){
+    if (awayRefreshing) return;
+    var since = awaySince;
+    if (!since){
+      try { since = parseInt(localStorage.getItem("hm_away_since") || "0", 10) || 0; } catch (e) {}
+    }
+    awaySince = 0;
+    try { localStorage.removeItem("hm_away_since"); } catch (e) {}
+    if (!since || Date.now() - since < AWAY_REFRESH_MS) return;
+    awayRefreshing = true;
+    var dir = location.pathname.replace(/[^/]*$/, "");
+    location.replace(dir + "?v=" + encodeURIComponent(APP_BUILD) + "&t=" + Date.now());
+  }
+  document.addEventListener("visibilitychange", function(){
+    if (document.visibilityState === "hidden") markAway();
+    else if (document.visibilityState === "visible") checkAwayRefresh();
+  });
+  window.addEventListener("pagehide", markAway);
+  window.addEventListener("pageshow", function(){
+    if (document.visibilityState === "visible") checkAwayRefresh();
+  });
+  window.addEventListener("blur", function(){
+    if (document.visibilityState !== "visible") markAway();
+  });
   checkForFreshBuild(false);
   setTimeout(function(){ checkForFreshBuild(false); }, 35 * 1000);
   document.addEventListener("visibilitychange", function(){
