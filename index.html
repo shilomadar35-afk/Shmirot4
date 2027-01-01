@@ -9662,7 +9662,7 @@ function urlBase64ToUint8Array(base64){
 /* חותמת הגרסה: בכל עדכון שעולה לאתר (GitHub Pages) חייבים להחליף את
    המחרוזת הזו — ככה האפליקציה אצל החיילים מזהה שיש גרסה חדשה ומציעה
    להם לעדכן בלחיצה, באותו קישור ובאותו אייקון. */
-var APP_BUILD = "2027-01-01-no-facebook";
+var APP_BUILD = "2027-01-01-welcome-soldier";
 var pendingBuild = null, updateChecking = false, lastUpdateCheckAt = 0;
 function showUpdateBar(build){
   if (window.self !== window.top) return;
@@ -17467,7 +17467,92 @@ window.__mishehuTest.ai={parseSse:aiParseSse,loadChats:aiLoadChats,saveChats:aiS
 #guestGate .gg-err.show{display:block}
 #guestGate .gg-forgot{background:none;border:0;color:#7dd3fc;font-weight:700;margin-top:10px}
 #guestBanner{display:none}
+#welcomeScreen{position:fixed;inset:0;z-index:10000;display:none;overflow-y:auto;background:radial-gradient(90% 55% at 50% -8%,rgba(34,211,238,.42) 0%,rgba(14,80,120,.34) 34%,transparent 68%),radial-gradient(70% 42% at 88% 18%,rgba(45,212,191,.18),transparent 70%),linear-gradient(180deg,#071a31 0%,#04101f 48%,#01050d 100%);color:#eaf6ff;padding:calc(env(safe-area-inset-top,0px) + 18px) 18px calc(env(safe-area-inset-bottom,0px) + 30px)}
+#welcomeScreen:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(circle,rgba(255,255,255,.9) 0 1px,transparent 1.6px),radial-gradient(circle,rgba(125,211,252,.8) 0 1px,transparent 1.5px);background-size:92px 92px,137px 137px;background-position:12px 20px,58px 74px;opacity:.34;animation:wsStars 7s ease-in-out infinite alternate}
+@keyframes wsStars{from{opacity:.2}to{opacity:.45}}
+#welcomeScreen .ws-wrap{position:relative}
+#welcomeScreen .ws-scene{position:relative;height:190px;margin:2px auto 18px;border-radius:28px;overflow:hidden;border:1px solid rgba(125,211,252,.34);background:linear-gradient(180deg,#08233f 0%,#06172b 58%,#020814 100%);box-shadow:0 24px 60px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12)}
+#welcomeScreen .ws-scene svg{width:100%;height:100%;display:block}
+#welcomeScreen .ws-beam{transform-origin:330px 54px;animation:wsBeam 6s ease-in-out infinite alternate}
+@keyframes wsBeam{from{transform:rotate(-7deg);opacity:.55}to{transform:rotate(8deg);opacity:.9}}
+#welcomeScreen .ws-soldier{animation:wsBreathe 3.8s ease-in-out infinite;transform-origin:200px 150px}
+@keyframes wsBreathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+#welcomeScreen .ws-moonGlow{animation:wsMoon 4.5s ease-in-out infinite alternate}
+@keyframes wsMoon{from{opacity:.45}to{opacity:.85}}
+@media (prefers-reduced-motion:reduce){#welcomeScreen:before,#welcomeScreen .ws-beam,#welcomeScreen .ws-soldier,#welcomeScreen .ws-moonGlow,#welcomeScreen .ws-join{animation:none!important}}
+#welcomeScreen.show{display:block}
+#welcomeScreen .ws-wrap{max-width:440px;margin:0 auto;text-align:center}
+#welcomeScreen .ws-logo{width:118px;height:118px;object-fit:contain;border-radius:28px;box-shadow:0 18px 50px rgba(34,211,238,.35),0 0 0 1px rgba(125,211,252,.35);margin:6px auto 16px;display:block;background:rgba(255,255,255,.05)}
+#welcomeScreen h1{font-family:"Rubik",sans-serif;font-size:34px;line-height:1.2;margin:0 0 10px}
+#welcomeScreen .ws-tag{font-size:20px;font-weight:900;background:linear-gradient(90deg,#7dd3fc,#2dd4bf);-webkit-background-clip:text;background-clip:text;color:transparent;margin:0 0 18px}
+#welcomeScreen .ws-lead{color:#cfeaff;line-height:1.7;font-size:17px;margin:0 0 20px}
+#welcomeScreen .ws-features{display:grid;gap:12px;text-align:right;margin:0 0 22px}
+#welcomeScreen .ws-feature{background:rgba(255,255,255,.06);border:1px solid rgba(125,211,252,.25);border-radius:20px;padding:15px 16px;line-height:1.65;backdrop-filter:blur(8px);box-shadow:0 10px 30px rgba(0,0,0,.18)}
+#welcomeScreen .ws-ready{font-size:19px;font-weight:900;margin:0 0 14px}
+#welcomeScreen .ws-join{position:sticky;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);z-index:2;width:100%;padding:19px 17px;border:1px solid rgba(255,255,255,.38);border-radius:20px;background:linear-gradient(135deg,#1d4ed8,#06b6d4 58%,#2dd4bf);color:#fff;font-size:19px;font-weight:900;box-shadow:0 18px 44px rgba(34,211,238,.45),0 0 0 5px rgba(34,211,238,.12);cursor:pointer;animation:wsJoinPulse 2.4s ease-in-out infinite}
+@keyframes wsJoinPulse{0%,100%{box-shadow:0 18px 44px rgba(34,211,238,.4),0 0 0 4px rgba(34,211,238,.1)}50%{box-shadow:0 20px 52px rgba(45,212,191,.58),0 0 0 8px rgba(45,212,191,.16)}}
+#welcomeScreen .ws-login{margin:16px 0 0;color:#cfeaff}
+#welcomeScreen .ws-login button{background:none;border:0;color:#7dd3fc;font:inherit;font-weight:900;text-decoration:underline;cursor:pointer;padding:0}
+#welcomeScreen .ws-guest{width:100%;padding:14px;margin-top:16px;border-radius:16px;border:1px solid rgba(125,211,252,.5);background:rgba(255,255,255,.05);color:#eaf6ff;font-size:16px;font-weight:900;cursor:pointer}
+#welcomeScreen .ws-foot{color:#8fb3cc;font-weight:800;margin:20px 0 0}
 </style>
+<div id="welcomeScreen" role="dialog" aria-modal="true" aria-label="ברוכים הבאים לעל המשמר">
+  <div class="ws-wrap">
+    <img class="ws-logo" data-img="logo" alt="על המשמר">
+    <div class="ws-scene" aria-hidden="true">
+      <svg viewBox="0 0 400 190" preserveAspectRatio="xMidYMid slice" focusable="false">
+        <defs>
+          <linearGradient id="wsSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a2d50"/><stop offset=".62" stop-color="#06172b"/><stop offset="1" stop-color="#020814"/></linearGradient>
+          <linearGradient id="wsBeamGrad" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fef9c3" stop-opacity=".75"/><stop offset="1" stop-color="#fef9c3" stop-opacity="0"/></linearGradient>
+          <radialGradient id="wsMoonGrad"><stop offset="0" stop-color="#fefce8"/><stop offset=".55" stop-color="#fde68a"/><stop offset="1" stop-color="#f59e0b" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="400" height="190" fill="url(#wsSky)"/>
+        <circle class="ws-moonGlow" cx="62" cy="42" r="34" fill="url(#wsMoonGrad)"/>
+        <path d="M74 25a24 24 0 1 0 12 34A27 27 0 0 1 74 25Z" fill="#fef3c7"/>
+        <g fill="#e0f2fe"><circle cx="118" cy="28" r="1.6"/><circle cx="166" cy="48" r="1.2"/><circle cx="238" cy="25" r="1.5"/><circle cx="292" cy="66" r="1.2"/><circle cx="28" cy="92" r="1.3"/><circle cx="352" cy="30" r="1.4"/></g>
+        <polygon class="ws-beam" points="330,54 92,172 238,184" fill="url(#wsBeamGrad)"/>
+        <path d="M0 158 Q90 138 178 154 T400 146 V190 H0Z" fill="#03101f"/>
+        <path d="M0 170 Q120 154 235 166 T400 160 V190 H0Z" fill="#010711"/>
+        <g stroke="#164e63" stroke-width="3" opacity=".75"><path d="M18 164v-28M58 166v-30M98 164v-27M302 162v-28M342 164v-31M382 162v-27"/><path d="M8 145h112M292 143h112" stroke-width="2"/></g>
+        <g>
+          <path d="M310 150v-82h42v82" fill="none" stroke="#0f3b57" stroke-width="7"/>
+          <path d="M300 72h62l-8-24h-46Z" fill="#082f49" stroke="#155e75" stroke-width="2"/>
+          <rect x="318" y="54" width="26" height="15" rx="3" fill="#fde68a" opacity=".92"/>
+          <path d="M310 104h42M310 128h42" stroke="#155e75" stroke-width="4"/>
+        </g>
+        <g class="ws-soldier">
+          <ellipse cx="198" cy="172" rx="48" ry="8" fill="#000" opacity=".45"/>
+          <path d="M181 171l7-48h17l8 48h-14l-5-34-5 34Z" fill="#071827"/>
+          <path d="M174 126q-4-34 11-48 13-12 28 0 15 14 11 48-25 9-50 0Z" fill="#0b2a42"/>
+          <path d="M176 88q-22 14-28 38l13 5q8-20 20-29Z" fill="#09263c"/>
+          <path d="M222 88q24 10 34 30l-12 7q-10-17-24-25Z" fill="#09263c"/>
+          <circle cx="199" cy="62" r="17" fill="#0d314e"/>
+          <path d="M178 60q3-22 21-22t21 22q-21-7-42 0Z" fill="#123f5f"/>
+          <rect x="174" y="58" width="50" height="7" rx="3.5" fill="#164e63"/>
+          <path d="M184 92h31l4 34h-39Z" fill="#082f49" opacity=".9"/>
+          <path d="M190 99h19M190 110h19" stroke="#22d3ee" stroke-width="2" opacity=".55"/>
+          <path d="M226 104l48 30" stroke="#020617" stroke-width="7" stroke-linecap="round"/>
+          <path d="M258 124l17 10" stroke="#164e63" stroke-width="4" stroke-linecap="round"/>
+        </g>
+        <path d="M0 184h400" stroke="#22d3ee" stroke-width="2" opacity=".28"/>
+      </svg>
+    </div>
+    <h1>ברוכים הבאים לעל המשמר 🇮🇱</h1>
+    <p class="ws-tag">השמירה שלך. הזמן שלך. העולם שלך.</p>
+    <p class="ws-lead">השמירות בצבא לא חייבות להיראות כמו פעם.<br>הכירו את על המשמר – המקום שהופך את חוויית השמירה למשהו אחר.</p>
+    <div class="ws-features">
+      <div class="ws-feature">🎯 ניהול שמירות – סדר, ארגון ושליטה בלוח השמירות שלך.</div>
+      <div class="ws-feature">🎮 משחקים עם חברים – פוקר, שש בש ועוד דרכים להעביר את הזמן ביחד.</div>
+      <div class="ws-feature">🤖 AI חכם – מישהו לדבר איתו, להתייעץ ולשאול שאלות.</div>
+      <div class="ws-feature">🏆 קהילה ואתגרים – כי גם בשמירה אפשר ליהנות ולהתחבר.</div>
+    </div>
+    <p class="ws-ready">מוכנים להפוך את השמירה למשהו אחר?</p>
+    <button type="button" class="ws-join" id="wsJoinBtn">הצטרפו עכשיו – ההרשמה בחינם</button>
+    <p class="ws-login">כבר יש לכם חשבון? <button type="button" id="wsLoginBtn">התחברו כאן</button>.</p>
+    <button type="button" class="ws-guest" id="wsGuestBtn">כניסה כאורח 👀 לצפייה בלבד</button>
+    <p class="ws-foot">על המשמר – כי גם לשמירה מגיע שדרוג.</p>
+  </div>
+</div>
 <div id="guestGate" role="dialog" aria-modal="true" aria-label="כניסה לעל המשמר">
   <div class="gg-wrap">
     <div class="gg-shield" aria-hidden="true">🛡️</div>
@@ -17501,21 +17586,24 @@ window.__mishehuTest.ai={parseSse:aiParseSse,loadChats:aiLoadChats,saveChats:aiS
 (function(){
   var LS_GUEST = "ahm-guest-mode";
   var gate = document.getElementById("guestGate");
+  var welcome = document.getElementById("welcomeScreen");
+  var welcomeDismissed = false;
   var mode = "login";
   function isLogged(){ try { return !!(typeof session !== "undefined" && session && session.user); } catch(e){ return false; } }
   function isGuest(){ try { return localStorage.getItem(LS_GUEST) === "1"; } catch(e){ return false; } }
   function setGuest(on){ try { if (on) localStorage.setItem(LS_GUEST, "1"); else localStorage.removeItem(LS_GUEST); } catch(e){} }
   window.__ahmIsGuest = function(){ return !isLogged() && isGuest(); };
   function sync(){
-    if (isLogged()){ setGuest(false); gate.classList.remove("show"); document.documentElement.classList.remove("mh-gate-open"); return; }
+    if (isLogged()){ setGuest(false); if (welcome) welcome.classList.remove("show"); gate.classList.remove("show"); document.documentElement.classList.remove("mh-gate-open"); return; }
     var show = !isGuest();
+    if (welcome) welcome.classList.toggle("show", show && !welcomeDismissed);
     gate.classList.toggle("show", show);
     document.documentElement.classList.toggle("mh-gate-open", show);
     renderGuestBanner();
   }
   window.__ahmGateSync = sync;
   window.__ahmRequireLogin = function(msg){
-    setGuest(false); sync(); setMode("login");
+    welcomeDismissed = true; setGuest(false); sync(); setMode("login");
     var err = document.getElementById("ggErr");
     if (err){ err.textContent = msg || "צריך להתחבר 🛡️"; err.classList.add("show"); }
     if (typeof toast === "function") toast(msg || "צריך להתחבר 🛡️");
@@ -17570,6 +17658,12 @@ window.__mishehuTest.ai={parseSse:aiParseSse,loadChats:aiLoadChats,saveChats:aiS
     err.textContent = "אם האימייל רשום, נשלח אליו קישור לאיפוס סיסמה. בדוק את תיבת הדואר.";
     err.classList.add("show");
   });
+  var wsJoin = document.getElementById("wsJoinBtn");
+  if (wsJoin) wsJoin.addEventListener("click", function(){ welcomeDismissed = true; sync(); setMode("signup"); gate.scrollTop = 0; });
+  var wsLogin = document.getElementById("wsLoginBtn");
+  if (wsLogin) wsLogin.addEventListener("click", function(){ welcomeDismissed = true; sync(); setMode("login"); gate.scrollTop = 0; });
+  var wsGuest = document.getElementById("wsGuestBtn");
+  if (wsGuest) wsGuest.addEventListener("click", function(){ welcomeDismissed = true; document.getElementById("ggGuestBtn").click(); });
   document.getElementById("ggGuestBtn").addEventListener("click", function(){
     setGuest(true); sync();
     if (typeof gotoScreen === "function") gotoScreen("home");
@@ -17637,7 +17731,7 @@ window.__mishehuTest.ai={parseSse:aiParseSse,loadChats:aiLoadChats,saveChats:aiS
   }
   function guestAllowedClick(t){
     if (!t || !t.closest) return false;
-    if (t.closest("#guestGate")) return true;
+    if (t.closest("#guestGate,#welcomeScreen")) return true;
     if (t.closest("#guestSignupBtn,#guestExitBtn")) return true;
     /* התחברות/הרשמה מתוך הפרופיל היא הדרך לצאת ממצב אורח */
     if (t.closest("#authForm,#tabLogin,#tabSignup,#forgotBtn")) return true;
@@ -17733,11 +17827,11 @@ window.__mishehuTest.ai={parseSse:aiParseSse,loadChats:aiLoadChats,saveChats:aiS
   }
   /* יציאה מהחשבון מחזירה לשער */
   var logout = document.getElementById("logoutBtn");
-  if (logout) logout.addEventListener("click", function(){ setGuest(false); setTimeout(sync, 350); });
+  if (logout) logout.addEventListener("click", function(){ welcomeDismissed = false; setGuest(false); setTimeout(sync, 350); });
   window.addEventListener("storage", function(){ setTimeout(sync, 100); });
   setInterval(sync, 1500);
   sync();
-  window.__ahmGateTest = { sync: sync, isGuest: isGuest, setGuest: setGuest, gate: gate };
+  window.__ahmGateTest = { sync: sync, isGuest: isGuest, setGuest: setGuest, gate: gate, welcome: welcome, welcomeDismissed: function(){ return welcomeDismissed; } };
 })();
 </script>
 <script>
