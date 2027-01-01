@@ -9656,7 +9656,7 @@ function urlBase64ToUint8Array(base64){
 /* חותמת הגרסה: בכל עדכון שעולה לאתר (GitHub Pages) חייבים להחליף את
    המחרוזת הזו — ככה האפליקציה אצל החיילים מזהה שיש גרסה חדשה ומציעה
    להם לעדכן בלחיצה, באותו קישור ובאותו אייקון. */
-var APP_BUILD = "2027-01-01-guest-gate";
+var APP_BUILD = "2027-01-01-social-login";
 var pendingBuild = null, updateChecking = false, lastUpdateCheckAt = 0;
 function showUpdateBar(build){
   if (window.self !== window.top) return;
@@ -17440,7 +17440,7 @@ window.__mishehuTest.ai={parseSse:aiParseSse,loadChats:aiLoadChats,saveChats:aiS
   <div class="gg-wrap">
     <div class="gg-shield" aria-hidden="true">🛡️</div>
     <h1>על המשמר</h1>
-    <p class="gg-sub">השמירה שלך, החוויה שלך.<br>כדי להיכנס למשחקים, לקהילה ולהכול — מתחברים, נרשמים, או נכנסים כאורח.</p>
+    <p class="gg-sub">השמירה שלך, החוויה שלך.<br>כדי להיכנס למשחקים, לקהילה ולהכול — חייבים להתחבר. בלי חשבון אי אפשר לשחק.</p>
     <div class="gg-card">
       <div class="gg-tabs">
         <button type="button" id="ggTabLogin" class="active">התחברות</button>
@@ -17454,8 +17454,9 @@ window.__mishehuTest.ai={parseSse:aiParseSse,loadChats:aiLoadChats,saveChats:aiS
         <button class="gg-main" id="ggSubmit" type="submit">התחברות</button>
       </form>
       <button type="button" class="gg-forgot" id="ggForgot">שכחתי סיסמה</button>
-      <button type="button" class="gg-guest" id="ggGuestBtn">כניסה כאורח 👀</button>
-      <p class="gg-note">אורח יכול לשחק מול בוט ולצפות בקהילה. סבב משותף, פרסום, חברים ופוקר עם חברים דורשים חשבון — כדי שהכול יישמר לך.</p>
+      <button type="button" class="gg-guest" id="ggGoogleBtn">המשך עם Google</button>
+      <button type="button" class="gg-guest" id="ggAppleBtn">המשך עם Apple / iCloud</button>
+      <p class="gg-note">אין כניסת אורח. משחקים, קהילה והכול פתוחים רק למי שמחובר — במייל, Google או Apple.</p>
     </div>
   </div>
 </div>
@@ -17474,7 +17475,8 @@ window.__mishehuTest.ai={parseSse:aiParseSse,loadChats:aiLoadChats,saveChats:aiS
   window.__ahmIsGuest = function(){ return !isLogged() && isGuest(); };
   function sync(){
     if (isLogged()){ setGuest(false); gate.classList.remove("show"); document.documentElement.classList.remove("mh-gate-open"); return; }
-    var show = !isGuest();
+    setGuest(false);
+    var show = true;
     gate.classList.toggle("show", show);
     document.documentElement.classList.toggle("mh-gate-open", show);
     renderGuestBanner();
@@ -17530,11 +17532,32 @@ window.__mishehuTest.ai={parseSse:aiParseSse,loadChats:aiLoadChats,saveChats:aiS
     err.textContent = "אם האימייל רשום, נשלח אליו קישור לאיפוס סיסמה. בדוק את תיבת הדואר.";
     err.classList.add("show");
   });
-  document.getElementById("ggGuestBtn").addEventListener("click", function(){
-    setGuest(true); sync();
-    if (typeof gotoScreen === "function") gotoScreen("home");
-    if (typeof toast === "function") toast("נכנסת כאורח 👀 אפשר לשחק ולצפות, להרשמה לחץ פרופיל");
-  });
+  function oauth(provider){
+    var err = document.getElementById("ggErr");
+    err.textContent = "מעביר אותך להתחברות עם " + (provider === "google" ? "Google" : "Apple") + "… אם הספק עוד לא הופעל בשרת, חזור והתחבר במייל.";
+    err.classList.add("show");
+    var redirect = location.origin + location.pathname;
+    location.href = SUPABASE_URL + "/auth/v1/authorize?provider=" + provider + "&redirect_to=" + encodeURIComponent(redirect);
+  }
+  document.getElementById("ggGoogleBtn").addEventListener("click", function(){ oauth("google"); });
+  document.getElementById("ggAppleBtn").addEventListener("click", function(){ oauth("apple"); });
+  /* חזרה מ-Google/Apple: שומרים session מה-hash ומנקים את הכתובת */
+  (function oauthCallback(){
+    var h = String(location.hash || "");
+    if (h.indexOf("access_token=") < 0 || h.indexOf("type=recovery") >= 0) return;
+    var q = new URLSearchParams(h.slice(1));
+    var at = q.get("access_token"), rt = q.get("refresh_token");
+    if (!at || !rt) return;
+    fetch(SUPABASE_URL + "/auth/v1/user", { headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + at } })
+    .then(function(r){ return r.json(); })
+    .then(function(user){
+      if (!user || !user.id) throw new Error("no user");
+      var sess = { access_token: at, refresh_token: rt, user: user };
+      try { localStorage.setItem("al-hamishmar-session", JSON.stringify(sess)); } catch(e){}
+      try { history.replaceState(null, "", location.pathname + location.search); } catch(e){}
+      location.reload();
+    }).catch(function(){});
+  })();
   /* באנר אורח בפרופיל: הרשמה או יציאה מאורח חזרה לשער */
   function renderGuestBanner(){
     var card = document.getElementById("authCard");
@@ -17555,14 +17578,14 @@ window.__mishehuTest.ai={parseSse:aiParseSse,loadChats:aiLoadChats,saveChats:aiS
         setGuest(false); sync();
       });
     }
-    banner.style.display = (!isLogged() && isGuest()) ? "block" : "none";
+    banner.style.display = "none";
   }
   /* פעולות אישיות לאורח: הסבר קצר והפניה להרשמה */
   var PERSONAL = "#createRot,#joinRot,#joinRot2,#addFriend,#storyAddBtn,#storyPublish,#feedPublish,#pollCreate,#pkFriends,#pfJoin,#pfCreate,#lonePublish,#wallPublish,#bgCreate,#bgJoin," +
     "[data-people-action]:not([data-people-action='login']):not([data-people-action='retry'])," +
     "[data-arena-action='create'],[data-arena-action='accept'],[data-arena-action='rematch']";
   document.addEventListener("click", function(ev){
-    if (isLogged() || !isGuest()) return;
+    if (isLogged()) return;
     var t = ev.target && ev.target.closest ? ev.target.closest(PERSONAL) : null;
     if (!t){
       var btn = ev.target && ev.target.closest ? ev.target.closest("button") : null;
