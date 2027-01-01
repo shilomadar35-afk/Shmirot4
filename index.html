@@ -9849,7 +9849,7 @@ function urlBase64ToUint8Array(base64){
 /* חותמת הגרסה: בכל עדכון שעולה לאתר (GitHub Pages) חייבים להחליף את
    המחרוזת הזו — ככה האפליקציה אצל החיילים מזהה שיש גרסה חדשה ומציעה
    להם לעדכן בלחיצה, באותו קישור ובאותו אייקון. */
-var APP_BUILD = "2027-01-01-guardian-fix";
+var APP_BUILD = "2027-01-01-signup-upgrade";
 var pendingBuild = null, updateChecking = false, lastUpdateCheckAt = 0;
 function showUpdateBar(build){
   if (window.self !== window.top) return;
@@ -14140,6 +14140,23 @@ setTimeout(function(){ loadArena(true); }, 350);
       }).join("");
     }
 
+    var f = (d.funnel && typeof d.funnel === "object") ? d.funnel : null;
+    if (f){
+      var fe = (f.events_7d && typeof f.events_7d === "object") ? f.events_7d : {};
+      html += '<div class="admin-sec">משפך הרשמה — 7 ימים (אנונימי)</div>' +
+        '<div class="admin-grid">' +
+        stat("ראו מסך פתיחה", fe.welcome_view) +
+        stat("לחצו הרשמה", fe.signup_click) +
+        stat("לחצו Google", fe.google_click) +
+        stat("התחילו הרשמת אימייל", fe.email_signup_start) +
+        stat("השלימו הרשמה", fe.signup_complete, "live") +
+        stat("נכנסו כאורח", fe.guest_enter) +
+        stat("אורח ניסה פעולה", fe.guest_blocked) +
+        '<div class="admin-stat"><b>' + (fe.welcome_view > 0 ? Math.round((fe.signup_complete || 0) / fe.welcome_view * 100) + "%" : "—") + '</b><span>המרה ממסך פתיחה</span></div>' +
+        '</div>' +
+        '<p class="muted small" style="margin:12px 0 0;line-height:1.55">כל שלב נספר פעם אחת לסשן, בלי פרטים אישיים. ככה רואים בדיוק באיזה שלב אנשים נוטשים.</p>';
+    }
+
     var vsrc = Array.isArray(v.visits_sources_7d) ? v.visits_sources_7d : [];
     if (vsrc.length){
       html += '<p class="muted small" style="margin:12px 0 0;line-height:1.55">מקורות כניסה ב־7 ימים: ' +
@@ -14173,15 +14190,18 @@ setTimeout(function(){ loadArena(true); }, 350);
     if (refreshBtn) refreshBtn.disabled = true;
     Promise.all([
       rpc("admin_dashboard", {}),
-      rpc("admin_visit_stats", {}).catch(function(){ return null; })
+      rpc("admin_visit_stats", {}).catch(function(){ return null; }),
+      rpc("admin_funnel_stats", {}).catch(function(){ return null; })
     ]).then(function(results){
       var data = results[0];
       var vdata = Array.isArray(results[1]) ? results[1][0] : results[1];
+      var fdata = Array.isArray(results[2]) ? results[2][0] : results[2];
+      if (typeof fdata === "string"){ try { fdata = JSON.parse(fdata); } catch(e){ fdata = null; } }
       if (typeof vdata === "string"){ try { vdata = JSON.parse(vdata); } catch(e){ vdata = null; } }
       var d = Array.isArray(data) ? data[0] : data;
       if (typeof d === "string"){ try { d = JSON.parse(d); } catch(e){ d = null; } }
       lastLoad = Date.now();
-      if (d && typeof d === "object"){ if (vdata && typeof vdata === "object") d.visits = vdata; render(d); }
+      if (d && typeof d === "object"){ if (vdata && typeof vdata === "object") d.visits = vdata; if (fdata && typeof fdata === "object") d.funnel = fdata; render(d); }
       else renderError("השרת החזיר תשובה לא צפויה.");
     }).catch(function(err){
       var msg = String((err && err.message) || "");
@@ -17839,6 +17859,44 @@ window.__mishehuTest.ai={parseSse:aiParseSse,loadChats:aiLoadChats,saveChats:aiS
 .sg-item{position:absolute;top:-48px;font-size:38px;line-height:1;filter:drop-shadow(0 8px 10px rgba(0,0,0,.45));pointer-events:none}
 .sg-basket{position:absolute;bottom:10px;width:82px;height:52px;margin-left:-41px;border-radius:0 0 24px 24px;background:linear-gradient(180deg,#f59e0b,#92400e);border:3px solid #fde68a;display:grid;place-items:center;font-size:30px;box-shadow:0 12px 28px rgba(0,0,0,.45);pointer-events:none}
 .sg-msg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;font-size:22px;font-weight:900;line-height:1.5;text-shadow:0 3px 14px #000;pointer-events:none}
+
+/* ===== מסך כניסה ממוקד הרשמה ===== */
+#welcomeScreen{padding-top:calc(env(safe-area-inset-top,0px) + 12px);padding-bottom:calc(env(safe-area-inset-bottom,0px) + 18px)}
+#welcomeScreen .ws-logo{width:64px;height:64px;border-radius:20px;margin:2px auto 10px}
+#welcomeScreen .ws-scene{height:88px;margin:0 auto 12px;border-radius:22px}
+#welcomeScreen h1{font-size:30px;margin:0 0 6px}
+#welcomeScreen .ws-tag{font-size:18px;margin:0 0 8px}
+#welcomeScreen .ws-lead{font-size:15.5px;line-height:1.55;margin:0 0 12px}
+#welcomeScreen .ws-benefits{display:grid;gap:8px;text-align:right;margin:0 0 14px}
+#welcomeScreen .ws-benefit{background:rgba(255,255,255,.06);border:1px solid rgba(125,211,252,.25);border-radius:16px;padding:11px 14px;line-height:1.45;font-size:15.5px}
+#welcomeScreen .ws-benefit b{color:#fff}
+#welcomeScreen .ws-google{width:100%;min-height:60px;padding:16px 17px;border:1px solid #dadce0;border-radius:18px;background:#fff;color:#1f1f1f;font-size:19px;font-weight:900;display:flex;align-items:center;justify-content:center;gap:12px;cursor:pointer;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+#welcomeScreen .ws-google svg{width:26px;height:26px;flex:0 0 26px;display:block}
+#welcomeScreen .ws-join{position:static;margin-top:10px;padding:16px 17px;font-size:18px}
+#welcomeScreen .ws-privacy{margin:12px 0 0;padding:10px 12px;border:1px solid rgba(45,212,191,.45);background:rgba(45,212,191,.10);border-radius:14px;color:#ccfbf1;font-size:14.5px;line-height:1.55;font-weight:700}
+#welcomeScreen .ws-login{margin:13px 0 0}
+#welcomeScreen .ws-guest{padding:11px;margin-top:12px;font-size:15px;background:transparent;border-color:rgba(125,211,252,.35)}
+#welcomeScreen .ws-foot{margin:14px 0 0;font-size:14px}
+/* שער כניסה: Google ראשון ומרכזי, בלי לשנות לוגיקת Auth */
+#guestGate .gg-card{display:flex;flex-direction:column}
+#guestGate .gg-tabs{order:1}
+#guestGate .gg-err{order:2}
+#guestGate #ggSocial{order:3}
+#guestGate #ggSocial .gg-google{margin-top:0;min-height:60px;font-size:19px;border-radius:18px}
+#guestGate #ggForm{order:4;margin-top:16px}
+#guestGate .gg-forgot{order:5;align-self:flex-start}
+#guestGate #ggGuestBtn{order:6}
+#guestGate .gg-note{order:7}
+/* חלון הרשמה לאורח שניסה פעולה */
+#guestSignupModal{position:fixed;inset:0;z-index:120;display:none;align-items:flex-end;justify-content:center;background:rgba(2,8,20,.72);backdrop-filter:blur(6px)}
+#guestSignupModal.show{display:flex}
+#guestSignupModal .gsm-card{width:min(440px,100%);margin:0 12px calc(env(safe-area-inset-bottom,0px) + 14px);background:linear-gradient(180deg,#0b2748,#071a33);border:1px solid rgba(125,211,252,.4);border-radius:26px;padding:22px 20px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+#guestSignupModal h2{margin:0 0 8px;font-size:24px;color:#fff}
+#guestSignupModal .gsm-msg{margin:0 0 16px;color:#cfeaff;line-height:1.55;font-size:16px}
+#guestSignupModal .gsm-google{width:100%;min-height:58px;border:1px solid #dadce0;border-radius:16px;background:#fff;color:#1f1f1f;font-size:18px;font-weight:900;cursor:pointer}
+#guestSignupModal .gsm-email{width:100%;min-height:54px;margin-top:10px;border:0;border-radius:16px;background:linear-gradient(135deg,#06b6d4,#2563eb);color:#fff;font-size:17px;font-weight:900;cursor:pointer}
+#guestSignupModal .gsm-stay{width:100%;margin-top:10px;padding:12px;border:1px solid rgba(125,211,252,.35);border-radius:14px;background:transparent;color:#cfeaff;font-size:15px;font-weight:700;cursor:pointer}
+#guestSignupModal .gsm-privacy{margin:14px 0 0;color:#99f6e4;font-size:13.5px;line-height:1.5;font-weight:700}
 </style>
 <div id="welcomeScreen" role="dialog" aria-modal="true" aria-label="ברוכים הבאים לעל המשמר">
   <div class="ws-wrap">
@@ -17883,15 +17941,15 @@ window.__mishehuTest.ai={parseSse:aiParseSse,loadChats:aiLoadChats,saveChats:aiS
     </div>
     <h1>ברוכים הבאים לעל המשמר 🇮🇱</h1>
     <p class="ws-tag">השמירה שלך. הזמן שלך. העולם שלך.</p>
-    <p class="ws-lead">השמירות בצבא לא חייבות להיראות כמו פעם.<br>הכירו את על המשמר – המקום שהופך את חוויית השמירה למשהו אחר.</p>
-    <div class="ws-features">
-      <div class="ws-feature">🎯 ניהול שמירות – סדר, ארגון ושליטה בלוח השמירות שלך.</div>
-      <div class="ws-feature">🎮 משחקים עם חברים – פוקר, שש בש ועוד דרכים להעביר את הזמן ביחד.</div>
-      <div class="ws-feature">🤖 AI חכם – מישהו לדבר איתו, להתייעץ ולשאול שאלות.</div>
-      <div class="ws-feature">🏆 קהילה ואתגרים – כי גם בשמירה אפשר ליהנות ולהתחבר.</div>
+    <p class="ws-lead"><b>ניהול וסידור שמירות בלי כאב ראש</b> — לוח ברור לסבב, החלפות ותזכורת לפני כל שמירה.</p>
+    <div class="ws-benefits">
+      <div class="ws-benefit">🛡️ <b>שמירות והחלפות</b> — סבב מסודר, מי שומר עכשיו ומי מחליף אותך</div>
+      <div class="ws-benefit">⏰ <b>לא מפספסים שמירה</b> — תזכורת חצי שעה לפני, גם כשהאפליקציה סגורה</div>
+      <div class="ws-benefit">🎮 <b>חברים, קהילה ומשחקים</b> — פוקר, שש בש, שקם ובוט AI לדבר איתו</div>
     </div>
-    <p class="ws-ready">מוכנים להפוך את השמירה למשהו אחר?</p>
+    <button type="button" class="ws-google" id="wsGoogleBtn"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.7-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.7-.4-3.9z"/></svg><span>המשך באמצעות Google</span></button>
     <button type="button" class="ws-join" id="wsJoinBtn">הצטרפו עכשיו – ההרשמה בחינם</button>
+    <p class="ws-privacy">🔒 הסבב שלך פרטי — רק מי שהזמנת רואה אותו. בלי מיקום ובלי שם בסיס.</p>
     <p class="ws-login">כבר יש לכם חשבון? <button type="button" id="wsLoginBtn">התחברו כאן</button>.</p>
     <button type="button" class="ws-guest" id="wsGuestBtn">כניסה כאורח 👀 לצפייה בלבד</button>
     <p class="ws-foot">על המשמר – כי גם לשמירה מגיע שדרוג.</p>
@@ -17916,10 +17974,20 @@ window.__mishehuTest.ai={parseSse:aiParseSse,loadChats:aiLoadChats,saveChats:aiS
       </form>
       <button type="button" class="gg-forgot" id="ggForgot">שכחתי סיסמה</button>
       <button type="button" class="gg-guest" id="ggGuestBtn">כניסה כאורח 👀 לצפייה בלבד</button>
-      <div id="ggSocial"><button type="button" class="gg-guest gg-social gg-google" id="ggGoogleBtn"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.7-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.7-.4-3.9z"/></svg><span>המשך עם Google</span></button>
+      <div id="ggSocial"><button type="button" class="gg-guest gg-social gg-google" id="ggGoogleBtn"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.7-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.7-.4-3.9z"/></svg><span>המשך באמצעות Google</span></button>
       </div>
-      <p class="gg-note">אורח יכול לנווט ולצפות בכל המסכים — בית, שמירות, זירה, קהילה, יש איתך ופרופיל. לשחק, לדבר עם הבוט ולבצע פעולות אפשר רק אחרי התחברות במייל וסיסמה.<br>מתחברים פעם אחת: האפליקציה זוכרת אותך עד יציאה, והאייפון יכול לשמור את הסיסמה בסיסמאות אם תאשר.</p>
+      <p class="gg-note">אורח יכול לנווט ולצפות בכל המסכים — בית, שמירות, זירה, קהילה, יש איתך ופרופיל. לשחק, לדבר עם הבוט ולבצע פעולות אפשר רק אחרי התחברות.<br>מתחברים פעם אחת: האפליקציה זוכרת אותך עד יציאה, והאייפון יכול לשמור את הסיסמה בסיסמאות אם תאשר.</p>
     </div>
+  </div>
+</div>
+<div id="guestSignupModal" role="dialog" aria-modal="true" aria-label="צריך חשבון">
+  <div class="gsm-card">
+    <h2>רגע אחד וממשיכים 🛡️</h2>
+    <p class="gsm-msg" id="gsmMsg">כדי לבצע את הפעולה הזאת צריך חשבון. ההרשמה חינם ולוקחת פחות מדקה.</p>
+    <button type="button" class="gsm-google" id="gsmGoogleBtn">המשך באמצעות Google</button>
+    <button type="button" class="gsm-email" id="gsmEmailBtn">הרשמה עם אימייל</button>
+    <button type="button" class="gsm-stay" id="gsmStayBtn">להמשיך לצפות כאורח</button>
+    <p class="gsm-privacy">🔒 הסבב שלך פרטי — רק מי שהזמנת רואה אותו. בלי מיקום ובלי שם בסיס.</p>
   </div>
 </div>
 <script>
@@ -17937,10 +18005,35 @@ window.__mishehuTest.ai={parseSse:aiParseSse,loadChats:aiLoadChats,saveChats:aiS
   function isGuest(){ try { return localStorage.getItem(LS_GUEST) === "1"; } catch(e){ return false; } }
   function setGuest(on){ try { if (on) localStorage.setItem(LS_GUEST, "1"); else localStorage.removeItem(LS_GUEST); } catch(e){} }
   window.__ahmIsGuest = function(){ return !isLogged() && isGuest(); };
+  /* מדידת משפך הרשמה אנונימית: אירוע + מקור כללי בלבד, פעם אחת לסשן
+     לכל אירוע. בלי IP, בלי מיקום, בלי שם/אימייל/פרטים אישיים. */
+  function funnel(eventName){
+    try {
+      var key = "ahm-funnel-" + eventName;
+      if (sessionStorage.getItem(key)) return;
+      sessionStorage.setItem(key, "1");
+    } catch(e){}
+    var src = null;
+    try {
+      var q = new URLSearchParams(location.search);
+      src = q.get("utm_source") || q.get("src") || null;
+      if (src && !/^[A-Za-z0-9._-]{1,40}$/.test(src)) src = null;
+    } catch(e){}
+    try {
+      fetch(SUPABASE_URL + "/rest/v1/rpc/record_funnel_event", {
+        method: "POST",
+        headers: { "apikey": SUPABASE_KEY, "Content-Type": "application/json" },
+        body: JSON.stringify({ p_event: eventName, p_source: src }),
+        keepalive: true
+      }).catch(function(){});
+    } catch(e){}
+  }
+  window.__ahmFunnel = funnel;
   function sync(){
     if (isLogged()){ setGuest(false); if (welcome) welcome.classList.remove("show"); gate.classList.remove("show"); document.documentElement.classList.remove("mh-gate-open"); return; }
     var show = !isGuest();
     if (welcome) welcome.classList.toggle("show", show && !welcomeDismissed);
+    if (show && !welcomeDismissed) funnel("welcome_view");
     gate.classList.toggle("show", show);
     document.documentElement.classList.toggle("mh-gate-open", show);
     renderGuestBanner();
@@ -17962,7 +18055,7 @@ window.__mishehuTest.ai={parseSse:aiParseSse,loadChats:aiLoadChats,saveChats:aiS
     if (typeof setAuthMode === "function") setAuthMode(m);
   }
   document.getElementById("ggTabLogin").addEventListener("click", function(){ setMode("login"); });
-  document.getElementById("ggTabSignup").addEventListener("click", function(){ setMode("signup"); });
+  document.getElementById("ggTabSignup").addEventListener("click", function(){ funnel("signup_click"); setMode("signup"); });
   try {
     var last = localStorage.getItem("al-hamishmar-last-email");
     if (last) document.getElementById("ggEmail").value = last;
@@ -17970,6 +18063,7 @@ window.__mishehuTest.ai={parseSse:aiParseSse,loadChats:aiLoadChats,saveChats:aiS
   /* משתמשים בטופס ההתחברות הקיים כדי לא לשכפל לוגיקת Auth */
   document.getElementById("ggForm").addEventListener("submit", function(ev){
     ev.preventDefault();
+    if (mode === "signup") funnel("email_signup_start");
     var err = document.getElementById("ggErr");
     err.classList.remove("show");
     if (typeof setAuthMode === "function") setAuthMode(mode);
@@ -18002,13 +18096,16 @@ window.__mishehuTest.ai={parseSse:aiParseSse,loadChats:aiLoadChats,saveChats:aiS
     err.textContent = "אם האימייל רשום, נשלח אליו קישור לאיפוס סיסמה. בדוק את תיבת הדואר.";
     err.classList.add("show");
   });
+  var wsGoogle = document.getElementById("wsGoogleBtn");
+  if (wsGoogle) wsGoogle.addEventListener("click", function(){ document.getElementById("ggGoogleBtn").click(); });
   var wsJoin = document.getElementById("wsJoinBtn");
-  if (wsJoin) wsJoin.addEventListener("click", function(){ welcomeDismissed = true; sync(); setMode("signup"); gate.scrollTop = 0; });
+  if (wsJoin) wsJoin.addEventListener("click", function(){ funnel("signup_click"); welcomeDismissed = true; sync(); setMode("signup"); gate.scrollTop = 0; });
   var wsLogin = document.getElementById("wsLoginBtn");
   if (wsLogin) wsLogin.addEventListener("click", function(){ welcomeDismissed = true; sync(); setMode("login"); gate.scrollTop = 0; });
   var wsGuest = document.getElementById("wsGuestBtn");
   if (wsGuest) wsGuest.addEventListener("click", function(){ welcomeDismissed = true; document.getElementById("ggGuestBtn").click(); });
   document.getElementById("ggGuestBtn").addEventListener("click", function(){
+    funnel("guest_enter");
     setGuest(true); sync();
     if (typeof gotoScreen === "function") gotoScreen("home");
     if (typeof toast === "function") toast("נכנסת כאורח 👀 אפשר להסתובב ולצפות בכל המסכים");
@@ -18020,7 +18117,7 @@ window.__mishehuTest.ai={parseSse:aiParseSse,loadChats:aiLoadChats,saveChats:aiS
     var redirect = location.origin + location.pathname;
     location.href = SUPABASE_URL + "/auth/v1/authorize?provider=" + provider + "&redirect_to=" + encodeURIComponent(redirect);
   }
-  document.getElementById("ggGoogleBtn").addEventListener("click", function(){ oauth("google"); });
+  document.getElementById("ggGoogleBtn").addEventListener("click", function(){ funnel("google_click"); oauth("google"); });
   /* חזרה מ-Google/Facebook: שומרים session מה-hash ומנקים את הכתובת */
   (function oauthCallback(){
     var h = String(location.hash || "");
@@ -18070,12 +18167,31 @@ window.__mishehuTest.ai={parseSse:aiParseSse,loadChats:aiLoadChats,saveChats:aiS
     home:1, guards:1, games:1, friends:1, people:1, lone:1,
     mishehu:1, profile:1, shekem:1
   };
+  var gsm = document.getElementById("guestSignupModal");
   function guestBlocked(msg){
-    if (typeof toast === "function") toast(msg || "צריך להתחבר 🛡️");
+    funnel("guest_blocked");
+    var m = document.getElementById("gsmMsg");
+    if (m) m.textContent = (msg || "כדי לבצע את הפעולה הזאת צריך חשבון 🛡️") +
+      " ההרשמה חינם ולוקחת פחות מדקה.";
+    if (gsm) gsm.classList.add("show");
+    else if (typeof toast === "function") toast(msg || "צריך להתחבר 🛡️");
   }
+  function closeGsm(){ if (gsm) gsm.classList.remove("show"); }
+  var gsmGoogle = document.getElementById("gsmGoogleBtn");
+  if (gsmGoogle) gsmGoogle.addEventListener("click", function(){
+    closeGsm(); document.getElementById("ggGoogleBtn").click();
+  });
+  var gsmEmail = document.getElementById("gsmEmailBtn");
+  if (gsmEmail) gsmEmail.addEventListener("click", function(){
+    funnel("signup_click"); closeGsm();
+    welcomeDismissed = true; setGuest(false); sync(); setMode("signup"); gate.scrollTop = 0;
+  });
+  var gsmStay = document.getElementById("gsmStayBtn");
+  if (gsmStay) gsmStay.addEventListener("click", closeGsm);
+  if (gsm) gsm.addEventListener("click", function(ev){ if (ev.target === gsm) closeGsm(); });
   function guestAllowedClick(t){
     if (!t || !t.closest) return false;
-    if (t.closest("#guestGate,#welcomeScreen")) return true;
+    if (t.closest("#guestGate,#welcomeScreen,#guestSignupModal")) return true;
     if (t.closest("#guestSignupBtn,#guestExitBtn")) return true;
     /* התחברות/הרשמה מתוך הפרופיל היא הדרך לצאת ממצב אורח */
     if (t.closest("#authForm,#tabLogin,#tabSignup,#forgotBtn")) return true;
