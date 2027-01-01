@@ -383,7 +383,7 @@ ul.clean{margin:0;padding-inline-start:20px;color:var(--muted);line-height:1.8}
 .react-row button{position:relative}
 .react-row button .rcount{position:absolute;top:-6px;inset-inline-end:-6px;background:var(--gold);color:#2a1a00;font-size:11.5px;font-weight:900;min-width:20px;height:20px;border-radius:999px;display:grid;place-items:center;padding:0 5px}
 .react-row button:disabled{opacity:.6}
-#storyViewsLine{display:block;width:100%;background:none;border:0;color:#e2e8f0;text-align:center;margin-bottom:9px;font-weight:700;min-height:28px;padding:4px}
+#storyViewsLine{display:block;width:fit-content;max-width:100%;margin:0 auto 10px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.35);border-radius:999px;color:#fff;text-align:center;font-weight:800;min-height:40px;padding:9px 18px;font-size:15px;backdrop-filter:blur(6px)}
 .float-emoji{position:absolute;bottom:120px;left:50%;font-size:44px;z-index:4;pointer-events:none;animation:floatUp 1.15s ease-out forwards}
 @keyframes floatUp{0%{transform:translate(-50%,0) scale(.7);opacity:0}18%{opacity:1}100%{transform:translate(-50%,-190px) scale(1.25);opacity:0}}
 .views-sheet{max-height:82dvh;overflow-y:auto;text-align:right}
@@ -8001,9 +8001,9 @@ function showStory(){
   if (storyHold.held) pauseStory();
 }
 var STORY_EMOJIS = ["❤️","🔥","😂","💪","☕","🫡","😴","👏"];
-function fetchStoryViews(story){
+function fetchStoryViews(story, force){
   var cached = viewer.viewsCache[story.id];
-  if (cached && Date.now() - cached.at < 30000) return Promise.resolve(cached.views);
+  if (!force && cached && Date.now() - cached.at < 30000) return Promise.resolve(cached.views);
   return rest("story_views", "GET", "story_id=eq." + story.id + "&select=*&order=viewed_at.asc")
   .then(function(views){
     viewer.viewsCache[story.id] = { views: views, at: Date.now() };
@@ -8045,7 +8045,7 @@ function renderStoryBottom(story){
     line.textContent = viewer.viewsError
       ? "👁 " + viewer.viewsError
       : "👁 " + (views ? views.length + " צפו" : "טוען צפיות…") +
-        (summary ? "  ·  " + summary : "") + "  ·  לחץ לפרטים";
+        (summary ? "  ·  " + summary : "") + "  ·  לחץ לראות מי צפה";
   } else {
     line.textContent = summary
       ? summary + "  ·  לחץ לראות מי הגיב"
@@ -8054,6 +8054,7 @@ function renderStoryBottom(story){
   line.onclick = function(){ openViewsSheet(story); };
 }
 function openViewsSheet(story){
+  pauseStory(); /* הסטורי לא מתקדם מאחורי רשימת הצופים */
   var me = myId();
   var body = $("#viewsBody");
   $("#viewsModal").classList.add("show");
@@ -8080,8 +8081,9 @@ function openViewsSheet(story){
     return;
   }
   body.innerHTML = '<div class="muted">טוען צופים…</div>';
-  fetchStoryViews(story).then(function(views){
+  fetchStoryViews(story, true).then(function(views){
     if (currentStory() !== story) return;
+    renderStoryBottom(story);
     var reactByUser = {};
     reacts.forEach(function(r){ reactByUser[r.user_id] = r.emoji; });
     var viewsHtml;
@@ -8101,8 +8103,9 @@ function openViewsSheet(story){
       '<h3 style="margin:18px 0 2px">תגובות (' + reacts.length + ')</h3>' + reactsHtml();
   });
 }
-$("#viewsClose").addEventListener("click", function(){ $("#viewsModal").classList.remove("show"); });
-$("#viewsModal").addEventListener("click", function(e){ if (e.target === this) this.classList.remove("show"); });
+function closeViewsSheet(){ $("#viewsModal").classList.remove("show"); resumeStory(); }
+$("#viewsClose").addEventListener("click", closeViewsSheet);
+$("#viewsModal").addEventListener("click", function(e){ if (e.target === this) closeViewsSheet(); });
 var reactBusy = false;
 function reactStory(story, emoji){
   if (reactBusy) return;
@@ -9659,7 +9662,7 @@ function urlBase64ToUint8Array(base64){
 /* חותמת הגרסה: בכל עדכון שעולה לאתר (GitHub Pages) חייבים להחליף את
    המחרוזת הזו — ככה האפליקציה אצל החיילים מזהה שיש גרסה חדשה ומציעה
    להם לעדכן בלחיצה, באותו קישור ובאותו אייקון. */
-var APP_BUILD = "2027-01-01-guest-browse";
+var APP_BUILD = "2027-01-01-story-viewers";
 var pendingBuild = null, updateChecking = false, lastUpdateCheckAt = 0;
 function showUpdateBar(build){
   if (window.self !== window.top) return;
