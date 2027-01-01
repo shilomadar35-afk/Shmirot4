@@ -7698,19 +7698,22 @@ function renderNotifs(){
       join:"👋", member:"👥", removed:"🚪", guard:"🛡", feed:"📣", poll:"🗳",
       battle_invite:"⚔️", battle_accepted:"⚔️", battle_result:"🏆",
       battle_declined:"⚔️", battle_cancelled:"⚔️", wake_now:"⏰", wake_schedule:"⏰",
-      admin_message:"🛡️", welcome_message:"🛡️", guardian_alert:"🚨" }[n.kind] || "🔔";
+      admin_message:"🛡️", welcome_message:"🛡️", guardian_alert:"🚨", signup_alert:"🎉" }[n.kind] || "🔔";
     var battleNotif = String(n.kind || "").indexOf("battle_") === 0;
     var guardianNotif = n.kind === "guardian_alert" ||
       !!(n.payload && n.payload.guardian) ||
       String(n.title || "").indexOf("GUARDIAN") > -1;
     var guardianTitle = String(n.title || "").replace(/^🚨\s*GUARDIAN:\s*/,"").trim();
-    var prioNotif = guardianNotif || ["swap","transfer","board","guard","battle_invite","wake_now","wake_schedule"].indexOf(n.kind) > -1;
+    var signupNotif = n.kind === "signup_alert" || !!(n.payload && n.payload.signup_alert);
+    var prioNotif = guardianNotif || signupNotif || ["swap","transfer","board","guard","battle_invite","wake_now","wake_schedule"].indexOf(n.kind) > -1;
     return '<div class="notif-row' + (n.read_at ? "" : " unread") + (prioNotif ? " prio" : "") + '"' +
       (battleNotif ? ' data-battle-notif="1" role="button" tabindex="0" aria-label="פתח את זירת הקרבות"' : '') +
+      (signupNotif ? ' data-signup-notif="1" role="button" tabindex="0" aria-label="פתח את פאנל המנהלים" style="cursor:pointer"' : '') +
       (guardianNotif ? ' data-guardian-notif="1" data-guardian-title="' + esc(guardianTitle) + '" role="button" tabindex="0" aria-label="פתח את התקלה ב-GUARDIAN" style="cursor:pointer"' : '') +
       '><div style="font-size:21px">' + icon + '</div>' +
       '<div style="flex:1;min-width:0"><b>' + esc(n.title) + '</b><div class="muted small" style="white-space:pre-line;line-height:1.55">' + esc(n.body) + '</div>' +
-      (guardianNotif ? '<div class="small" style="color:#2dd4bf;font-weight:700;margin-top:4px">לחץ לפתיחת התקלה ב־GUARDIAN ›</div>' : '') + '</div>' +
+      (guardianNotif ? '<div class="small" style="color:#2dd4bf;font-weight:700;margin-top:4px">לחץ לפתיחת התקלה ב־GUARDIAN ›</div>' : '') +
+      (signupNotif ? '<div class="small" style="color:#2dd4bf;font-weight:700;margin-top:4px">לחץ לפתיחת פאנל המנהלים ›</div>' : '') + '</div>' +
       '<div class="muted small">' + relTime(n.created_at) + '</div></div>';
   }).join("") : '<div class="empty">אין התראות עדיין. סטורי חדש, בקשת החלפה או הודעה בקיר יופיעו כאן.</div>') +
   (un ? '<button class="btn secondary block" id="markRead" style="margin-top:10px">סמן הכול כנקרא</button>' : '');
@@ -7752,6 +7755,19 @@ function renderNotifs(){
     row.addEventListener("click", openGuardian);
     row.addEventListener("keydown", function(e){
       if (e.key === "Enter" || e.key === " "){ e.preventDefault(); openGuardian(); }
+    });
+  });
+  $$("[data-signup-notif]", el).forEach(function(row){
+    var openAdmin = function(){
+      if (typeof isOwner !== "function" || !isOwner()){
+        toast("התראת הרשמה נמצאת בפאנל המנהלים — רק מנהל יכול לפתוח אותה");
+        return;
+      }
+      gotoScreen("admin");
+    };
+    row.addEventListener("click", openAdmin);
+    row.addEventListener("keydown", function(e){
+      if (e.key === "Enter" || e.key === " "){ e.preventDefault(); openAdmin(); }
     });
   });
   /* התראה חדשה הגיעה בזמן שהרשימה פתוחה מול העיניים — גם היא נקראת */
@@ -9849,7 +9865,7 @@ function urlBase64ToUint8Array(base64){
 /* חותמת הגרסה: בכל עדכון שעולה לאתר (GitHub Pages) חייבים להחליף את
    המחרוזת הזו — ככה האפליקציה אצל החיילים מזהה שיש גרסה חדשה ומציעה
    להם לעדכן בלחיצה, באותו קישור ובאותו אייקון. */
-var APP_BUILD = "2027-01-01-signup-upgrade";
+var APP_BUILD = "2027-01-01-signup-alert";
 var pendingBuild = null, updateChecking = false, lastUpdateCheckAt = 0;
 function showUpdateBar(build){
   if (window.self !== window.top) return;
