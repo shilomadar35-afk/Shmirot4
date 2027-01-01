@@ -2360,6 +2360,17 @@ body.game-overlay-lock nav.bottom,body.game-overlay-lock .action-back{display:no
 .bp-sound-row input{width:24px;height:24px;accent-color:#f5c542;cursor:pointer}
 .bp-sound-note{font-size:12px;color:var(--muted);font-weight:700;line-height:1.5}
 
+
+/* ===== שקם / כוורת ===== */
+.shekem-entry{display:flex;gap:14px;align-items:center;width:100%;text-align:right;cursor:pointer;border:1px solid rgba(251,191,36,.6);background:radial-gradient(circle at 88% 0%,rgba(251,191,36,.35),transparent 45%),linear-gradient(135deg,rgba(69,26,3,.85),rgba(120,53,15,.65),rgba(8,47,73,.85));color:var(--text);border-radius:var(--radius);padding:18px;margin:14px 0;font:inherit;box-shadow:0 14px 36px rgba(245,158,11,.22)}
+.shekem-entry .le-ico{font-size:40px;flex:0 0 auto}.shekem-entry b{font-size:22px;display:block}.shekem-entry small{color:#fde68a;line-height:1.5}
+.shekem-hero{border:1px solid rgba(251,191,36,.55);background:radial-gradient(circle at 85% 0%,rgba(251,191,36,.4),transparent 48%),linear-gradient(135deg,rgba(69,26,3,.9),rgba(8,47,73,.9))}
+.shekem-hero h3{font-size:26px;margin:0 0 8px}.shekem-deals{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.shekem-deal{border:1px solid var(--line);border-radius:18px;padding:14px;background:rgba(255,255,255,.04)}
+.shekem-deal .sd-ico{font-size:28px}.shekem-deal b{display:block;margin:6px 0;line-height:1.4}
+.shekem-deal .sd-price{color:#fbbf24;font-weight:900;font-size:19px}.shekem-deal .sd-old{color:var(--muted);text-decoration:line-through;font-size:13px}
+.shekem-steps{margin:10px 0;padding-inline-start:22px;line-height:1.9}
+a.btn.shekem-order{display:block;text-align:center;text-decoration:none;background:linear-gradient(135deg,#f59e0b,#f97316);color:#1c1005;font-weight:900}
 </style>
 <style>/* תיקון ריווח תחתון: תוכן לא נחתך מאחורי הניווט הצף */
 html{scroll-padding-bottom:calc(var(--nav-h) + 90px + env(safe-area-inset-bottom,0px))}
@@ -2677,6 +2688,12 @@ html.mh-kb-open #screen-mishehu.active{top:var(--mh-vv-top);height:var(--mh-vv-h
     <button type="button" class="mishehu-entry" data-goto="mishehu">
       <span class="le-ico" aria-hidden="true">❤️</span>
       <span><b>יש איתך מישהו ❤️</b><small>בן שיח AI חכם ואנושי לכל חייל. דבר על כל דבר, בלי שיפוטיות ובלי בושה.</small></span>
+    </button>
+
+
+    <button type="button" class="shekem-entry" data-goto="shekem">
+      <span class="le-ico" aria-hidden="true">🛒</span>
+      <span><b>שקם / כוורת</b><small>מבצעי כוורת והזמנת חבילת מוצרים ישירות לבסיס, דרך האתר הרשמי.</small></span>
     </button>
 
     <div class="sec-label sl-prog">ההתקדמות שלך</div>
@@ -3246,6 +3263,45 @@ html.mh-kb-open #screen-mishehu.active{top:var(--mh-vv-top);height:var(--mh-vv-h
     </div>
   </section>
 
+
+  <!-- ===== שקם / כוורת ===== -->
+  <section class="screen" id="screen-shekem">
+    <h2 class="screen-title">שקם / כוורת 🛒</h2>
+    <p class="screen-sub">הזמנת מוצרים וחבילה לבסיס דרך כוורת און ליין, האתר הרשמי של רשת כוורת.</p>
+
+    <div class="card shekem-hero">
+      <h3>חבילה עד הבסיס 📦</h3>
+      <p>בוחרים מוצרים באתר כוורת, משלמים שם, והחבילה מגיעה לנקודת האיסוף בבסיס. לפי תקנון כוורת, האספקה היא לבסיסי צה״ל בלבד ועד <b>4 ימי עסקים</b> מאישור החיוב, למעט יחידות חריגות ומוצרים ייחודיים שמועד האספקה שלהם מצוין באתר.</p>
+      <a class="btn block shekem-order" href="https://www.caveret.org/" target="_blank" rel="noopener noreferrer">🛒 הזמנה לבסיס בכוורת</a>
+      <p class="muted small" style="margin:10px 0 0">ההזמנה והתשלום מתבצעים באתר כוורת בלבד. לא מזינים פרטי בסיס, יחידה או תשלום בתוך על המשמר.</p>
+    </div>
+
+    <div class="card">
+      <h3>🔥 מבצעים בכוורת</h3>
+      <p class="muted small">מבצעים חיים מאתר כוורת, נבדקו ב־1 בינואר 2027. מחיר ומלאי יכולים להשתנות — המחיר הקובע הוא באתר כוורת בזמן ההזמנה.</p>
+      <div class="shekem-deals">
+        <div class="shekem-deal"><span class="sd-ico">🍪</span><b>עבאדי עוגיות מזרחיות 400 גרם</b><span class="sd-price">12.90 ₪</span> <span class="sd-old">14.50 ₪</span></div>
+        <div class="shekem-deal"><span class="sd-ico">🍫</span><b>טים טם דאבל 200 גרם</b><span class="sd-price">16.90 ₪</span> <span class="sd-old">19.00 ₪</span></div>
+        <div class="shekem-deal"><span class="sd-ico">🔊</span><b>JBL רמקול אלחוטי FLIP 7</b><span class="sd-price">279 ₪</span> <span class="sd-old">425 ₪</span></div>
+        <div class="shekem-deal"><span class="sd-ico">🧢</span><b>קולומביה כובע COL HIKE 110</b><span class="sd-price">99 ₪</span> <span class="sd-old">169 ₪</span></div>
+      </div>
+      <a class="btn block" href="https://www.caveret.org/" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;text-decoration:none">בדקו מבצעים בכוורת</a>
+    </div>
+
+    <div class="card">
+      <h3>איך מזמינים?</h3>
+      <ol class="shekem-steps">
+        <li>נכנסים לאתר כוורת ונרשמים או מתחברים שם.</li>
+        <li>בוחרים מוצרים או חבילה ומוסיפים לסל.</li>
+        <li>ממלאים באתר כוורת את פרטי הנמען והבסיס כפי שהאתר מבקש.</li>
+        <li>משלמים באתר כוורת ומקבלים אישור הזמנה.</li>
+        <li>כשהחבילה מגיעה לבסיס מקבלים SMS ואוספים מנקודת האיסוף.</li>
+      </ol>
+      <p class="muted small">לפי התקנון: הזמנות אחרי 16:00 נחשבות כאילו התקבלו ביום העסקים הבא, וימי עסקים הם א׳–ה׳ למעט חגים ומועדים.</p>
+      <a class="btn block" href="https://www.caveret.org/terms_of_use" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;text-decoration:none">תקנון כוורת הרשמי</a>
+    </div>
+  </section>
+
   <!-- ===== פרופיל ===== -->
   <section class="screen" id="screen-profile">
     <h2 class="screen-title">פרופיל</h2>
@@ -3459,6 +3515,7 @@ html.mh-kb-open #screen-mishehu.active{top:var(--mh-vv-top);height:var(--mh-vv-h
     <div class="action-grid">
       <button type="button" class="action-tile action-tile-wide action-tile-heart" data-act-goto="mishehu"><span class="at-ico" aria-hidden="true">❤️</span><span class="at-txt"><b>יש איתך מישהו ❤️</b><small>עמדת תמיכה אנונימית — הבוט יחבר אותך ליעד המדויק</small></span></button>
       <button type="button" class="action-tile action-tile-wide" id="actionCalendar"><span class="at-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg></span><span class="at-txt"><b>יומן (גיבוי בלבד)</b><small id="actionCalendarSub">גיבוי בלבד — הצלצול מגיע מהאפליקציה · חובה לאפשר התראות ליומן, אחרת הוא לא יצלצל</small></span></button>
+      <button type="button" class="action-tile" data-act-goto="shekem"><span class="at-ico" aria-hidden="true">🛒</span><b>שקם / כוורת</b><small>מבצעים והזמנה לבסיס</small></button>
       <button type="button" class="action-tile" data-act-goto="guards" data-act-target="swapCard"><span class="at-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h13M13 3l4 4-4 4"/><path d="M20 17H7M11 13l-4 4 4 4"/></svg></span><b>בקשת החלפה</b><small>להחליף שמירה עם חבר</small></button>
       <button type="button" class="action-tile" data-act-goto="friends" data-act-target="feedCard"><span class="at-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2-3a8 8 0 1 1 15-5z"/><path d="M12 8v6M9 11h6"/></svg></span><b>פוסט בקהילה</b><small>לשתף רגע מהשמירה</small></button>
       <button type="button" class="action-tile" data-act-goto="people" data-act-target="addPeopleCard"><span class="at-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="8" r="3.5"/><path d="M3.5 20c.7-3.2 3.1-4.8 6-4.8 1.7 0 3.2.5 4.3 1.6"/><path d="M18.5 14v6M15.5 17h6"/></svg></span><b>הוספת חבר</b><small>לפי קוד חבר</small></button>
@@ -9662,7 +9719,7 @@ function urlBase64ToUint8Array(base64){
 /* חותמת הגרסה: בכל עדכון שעולה לאתר (GitHub Pages) חייבים להחליף את
    המחרוזת הזו — ככה האפליקציה אצל החיילים מזהה שיש גרסה חדשה ומציעה
    להם לעדכן בלחיצה, באותו קישור ובאותו אייקון. */
-var APP_BUILD = "2027-01-01-welcome-soldier";
+var APP_BUILD = "2027-01-01-shekem";
 var pendingBuild = null, updateChecking = false, lastUpdateCheckAt = 0;
 function showUpdateBar(build){
   if (window.self !== window.top) return;
@@ -17724,7 +17781,7 @@ window.__mishehuTest.ai={parseSse:aiParseSse,loadChats:aiLoadChats,saveChats:aiS
      ניסיון פעולה מציג "צריך להתחבר" בלי להוציא את האורח מהסיור. */
   var GUEST_BROWSE_SCREENS = {
     home:1, guards:1, games:1, friends:1, people:1, lone:1,
-    mishehu:1, profile:1
+    mishehu:1, profile:1, shekem:1
   };
   function guestBlocked(msg){
     if (typeof toast === "function") toast(msg || "צריך להתחבר 🛡️");
@@ -17756,7 +17813,7 @@ window.__mishehuTest.ai={parseSse:aiParseSse,loadChats:aiLoadChats,saveChats:aiS
     if (link){
       var href = link.getAttribute("href") || "";
       if (/^(tel:|mailto:)/.test(href)) return true;
-      if (/^https:\/\//.test(href) && link.closest("#screen-mishehu,#screen-lone")) return true;
+      if (/^https:\/\//.test(href) && link.closest("#screen-mishehu,#screen-lone,#screen-shekem")) return true;
     }
     return false;
   }
