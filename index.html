@@ -2372,16 +2372,18 @@ body.game-overlay-lock nav.bottom,body.game-overlay-lock .action-back{display:no
 .shekem-steps{margin:10px 0;padding-inline-start:22px;line-height:1.9}
 a.btn.shekem-order{display:block;text-align:center;text-decoration:none;background:linear-gradient(135deg,#f59e0b,#f97316);color:#1c1005;font-weight:900}
 /* שקם כמו בצילום: מבצעים, באנר וקטגוריות */
-.shekem-deals-title{font-size:30px;font-weight:900;margin:6px 0 14px}
-.shekem-banner{position:relative;overflow:hidden;border-radius:24px;min-height:190px;padding:20px;margin:0 0 16px;border:1px solid rgba(251,191,36,.65);background:radial-gradient(circle at 12% 20%,rgba(251,191,36,.55) 0 34px,transparent 35px),radial-gradient(circle at 22% 8%,rgba(245,158,11,.5) 0 26px,transparent 27px),radial-gradient(circle at 4% 48%,rgba(251,191,36,.4) 0 24px,transparent 25px),linear-gradient(135deg,#fef3c7 0%,#fde68a 34%,#92400e 78%,#451a03 100%);box-shadow:0 18px 42px rgba(245,158,11,.28);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:12px;text-decoration:none}
-.shekem-banner:before{content:"🎒 🥾 🧴 🍪";position:absolute;top:22px;inset-inline-start:22px;font-size:52px;letter-spacing:8px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}
-.shekem-banner:after{content:"🐝";position:absolute;bottom:18px;inset-inline-end:20px;font-size:54px;filter:drop-shadow(0 8px 12px rgba(0,0,0,.4))}
-.shekem-banner b{position:relative;z-index:1;font-size:32px;color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.75)}
-.shekem-banner .open-pill{position:relative;z-index:1;background:#10b981;color:#fff;font-weight:900;font-size:18px;border-radius:999px;padding:10px 34px;box-shadow:0 10px 24px rgba(16,185,129,.45)}
-.shekem-cats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 16px}
-.shekem-cat{display:flex;align-items:center;gap:12px;padding:16px 14px;border-radius:20px;background:rgba(255,255,255,.055);border:1px solid var(--line);color:var(--text);text-decoration:none;font-weight:800;font-size:17px;min-height:76px}
-.shekem-cat:active{transform:scale(.98)}
-.shekem-cat .cat-ico{flex:0 0 auto;width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#fde047,#f59e0b);display:grid;place-items:center;font-size:27px;box-shadow:0 8px 20px rgba(245,158,11,.35)}
+.shekem-deals-title{font-size:28px;font-weight:900;margin:6px 0 4px}
+.shekem-sub{color:var(--muted);margin:0 0 14px;line-height:1.6}
+.shekem-banner{position:relative;overflow:hidden;border-radius:28px;padding:22px;margin:0 0 16px;border:1px solid rgba(45,212,191,.55);background:radial-gradient(circle at 88% 0%,rgba(45,212,191,.45),transparent 50%),linear-gradient(150deg,#082f49,#0c4a6e 55%,#134e4a);box-shadow:0 18px 42px rgba(8,145,178,.35);display:flex;flex-direction:column;gap:8px;text-decoration:none;color:#fff}
+.shekem-banner:before{content:"🛡️";position:absolute;top:14px;inset-inline-end:18px;font-size:46px;filter:drop-shadow(0 8px 14px rgba(0,0,0,.4))}
+.shekem-banner b{font-size:27px;max-width:78%}
+.shekem-banner small{color:#a5f3fc;line-height:1.6;max-width:82%}
+.shekem-banner .open-pill{align-self:flex-start;background:linear-gradient(135deg,#2dd4bf,#0ea5e9);color:#04202b;font-weight:900;font-size:16px;border-radius:999px;padding:10px 26px;margin-top:6px}
+.shekem-cats{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 14px;margin:0 0 6px;scrollbar-width:none}
+.shekem-cats::-webkit-scrollbar{display:none}
+.shekem-cat{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:8px;width:104px;padding:16px 8px;border-radius:22px;background:linear-gradient(165deg,rgba(14,116,144,.45),rgba(255,255,255,.04));border:1px solid rgba(45,212,191,.4);color:var(--text);text-decoration:none;font-weight:800;font-size:15px;text-align:center}
+.shekem-cat:active{transform:scale(.97)}
+.shekem-cat .cat-ico{width:50px;height:50px;border-radius:16px;background:linear-gradient(135deg,#164e63,#0f766e);display:grid;place-items:center;font-size:26px;box-shadow:0 8px 18px rgba(13,148,136,.35)}
 
 </style>
 <style>/* תיקון ריווח תחתון: תוכן לא נחתך מאחורי הניווט הצף */
@@ -3279,19 +3281,21 @@ html.mh-kb-open #screen-mishehu.active{top:var(--mh-vv-top);height:var(--mh-vv-h
 
   <!-- ===== שקם / כוורת ===== -->
   <section class="screen" id="screen-shekem">
-    <h2 class="shekem-deals-title">מבצעים</h2>
-    <a class="shekem-banner" href="https://www.caveret.org/" target="_blank" rel="noopener noreferrer" aria-label="מבצעי כוורת באתר הרשמי">
-      <b>מבצעי כוורת</b>
-      <span class="open-pill">פתחו</span>
+    <h2 class="shekem-deals-title">🛒 השקם של על המשמר</h2>
+    <p class="shekem-sub">בוחרים קטגוריה וקופצים ישר למוצרים שלה בכוורת — ההזמנה והתשלום שם, והחבילה מגיעה לבסיס.</p>
+    <a class="shekem-banner" href="https://www.caveret.org/" target="_blank" rel="noopener noreferrer" aria-label="חבילת מוצרים לבסיס באתר כוורת">
+      <b>חבילה לבסיס, בלי לצאת מהעמדה</b>
+      <small>מזמינים בכוורת אונליין ומקבלים SMS לאיסוף בבסיס, עד 4 ימי עסקים.</small>
+      <span class="open-pill">להזמנה בכוורת ›</span>
     </a>
-    <div class="shekem-cats" aria-label="קטגוריות כוורת">
-      <a class="shekem-cat" href="https://www.caveret.org/" target="_blank" rel="noopener noreferrer"><span class="cat-ico">🥤</span>שתייה</a>
-      <a class="shekem-cat" href="https://www.caveret.org/" target="_blank" rel="noopener noreferrer"><span class="cat-ico">🧁</span>מתוקים</a>
-      <a class="shekem-cat" href="https://www.caveret.org/" target="_blank" rel="noopener noreferrer"><span class="cat-ico">🥨</span>מלוחים</a>
-      <a class="shekem-cat" href="https://www.caveret.org/" target="_blank" rel="noopener noreferrer"><span class="cat-ico">🛏️</span>לבית</a>
-      <a class="shekem-cat" href="https://www.caveret.org/" target="_blank" rel="noopener noreferrer"><span class="cat-ico">🧴</span>טיפוח ובישום</a>
-      <a class="shekem-cat" href="https://www.caveret.org/" target="_blank" rel="noopener noreferrer"><span class="cat-ico">🍜</span>במקום ארוחה</a>
-      <a class="shekem-cat" href="https://www.caveret.org/" target="_blank" rel="noopener noreferrer"><span class="cat-ico">📱</span>אלקטרוניקה</a>
+    <div class="shekem-cats" aria-label="קטגוריות שקם">
+      <a class="shekem-cat" href="https://www.caveret.org/catalogsearch/result/?q=%D7%91%D7%9E%D7%91%D7%94" target="_blank" rel="noopener noreferrer"><span class="cat-ico">🥨</span>חטיף מלוח</a>
+      <a class="shekem-cat" href="https://www.caveret.org/catalogsearch/result/?q=%D7%A9%D7%95%D7%A7%D7%95%D7%9C%D7%93" target="_blank" rel="noopener noreferrer"><span class="cat-ico">🍫</span>משהו מתוק</a>
+      <a class="shekem-cat" href="https://www.caveret.org/catalogsearch/result/?q=%D7%A7%D7%95%D7%9C%D7%94" target="_blank" rel="noopener noreferrer"><span class="cat-ico">🥤</span>לשתות</a>
+      <a class="shekem-cat" href="https://www.caveret.org/catalogsearch/result/?q=%D7%A0%D7%95%D7%93%D7%9C%D7%A1" target="_blank" rel="noopener noreferrer"><span class="cat-ico">🍜</span>מנה מהירה</a>
+      <a class="shekem-cat" href="https://www.caveret.org/catalogsearch/result/?q=%D7%A9%D7%9E%D7%A4%D7%95" target="_blank" rel="noopener noreferrer"><span class="cat-ico">🧴</span>טיפוח</a>
+      <a class="shekem-cat" href="https://www.caveret.org/catalogsearch/result/?q=%D7%9B%D7%A8%D7%99%D7%AA" target="_blank" rel="noopener noreferrer"><span class="cat-ico">🛏️</span>לישון טוב</a>
+      <a class="shekem-cat" href="https://www.caveret.org/catalogsearch/result/?q=%D7%90%D7%95%D7%96%D7%A0%D7%99%D7%95%D7%AA" target="_blank" rel="noopener noreferrer"><span class="cat-ico">🎧</span>גאדג׳טים</a>
     </div>
     <div class="card shekem-game" id="shekemGameCard">
       <h3>🎮 תפוס את השקם</h3>
@@ -9753,7 +9757,7 @@ function urlBase64ToUint8Array(base64){
 /* חותמת הגרסה: בכל עדכון שעולה לאתר (GitHub Pages) חייבים להחליף את
    המחרוזת הזו — ככה האפליקציה אצל החיילים מזהה שיש גרסה חדשה ומציעה
    להם לעדכן בלחיצה, באותו קישור ובאותו אייקון. */
-var APP_BUILD = "2027-01-01-shekem-game";
+var APP_BUILD = "2027-01-01-shekem-original";
 var pendingBuild = null, updateChecking = false, lastUpdateCheckAt = 0;
 function showUpdateBar(build){
   if (window.self !== window.top) return;
