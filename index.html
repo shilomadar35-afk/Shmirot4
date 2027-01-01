@@ -2379,6 +2379,14 @@ a.btn.shekem-order{display:block;text-align:center;text-decoration:none;backgrou
 .shekem-banner b{font-size:27px;max-width:78%}
 .shekem-banner small{color:#a5f3fc;line-height:1.6;max-width:82%}
 .shekem-banner .open-pill{align-self:flex-start;background:linear-gradient(135deg,#2dd4bf,#0ea5e9);color:#04202b;font-weight:900;font-size:16px;border-radius:999px;padding:10px 26px;margin-top:6px}
+.shekem-champ{border:1px solid rgba(251,191,36,.65);background:radial-gradient(circle at 85% 0%,rgba(251,191,36,.3),transparent 48%),linear-gradient(160deg,rgba(69,26,3,.85),rgba(8,47,73,.9))}
+.sc-periods{display:flex;gap:8px;margin:10px 0}.sc-periods button{flex:1;padding:9px;border-radius:999px;border:1px solid rgba(251,191,36,.5);background:rgba(255,255,255,.05);color:var(--text);font:inherit;font-weight:800;cursor:pointer}.sc-periods button.on{background:linear-gradient(135deg,#fde68a,#f59e0b);color:#451a03}
+.sc-row{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:16px;background:rgba(255,255,255,.04);margin:8px 0;border:1px solid var(--line)}
+.sc-row.me{border-color:#fbbf24;background:rgba(251,191,36,.14)}
+.sc-rank{font-size:20px;font-weight:900;min-width:38px;text-align:center}
+.sc-who{flex:1;font-weight:800}.sc-who small{display:block;color:var(--muted);font-weight:400}
+.sc-val{text-align:center}.sc-val b{font-size:20px;color:#fbbf24;display:block}.sc-val span{font-size:11px;color:var(--muted)}
+.sc-empty{color:var(--muted);line-height:1.7;text-align:center;padding:14px}
 .shekem-cats{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 14px;margin:0 0 6px;scrollbar-width:none}
 .shekem-cats::-webkit-scrollbar{display:none}
 .shekem-cat{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:8px;width:104px;padding:16px 8px;border-radius:22px;background:linear-gradient(165deg,rgba(14,116,144,.45),rgba(255,255,255,.04));border:1px solid rgba(45,212,191,.4);color:var(--text);text-decoration:none;font-weight:800;font-size:15px;text-align:center}
@@ -3303,6 +3311,16 @@ html.mh-kb-open #screen-mishehu.active{top:var(--mh-vv-top);height:var(--mh-vv-h
       <div class="sg-stats"><div class="sg-stat"><b id="sgScore">0</b><span>נקודות</span></div><div class="sg-stat"><b id="sgTime">30</b><span>שניות</span></div><div class="sg-stat"><b id="sgBest">0</b><span>שיא מקומי</span></div></div>
       <div class="sg-arena" id="sgArena" aria-label="משחק תפוס את השקם"><div class="sg-msg" id="sgMsg">מוכנים למלא את הסל? 🛒</div><div class="sg-basket" id="sgBasket">🧺</div></div>
       <button type="button" class="btn block" id="sgStart" style="margin-top:12px">▶ התחל משחק</button>
+    </div>
+    <div class="card shekem-champ" id="shekemChampCard">
+      <h3>👑 אלוף השקם</h3>
+      <p>הכי טוב ב"תפוס את השקם" — השיא הכי גבוה של כל חייל. שחקו, שברו שיא, ותעלו לראש הטבלה.</p>
+      <div class="sc-periods" role="tablist" aria-label="תקופת טבלת אלוף השקם">
+        <button type="button" data-sc-period="week" class="on">שבועי</button>
+        <button type="button" data-sc-period="month">חודשי</button>
+        <button type="button" data-sc-period="all">כל הזמנים</button>
+      </div>
+      <div id="scBoard"><div class="sc-empty">טוען טבלה… 👑</div></div>
     </div>
     <p class="screen-sub">שקם / כוורת 🛒 — הזמנת מוצרים וחבילה לבסיס דרך כוורת און ליין, האתר הרשמי של רשת כוורת.</p>
 
@@ -9757,7 +9775,7 @@ function urlBase64ToUint8Array(base64){
 /* חותמת הגרסה: בכל עדכון שעולה לאתר (GitHub Pages) חייבים להחליף את
    המחרוזת הזו — ככה האפליקציה אצל החיילים מזהה שיש גרסה חדשה ומציעה
    להם לעדכן בלחיצה, באותו קישור ובאותו אייקון. */
-var APP_BUILD = "2027-01-01-shekem-original";
+var APP_BUILD = "2027-01-01-shekem-champion";
 var pendingBuild = null, updateChecking = false, lastUpdateCheckAt = 0;
 function showUpdateBar(build){
   if (window.self !== window.top) return;
@@ -18284,10 +18302,46 @@ window.__mishehuTest.ai={parseSse:aiParseSse,loadChats:aiLoadChats,saveChats:aiS
   arena.addEventListener("pointermove",function(e){if(e.buttons||e.pointerType==="touch")move(e.clientX);});
   function spawn(){var roll=Math.random(),kind=roll<.12?"bomb":(roll<.24?"star":"item"),el=document.createElement("div");el.className="sg-item";el.textContent=kind==="bomb"?"💣":(kind==="star"?"⭐":products[Math.floor(Math.random()*products.length)]);var x=24+Math.random()*Math.max(1,arena.clientWidth-48);el.style.left=(x-19)+"px";arena.appendChild(el);items.push({el:el,x:x,y:-48,speed:150+Math.random()*150+Math.max(0,(30-timeLeft)*4),kind:kind});}
   function cleanup(){items.forEach(function(it){it.el.remove();});items=[];cancelAnimationFrame(raf);clearInterval(timerInt);}
-  function end(){playing=false;cleanup();if(score>best){best=score;bestEl.textContent=best;try{localStorage.setItem("ahm-shekem-best",String(best));}catch(e){}msg.textContent="שיא חדש! 🏆 "+score+" נקודות";}else msg.textContent="נגמר! 🛒 "+score+" נקודות";msg.style.display="grid";startBtn.textContent="▶ שחק שוב";}
+  function end(){playing=false;cleanup();if(score>best){best=score;bestEl.textContent=best;try{localStorage.setItem("ahm-shekem-best",String(best));}catch(e){}msg.textContent="שיא חדש! 🏆 "+score+" נקודות";}else msg.textContent="נגמר! 🛒 "+score+" נקודות";msg.style.display="grid";startBtn.textContent="▶ שחק שוב";submitScore(score);}
   function frame(ts){if(!playing)return;var dt=Math.min(.05,(ts-last)/1000||0);last=ts;spawnAcc+=dt;if(spawnAcc>.62){spawnAcc=0;spawn();}var h=arena.clientHeight;items=items.filter(function(it){it.y+=it.speed*dt;it.el.style.transform="translateY("+it.y+"px) rotate("+(it.y*.35)+"deg)";if(it.y>h-82&&it.y<h-18&&Math.abs(it.x-basketX)<58){score+=it.kind==="bomb"?-20:(it.kind==="star"?30:10);if(score<0)score=0;scoreEl.textContent=score;it.el.remove();return false;}if(it.y>h+50){it.el.remove();return false;}return true;});raf=requestAnimationFrame(frame);}
   function start(){cleanup();playing=true;score=0;timeLeft=30;scoreEl.textContent=0;timeEl.textContent=30;msg.style.display="none";startBtn.textContent="↻ התחל מחדש";placeBasket();last=performance.now();spawnAcc=.4;raf=requestAnimationFrame(frame);timerInt=setInterval(function(){timeLeft--;timeEl.textContent=Math.max(0,timeLeft);if(timeLeft<=0)end();},1000);}
   startBtn.addEventListener("click",start);placeBasket();
+
+  /* טבלת אלוף השקם: שיאים אמיתיים מהשרת, בלי שחקנים מומצאים */
+  var scPeriod="week",boardEl=document.getElementById("scBoard");
+  function scEsc(t){return String(t==null?"":t).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+  function loadBoard(){
+    if(!boardEl)return;
+    if(typeof sbFetch!=="function"){boardEl.innerHTML='<div class="sc-empty">הטבלה תיטען כשהחיבור יחזור 👑</div>';return;}
+    sbFetch("/rest/v1/rpc/shekem_leaderboard",{method:"POST",body:{p_period:scPeriod}})
+    .then(function(rows){
+      if(!rows||!rows.length){boardEl.innerHTML='<div class="sc-empty">עוד אין אלוף בתקופה הזו 👑<br>שחקו משחק אחד והשם שלכם יהיה הראשון בטבלה.</div>';return;}
+      boardEl.innerHTML=rows.map(function(r,i){
+        return '<div class="sc-row'+(r.is_me?" me":"")+'"><div class="sc-rank">'+(i===0?"👑":i===1?"🥈":i===2?"🥉":(i+1))+'</div>'+
+        '<div class="sc-who">'+scEsc(r.display_name)+(r.is_me?' <span class="lb-bot">אתה</span>':"")+'<small>'+r.games+' משחקים</small></div>'+
+        '<div class="sc-val"><b>'+r.best+'</b><span>שיא</span></div></div>';
+      }).join("");
+    })
+    .catch(function(){boardEl.innerHTML='<div class="sc-empty">לא הצלחנו לטעון את הטבלה כרגע, נסו שוב עוד רגע 👑</div>';});
+  }
+  function submitScore(sc){
+    try{
+      if(typeof session==="undefined"||!session||!session.user)return;
+      var name=(typeof myName==="function")?myName():"חייל";
+      if(!name||name==="אני")name="חייל";
+      sbFetch("/rest/v1/rpc/shekem_submit_score",{method:"POST",body:{p_score:sc,p_name:name}})
+      .then(loadBoard).catch(function(){});
+    }catch(e){}
+  }
+  document.querySelectorAll("[data-sc-period]").forEach(function(b){
+    b.addEventListener("click",function(){
+      scPeriod=b.dataset.scPeriod;
+      document.querySelectorAll("[data-sc-period]").forEach(function(x){x.classList.toggle("on",x===b);});
+      loadBoard();
+    });
+  });
+  loadBoard();
+  setInterval(loadBoard,60000);
   window.__ahmShekemGameTest={start:start,end:end,state:function(){return{playing:playing,score:score,timeLeft:timeLeft,best:best,items:items.length};}};
 })();
 </script>
