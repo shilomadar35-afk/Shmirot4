@@ -9659,7 +9659,7 @@ function urlBase64ToUint8Array(base64){
 /* חותמת הגרסה: בכל עדכון שעולה לאתר (GitHub Pages) חייבים להחליף את
    המחרוזת הזו — ככה האפליקציה אצל החיילים מזהה שיש גרסה חדשה ומציעה
    להם לעדכן בלחיצה, באותו קישור ובאותו אייקון. */
-var APP_BUILD = "2027-01-01-email-login";
+var APP_BUILD = "2027-01-01-passkey";
 var pendingBuild = null, updateChecking = false, lastUpdateCheckAt = 0;
 function showUpdateBar(build){
   if (window.self !== window.top) return;
@@ -17786,6 +17786,167 @@ window.__mishehuTest.ai={parseSse:aiParseSse,loadChats:aiLoadChats,saveChats:aiS
   });
   window.__ahmRememberTest = { syncMode: syncMode, store: storeCredential,
     pending: function(){ return !!pending; } };
+})();
+</script>
+
+<script>
+/* ===== מפתח גישה Passkey (Face ID / טביעה) =====
+   Supabase Auth Passkeys (בטא): רישום למשתמש מחובר, כניסה בלי סיסמה.
+   הכפתורים מוסתרים עד שהשרת מאשר שהתכונה מופעלת בפרויקט והמכשיר
+   תומך ב-WebAuthn — אין כפתור שבור. כניסה בשער מוצגת רק במכשיר
+   שבו כבר נרשם מפתח. מייל וסיסמה נשארים תמיד. */
+(function(){
+  var LS_REG="ahm-passkey-registered";
+  function supported(){ return !!(window.PublicKeyCredential && navigator.credentials && navigator.credentials.create && navigator.credentials.get); }
+  function b64uToBuf(v){
+    v=String(v).replace(/-/g,"+").replace(/_/g,"/");
+    while(v.length%4) v+="=";
+    var bin=atob(v), buf=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++) buf[i]=bin.charCodeAt(i);
+    return buf.buffer;
+  }
+  function bufToB64u(buf){
+    var bytes=new Uint8Array(buf), bin="";
+    for(var i=0;i<bytes.length;i++) bin+=String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+  }
+  function prepCreate(o){
+    o=JSON.parse(JSON.stringify(o));
+    o.challenge=b64uToBuf(o.challenge);
+    if(o.user && o.user.id) o.user.id=b64uToBuf(o.user.id);
+    (o.excludeCredentials||[]).forEach(function(c){ c.id=b64uToBuf(c.id); });
+    return o;
+  }
+  function prepGet(o){
+    o=JSON.parse(JSON.stringify(o));
+    o.challenge=b64uToBuf(o.challenge);
+    (o.allowCredentials||[]).forEach(function(c){ c.id=b64uToBuf(c.id); });
+    return o;
+  }
+  function serialize(cred){
+    if(cred.toJSON) return cred.toJSON();
+    var r=cred.response, out={id:cred.id,rawId:bufToB64u(cred.rawId),type:cred.type,response:{},authenticatorAttachment:cred.authenticatorAttachment||undefined,clientExtensionResults:cred.getClientExtensionResults?cred.getClientExtensionResults():{}};
+    ["clientDataJSON","attestationObject","authenticatorData","signature","userHandle"].forEach(function(k){
+      if(r[k]) out.response[k]=bufToB64u(r[k]);
+    });
+    if(r.getTransports) out.response.transports=r.getTransports();
+    return out;
+  }
+  function api(path,body,token){
+    var headers={"apikey":SUPABASE_KEY,"Content-Type":"application/json"};
+    if(token) headers["Authorization"]="Bearer "+token;
+    return fetch(SUPABASE_URL+"/auth/v1"+path,{method:"POST",headers:headers,body:JSON.stringify(body||{})})
+      .then(function(r){ return r.json().catch(function(){return {};}).then(function(d){
+        if(!r.ok){ var e=new Error((d&&(d.msg||d.message))||"passkey error"); e.code=d&&(d.error_code||d.code); e.status=r.status; throw e; }
+        return d;
+      });});
+  }
+  var serverEnabled=null, probePromise=null;
+  function probe(){
+    if(!supported()) return Promise.resolve(false);
+    if(serverEnabled!==null) return Promise.resolve(serverEnabled);
+    if(probePromise) return probePromise;
+    probePromise=api("/passkeys/authentication/options",{})
+      .then(function(){ serverEnabled=true; return true; })
+      .catch(function(e){ serverEnabled=false; return false; });
+    return probePromise;
+  }
+  function errText(e){
+    if(e && (e.name==="NotAllowedError"||e.name==="AbortError")) return "הפעולה בוטלה או לא אושרה במכשיר.";
+    if(e && e.code==="passkey_disabled") return "מפתח גישה עוד לא הופעל בשרת.";
+    if(e && e.code==="webauthn_credential_exists") return "המכשיר הזה כבר רשום עם מפתח גישה.";
+    if(e && e.code==="webauthn_credential_not_found") return "לא נמצא מפתח גישה לחשבון הזה במכשיר.";
+    return "משהו לא עבד עם מפתח הגישה. אפשר להיכנס במייל וסיסמה.";
+  }
+  /* כפתור כניסה בשער */
+  var gateBtn=null;
+  function ensureGateBtn(){
+    if(gateBtn) return gateBtn;
+    var form=document.getElementById("ggForm");
+    if(!form) return null;
+    gateBtn=document.createElement("button");
+    gateBtn.type="button"; gateBtn.id="ggPasskeyBtn"; gateBtn.className="gg-guest";
+    gateBtn.textContent="🔑 כניסה עם מפתח גישה (Face ID)";
+    gateBtn.style.display="none";
+    form.parentNode.insertBefore(gateBtn,form.nextSibling);
+    gateBtn.addEventListener("click",signIn);
+    return gateBtn;
+  }
+  function refreshGate(){
+    var b=ensureGateBtn(); if(!b) return;
+    var reg=false; try{ reg=localStorage.getItem(LS_REG)==="1"; }catch(e){}
+    if(!supported()||!reg){ b.style.display="none"; return; }
+    probe().then(function(on){ b.style.display=on?"block":"none"; });
+  }
+  function signIn(){
+    var err=document.getElementById("ggErr");
+    gateBtn.disabled=true; gateBtn.textContent="מחכה לאישור במכשיר…";
+    api("/passkeys/authentication/options",{})
+    .then(function(d){
+      return navigator.credentials.get({publicKey:prepGet(d.options)}).then(function(cred){
+        return api("/passkeys/authentication/verify",{challenge_id:d.challenge_id,credential:serialize(cred)});
+      });
+    })
+    .then(function(data){
+      if(!data||!data.access_token||!data.user) throw new Error("no session");
+      session={access_token:data.access_token,refresh_token:data.refresh_token,user:data.user,
+        expires_at:data.expires_at||(typeof authTokenExp==="function"?authTokenExp(data.access_token):0)||Math.floor(Date.now()/1000)+(data.expires_in||3600)};
+      try{ localStorage.setItem("al-hamishmar-session",JSON.stringify(session)); }catch(e){}
+      if(typeof afterLogin==="function") afterLogin(data.user,"התחברת עם מפתח גישה 🔑");
+      if(window.__ahmGateSync) window.__ahmGateSync();
+      if(typeof gotoScreen==="function") gotoScreen("home");
+    })
+    .catch(function(e){
+      if(err){ err.textContent=errText(e); err.classList.add("show"); }
+    })
+    .then(function(){ gateBtn.disabled=false; gateBtn.textContent="🔑 כניסה עם מפתח גישה (Face ID)"; });
+  }
+  /* כפתור רישום בפרופיל */
+  var profBtn=null, profNote=null;
+  function ensureProfileBtn(){
+    if(profBtn) return profBtn;
+    var card=document.getElementById("profileCard");
+    if(!card) return null;
+    var wrap=document.createElement("div");
+    wrap.id="passkeyWrap"; wrap.style.cssText="margin-top:14px;display:none";
+    wrap.innerHTML='<button type="button" class="btn secondary block" id="passkeyAddBtn">🔑 הוסף מפתח גישה למכשיר הזה</button>'+
+      '<p class="muted small" id="passkeyNote" style="margin:8px 0 0">אחרי הרישום תוכל להיכנס עם Face ID או טביעת אצבע, בלי סיסמה.</p>';
+    card.appendChild(wrap);
+    profBtn=wrap.querySelector("#passkeyAddBtn");
+    profNote=wrap.querySelector("#passkeyNote");
+    profBtn.addEventListener("click",register);
+    return profBtn;
+  }
+  function refreshProfile(){
+    ensureProfileBtn();
+    var wrap=document.getElementById("passkeyWrap");
+    if(!wrap) return;
+    var logged=false; try{ logged=!!(typeof session!=="undefined"&&session&&session.user); }catch(e){}
+    if(!supported()||!logged){ wrap.style.display="none"; return; }
+    probe().then(function(on){ wrap.style.display=on?"block":"none"; });
+  }
+  function register(){
+    if(!(typeof session!=="undefined"&&session&&session.access_token)) return;
+    profBtn.disabled=true; profBtn.textContent="מחכה לאישור במכשיר…";
+    api("/passkeys/registration/options",{},session.access_token)
+    .then(function(d){
+      return navigator.credentials.create({publicKey:prepCreate(d.options)}).then(function(cred){
+        return api("/passkeys/registration/verify",{challenge_id:d.challenge_id,credential:serialize(cred)},session.access_token);
+      });
+    })
+    .then(function(){
+      try{ localStorage.setItem(LS_REG,"1"); }catch(e){}
+      profNote.textContent="מפתח הגישה נרשם ✓ בפעם הבאה תוכל להיכנס עם Face ID מהשער.";
+      if(typeof toast==="function") toast("מפתח גישה נרשם 🔑");
+      refreshGate();
+    })
+    .catch(function(e){ profNote.textContent=errText(e); })
+    .then(function(){ profBtn.disabled=false; profBtn.textContent="🔑 הוסף מפתח גישה למכשיר הזה"; });
+  }
+  refreshGate(); refreshProfile();
+  setInterval(function(){ refreshGate(); refreshProfile(); },2000);
+  window.__ahmPasskeyTest={supported:supported,probe:probe,prepCreate:prepCreate,prepGet:prepGet,serialize:serialize,
+    enabled:function(){return serverEnabled;}};
 })();
 </script>
 </body>
