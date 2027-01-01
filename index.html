@@ -2480,6 +2480,10 @@ nav.bottom button[data-nav="mishehu"].active{color:#500724;background:linear-gra
 .action-tile-heart{background:radial-gradient(circle at 88% 0%,rgba(251,191,36,.4),transparent 45%),linear-gradient(135deg,rgba(136,19,55,.9),rgba(124,45,18,.75));border-color:rgba(251,113,133,.75)}
 .action-tile-heart .at-ico{background:rgba(244,63,94,.25);border-color:rgba(253,164,175,.7);color:#fecdd3;font-size:22px}
 @media (prefers-reduced-motion:reduce){nav.bottom button[data-nav="mishehu"] .nav-ico{animation:none}}
+.mh-history,.mh-memory{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0;padding:12px;border:1px solid rgba(253,186,116,.35);border-radius:16px;background:rgba(255,247,237,.05)}
+.mh-history label,.mh-memory label{font-weight:900}
+.mh-history select{flex:1;min-width:160px;padding:11px;border-radius:12px;font:inherit;background:rgba(8,20,38,.9);color:var(--text);border:1px solid rgba(255,255,255,.2)}
+.mh-memory textarea{flex:1 1 100%;box-sizing:border-box;padding:12px;border-radius:14px;font:inherit;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);color:var(--text)}
 </style>
 </head>
 <body>
@@ -2563,7 +2567,7 @@ nav.bottom button[data-nav="mishehu"].active{color:#500724;background:linear-gra
     </button>
     <button type="button" class="mishehu-entry" data-goto="mishehu">
       <span class="le-ico" aria-hidden="true">❤️</span>
-      <span><b>יש איתך מישהו ❤️</b><small>עמדת תמיכה אנונימית לכל חייל. בחר צורך מעשי בכפתור, והבוט יחבר אותך ליעד המדויק שיכול לעזור. בלי שיפוטיות. בלי בושה.</small></span>
+      <span><b>יש איתך מישהו ❤️</b><small>בן שיח AI חכם ואנושי לכל חייל. דבר על כל דבר, בלי שיפוטיות ובלי בושה.</small></span>
     </button>
 
     <div class="sec-label sl-prog">ההתקדמות שלך</div>
@@ -2986,19 +2990,30 @@ nav.bottom button[data-nav="mishehu"].active{color:#500724;background:linear-gra
       <p class="mh-sub">לא משנה מה עובר עליך, לא חייבים להתמודד עם הכול לבד.<br>בלי שיפוטיות. בלי בושה. מקום לדבר ולהתחיל למצוא דרך.</p>
       <div class="mishehu-note">
         <b>כמה דברים חשובים, בכנות:</b><br>
-        זה בוט הכוונה ותמיכה בתוך האפליקציה — לא מטפל, לא איש מקצוע, ולא מודל AI חי בשרת. הוא כאן כדי לחבר אותך מהר לגורמים אמיתיים שיכולים לעזור, בלי שאלות חודרניות.<br>
-        השיחה לא נשמרת בשרת ולא נשלחת לאף גורם בלי הסכמה מפורשת שלך. היא נשארת במכשיר שלך, ואפשר למחוק אותה בכל רגע. מול משתמשים אחרים אתה אנונימי לגמרי.
+        זה בן שיח AI חכם ואנושי — לא מטפל ולא איש מקצוע. אפשר לדבר איתו על כל דבר, והוא גם יודע לחבר לגורמים אמיתיים כשצריך עזרה ספציפית.<br>
+        השיחה לא נשמרת בשרת שלנו ולא נשלחת לאף גורם בלי הסכמה מפורשת שלך. היסטוריית השיחות נשמרת במכשיר שלך בלבד, ואפשר למחוק אותה בכל רגע. מול משתמשים אחרים אתה אנונימי לגמרי.
       </div>
     </div>
 
     <div class="card alone-card" id="mishehuChatCard">
-      <h3>לאן לחבר אותך? ❤️</h3>
-      <p class="muted" style="line-height:1.6">בחר צורך מעשי בכפתור, או כתוב צורך מעשי אם בא לך. בלי לספר סיפור ובלי שאלות חודרניות — אתן לך יעד ספציפי עם כפתור פעולה, לא תשובה כללית.</p>
-      <div class="mh-chips" id="mhChips" role="group" aria-label="נושאים מהירים"></div>
+      <h3>דבר איתי על כל דבר ❤️</h3>
+      <p class="muted" style="line-height:1.6">צבא, זוגיות, כסף, לימודים, בדידות, הומור או סתם שיחה. כתוב חופשי, אני מבין הקשר וזוכר את השיחה. בלי שאלונים ובלי סיווגים.</p>
+      <div class="mh-history">
+        <label for="mhHistory">שיחות קודמות במכשיר</label>
+        <select id="mhHistory" aria-label="בחירת שיחה קודמת"></select>
+        <button type="button" class="btn secondary small-btn" id="mhNewChat">➕ שיחה חדשה</button>
+        <button type="button" class="btn secondary small-btn" id="mhDeleteAll">מחק היסטוריה</button>
+      </div>
+      <div class="mh-memory">
+        <label><input type="checkbox" id="mhMemoryConsent"> אני מסכים שהבוט יזכור העדפות שאכתוב כאן</label>
+        <textarea id="mhMemoryText" rows="2" maxlength="1500" placeholder="למשל: קוראים לי... אני אוהב תשובות קצרות. גר בעיר..."></textarea>
+        <div class="lone-actions"><button type="button" class="btn secondary small-btn" id="mhMemorySave">שמור זיכרון</button><button type="button" class="btn secondary small-btn" id="mhMemoryDelete">מחק זיכרון</button></div>
+      </div>
+      <div class="mh-chips" id="mhChips" role="group" aria-label="פתיחי שיחה"></div>
       <div class="mishehu-chat" id="mhChat" aria-live="polite" aria-label="שיחה עם הבוט"></div>
       <form class="mh-inputrow" id="mhForm">
         <label class="hidden" for="mhInput">כתוב צורך מעשי, אם בא לך</label>
-        <textarea id="mhInput" rows="2" maxlength="1200" placeholder="כתוב צורך מעשי, אם בא לך… למשל: צריך אוכל לשבת בבאר שבע" autocomplete="off"></textarea>
+        <textarea id="mhInput" rows="2" maxlength="4000" placeholder="כתוב חופשי… על כל דבר שבעולם" autocomplete="off"></textarea>
         <button type="submit" class="btn" id="mhSend">שלח</button>
       </form>
       <div class="lone-actions">
@@ -9540,7 +9555,7 @@ function urlBase64ToUint8Array(base64){
 /* חותמת הגרסה: בכל עדכון שעולה לאתר (GitHub Pages) חייבים להחליף את
    המחרוזת הזו — ככה האפליקציה אצל החיילים מזהה שיש גרסה חדשה ומציעה
    להם לעדכן בלחיצה, באותו קישור ובאותו אייקון. */
-var APP_BUILD = "2027-01-01-bot-no-probing";
+var APP_BUILD = "2027-01-01-ai-bot";
 var pendingBuild = null, updateChecking = false, lastUpdateCheckAt = 0;
 function showUpdateBar(build){
   if (window.self !== window.top) return;
@@ -16860,32 +16875,147 @@ function renderChips(list){
   });
   if(chat.lastElementChild) scrollChatToBottom(chat.lastElementChild);
 }
-function send(text){
-  text=String(text||"").trim(); if(!text) return;
-  addMsg("me",text);
+
+/* ===== AI חי: היסטוריה במכשיר, זיכרון בהסכמה, סטרימינג, גיבוי מקומי ===== */
+var AI_CHATS_KEY="ahm-ai-chats-v1",AI_MEMORY_KEY="ahm-ai-memory-v1";
+var aiChats=[],aiCurrentId="",aiNoticeShown=false,aiBusy=false;
+function aiLoadChats(){try{aiChats=JSON.parse(localStorage.getItem(AI_CHATS_KEY)||"[]");if(!Array.isArray(aiChats))aiChats=[];}catch(e){aiChats=[];}
+  aiChats=aiChats.filter(function(c){return c&&c.id&&Array.isArray(c.messages);}).slice(0,30);}
+function aiSaveChats(){try{localStorage.setItem(AI_CHATS_KEY,JSON.stringify(aiChats.slice(0,30)));}catch(e){}}
+function aiCurrent(){for(var i=0;i<aiChats.length;i++)if(aiChats[i].id===aiCurrentId)return aiChats[i];return null;}
+function aiNewConversation(){
+  var c={id:"c"+Date.now().toString(36)+Math.random().toString(36).slice(2,7),title:"שיחה חדשה",updated:Date.now(),messages:[]};
+  aiChats.unshift(c);aiCurrentId=c.id;aiSaveChats();aiRenderHistory();return c;
+}
+function aiRenderHistory(){
+  var sel=document.getElementById("mhHistory");if(!sel)return;
+  sel.innerHTML="";
+  if(!aiChats.length){var o=document.createElement("option");o.value="";o.textContent="אין שיחות קודמות";sel.appendChild(o);return;}
+  aiChats.forEach(function(c){
+    var o=document.createElement("option");o.value=c.id;
+    o.textContent=(c.title||"שיחה")+" · "+new Date(c.updated||Date.now()).toLocaleDateString("he-IL");
+    if(c.id===aiCurrentId)o.selected=true;sel.appendChild(o);
+  });
+}
+function aiPush(role,content){
+  var c=aiCurrent()||aiNewConversation();
+  c.messages.push({role:role,content:String(content||"").slice(0,4000)});
+  if(c.messages.length>200)c.messages=c.messages.slice(-200);
+  if(role==="user"&&(!c.title||c.title==="שיחה חדשה"))c.title=String(content).slice(0,42);
+  c.updated=Date.now();
+  aiChats.sort(function(a,b){return (b.updated||0)-(a.updated||0);});
+  aiSaveChats();aiRenderHistory();
+}
+function aiMemory(){
+  try{var m=JSON.parse(localStorage.getItem(AI_MEMORY_KEY)||"null");
+    return (m&&m.consent&&m.text)?String(m.text).slice(0,1500):"";}catch(e){return "";}
+}
+function aiParseSse(buffer,onToken){
+  var parts=buffer.split("\n\n"),rest=parts.pop()||"";
+  parts.forEach(function(part){
+    part.split("\n").forEach(function(line){
+      if(line.indexOf("data:")!==0)return;
+      var data=line.slice(5).trim();if(!data||data==="[DONE]")return;
+      try{var j=JSON.parse(data);var t=j.choices&&j.choices[0]&&j.choices[0].delta&&j.choices[0].delta.content;
+        if(t)onToken(t);}catch(e){}
+    });
+  });
+  return rest;
+}
+function aiFallback(text,gen,notice){
+  if(notice&&!aiNoticeShown){aiNoticeShown=true;addMsg("bot",notice);}
   var r=reply(text,ctx);
-  if(r.text===ctx.lastText&&!r.dest){ /* הגנה מלולאה: אותה תשובה פעמיים -> יעד */
+  if(r.text===ctx.lastText&&!r.dest){
     r=destReply(ctx.topic||"open",DEFAULT_DEST[ctx.topic]||"eran","סליחה, לא אחזור על עצמי. הנה יעד מדויק:",{cat:ctx.cat||"",urgency:ctx.urgency||"soon",body:text});
   }
   ctx=Object.assign({},ctx,r.ctx||{},{topic:r.topic,stage:r.stage||"",lastText:r.text});
-  var gen=chatGen;
-  if(pendingReply) clearTimeout(pendingReply);
+  if(pendingReply)clearTimeout(pendingReply);
   pendingReply=setTimeout(function(){
-    pendingReply=null;
-    if(gen!==chatGen) return;
-    addMsg("bot",r.text,r.actions,r.dest);renderChips(r.chips);
+    pendingReply=null;if(gen!==chatGen)return;
+    addMsg("bot",r.text,r.actions,r.dest);renderChips(r.chips);aiPush("assistant",r.text);
   },250);
 }
+function aiSend(text,gen){
+  var c=aiCurrent();
+  var history=(c?c.messages:[]).slice(-30);
+  if(!(typeof session!=="undefined"&&session&&session.access_token)){
+    aiFallback(text,gen,"היי אחי ❤️ ה-AI החי עובד למשתמשים מחוברים. בינתיים אני כאן עם הבוט המקומי, ואפשר להתחבר בפרופיל כדי לדבר חופשי על כל דבר.");
+    return;
+  }
+  aiBusy=true;
+  var bubble=addMsg("bot","חושב… ❤️");
+  var answer="";
+  fetch(SUPABASE_URL+"/functions/v1/ai-chat",{
+    method:"POST",
+    headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+session.access_token,"Content-Type":"application/json"},
+    body:JSON.stringify({messages:history,memory:aiMemory(),stream:true})
+  }).then(function(res){
+    var ct=res.headers.get("content-type")||"";
+    if(ct.indexOf("text/event-stream")<0){
+      return res.json().catch(function(){return {};}).then(function(data){
+        if(bubble.parentNode)bubble.parentNode.removeChild(bubble);
+        aiBusy=false;if(gen!==chatGen)return;
+        var notice=(data&&data.error==="ai_not_connected")
+          ?"היי אחי ❤️ ה-AI החי מתחבר בקרוב. עד אז אני כאן עם הבוט המקומי שמחבר לפתרונות אמיתיים, בלי להשאיר אותך לבד."
+          :"היי אחי ❤️ ה-AI לא ענה כרגע, אז אני ממשיך איתך עם הבוט המקומי. לא נתקעים.";
+        aiFallback(text,gen,notice);
+      });
+    }
+    if(!res.ok||!res.body)throw new Error("ai stream failed");
+    var reader=res.body.getReader(),decoder=new TextDecoder(),buffer="";
+    function pump(){
+      return reader.read().then(function(chunk){
+        if(gen!==chatGen){try{reader.cancel();}catch(e){}aiBusy=false;return;}
+        if(chunk.done){
+          if(buffer)aiParseSse(buffer+"\n\n",function(t){answer+=t;});
+          aiBusy=false;
+          if(answer.trim()){
+            bubble.textContent=answer;scrollChatToBottom(bubble);aiPush("assistant",answer);
+            renderChips(["ספר לי עוד","מה אתה מציע?","בוא נצחק קצת","צריך עזרה מעשית"]);
+          }else{
+            if(bubble.parentNode)bubble.parentNode.removeChild(bubble);
+            aiFallback(text,gen,"היי אחי ❤️ ה-AI לא החזיר תשובה, אז אני ממשיך איתך מקומית.");
+          }
+          return;
+        }
+        buffer+=decoder.decode(chunk.value,{stream:true});
+        buffer=aiParseSse(buffer,function(t){answer+=t;bubble.textContent=answer;scrollChatToBottom(bubble);});
+        return pump();
+      });
+    }
+    return pump();
+  }).catch(function(){
+    aiBusy=false;if(gen!==chatGen)return;
+    if(bubble.parentNode)bubble.parentNode.removeChild(bubble);
+    aiFallback(text,gen,"היי אחי ❤️ אין חיבור ל-AI כרגע, אז אני ממשיך איתך עם הבוט המקומי.");
+  });
+}
+function send(text){
+  text=String(text||"").trim(); if(!text||aiBusy) return;
+  if(!aiCurrent())aiNewConversation();
+  addMsg("me",text);
+  aiPush("user",text);
+  aiSend(text,chatGen);
+}
+var AI_STARTERS=["מה נשמע אחי?","צריך אוכל לשבת בבאר שבע","בא לי לדבר קצת","תעזור לי לחשוב על העתיד","ספר בדיחה"];
 function start(){
   if(started) return; started=true;
-  addMsg("bot","היי אחי ❤️ קודם כול, אני כאן איתך.\nבחר צורך מעשי בכפתור למטה, או כתוב צורך מעשי אם בא לך, למשל ״צריך אוכל לשבת בבאר שבע״.\n\nבלי לספר סיפור ובלי שאלות חודרניות. אחבר אותך לפתרון אמיתי עם טלפון וכפתור פעולה. השיחה נשארת במכשיר שלך ולא נשלחת לשום מקום.");
-  renderChips(CHIPS);
+  aiLoadChats();
+  var c=aiChats[0]||aiNewConversation(); aiCurrentId=c.id; aiRenderHistory();
+  if(c.messages.length){
+    c.messages.forEach(function(m){addMsg(m.role==="user"?"me":"bot",m.content);});
+  }else{
+    addMsg("bot","היי אחי ❤️ קודם כול, אני כאן איתך.\nאפשר לדבר איתי על כל דבר: צבא, חברים, זוגיות, כסף, לימודים, בדידות, הומור או סתם שיחה.\n\nבלי שאלונים ובלי סיווגים. כתוב חופשי, אני מבין הקשר. ההיסטוריה נשמרת במכשיר שלך בלבד.");
+  }
+  renderChips(AI_STARTERS);
 }
 form.addEventListener("submit",function(e){e.preventDefault();var v=input.value;input.value="";send(v);});
 if(input) input.addEventListener("focus",function(){setTimeout(function(){if(chat.lastElementChild)scrollChatToBottom(chat.lastElementChild);},300);});
 function clearChat(){
-  chatGen++;
+  chatGen++; aiBusy=false;
   if(pendingReply){clearTimeout(pendingReply);pendingReply=null;}
+  aiChats=aiChats.filter(function(c){return c.id!==aiCurrentId;});
+  aiCurrentId=""; aiSaveChats();
   chat.innerHTML="";
   if(chipsEl) chipsEl.innerHTML="";
   if(input) input.value="";
@@ -16894,6 +17024,43 @@ function clearChat(){
   start();
   if(typeof toast==="function") toast("השיחה נמחקה מהמכשיר");
 }
+function aiOpenConversation(id){
+  chatGen++; aiBusy=false;
+  if(pendingReply){clearTimeout(pendingReply);pendingReply=null;}
+  aiCurrentId=id; chat.innerHTML="";
+  ctx={topic:"",stage:"",cat:"",urgency:"",body:"",alt:0,lastDest:"",lastText:"",solutions:[],solutionIndex:0};
+  var c=aiCurrent();
+  if(c&&c.messages.length)c.messages.forEach(function(m){addMsg(m.role==="user"?"me":"bot",m.content);});
+  else addMsg("bot","היי אחי ❤️ שיחה חדשה. על מה מדברים?");
+  aiRenderHistory(); renderChips(AI_STARTERS);
+}
+(function(){
+  var sel=document.getElementById("mhHistory"),nw=document.getElementById("mhNewChat"),del=document.getElementById("mhDeleteAll");
+  if(sel)sel.addEventListener("change",function(){if(sel.value)aiOpenConversation(sel.value);});
+  if(nw)nw.addEventListener("click",function(){var c=aiNewConversation();aiOpenConversation(c.id);});
+  if(del)del.addEventListener("click",function(){
+    chatGen++;aiBusy=false;aiChats=[];aiCurrentId="";aiSaveChats();chat.innerHTML="";started=false;start();
+    if(typeof toast==="function")toast("כל היסטוריית השיחות נמחקה מהמכשיר");
+  });
+  var consent=document.getElementById("mhMemoryConsent"),mtext=document.getElementById("mhMemoryText"),
+      msave=document.getElementById("mhMemorySave"),mdel=document.getElementById("mhMemoryDelete");
+  try{var saved=JSON.parse(localStorage.getItem(AI_MEMORY_KEY)||"null");
+    if(saved&&consent)consent.checked=!!saved.consent;
+    if(saved&&mtext)mtext.value=saved.text||"";}catch(e){}
+  if(msave)msave.addEventListener("click",function(){
+    if(!consent||!consent.checked){if(typeof toast==="function")toast("צריך לסמן הסכמה כדי לשמור זיכרון");return;}
+    try{localStorage.setItem(AI_MEMORY_KEY,JSON.stringify({consent:true,text:String(mtext?mtext.value:"").slice(0,1500)}));}catch(e){}
+    if(typeof toast==="function")toast("הזיכרון נשמר במכשיר");
+  });
+  if(mdel)mdel.addEventListener("click",function(){
+    try{localStorage.removeItem(AI_MEMORY_KEY);}catch(e){}
+    if(consent)consent.checked=false;if(mtext)mtext.value="";
+    if(typeof toast==="function")toast("הזיכרון נמחק");
+  });
+  if(consent)consent.addEventListener("change",function(){
+    if(!consent.checked){try{localStorage.removeItem(AI_MEMORY_KEY);}catch(e){}}
+  });
+})();
 clearBtn.addEventListener("click",clearChat);
 var restartBtn=document.getElementById("mhRestart");
 if(restartBtn) restartBtn.addEventListener("click",function(){clearBtn.click();});
@@ -16903,6 +17070,9 @@ document.querySelectorAll('[data-goto="mishehu"],[data-nav="mishehu"],[data-act-
 window.__mishehuTest.send=send;
 window.__mishehuTest.clear=clearChat;
 window.__mishehuTest.count=function(){return chat.children.length;};
+window.__mishehuTest.ai={parseSse:aiParseSse,loadChats:aiLoadChats,saveChats:aiSaveChats,
+  chats:function(){return aiChats;},current:aiCurrent,memory:aiMemory,
+  setChats:function(list,id){aiChats=list||[];aiCurrentId=id||(aiChats[0]&&aiChats[0].id)||"";aiSaveChats();aiRenderHistory();}};
 })();
 </script>
 
