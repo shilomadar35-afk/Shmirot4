@@ -9656,7 +9656,7 @@ function urlBase64ToUint8Array(base64){
 /* חותמת הגרסה: בכל עדכון שעולה לאתר (GitHub Pages) חייבים להחליף את
    המחרוזת הזו — ככה האפליקציה אצל החיילים מזהה שיש גרסה חדשה ומציעה
    להם לעדכן בלחיצה, באותו קישור ובאותו אייקון. */
-var APP_BUILD = "2027-01-01-visit-counter";
+var APP_BUILD = "2027-01-01-guest-gate";
 var pendingBuild = null, updateChecking = false, lastUpdateCheckAt = 0;
 function showUpdateBar(build){
   if (window.self !== window.top) return;
@@ -17413,6 +17413,179 @@ window.__mishehuTest.ai={parseSse:aiParseSse,loadChats:aiLoadChats,saveChats:aiS
 </script>
 
 
+
+<style>
+#guestGate{position:fixed;inset:0;z-index:9999;display:none;overflow-y:auto;background:radial-gradient(120% 90% at 50% 0%,#123a5c 0%,#071426 55%,#040b18 100%);color:#eaf6ff;padding:calc(env(safe-area-inset-top,0px) + 28px) 20px calc(env(safe-area-inset-bottom,0px) + 28px)}
+#guestGate.show{display:block}
+#guestGate .gg-wrap{max-width:430px;margin:0 auto;text-align:center}
+#guestGate .gg-shield{font-size:54px;line-height:1;margin:18px 0 8px}
+#guestGate h1{font-family:"Rubik",sans-serif;font-size:38px;margin:0 0 6px}
+#guestGate .gg-sub{color:#a9c6de;line-height:1.6;margin:0 0 22px}
+#guestGate .gg-card{background:rgba(255,255,255,.06);border:1px solid rgba(125,211,252,.25);border-radius:22px;padding:18px;text-align:right;backdrop-filter:blur(8px)}
+#guestGate .gg-tabs{display:flex;gap:8px;margin-bottom:14px}
+#guestGate .gg-tabs button{flex:1;padding:12px;border-radius:14px;border:1px solid rgba(125,211,252,.35);background:transparent;color:#cfeaff;font-weight:800}
+#guestGate .gg-tabs button.active{background:linear-gradient(135deg,#2563eb,#22d3ee);color:#fff;border-color:transparent}
+#guestGate label{display:block;margin-bottom:12px;font-weight:700}
+#guestGate label span{display:block;margin-bottom:6px;color:#cfeaff}
+#guestGate input{width:100%;box-sizing:border-box;padding:14px;border-radius:14px;border:1px solid rgba(125,211,252,.35);background:rgba(4,11,24,.65);color:#fff;font-size:16px}
+#guestGate .gg-main{width:100%;padding:16px;border:0;border-radius:16px;background:linear-gradient(135deg,#2563eb,#22d3ee);color:#fff;font-size:18px;font-weight:900}
+#guestGate .gg-guest{width:100%;padding:16px;margin-top:14px;border-radius:16px;border:1px solid rgba(125,211,252,.5);background:rgba(255,255,255,.05);color:#eaf6ff;font-size:17px;font-weight:900}
+#guestGate .gg-note{color:#8fb3cc;font-size:14px;line-height:1.6;margin:14px 4px 0}
+#guestGate .gg-err{display:none;background:rgba(239,68,68,.16);border:1px solid rgba(248,113,113,.5);color:#fecaca;border-radius:14px;padding:12px;margin-bottom:12px;line-height:1.5}
+#guestGate .gg-err.show{display:block}
+#guestGate .gg-forgot{background:none;border:0;color:#7dd3fc;font-weight:700;margin-top:10px}
+#guestBanner{display:none}
+</style>
+<div id="guestGate" role="dialog" aria-modal="true" aria-label="כניסה לעל המשמר">
+  <div class="gg-wrap">
+    <div class="gg-shield" aria-hidden="true">🛡️</div>
+    <h1>על המשמר</h1>
+    <p class="gg-sub">השמירה שלך, החוויה שלך.<br>כדי להיכנס למשחקים, לקהילה ולהכול — מתחברים, נרשמים, או נכנסים כאורח.</p>
+    <div class="gg-card">
+      <div class="gg-tabs">
+        <button type="button" id="ggTabLogin" class="active">התחברות</button>
+        <button type="button" id="ggTabSignup">הרשמה</button>
+      </div>
+      <div class="gg-err" id="ggErr" role="alert"></div>
+      <form id="ggForm" novalidate>
+        <label id="ggNameField" style="display:none"><span>שם או כינוי</span><input id="ggName" autocomplete="name" placeholder="איך לקרוא לך?"></label>
+        <label><span>אימייל</span><input id="ggEmail" type="email" autocomplete="username" placeholder="name@example.com" dir="ltr" style="text-align:right"></label>
+        <label><span>סיסמה</span><input id="ggPassword" type="password" autocomplete="current-password" placeholder="לפחות 6 תווים"></label>
+        <button class="gg-main" id="ggSubmit" type="submit">התחברות</button>
+      </form>
+      <button type="button" class="gg-forgot" id="ggForgot">שכחתי סיסמה</button>
+      <button type="button" class="gg-guest" id="ggGuestBtn">כניסה כאורח 👀</button>
+      <p class="gg-note">אורח יכול לשחק מול בוט ולצפות בקהילה. סבב משותף, פרסום, חברים ופוקר עם חברים דורשים חשבון — כדי שהכול יישמר לך.</p>
+    </div>
+  </div>
+</div>
+<script>
+/* ===== שער כניסה: התחברות / הרשמה / אורח =====
+   מי שלא מחובר ולא בחר אורח לא נכנס לאפליקציה. משתמש מחובר לא רואה
+   את השער. אורח משחק מול בוט וצופה; פעולות אישיות מפנות להרשמה.
+   יציאה מהחשבון או מאורח מחזירה לשער. */
+(function(){
+  var LS_GUEST = "ahm-guest-mode";
+  var gate = document.getElementById("guestGate");
+  var mode = "login";
+  function isLogged(){ try { return !!(typeof session !== "undefined" && session && session.user); } catch(e){ return false; } }
+  function isGuest(){ try { return localStorage.getItem(LS_GUEST) === "1"; } catch(e){ return false; } }
+  function setGuest(on){ try { if (on) localStorage.setItem(LS_GUEST, "1"); else localStorage.removeItem(LS_GUEST); } catch(e){} }
+  window.__ahmIsGuest = function(){ return !isLogged() && isGuest(); };
+  function sync(){
+    if (isLogged()){ setGuest(false); gate.classList.remove("show"); document.documentElement.classList.remove("mh-gate-open"); return; }
+    var show = !isGuest();
+    gate.classList.toggle("show", show);
+    document.documentElement.classList.toggle("mh-gate-open", show);
+    renderGuestBanner();
+  }
+  window.__ahmGateSync = sync;
+  function setMode(m){
+    mode = m;
+    document.getElementById("ggTabLogin").classList.toggle("active", m === "login");
+    document.getElementById("ggTabSignup").classList.toggle("active", m === "signup");
+    document.getElementById("ggNameField").style.display = m === "signup" ? "block" : "none";
+    document.getElementById("ggSubmit").textContent = m === "login" ? "התחברות" : "הרשמה";
+    document.getElementById("ggPassword").autocomplete = m === "login" ? "current-password" : "new-password";
+    if (typeof setAuthMode === "function") setAuthMode(m);
+  }
+  document.getElementById("ggTabLogin").addEventListener("click", function(){ setMode("login"); });
+  document.getElementById("ggTabSignup").addEventListener("click", function(){ setMode("signup"); });
+  try {
+    var last = localStorage.getItem("al-hamishmar-last-email");
+    if (last) document.getElementById("ggEmail").value = last;
+  } catch(e){}
+  /* משתמשים בטופס ההתחברות הקיים כדי לא לשכפל לוגיקת Auth */
+  document.getElementById("ggForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    var err = document.getElementById("ggErr");
+    err.classList.remove("show");
+    if (typeof setAuthMode === "function") setAuthMode(mode);
+    var ae = document.getElementById("authEmail"), ap = document.getElementById("authPassword"), an = document.getElementById("authName");
+    if (ae) ae.value = document.getElementById("ggEmail").value;
+    if (ap) ap.value = document.getElementById("ggPassword").value;
+    if (an) an.value = document.getElementById("ggName").value;
+    var form = document.getElementById("authForm");
+    if (form) form.requestSubmit();
+    var tries = 0;
+    var iv = setInterval(function(){
+      tries++;
+      if (isLogged()){ clearInterval(iv); sync(); if (typeof gotoScreen === "function") gotoScreen("home"); return; }
+      var alertEl = document.getElementById("authAlert");
+      var txt = alertEl ? alertEl.textContent.trim() : "";
+      if (txt && alertEl.classList.contains("show")){
+        err.textContent = txt; err.classList.add("show");
+        if (alertEl.classList.contains("ok")) setMode("login");
+        clearInterval(iv); return;
+      }
+      if (tries > 40) clearInterval(iv);
+    }, 300);
+  });
+  document.getElementById("ggForgot").addEventListener("click", function(){
+    var ae = document.getElementById("authEmail");
+    if (ae) ae.value = document.getElementById("ggEmail").value;
+    var fb = document.getElementById("forgotBtn");
+    if (fb) fb.click();
+    var err = document.getElementById("ggErr");
+    err.textContent = "אם האימייל רשום, נשלח אליו קישור לאיפוס סיסמה. בדוק את תיבת הדואר.";
+    err.classList.add("show");
+  });
+  document.getElementById("ggGuestBtn").addEventListener("click", function(){
+    setGuest(true); sync();
+    if (typeof gotoScreen === "function") gotoScreen("home");
+    if (typeof toast === "function") toast("נכנסת כאורח 👀 אפשר לשחק ולצפות, להרשמה לחץ פרופיל");
+  });
+  /* באנר אורח בפרופיל: הרשמה או יציאה מאורח חזרה לשער */
+  function renderGuestBanner(){
+    var card = document.getElementById("authCard");
+    if (!card) return;
+    var banner = document.getElementById("guestBanner");
+    if (!banner){
+      banner = document.createElement("div");
+      banner.id = "guestBanner";
+      banner.innerHTML = '<p style="margin:0 0 10px"><b>אתה במצב אורח 👀</b><br><span class="muted small">אפשר לשחק מול בוט ולצפות בקהילה. כדי ליצור סבב, לפרסם, להוסיף חברים ולשחק פוקר עם חברים — צריך חשבון.</span></p>' +
+        '<div class="row"><button type="button" class="btn" id="guestSignupBtn">הרשמה</button>' +
+        '<button type="button" class="btn secondary" id="guestExitBtn">יציאה מאורח</button></div>';
+      card.insertBefore(banner, card.firstChild);
+      banner.querySelector("#guestSignupBtn").addEventListener("click", function(){
+        if (typeof setAuthMode === "function") setAuthMode("signup");
+        var n = document.getElementById("authName"); if (n) n.focus();
+      });
+      banner.querySelector("#guestExitBtn").addEventListener("click", function(){
+        setGuest(false); sync();
+      });
+    }
+    banner.style.display = (!isLogged() && isGuest()) ? "block" : "none";
+  }
+  /* פעולות אישיות לאורח: הסבר קצר והפניה להרשמה */
+  var PERSONAL = "#createRot,#joinRot,#joinRot2,#addFriend,#storyAddBtn,#storyPublish,#feedPublish,#pollCreate,#pkFriends,#pfJoin,#pfCreate,#lonePublish,#wallPublish,#bgCreate,#bgJoin," +
+    "[data-people-action]:not([data-people-action='login']):not([data-people-action='retry'])," +
+    "[data-arena-action='create'],[data-arena-action='accept'],[data-arena-action='rematch']";
+  document.addEventListener("click", function(ev){
+    if (isLogged() || !isGuest()) return;
+    var t = ev.target && ev.target.closest ? ev.target.closest(PERSONAL) : null;
+    if (!t){
+      var btn = ev.target && ev.target.closest ? ev.target.closest("button") : null;
+      var txt = btn ? btn.textContent.trim() : "";
+      if (/^(פרסם|צור סבב|הוסף חבר|שולחן חברים)/.test(txt)) t = btn;
+    }
+    if (!t) return;
+    ev.preventDefault(); ev.stopPropagation(); ev.stopImmediatePropagation();
+    if (typeof toast === "function") toast("בשביל זה צריך חשבון — ההרשמה לוקחת דקה 🛡️");
+    if (typeof gotoScreen === "function") gotoScreen("profile");
+    if (typeof setAuthMode === "function") setAuthMode("signup");
+    renderGuestBanner();
+    setTimeout(function(){ var c = document.getElementById("authCard"); if (c) c.scrollIntoView({behavior:"smooth"}); }, 80);
+  }, true);
+  /* יציאה מהחשבון מחזירה לשער */
+  var logout = document.getElementById("logoutBtn");
+  if (logout) logout.addEventListener("click", function(){ setGuest(false); setTimeout(sync, 350); });
+  window.addEventListener("storage", function(){ setTimeout(sync, 100); });
+  setInterval(sync, 1500);
+  sync();
+  window.__ahmGateTest = { sync: sync, isGuest: isGuest, setGuest: setGuest, gate: gate };
+})();
+</script>
 <script>
 /* מדידת כניסות אנונימית: פעם אחת לסשן, בלי IP/מיקום/פרטים אישיים.
    נשלח רק מקור כללי מ-utm_source אם קיים בקישור. */
