@@ -2231,6 +2231,42 @@ body.game-overlay-lock nav.bottom,body.game-overlay-lock .action-back{display:no
 .pk-timer .pk-ring-wrap{width:52px;height:52px;margin:0;flex:0 0 auto}
 .pk-timer .pk-ring-wrap .avatar{width:38px;height:38px}
 
+
+/* ===== פוקר סגנון זינגה: דילר במרכז, חלוקה, טיפ, פעולות מראש ===== */
+.pk-dealer{position:relative;z-index:5;display:flex;flex-direction:column;align-items:center;gap:1px;margin:0 auto 3px;width:max-content;max-width:92%}
+.pk-tip-btn{position:relative;z-index:7;border:1px solid #fde68a;background:linear-gradient(145deg,#f5c542,#b45309);color:#2b1503;border-radius:99px;padding:3px 13px;font-size:12.5px;font-weight:900;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.5);animation:pkTipGlow 1.6s ease-in-out infinite alternate}
+.pk-tip-btn:active{transform:scale(.95)}
+@keyframes pkTipGlow{from{box-shadow:0 4px 12px rgba(0,0,0,.5)}to{box-shadow:0 4px 18px rgba(245,197,66,.85)}}
+.pk-dealer-body{display:flex;align-items:center;gap:8px;background:rgba(3,10,8,.82);border:1.5px solid rgba(245,197,66,.75);border-radius:99px;padding:3px 14px 3px 5px;box-shadow:0 8px 20px rgba(0,0,0,.55)}
+.pk-dealer-face{position:relative;width:38px;height:38px;font-size:22px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fde68a,#d97706 78%);border:2.5px solid #fff7cc;box-shadow:0 4px 10px rgba(0,0,0,.5)}
+.pk-dealer-face::after{content:"🎀";position:absolute;bottom:-7px;left:50%;transform:translateX(-50%);font-size:13px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.6))}
+.pk-dealer.dealing .pk-dealer-face{animation:pkDealerDeal .45s ease-in-out 2 alternate}
+@keyframes pkDealerDeal{from{transform:rotate(-7deg) translateY(0)}to{transform:rotate(7deg) translateY(-4px)}}
+.pk-dealer-name{color:#fff;font-weight:900;font-size:15px;line-height:1.15;text-align:start}
+.pk-dealer-name small{display:block;color:#fde68a;font-size:11px;font-weight:900;letter-spacing:.4px}
+.pk-dealer-badge{background:linear-gradient(145deg,#fde68a,#f5c542);color:#2b1503;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:900;border:1px solid #fff7cc}
+.pk-tip-menu{position:absolute;top:-4px;left:50%;transform:translate(-50%,-100%);z-index:9;display:flex;gap:6px;background:rgba(7,17,38,.97);border:1px solid var(--gold);border-radius:14px;padding:7px;box-shadow:0 14px 30px rgba(0,0,0,.65)}
+.pk-tip-menu button{border:1px solid #fde68a;background:linear-gradient(145deg,#3a2a08,#14264d);color:#fde68a;border-radius:99px;padding:7px 12px;font-weight:900;font-size:13.5px;cursor:pointer;white-space:nowrap}
+.pk-tip-menu button:active{transform:scale(.94)}
+.pk-dealer-thanks{position:absolute;top:-8px;left:50%;transform:translate(-50%,-100%);z-index:9;background:#fff;color:#0f172a;border-radius:14px;padding:5px 13px;font-weight:900;font-size:14px;white-space:nowrap;box-shadow:0 8px 20px rgba(0,0,0,.5);animation:pkThanks .35s cubic-bezier(.2,1.6,.4,1) both}
+.pk-dealer-thanks::after{content:"";position:absolute;bottom:-6px;left:50%;transform:translateX(-50%);border:7px solid transparent;border-top-color:#fff;border-bottom:0}
+@keyframes pkThanks{from{opacity:0;transform:translate(-50%,-70%) scale(.7)}to{opacity:1;transform:translate(-50%,-100%) scale(1)}}
+.pk-tip-chip{position:absolute;z-index:8;left:50%;bottom:-6px;width:20px;height:20px;border-radius:50%;border:3px dashed rgba(255,255,255,.95);background:#dc2626;box-shadow:0 4px 9px rgba(0,0,0,.55);pointer-events:none;animation:pkTipChip .8s cubic-bezier(.3,.7,.3,1) both}
+@keyframes pkTipChip{0%{transform:translate(-50%,46px) scale(.6);opacity:0}25%{opacity:1}100%{transform:translate(-50%,0) scale(1);opacity:1}}
+.pk-deal-fly{position:absolute;z-index:6;left:50%;top:42%;width:24px;height:34px;border-radius:5px;background:repeating-linear-gradient(45deg,#1d4ed8,#1d4ed8 5px,#172554 5px,#172554 10px);border:2px solid #fff;box-shadow:0 6px 14px rgba(0,0,0,.55);pointer-events:none;animation:pkDealFly .85s cubic-bezier(.25,.7,.3,1) both}
+@keyframes pkDealFly{0%{left:50%;top:42%;opacity:0;transform:translate(-50%,-50%) rotate(0) scale(.6)}15%{opacity:1}100%{left:var(--dx);top:var(--dy);opacity:.95;transform:translate(-50%,-50%) rotate(var(--dr,12deg)) scale(1)}}
+.pk-preactions{display:flex;gap:8px;align-items:center;justify-content:center;margin:5px 0;flex-wrap:wrap}
+.pk-preactions .pk-pre-label{font-size:12.5px;font-weight:900;color:var(--muted)}
+.pk-pre-btn{display:inline-flex;align-items:center;gap:7px;border:1.5px solid rgba(255,255,255,.35);background:rgba(3,10,8,.78);color:#e2e8f0;border-radius:99px;padding:9px 16px;font-size:14.5px;font-weight:900;cursor:pointer;min-height:44px}
+.pk-pre-btn .box{width:19px;height:19px;border-radius:6px;border:2px solid rgba(255,255,255,.65);display:grid;place-items:center;font-size:14px;line-height:1;color:#2b1503;background:transparent}
+.pk-pre-btn.on{border-color:var(--gold);color:#fde68a;box-shadow:0 0 0 2px rgba(245,197,66,.4),0 6px 16px rgba(0,0,0,.45)}
+.pk-pre-btn.on .box{background:linear-gradient(145deg,#fde68a,#f5c542);border-color:#fff7cc}
+.pk-pre-btn:active{transform:scale(.96)}
+.pk-variant button:disabled{opacity:.45;cursor:not-allowed}
+.pf-table{position:relative;border:10px solid #5b3a1a;outline:3px solid #2c1c0d;border-radius:50%/42%;background:radial-gradient(ellipse at center,rgba(255,255,255,.13),transparent 52%),radial-gradient(ellipse at center,#178a64,#06402f 74%);box-shadow:inset 0 0 0 4px rgba(245,197,66,.35),inset 0 0 60px rgba(0,0,0,.65),0 14px 30px rgba(0,0,0,.5);padding:16px 10px 20px;margin:6px 0;text-align:center;overflow:visible}
+.pk-table .pk-center{top:52%}
+@media (prefers-reduced-motion:reduce){.pk-deal-fly,.pk-tip-chip{animation-duration:.01s}.pk-tip-btn{animation:none}}
+
 /* ===== שש בש נקי: פעולות וקוביות על הלוח, תפריט קטן בפינה ===== */
 .bp-wrap{position:relative}
 .bg-menu-btn{flex:0 0 auto;width:38px;height:38px;border-radius:12px;border:1px solid rgba(245,197,66,.65);background:linear-gradient(145deg,#3a2a08,#14264d);color:#fde68a;font-size:20px;font-weight:900;cursor:pointer;line-height:1}
@@ -2281,6 +2317,12 @@ body.game-overlay-lock nav.bottom,body.game-overlay-lock .action-back{display:no
 .bp-sound-row input{width:24px;height:24px;accent-color:#f5c542;cursor:pointer}
 .bp-sound-note{font-size:12px;color:var(--muted);font-weight:700;line-height:1.5}
 
+</style>
+<style>/* תיקון ריווח תחתון: תוכן לא נחתך מאחורי הניווט הצף */
+html{scroll-padding-bottom:calc(var(--nav-h) + 90px + env(safe-area-inset-bottom,0px))}
+.app{padding-bottom:calc(var(--nav-h) + 110px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))!important}
+.screen{padding-bottom:24px}
+#screen-guards #calendarCard{margin-bottom:18px}
 </style>
 </head>
 <body>
@@ -9160,7 +9202,7 @@ function urlBase64ToUint8Array(base64){
 /* חותמת הגרסה: בכל עדכון שעולה לאתר (GitHub Pages) חייבים להחליף את
    המחרוזת הזו — ככה האפליקציה אצל החיילים מזהה שיש גרסה חדשה ומציעה
    להם לעדכן בלחיצה, באותו קישור ובאותו אייקון. */
-var APP_BUILD = "2027-01-01-board-skins";
+var APP_BUILD = "2027-01-01-poker-dealer";
 var pendingBuild = null, updateChecking = false, lastUpdateCheckAt = 0;
 function showUpdateBar(build){
   if (window.self !== window.top) return;
@@ -13458,6 +13500,7 @@ setTimeout(function(){ loadArena(true); }, 350);
 var bpGen = 0, bpTimers = [];
 function bpLater(fn, ms){ var id = setTimeout(fn, ms); bpTimers.push(id); return id; }
 function bpStop(){ bpGen++; bpTimers.forEach(clearTimeout); bpTimers = [];
+  if (typeof window.__pfStop === "function") window.__pfStop();
   if (typeof window.__pkClearTimer === "function") window.__pkClearTimer();
   if (typeof window.__bgClearTimer === "function") window.__bgClearTimer(); }
 var bpFs = false;
@@ -14402,6 +14445,7 @@ function pkNewTable(variant){
   return { variant:variant||"holdem", button:5, handNo:0, street:"idle",
     board:[], deck:[], currentBet:0, minRaise:20, actor:-1, msg:"בחר סוג משחק ולחץ יד חדשה.",
     lastWinners:[], rakeWinners:[], nextIn:0, awarded:false, busy:false, turnSeq:0, lbRecorded:false,
+    preAction:null, dealing:false, tipOpen:false, dealerThanksUntil:0, tipTotal:0,
     players:names.map(function(n,i){ return { name:n, hero:i===0,
       stack:i===0?heroChips:1000, hole:[], folded:false, bet:0, total:0, acted:false,
       agg:0.35+Math.random()*0.5 }; }) };
@@ -14477,6 +14521,79 @@ function pkPost(p, amount){
   var a = Math.min(amount, p.stack);
   p.stack-=a; p.bet+=a; p.total+=a; return a;
 }
+
+/* פעולות מראש בסגנון זינגה + דילר */
+function pkSetPreAction(kind){
+  if (!pk) return null;
+  pk.preAction = (pk.preAction===kind) ? null : kind;
+  pkRender();
+  return pk.preAction;
+}
+function pkPreActionMove(){
+  /* מחזיר מהלך לביצוע כשהתור מגיע, או null אם אין ביצוע אוטומטי */
+  if (!pk || !pk.preAction) return null;
+  var hero = pk.players[0];
+  var toCall = pk.currentBet - hero.bet;
+  if (pk.preAction==="checkfold") return toCall>0 ? "fold" : "check";
+  if (pk.preAction==="fold") return toCall>0 ? "fold" : null;
+  return null;
+}
+function pkDealerTip(amount){
+  if (!pk) return false;
+  var hero = pk.players[0];
+  amount = parseInt(amount,10) || 10;
+  if (hero.stack < amount){
+    pk.msg = "אין מספיק צ׳יפים וירטואליים לטיפ של "+amount+".";
+    pk.tipOpen = false; pkRender(); return false;
+  }
+  hero.stack -= amount;
+  pk.tipTotal = (pk.tipTotal||0) + amount;
+  pk.tipOpen = false;
+  pk.dealerThanksUntil = Date.now() + 2200;
+  pk.msg = "נתת טיפ לדילר: "+amount+" צ׳יפים וירטואליים 🪙";
+  bpSound("chip");
+  pkSaveChips();
+  pkRender();
+  var table = pk;
+  bpLater(function(){ if (pk===table && Date.now()>=pk.dealerThanksUntil) pkRender(); }, 2300);
+  return true;
+}
+function pkDealerHtml(prefix){
+  var thanks = pk && pk.dealerThanksUntil && Date.now() < pk.dealerThanksUntil;
+  var tipMenu = (pk && pk.tipOpen)
+    ? '<div class="pk-tip-menu" role="group" aria-label="סכום טיפ לדילר">' +
+      [10,50,100].map(function(a){
+        return '<button type="button" data-'+prefix+'-tip="'+a+'">🪙 '+a+'</button>';
+      }).join("") + '</div>' : "";
+  return '<div class="pk-dealer'+(pk && pk.dealing ? " dealing" : "")+'" aria-label="הדילר">' +
+    (thanks ? '<div class="pk-dealer-thanks">תודה! ❤️</div><span class="pk-tip-chip"></span>' : "") +
+    tipMenu +
+    '<button type="button" class="pk-tip-btn" id="'+prefix+'TipBtn">🪙 טיפ לדילר</button>' +
+    '<div class="pk-dealer-body"><span class="pk-dealer-face" aria-hidden="true">🧑‍💼</span>' +
+    '<span class="pk-dealer-name">הדילר<small>מחלק את הקלפים</small></span>' +
+    '<span class="pk-dealer-badge">דילר</span></div></div>';
+}
+function pkDealFlyHtml(pos){
+  if (!pk || !pk.dealing) return "";
+  var html = "";
+  pos.forEach(function(xy,i){
+    for (var c=0;c<2;c++){
+      html += '<span class="pk-deal-fly" style="--dx:'+xy[0]+'%;--dy:'+xy[1]+'%;--dr:'+
+        (i%2? -14:14)+'deg;animation-delay:'+((i*2+c)*55)+'ms"></span>';
+    }
+  });
+  return html;
+}
+function pkPreActionsHtml(prefix, current){
+  function btn(kind,label){
+    var on = current===kind;
+    return '<button type="button" class="pk-pre-btn'+(on?" on":"")+'" data-'+prefix+'-pre="'+kind+
+      '" aria-pressed="'+on+'"><span class="box">'+(on?"✓":"")+'</span>'+label+'</button>';
+  }
+  return '<div class="pk-preactions" role="group" aria-label="פעולה מראש לפני התור">' +
+    '<span class="pk-pre-label">לפני התור שלך:</span>' +
+    btn("fold","פולד") + btn("checkfold","צ׳ק / פולד") + '</div>';
+}
 function pkStartHand(){
   pkClearTimer(); pk.turnSeq = (pk.turnSeq||0)+1; bpSound("card");
   pk.players.forEach(function(p){
@@ -14485,6 +14602,7 @@ function pkStartHand(){
   });
   if (pk.players[0].stack<20){ pk.players[0].stack=1000; pk.msg="קיבלת 1,000 צ'יפים וירטואליים חדשים."; }
   pk.handNo++; pkSeenCards = {}; pk.awarded=false; pk.lbRecorded=false; pk.lastWinners=[]; pk.rakeWinners=[]; pk.nextIn=0;
+  pk.preAction=null; pk.tipOpen=false; pk.dealing=true;
   pk.button = pkNextIdx(pk.button);
   if (pk.button<0) pk.button=0;
   pk.deck = pkDeck(); pk.board=[]; pk.street="preflop";
@@ -14497,7 +14615,12 @@ function pkStartHand(){
   pk.currentBet = Math.max(pk.players[sb].bet, pk.players[bb].bet);
   pk.actor = pkNextIdx(bb);
   pk.msg = "יד #"+pk.handNo+" · "+PK_VARIANTS[pk.variant].name+" · בליינדים 10/20 צ'יפים וירטואליים.";
-  pkRender(); pkAdvance();
+  pkRender();
+  var dealTable = pk, dealHand = pk.handNo;
+  bpLater(function(){
+    if (pk===dealTable && pk.handNo===dealHand && pk.dealing){ pk.dealing=false; pkRender(); }
+  }, 1000);
+  pkAdvance();
 }
 function pkStreetDone(){
   var live = pkActive();
@@ -14521,6 +14644,21 @@ function pkAdvance(){
     pk.actor = pkNextIdx(pk.actor);
     if (pk.actor<0){ pkRunout(); return; }
   }
+  if (pk.actor===0 && pk.preAction){
+    var preMove = pkPreActionMove();
+    pk.preAction = null;
+    if (preMove){
+      pk.msg = "פעולה מראש: "+(preMove==="fold" ? "פולד" : "צ׳ק")+" ✓";
+      pkRender();
+      var preTable = pk, preHand = pk.handNo, preStreet = pk.street;
+      bpLater(function(){
+        if (pk===preTable && pk.handNo===preHand && pk.street===preStreet && pk.actor===0)
+          pkDoAction(0, preMove);
+      }, 400);
+      return;
+    }
+    /* פולד מראש בלי העלאה: לא מבוצע, התור שלך להחליט */
+  }
   pkRender();
   pkStartTurnTimer();
   var p = pk.players[pk.actor];
@@ -14532,6 +14670,7 @@ function pkAdvance(){
 }
 function pkNextStreet(){
   pkClearTimer(); pk.turnSeq = (pk.turnSeq||0)+1; bpSound("card");
+  pk.preAction = null; pk.tipOpen = false;
   pk.players.forEach(function(p){ p.bet=0; p.acted=false; });
   pk.currentBet=0; pk.minRaise=20;
   if (pk.street==="preflop"){ pk.street="flop";
@@ -14638,6 +14777,7 @@ function pkScheduleNextHand(){
 }
 function pkAward(showdown){
   pkClearTimer();
+  pk.preAction = null; pk.dealing = false;
   pk.street="done"; pk.actor=-1; pk.busy=false;
   var live = pkActive();
   var results = [];
@@ -14797,29 +14937,35 @@ function pkRender(){
     '<div class="pk-variant" role="group" aria-label="סוג משחק">' +
       Object.keys(PK_VARIANTS).map(function(k){
         return '<button type="button" data-pk-variant="'+k+'" class="'+
-          (pk.variant===k?"on":"")+'">'+PK_VARIANTS[k].name+'</button>'; }).join("") +
+          (pk.variant===k?"on":"")+'"'+((pk.street!=="idle"&&pk.street!=="done")?" disabled":"")+'>'+PK_VARIANTS[k].name+'</button>'; }).join("") +
     '</div>' +
     '<div class="bp-msg" role="status">'+bpEsc(pk.msg)+'</div>' +
     winBanner +
     timerHtml +
-    '<div class="pk-table"><div class="pk-center"><div class="pk-pot'+(pk.street==="done"?" raked":"")+'">פוט: '+pkPot()+
+    '<div class="pk-table"><div class="pk-center">'+pkDealerHtml("pk")+'<div class="pk-pot'+(pk.street==="done"?" raked":"")+'">פוט: '+pkPot()+
     (pkPot()?'<span class="pk-chips"><i style="background:#dc2626"></i><i style="background:#2563eb"></i><i style="background:#f5c542"></i></span>':"")+'</div>' +
-    '<div class="pk-board">'+boardHtml+'</div></div>'+seats+rakeHtml+'</div>' +
+    '<div class="pk-board">'+boardHtml+'</div></div>'+seats+pkDealFlyHtml(pos)+rakeHtml+'</div>' +
     '<div class="pk-hero-cards'+(hero.hole.length>4?" many":"")+'">'+
       (hero.hole.length ? hero.hole.map(function(c){ return pkCardHtml(c); }).join("")
         : '<span class="muted">הקלפים שלך יופיעו כאן</span>')+'</div>' +
     (heroHandName ? '<div class="bp-msg" style="text-align:center">'+bpEsc(heroHandName)+'</div>' : "") +
+    ((!heroTurn && pk.street!=="idle" && pk.street!=="done" && pk.street!=="showdown" && !hero.folded && hero.stack>0)
+      ? pkPreActionsHtml("pk", pk.preAction) : "") +
     actions +
-    '<div class="bp-actions">' +
-    '<button type="button" class="btn" id="pkNewHand">'+
-      (pk.street==="done" ? "יד חדשה עכשיו" : pk.street==="idle" ? "יד חדשה" : "יד חדשה (לבטל נוכחית)")+'</button>' +
-    (hero.stack<20 ? '<button type="button" class="btn secondary" id="pkRefill">מילוי 1,000 צ׳יפים חינם</button>' : "") +
-    '</div>' +
+    '<div class="bp-actions"><button type="button" class="btn" id="pkFriends">👥 שולחן חברים אמיתי</button></div>' +
+    ((pk.street==="done" || pk.street==="idle" || hero.stack<20)
+      ? '<div class="bp-actions">' +
+        ((pk.street==="done" || pk.street==="idle")
+          ? '<button type="button" class="btn" id="pkNewHand">'+
+            (pk.street==="done" ? "יד חדשה עכשיו" : "יד חדשה")+'</button>' : "") +
+        (hero.stack<20 ? '<button type="button" class="btn secondary" id="pkRefill">מילוי 1,000 צ׳יפים חינם</button>' : "") +
+        '</div>' : "") +
     '<p class="muted small">טקסס: 2 קלפים. אומהה 4/6: חובה בדיוק 2 קלפי יד ו־3 קלפי לוח. פוט צדדי מחושב אוטומטית באול־אין.</p>' +
     '</div>';
   bpBindFullscreen();
   stage.querySelectorAll("[data-pk-variant]").forEach(function(btn){
     btn.addEventListener("click", function(){
+      if (pk.street!=="idle" && pk.street!=="done") return;
       if (pk.variant===btn.dataset.pkVariant) return;
       pkClearTimer();
       var keepStacks = pk.players.map(function(p){ return p.stack; });
@@ -14829,8 +14975,20 @@ function pkRender(){
       pkRender();
     });
   });
-  document.getElementById("pkNewHand").addEventListener("click", function(){
+  document.getElementById("pkFriends").addEventListener("click", function(){ pfOpen(); });
+  var newHandBtn = document.getElementById("pkNewHand");
+  if (newHandBtn) newHandBtn.addEventListener("click", function(){
     bpStop(); pkStartHand();
+  });
+  stage.querySelectorAll("[data-pk-pre]").forEach(function(btn){
+    btn.addEventListener("click", function(){ pkSetPreAction(btn.dataset.pkPre); });
+  });
+  var tipBtn = document.getElementById("pkTipBtn");
+  if (tipBtn) tipBtn.addEventListener("click", function(){
+    pk.tipOpen = !pk.tipOpen; pkRender();
+  });
+  stage.querySelectorAll("[data-pk-tip]").forEach(function(btn){
+    btn.addEventListener("click", function(){ pkDealerTip(btn.dataset.pkTip); });
   });
   var refill = document.getElementById("pkRefill");
   if (refill) refill.addEventListener("click", function(){
@@ -14856,6 +15014,286 @@ function pkStart(){
   pkRender();
 }
 
+
+/* ---------- פוקר חברים אמיתי: שרת מחלק ומסתיר קלפים ---------- */
+var pf = { roomId:null, state:null, poll:null, tick:null, offset:0, busy:false, err:"",
+  preAction:null, lastHandNo:0, dealingUntil:0, tipOpen:false, dealerThanksUntil:0, tipTotal:0, preTurnKey:"" };
+function pfStop(){ if (pf.poll){ clearInterval(pf.poll); pf.poll=null; } if (pf.tick){ clearInterval(pf.tick); pf.tick=null; } }
+window.__pfStop = pfStop;
+function pfCall(body){
+  body.name = (typeof myName === "function") ? myName() : "חייל";
+  return fetch(SUPABASE_URL + "/functions/v1/poker-room", {
+    method:"POST",
+    headers:{ "apikey":SUPABASE_KEY, "Content-Type":"application/json",
+      "Authorization":"Bearer " + (session && session.access_token ? session.access_token : SUPABASE_KEY) },
+    body: JSON.stringify(body)
+  }).then(function(r){ return r.json().then(function(j){
+    if (!r.ok) throw new Error(j && j.error ? j.error : "שגיאת שרת");
+    return j;
+  }); });
+}
+
+function pfMe(s){
+  var myId = session && session.user ? session.user.id : "";
+  return (s && s.players || []).filter(function(p){ return p.userId === myId; })[0] || null;
+}
+function pfIsMyTurn(s){
+  var me = pfMe(s);
+  return !!(me && s && s.turnSeat === me.seat && s.stage !== "done" && s.stage !== "waiting");
+}
+function pfNoteHand(s){
+  if (!s) return;
+  if (s.handNo && s.handNo !== pf.lastHandNo){
+    var isNew = pf.lastHandNo !== 0 || s.stage === "preflop";
+    pf.lastHandNo = s.handNo;
+    pf.preAction = null; pf.preTurnKey = "";
+    if (isNew && s.stage === "preflop"){
+      pf.dealingUntil = Date.now() + 1000;
+      bpSound("card");
+      bpLater(function(){ if (pf.state && pf.state.handNo===s.handNo) pfRender(); }, 1050);
+    }
+  }
+  if (s.stage === "done" || s.stage === "waiting"){ pf.preAction = null; }
+  var me = pfMe(s);
+  if (me && me.folded) pf.preAction = null;
+}
+function pfMaybePreAction(){
+  var s = pf.state;
+  if (!s || !pf.preAction || pf.busy) return false;
+  if (!pfIsMyTurn(s)) return false;
+  var me = pfMe(s);
+  var key = [pf.roomId,s.handNo,s.stage,s.turnSeat,s.currentBet,s.pot].join(":");
+  if (pf.preTurnKey === key) return false;
+  pf.preTurnKey = key;
+  var toCall = Math.max(0, s.currentBet - me.bet);
+  var kind = pf.preAction;
+  pf.preAction = null;
+  var move = null;
+  if (kind === "checkfold") move = toCall > 0 ? "fold" : "check";
+  else if (kind === "fold") move = toCall > 0 ? "fold" : null;
+  if (!move) return false;
+  pfBusyCall({ action:"act", roomId:pf.roomId, move:move, amount:0 });
+  return true;
+}
+function pfSetPreAction(kind){
+  pf.preAction = (pf.preAction===kind) ? null : kind;
+  pfRender();
+  return pf.preAction;
+}
+function pfDealerTip(amount){
+  amount = parseInt(amount,10) || 10;
+  pf.tipTotal = (pf.tipTotal||0) + amount;
+  pf.tipOpen = false;
+  pf.dealerThanksUntil = Date.now() + 2200;
+  bpSound("chip");
+  pfRender();
+  bpLater(function(){ if (pf.state && Date.now()>=pf.dealerThanksUntil) pfRender(); }, 2300);
+  return true;
+}
+function pfDealerHtml(){
+  var thanks = pf.dealerThanksUntil && Date.now() < pf.dealerThanksUntil;
+  var dealing = pf.dealingUntil && Date.now() < pf.dealingUntil;
+  var tipMenu = pf.tipOpen
+    ? '<div class="pk-tip-menu" role="group" aria-label="סכום טיפ לדילר">' +
+      [10,50,100].map(function(a){
+        return '<button type="button" data-pf-tip="'+a+'">🪙 '+a+'</button>';
+      }).join("") + '</div>' : "";
+  return '<div class="pk-dealer'+(dealing ? " dealing" : "")+'" aria-label="הדילר">' +
+    (thanks ? '<div class="pk-dealer-thanks">תודה! ❤️</div><span class="pk-tip-chip"></span>' : "") +
+    tipMenu +
+    '<button type="button" class="pk-tip-btn" id="pfTipBtn">🪙 טיפ לדילר</button>' +
+    '<div class="pk-dealer-body"><span class="pk-dealer-face" aria-hidden="true">🧑‍💼</span>' +
+    '<span class="pk-dealer-name">הדילר<small>מחלק את הקלפים</small></span>' +
+    '<span class="pk-dealer-badge">דילר</span></div></div>';
+}
+function pfDealFlyHtml(){
+  if (!pf.dealingUntil || Date.now() >= pf.dealingUntil) return "";
+  var pos = [[50,92],[8,70],[10,26],[50,10],[90,26],[92,70]];
+  var html = "";
+  pos.forEach(function(xy,i){
+    for (var c=0;c<2;c++){
+      html += '<span class="pk-deal-fly" style="--dx:'+xy[0]+'%;--dy:'+xy[1]+'%;--dr:'+
+        (i%2? -14:14)+'deg;animation-delay:'+((i*2+c)*55)+'ms"></span>';
+    }
+  });
+  return html;
+}
+function pfSetState(s){
+  pf.state = s; pf.roomId = s.roomId; pf.offset = (s.serverNow || Date.now()) - Date.now(); pf.err = "";
+  pfNoteHand(s);
+  pfRender();
+  pfMaybePreAction();
+}
+function pfPoll(){
+  pfStop();
+  pf.poll = setInterval(function(){
+    if (!pf.roomId || pf.busy) return;
+    pfCall({ action:"state", roomId:pf.roomId }).then(function(s){
+      var old = JSON.stringify(pf.state && [pf.state.stage,pf.state.turnSeat,pf.state.pot,pf.state.board,pf.state.msg,pf.state.seated]);
+      pf.state = s; pf.offset = (s.serverNow || Date.now()) - Date.now();
+      pfNoteHand(s);
+      var now = JSON.stringify([s.stage,s.turnSeat,s.pot,s.board,s.msg,s.seated]);
+      if (old !== now) pfRender(); else pfTimerPaint();
+      pfMaybePreAction();
+    }).catch(function(){});
+  }, 2000);
+  pf.tick = setInterval(pfTimerPaint, 250);
+}
+function pfTimerLeft(){
+  var s = pf.state; if (!s || !s.turnDeadline) return 0;
+  return Math.max(0, Math.ceil((s.turnDeadline - (Date.now() + pf.offset)) / 1000));
+}
+function pfTimerPaint(){
+  var el = document.getElementById("pfTimerText"), ring = document.getElementById("pfRing");
+  if (!el) return;
+  var left = pfTimerLeft();
+  el.textContent = left + " שניות";
+  if (ring) ring.style.background = "conic-gradient(" + (left<=10 ? "#fb7185" : "#22d3ee") + " " + (left/30*360) + "deg, rgba(255,255,255,.12) 0deg)";
+}
+function pfOpen(){
+  bpStop(); pfStop();
+  if (!session || !session.access_token){
+    pf.err = "צריך להתחבר לאפליקציה כדי לשחק עם חברים.";
+  }
+  pfRenderLobby();
+}
+function pfRenderLobby(){
+  var stage = bpStage(); if (!stage) return;
+  stage.innerHTML =
+    '<div class="bp-wrap'+(bpFs?" game-fs":"")+'">' +
+    '<div class="bp-top"><h3>👥 פוקר עם חברים</h3>' + bpFsBtnHtml() + '</div>' +
+    '<p class="muted small">שולחן אמיתי מול חברים. השרת מחלק ומסתיר קלפים, צ׳יפים וירטואליים בלבד.</p>' +
+    (pf.err ? '<div class="bp-msg" role="alert">'+bpEsc(pf.err)+'</div>' : "") +
+    '<div class="pk-variant" role="group" aria-label="סוג משחק">' +
+      Object.keys(PK_VARIANTS).map(function(k){
+        return '<button type="button" data-pf-variant="'+k+'" class="'+(pk && pk.variant===k?"on":"")+'">'+PK_VARIANTS[k].name+'</button>';
+      }).join("") + '</div>' +
+    '<div class="bp-actions"><button type="button" class="btn" id="pfCreate">צור שולחן וקבל קוד</button></div>' +
+    '<div class="bp-actions" style="margin-top:10px">' +
+      '<input id="pfCode" inputmode="text" autocapitalize="characters" maxlength="6" placeholder="קוד של חבר" ' +
+      'style="flex:1;min-width:120px;padding:14px;border-radius:14px;border:1px solid var(--line);background:rgba(6,18,50,.8);color:var(--text);font-size:20px;font-weight:900;text-align:center;letter-spacing:3px">' +
+      '<button type="button" class="btn secondary" id="pfJoin">הצטרף</button></div>' +
+    '<div class="bp-actions" style="margin-top:10px"><button type="button" class="btn secondary" id="pfBack">חזרה לשולחן בוטים</button></div>' +
+    '</div>';
+  bpBindFullscreen();
+  stage.querySelectorAll("[data-pf-variant]").forEach(function(b){
+    b.addEventListener("click", function(){ if (pk) pk.variant = b.dataset.pfVariant; pfRenderLobby(); });
+  });
+  document.getElementById("pfBack").addEventListener("click", function(){ pfStop(); pkStart(); });
+  document.getElementById("pfCreate").addEventListener("click", function(){
+    pfBusyCall({ action:"create", gameType:(pk ? pk.variant : "holdem") });
+  });
+  document.getElementById("pfJoin").addEventListener("click", function(){
+    var code = document.getElementById("pfCode").value.trim().toUpperCase();
+    if (code.length < 4){ pf.err = "תכניס את הקוד שקיבלת מחבר."; pfRenderLobby(); return; }
+    pfBusyCall({ action:"join", code:code });
+  });
+}
+function pfBusyCall(body){
+  if (pf.busy) return; pf.busy = true;
+  pfCall(body).then(function(s){ pf.busy = false; pfSetState(s); pfPoll(); })
+    .catch(function(e){ pf.busy = false; pf.err = e.message; if (pf.state) pfRender(); else pfRenderLobby(); });
+}
+function pfRender(){
+  var stage = bpStage(), s = pf.state; if (!stage || !s) return;
+  var myId = session && session.user ? session.user.id : "";
+  var me = (s.players || []).filter(function(p){ return p.userId === myId; })[0];
+  var turnP = (s.players || []).filter(function(p){ return p.seat === s.turnSeat; })[0];
+  var myTurn = !!(me && turnP && turnP.userId === myId && s.stage !== "done" && s.stage !== "waiting");
+  var stageNames = { waiting:"מחכים", preflop:"פריפלופ", flop:"פלופ", turn:"טרן", river:"ריבר", done:"היד הסתיימה" };
+  var seats = (s.players && s.players.length ? s.players : s.seated.map(function(p){
+      return { userId:p.userId, seat:p.seat, name:p.name, chips:p.chips, bet:0, folded:false, allin:false };
+    })).map(function(p){
+      var isTurn = turnP && p.seat === turnP.seat && s.stage !== "done";
+      return '<div class="bp-msg" style="display:flex;align-items:center;gap:10px;'+(isTurn?"outline:2px solid var(--accent);":"")+(p.folded?"opacity:.45":"")+'">' +
+        (isTurn ? '<span id="pfRing" style="width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none"><span style="width:36px;height:36px;border-radius:50%;background:#0a1836;display:grid;place-items:center">🛡️</span></span>'
+                : '<span style="width:44px;text-align:center;flex:none">🛡️</span>') +
+        '<b style="flex:1">'+bpEsc(p.name)+(p.userId===myId?" (אתה)":"")+(p.folded?" · קיפל":"")+(p.allin?" · אול־אין":"")+'</b>' +
+        '<span>'+p.chips+' צ׳יפים</span>' + (p.bet ? '<b style="color:var(--gold)">הימר '+p.bet+'</b>' : "") + '</div>';
+    }).join("");
+  var board = (s.board || []).map(function(c){ return pkCardHtml(c); }).join("") ||
+    '<span class="muted">קלפי לוח יופיעו כאן</span>';
+  var myCards = (s.myCards || []).map(function(c){ return pkCardHtml(c); }).join("") ||
+    '<span class="muted">הקלפים שלך יופיעו כאן</span>';
+  var actions = "";
+  if (s.stage === "waiting"){
+    actions = '<div class="bp-msg" style="text-align:center;font-size:22px">קוד השולחן: <b style="letter-spacing:4px">'+bpEsc(s.code)+'</b><br>' +
+      '<span class="muted small">שלח את הקוד לחבר, הוא לוחץ פוקר, שולחן חברים, ומכניס קוד.</span></div>' +
+      '<div class="bp-actions"><button type="button" class="btn" id="pfStart"'+(s.seated.length<2?" disabled":"")+'>' +
+      (s.seated.length<2 ? "מחכים לחבר…" : "התחל יד") + '</button></div>';
+  } else if (s.stage === "done"){
+    actions = '<div class="bp-actions"><button type="button" class="btn" id="pfStart">יד חדשה</button></div>';
+  } else if (myTurn){
+    var toCall = Math.max(0, s.currentBet - me.bet);
+    var maxTo = me.bet + me.chips;
+    var minTo = Math.min(maxTo, s.currentBet + (s.minRaise || 20));
+    actions = '<div class="bp-actions">' +
+      '<button type="button" class="btn secondary" id="pfFold">פולד</button>' +
+      (toCall > 0
+        ? '<button type="button" class="btn" id="pfCall">קול '+toCall+'</button>'
+        : '<button type="button" class="btn" id="pfCheck">צ׳ק</button>') +
+      '<button type="button" class="btn secondary" id="pfAllin">אול־אין</button></div>' +
+      (maxTo > s.currentBet
+        ? '<div class="bp-actions" style="align-items:center;margin-top:8px">' +
+          '<input type="range" id="pfRaiseRange" min="'+minTo+'" max="'+maxTo+'" value="'+minTo+'" style="flex:1">' +
+          '<b id="pfRaiseVal">'+minTo+'</b>' +
+          '<button type="button" class="btn" id="pfRaise">רייז</button></div>' : "");
+  }
+  var pfPreHtml = (!myTurn && me && !me.folded && me.chips>0 &&
+      s.stage!=="waiting" && s.stage!=="done")
+    ? pkPreActionsHtml("pf", pf.preAction) : "";
+  stage.innerHTML =
+    '<div class="bp-wrap'+(bpFs?" game-fs":"")+'">' +
+    '<div class="bp-top"><h3>👥 פוקר חברים · '+bpEsc((PK_VARIANTS[s.gameType]||{}).name || "")+'</h3>' + bpFsBtnHtml() + '</div>' +
+    '<div class="bp-msg">קוד: <b style="letter-spacing:3px">'+bpEsc(s.code)+'</b> · '+bpEsc(stageNames[s.stage] || s.stage) +
+      ' · פוט: <b style="color:var(--gold)">'+(s.pot || 0)+'</b>' +
+      (turnP && s.stage!=="done" ? ' · תור של '+bpEsc(turnP.name)+' · <span id="pfTimerText">'+pfTimerLeft()+' שניות</span>' : "") + '</div>' +
+    (pf.err ? '<div class="bp-msg" role="alert">'+bpEsc(pf.err)+'</div>' : "") +
+    (s.msg ? '<div class="bp-msg">'+bpEsc(s.msg)+'</div>' : "") +
+    (s.lastAction ? '<div class="bp-msg muted">'+bpEsc(s.lastAction)+'</div>' : "") +
+    seats +
+    '<div class="pf-table">'+pfDealerHtml()+
+      '<div class="pk-pot">פוט: '+(s.pot || 0)+'</div>' +
+      '<div class="pk-board" style="margin:8px 0 2px">'+board+'</div>'+
+      pfDealFlyHtml()+'</div>' +
+    '<div class="pk-hero-cards'+((s.myCards||[]).length>4?" many":"")+'">'+myCards+'</div>' +
+    pfPreHtml +
+    actions +
+    '<div class="bp-actions" style="margin-top:10px">' +
+      '<button type="button" class="btn secondary" id="pfLeave">עזוב שולחן</button>' +
+      '<button type="button" class="btn secondary" id="pfBots">שולחן בוטים</button></div>' +
+    '</div>';
+  bpBindFullscreen(); pfTimerPaint();
+  var start = document.getElementById("pfStart");
+  if (start) start.addEventListener("click", function(){ pfBusyCall({ action:"start", roomId:pf.roomId }); });
+  document.getElementById("pfLeave").addEventListener("click", function(){
+    var rid = pf.roomId; pfStop(); pf.state = null; pf.roomId = null;
+    pfCall({ action:"leave", roomId:rid }).catch(function(){});
+    pfRenderLobby();
+  });
+  document.getElementById("pfBots").addEventListener("click", function(){ pfStop(); pkStart(); });
+  function bindAct(id, move, amountFn){
+    var el = document.getElementById(id);
+    if (el) el.addEventListener("click", function(){
+      pfBusyCall({ action:"act", roomId:pf.roomId, move:move, amount:amountFn ? amountFn() : 0 });
+    });
+  }
+  bindAct("pfFold","fold"); bindAct("pfCheck","check"); bindAct("pfCall","call"); bindAct("pfAllin","allin");
+  var range = document.getElementById("pfRaiseRange");
+  if (range) range.addEventListener("input", function(){ document.getElementById("pfRaiseVal").textContent = range.value; });
+  bindAct("pfRaise","raise", function(){ return parseInt(range.value,10); });
+  stage.querySelectorAll("[data-pf-pre]").forEach(function(btn){
+    btn.addEventListener("click", function(){ pfSetPreAction(btn.dataset.pfPre); });
+  });
+  var pfTipBtn = document.getElementById("pfTipBtn");
+  if (pfTipBtn) pfTipBtn.addEventListener("click", function(){
+    pf.tipOpen = !pf.tipOpen; pfRender();
+  });
+  stage.querySelectorAll("[data-pf-tip]").forEach(function(btn){
+    btn.addEventListener("click", function(){ pfDealerTip(btn.dataset.pfTip); });
+  });
+}
+
 /* ---------- חיבור לכרטיסים ---------- */
 document.querySelectorAll("#gamesGrid .game-card").forEach(function(card){
   card.addEventListener("click", function(){
@@ -14867,7 +15305,9 @@ document.querySelectorAll("#gamesGrid .game-card").forEach(function(card){
 });
 window.__bpTest = { bgInitial:bgInitial, bgAllowed:bgAllowed, bgApply:bgApply,
   bgCpuSequence:bgCpuSequence, pkBestHand:pkBestHand, pkEval5:pkEval5, pkCmp:pkCmp,
-  pkGet:function(){ return pk; }, pkStart:pkStart, pkStartHand:pkStartHand, pkRender:pkRender, pkDoAction:pkDoAction, pkAward:pkAward, pkScheduleNextHand:pkScheduleNextHand,
+  pkGet:function(){ return pk; }, pkStart:pkStart, pkStartHand:pkStartHand, pkRender:pkRender, pkDoAction:pkDoAction, pkAward:pkAward, pkScheduleNextHand:pkScheduleNextHand, pkAdvance:pkAdvance,
+  pkSetPreAction:pkSetPreAction, pkPreActionMove:pkPreActionMove, pkDealerTip:pkDealerTip,
+  pfGet:function(){ return pf; }, pfSetPreAction:pfSetPreAction, pfMaybePreAction:pfMaybePreAction, pfDealerTip:pfDealerTip, pfRender:pfRender,
   pkTimerTick:pkTimerTick, pkTimeout:pkTimeout, pkTimerLeft:pkTimerLeft,
   pkSetDeadline:function(ms){ pkTimer.deadline = ms; },
   bgGet:function(){ return bg; }, bgStartCpu:bgStartCpu, bgRoll:bgRoll, bgTap:bgTap, bgUndo:bgUndo, bgConfirm:bgConfirm, bgEndTurn:bgEndTurn, bgTimeout:bgTimeout, bgTimerLeft:bgTimerLeft, bgTimerTick:bgTimerTick, bgSetDeadline:function(ms){ bgTimer.deadline=ms; },
