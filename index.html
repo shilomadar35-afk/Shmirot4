@@ -2535,6 +2535,13 @@ html:has(#screen-mishehu.active),body:has(#screen-mishehu.active){overflow:hidde
 #mishehuChatCard .lone-actions{margin-top:6px}
 #mishehuChatCard .lone-actions .small-btn{min-height:38px}
 @media (max-height:700px){.mh-chips{display:none}.mh-head small{display:none}}
+/* ===== מקלדת פתוחה: בלי ניווט, בלי רפאים, בלי קפיצות ===== */
+html.mh-kb-open nav.bottom{display:none!important}
+html.mh-kb-open #screen-mishehu.active{bottom:var(--mh-kb);padding-bottom:6px;transition:none!important}
+html.mh-kb-open #mishehuChatCard,html.mh-kb-open .mh-inputrow,html.mh-kb-open .mishehu-chat{transition:none!important}
+html.mh-kb-open .mh-inputrow{backdrop-filter:none;-webkit-backdrop-filter:none;background:#081426}
+html.mh-kb-open .mishehu-chat{scroll-behavior:auto}
+html.mh-kb-open .mh-chips{display:none}
 </style>
 </head>
 <body>
@@ -9596,7 +9603,7 @@ function urlBase64ToUint8Array(base64){
 /* חותמת הגרסה: בכל עדכון שעולה לאתר (GitHub Pages) חייבים להחליף את
    המחרוזת הזו — ככה האפליקציה אצל החיילים מזהה שיש גרסה חדשה ומציעה
    להם לעדכן בלחיצה, באותו קישור ובאותו אייקון. */
-var APP_BUILD = "2027-01-01-chat-layout-fix";
+var APP_BUILD = "2027-01-01-keyboard-fix";
 var pendingBuild = null, updateChecking = false, lastUpdateCheckAt = 0;
 function showUpdateBar(build){
   if (window.self !== window.top) return;
@@ -17052,28 +17059,56 @@ function start(){
   renderChips(AI_STARTERS);
 }
 form.addEventListener("submit",function(e){e.preventDefault();var v=input.value;input.value="";send(v);try{input.focus({preventScroll:true});}catch(err){}});
-var mhPageY=null;
-function mhKbUpdate(){
-  var vv=window.visualViewport;if(!vv)return;
-  var kb=Math.max(0,window.innerHeight-vv.height-vv.offsetTop);
+var mhKbLast=-1,mhKbRaf=0;
+function mhKbApply(){
+  mhKbRaf=0;
+  var vv=window.visualViewport;
+  var screen=document.getElementById("screen-mishehu");
+  var onChat=!!(screen&&screen.classList.contains("active"));
+  var kb=0;
+  if(vv&&onChat)kb=Math.max(0,Math.round(window.innerHeight-vv.height-vv.offsetTop));
+  if(kb<80)kb=0;
+  if(Math.abs(kb-mhKbLast)<=1&&kb!==0)return;
+  var wasOpen=document.documentElement.classList.contains("mh-kb-open");
+  mhKbLast=kb;
   document.documentElement.style.setProperty("--mh-kb",kb+"px");
-  if(mhPageY!==null&&document.activeElement===input){
-    if(Math.abs(window.scrollY-mhPageY)>1)window.scrollTo(0,mhPageY);
-    scrollChatToBottom(false,false);
-  }
+  document.documentElement.classList.toggle("mh-kb-open",kb>0);
+  if(kb>0&&!wasOpen)scrollChatToBottom(false,false);
 }
-if(window.visualViewport){window.visualViewport.addEventListener("resize",mhKbUpdate);window.visualViewport.addEventListener("scroll",mhKbUpdate);}
+function mhKbUpdate(){
+  if(mhKbRaf)return;
+  mhKbRaf=requestAnimationFrame(mhKbApply);
+}
+if(window.visualViewport){window.visualViewport.addEventListener("resize",mhKbUpdate);}
+window.addEventListener("orientationchange",function(){setTimeout(mhKbUpdate,250);});
+(function(){
+  var screen=document.getElementById("screen-mishehu");
+  if(screen&&window.MutationObserver){
+    new MutationObserver(function(){
+      if(!screen.classList.contains("active")){
+        mhKbLast=0;
+        document.documentElement.style.setProperty("--mh-kb","0px");
+        document.documentElement.classList.remove("mh-kb-open");
+        if(input&&document.activeElement===input)input.blur();
+      }
+    }).observe(screen,{attributes:true,attributeFilter:["class"]});
+  }
+})();
 if(input){
   input.addEventListener("focus",function(){
-    mhPageY=window.scrollY;
-    setTimeout(function(){mhKbUpdate();
-      if(mhPageY!==null&&Math.abs(window.scrollY-mhPageY)>1)window.scrollTo(0,mhPageY);
-      scrollChatToBottom(false,false);},60);
-    setTimeout(function(){mhKbUpdate();
-      if(mhPageY!==null&&Math.abs(window.scrollY-mhPageY)>1)window.scrollTo(0,mhPageY);},350);
+    setTimeout(mhKbUpdate,60);
+    setTimeout(mhKbUpdate,350);
   });
-  input.addEventListener("blur",function(){mhPageY=null;
-    setTimeout(function(){document.documentElement.style.setProperty("--mh-kb","0px");},80);});
+  input.addEventListener("blur",function(){
+    setTimeout(mhKbUpdate,120);
+    setTimeout(function(){
+      if(document.activeElement!==input){
+        mhKbLast=0;
+        document.documentElement.style.setProperty("--mh-kb","0px");
+        document.documentElement.classList.remove("mh-kb-open");
+      }
+    },650);
+  });
 }
 function clearChat(){
   chatGen++; aiBusy=false;
@@ -17154,6 +17189,7 @@ window.__mishehuTest.send=send;
 window.__mishehuTest.clear=clearChat;
 window.__mishehuTest.count=function(){return chat.children.length;};
 window.__mishehuTest.scroll={near:mhNearBottom,stick:function(){return mhStick;},toBottom:scrollChatToBottom,chat:chat,down:mhDownBtn};
+window.__mishehuTest.kb={update:mhKbUpdate,apply:mhKbApply,last:function(){return mhKbLast;}};
 window.__mishehuTest.ai={parseSse:aiParseSse,loadChats:aiLoadChats,saveChats:aiSaveChats,
   chats:function(){return aiChats;},current:aiCurrent,memory:aiMemory,
   setChats:function(list,id){aiChats=list||[];aiCurrentId=id||(aiChats[0]&&aiChats[0].id)||"";aiSaveChats();aiRenderHistory();}};
