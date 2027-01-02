@@ -819,6 +819,10 @@ input[type="datetime-local"]{direction:ltr;text-align:right}
 .sb-ok{color:var(--accent);font-size:12px}
 .sb-miss{color:#fda4af;font-size:12px}
 .sb-fair{font-size:16px;font-weight:700;margin-bottom:10px;line-height:1.5}
+.sb-loadwarn{border:1px solid #f59e0b;background:rgba(245,158,11,.12);border-radius:14px;padding:12px;margin:12px 0;line-height:1.6;font-weight:700}
+.sb-loadwarn .btn{margin-top:10px}
+.sb-loadline{line-height:1.7;margin:8px 0}
+.sb-loadbad{color:#fbbf24;font-weight:800}
 .sb-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:10px 0 4px}
 .sb-stat{border:1px solid var(--line);border-radius:14px;padding:10px 12px}
 .sb-stat b{display:block;font-size:17px;margin-bottom:6px}
@@ -850,7 +854,6 @@ input[type="datetime-local"]{direction:ltr;text-align:right}
 .sb-table td.sb-namecol small{color:var(--muted);font-weight:700;font-size:10px;line-height:1.25}
 .sb-weektitle{margin:16px 0 6px;font-size:16px}
 .sb-cellshift{display:block;font-weight:800;font-variant-numeric:tabular-nums;font-size:10px;letter-spacing:-.2px;line-height:1.55;overflow-wrap:anywhere}
-.sb-cellshift .sb-star{color:var(--gold,#fbbf24);font-size:10px}
 .sb-cellshift .sb-warn{color:#fbbf24;font-size:10px}
 .sb-cellempty{color:var(--muted);font-size:11px}
 .sb-sidurtitle{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:14px 0 6px}
@@ -862,7 +865,6 @@ input[type="datetime-local"]{direction:ltr;text-align:right}
 .sb-table td.sb-daycol b{display:block;font-size:11px;line-height:1.3}
 .sb-table td.sb-daycol small{color:var(--muted);font-weight:700;font-size:10px;font-variant-numeric:tabular-nums}
 .sb-cellname{display:block;font-weight:800;font-size:11px;line-height:1.35;overflow-wrap:anywhere}
-.sb-cellname .sb-star{color:var(--gold,#fbbf24);font-size:10px}
 .sb-cellname .sb-warn{color:#fbbf24;font-size:10px}
 .sb-celltime{display:block;color:var(--muted);font-weight:700;font-size:9px;line-height:1.4;font-variant-numeric:tabular-nums;letter-spacing:-.2px}
 .sb-cellentry{display:block;padding:1px 0}
@@ -4671,6 +4673,10 @@ function buildSmartSchedule(opts){
   var days = Math.max(1, Math.min(14, Math.round(opts.days || 1)));
   var restMs = Math.max(0, Math.min(48, +opts.restHours || 0)) * 3600000;
   var startMs = +opts.startMs;
+  /* הלוח תמיד מתחיל בחצות של יום ההתחלה: יום מלא מההתחלה,
+     בלי בוקר/לילה ריקים ביום הראשון בגלל שעת התחלה באמצע היום. */
+  var startDay = new Date(startMs); startDay.setHours(0, 0, 0, 0);
+  startMs = startDay.getTime();
   var noNight = opts.noNight || {};
   var slots = [];
   var totalMs = days * 86400000;
@@ -4860,7 +4866,49 @@ function buildSmartSchedule(opts){
     spreadOf('weekend') * 3 -
     (slots.length ? unfilled / slots.length * 60 + relaxedCount / slots.length * 20 : 0);
   fairness = Math.max(0, Math.min(100, Math.round(fairness)));
-  return { slots: slots, stats: stats, names: names, positions: positions,
+  /* מדד עומס כנה לכל שומר: מנוחה מינימלית בפועל, רצף שמירה ארוך
+     ביותר, וכמה מנוחות צפופות (4 שעות ומטה). מי שב־4/4 או 8/4
+     מסומן במפורש — לא מסתירים עומס מאחורי ציון הוגנות. */
+  var load = {};
+  names.forEach(function(n){
+    var iv = slots.filter(function(x){ return x.who === n; })
+      .map(function(x){ return { start: x.startMs, end: x.endMs }; })
+      .sort(function(a,b){ return a.start - b.start; });
+    var minRest = Infinity, maxStreak = 0, tightRests = 0, streak8rest4 = false;
+    var curStart = null, curEnd = null, prevRest = Infinity;
+    function closeStreak(nextRest){
+      if (curStart == null) return;
+      var len = (curEnd - curStart) / 3600000;
+      if (len > maxStreak) maxStreak = len;
+      if (len >= 8 && (prevRest <= 4 || nextRest <= 4)) streak8rest4 = true;
+    }
+    iv.forEach(function(x){
+      if (curEnd == null){ curStart = x.start; curEnd = x.end; return; }
+      var gap = (x.start - curEnd) / 3600000;
+      if (gap <= 0){ curEnd = Math.max(curEnd, x.end); return; }
+      if (gap < minRest) minRest = gap;
+      if (gap <= 4) tightRests++;
+      closeStreak(gap);
+      prevRest = gap; curStart = x.start; curEnd = x.end;
+    });
+    closeStreak(Infinity);
+    var pattern = streak8rest4 ? "8/4"
+      : (isFinite(minRest) && minRest <= 4 ? "4/4" : null);
+    load[n] = { minRestHours: isFinite(minRest) ? Math.round(minRest * 10) / 10 : null,
+      maxStreakHours: Math.round(maxStreak * 10) / 10,
+      tightRests: tightRests, pattern: pattern };
+    stats[n].minRestHours = load[n].minRestHours;
+    stats[n].maxStreakHours = load[n].maxStreakHours;
+    stats[n].tightRests = tightRests;
+    stats[n].loadPattern = pattern;
+  });
+  var hoursSpread = spreadOf('hours');
+  var overloadedNames = names.filter(function(n){ return !!load[n].pattern; });
+  var overload = { active: overloadedNames.length > 0 || relaxedCount > 0 ||
+      hoursSpread > shiftMs / 3600000,
+    names: overloadedNames, hoursSpread: hoursSpread };
+  return { slots: slots, stats: stats, load: load, overload: overload,
+    names: names, positions: positions,
     shiftHours: shiftMs / 3600000, days: days, restHours: restMs / 3600000,
     startMs: startMs, unfilled: unfilled, relaxed: relaxedCount, fairness: fairness,
     loopOrder: names.slice(), loopOffset: bestOffset, specials: specialDefs,
@@ -4960,7 +5008,7 @@ function sbRenderSpecials(){
       '</div>';
   }).join("");
   $$("[data-sb-special] input", box).forEach(function(inp){
-    inp.addEventListener("input", function(){ sbReadSpecials(); sbSaveDraft(); });
+    inp.addEventListener("input", function(){ sbReadSpecials(); sbSaveDraft(); if (typeof sbUpdateLoadWarning === "function") sbUpdateLoadWarning(); });
     inp.addEventListener("change", function(){ sbReadSpecials(); sbSaveDraft();
       var card = inp.closest("[data-sb-special]");
       if (inp.hasAttribute("data-sb-sp-on") && card)
@@ -5088,7 +5136,7 @@ function sbTableHtml(r){
           return '<span class="sb-cellentry">' +
             '<span class="sb-cellname">' +
             (shortNames.length ? esc(shortNames.join(" ו")) : "לא שובץ") +
-            (e.special ? ' <span class="sb-star" title="משמרת מיוחדת">★</span>' : '') +
+            '' +
             (e.relaxed ? ' <span class="sb-warn" title="בדוק">⚠</span>' : '') +
             '</span>' +
             '<span class="sb-celltime" dir="ltr">' + sbFmtTime(e.startMs) +
@@ -5108,7 +5156,7 @@ function sbTableHtml(r){
       '</thead><tbody>' + body + '</tbody></table></div>';
   }).join("");
   return html +
-    '<p class="muted small">★ = משמרת מיוחדת · — = אין שמירה באותן שעות.</p>';
+    '<p class="muted small">— = אין שמירה באותן שעות.</p>';
 }
 function sbRenderPreview(){
   var box = $("#sbPreview"); if (!box) return;
@@ -5124,7 +5172,10 @@ function sbRenderPreview(){
     return '<div class="sb-stat"><b>' + esc(n) + '</b>' +
       '<span>' + s.count + ' שמירות</span>' +
       '<span>' + s.hours + ' שעות</span>' +
-      '<span>' + s.nights + ' לילות</span></div>';
+      '<span>' + s.nights + ' לילות</span>' +
+      '<span' + (s.loadPattern ? ' class="sb-loadbad"' : '') + '>מנוחה מינימלית: ' +
+      (s.minRestHours == null ? '—' : s.minRestHours + ' שע׳') +
+      (s.loadPattern ? ' · עומס ' + s.loadPattern + ' ⚠' : ' ✓') + '</span></div>';
   }).join("") + '</div>';
   var daysHtml = Object.keys(byDay).map(function(day){
     var rows = [];
@@ -5145,7 +5196,9 @@ function sbRenderPreview(){
       if (s.relaxed){
         var parts = [];
         if (s.relaxed.night) parts.push("שובץ ללילה למרות שסומן לא זמין בלילה");
-        if (s.relaxed.rest && !s.relaxed.clash) parts.push("מנוחה קוצרה כדי לא להשאיר משמרת ריקה");
+        if (s.relaxed.rest && !s.relaxed.clash) parts.push(s.relaxed.restGapHours != null && s.relaxed.restGapHours <= 4
+          ? "עומס 4/4 — מנוחה של " + s.relaxed.restGapHours + " שעות בלבד"
+          : "מנוחה קוצרה כדי לא להשאיר משמרת ריקה");
         if (s.relaxed.clash) parts.push("כפילות באותו זמן — לא היה שומר פנוי");
         if (s.relaxed.adjacent) parts.push("רצף שמירות צמוד — לא היה שומר אחר פנוי, בדוק ידנית");
         why = '<span class="sb-relaxed">⚠ ' + esc(parts.join(" · ")) + '</span>';
@@ -5153,7 +5206,7 @@ function sbRenderPreview(){
       return '<div class="sb-row' + (s.special ? ' special' : '') + '">' +
         '<span class="sb-when">' + sbFmtTime(s.startMs) + ' ← ' + sbFmtTime(s.endMs) + '</span>' +
         '<b class="sb-who">' + s.names.map(esc).join(' + ') + why + '</b>' +
-        (s.special ? '<span class="sb-badge">' + esc((s.label ? s.label + ' ' : '') + 'מיוחדת') + '</span>' : "") +
+        "" +
         (r.positions > 1 && !s.special ? '<span class="sb-pos">עמדה ' + s.position + '</span>' : "") +
         '</div>';
     }).join("");
@@ -5175,10 +5228,34 @@ function sbRenderPreview(){
   if (r.specialCount)
     publishNote += '<p class="muted small">משמרות מיוחדות (' + r.specialCount +
       ') חופפות בזמן ללופ הבסיס, והלוח המשותף תומך כרגע בשומר אחד לכל שעה — הן יוחלו מקומית ולא יפורסמו לשרת עד שינוי סכימה.</p>';
-  box.innerHTML =
+  var loadHtml = "";
+  if (r.load){
+    loadHtml = '<div class="sb-loadline">' + r.names.map(function(n){
+      var L = r.load[n];
+      return esc(n) + ': ' + r.stats[n].hours + ' שע׳, מנוחה מינימלית ' +
+        (L.minRestHours == null ? '—' : L.minRestHours + ' שע׳') +
+        (L.pattern ? ' <span class="sb-loadbad">עומס ' + L.pattern + ' ⚠</span>' : '');
+    }).join('<br>') + '</div>';
+  }
+  var overloadHtml = "";
+  if (r.overload && r.overload.active && r.specialCount){
+    overloadHtml = '<div class="sb-loadwarn" role="alert">⚠ עם ' + r.names.length +
+      ' שומרים המיוחדות יוצרות עומס' +
+      (r.overload.names.length
+        ? ': ' + r.overload.names.map(function(n){
+            return esc(n) + ' ב־' + r.load[n].pattern; }).join(', ')
+        : '') +
+      (r.overload.hoursSpread ? ' · פער שעות של ' + r.overload.hoursSpread + ' בין השומרים' : '') +
+      '.<br>הוסף שומר, כבה מיוחדות, או הארך משמרת.' +
+      '<button type="button" class="btn secondary block" id="sbNoSpecials">בנה בלי מיוחדות — חלופה נקייה</button></div>';
+  }
+  box.innerHTML = overloadHtml +
     '<div class="sb-fair">הוגנות ' + r.fairness + '/100 — ' +
-    (r.unfilled ? r.unfilled + ' משמרות בלי כיסוי.' : 'כולם שומרים שווה ואף משמרת לא ריקה.') +
-    '</div>' +
+    (r.unfilled ? r.unfilled + ' משמרות בלי כיסוי.'
+      : (r.overload && r.overload.hoursSpread > r.shiftHours
+          ? 'אף משמרת לא ריקה, אבל יש פער שעות של ' + r.overload.hoursSpread + ' בין השומרים.'
+          : 'כולם שומרים שווה ואף משמרת לא ריקה.')) +
+    '</div>' + loadHtml +
     (r.loopOrder && r.loopOrder.length > 1
       ? '<p class="muted small">סדר הלופ: ' + r.loopOrder.map(esc).join(' ← ') + ' ← וחוזר חלילה.</p>' : '') +
     '<div class="sb-viewtoggle" role="group" aria-label="בחירת תצוגת לוח">' +
@@ -5191,6 +5268,26 @@ function sbRenderPreview(){
     '<p class="muted small" style="margin-top:8px">שום דבר לא משתנה עד שתאשר. האישור מחליף את לוח היום, את הסבב האישי שלך אם אתה בלוח, ומפרסם לחברי הסבב המשותף.</p>';
   var applyBtn = $("#sbApply");
   if (applyBtn) applyBtn.addEventListener("click", function(){ sbApply(applyBtn); });
+  var noSpBtn = $("#sbNoSpecials");
+  if (noSpBtn) noSpBtn.addEventListener("click", function(){
+    /* חלופה נקייה: מכבים מיוחדות ובונים מחדש בלי לגעת בשאר ההגדרות */
+    sbReadSpecials();
+    sbSpecials.forEach(function(d){ d.enabled = false; });
+    sbRenderSpecials();
+    var startMs2 = new Date($("#sbStart").value).getTime();
+    var noNight2 = {};
+    $$("[data-sb-nonight]").forEach(function(cb){
+      if (cb.checked) noNight2[cb.dataset.sbNonight] = true;
+    });
+    sbPreview = buildSmartSchedule({
+      names: sbNamesList(), positions: +$("#sbPositions").value,
+      shiftHours: +$("#sbShiftHours").value, startMs: startMs2,
+      days: +$("#sbDays").value, restHours: +$("#sbRest").value,
+      noNight: noNight2, specials: []
+    });
+    sbSaveDraft(); sbRenderPreview(); sbUpdateLoadWarning();
+    toast("נבנה בלי מיוחדות ✓ הוגנות " + sbPreview.fairness + "/100");
+  });
   $$("[data-sb-view]", box).forEach(function(btn){
     btn.addEventListener("click", function(){
       sbViewMode = btn.dataset.sbView === "table" ? "table" : "day";
@@ -5292,6 +5389,31 @@ function sbApply(btn){
     sbSaveDraft();
   }).catch(function(){ done(); toast("הוחל מקומית ✓ הפרסום לא הושלם"); });
 }
+function sbUpdateLoadWarning(){
+  var box = $("#sbLoadWarn"); if (!box) return;
+  var names = sbNamesList();
+  var specials = [];
+  try { specials = sbReadSpecials().filter(function(d){ return d.enabled; }); } catch(e){}
+  if (names.length < 2 || !specials.length){ box.innerHTML = ""; return; }
+  var startMs = new Date(($("#sbStart") || {}).value).getTime();
+  if (!isFinite(startMs)){ box.innerHTML = ""; return; }
+  var sim = buildSmartSchedule({
+    names: names, positions: +($("#sbPositions") || {}).value || 1,
+    shiftHours: +($("#sbShiftHours") || {}).value || 4, startMs: startMs,
+    days: +($("#sbDays") || {}).value || 1,
+    restHours: +($("#sbRest") || {}).value || 0,
+    noNight: {}, specials: specials
+  });
+  if (!sim.overload || !sim.overload.active){ box.innerHTML = ""; return; }
+  box.innerHTML = '<div class="sb-loadwarn" role="alert">⚠ עם ' + names.length +
+    ' שומרים המיוחדות יוצרות עומס' +
+    (sim.overload.names.length
+      ? ': ' + sim.overload.names.map(function(n){
+          return esc(n) + ' ב־' + sim.load[n].pattern; }).join(', ')
+      : '') +
+    (sim.overload.hoursSpread ? ' · פער שעות של ' + sim.overload.hoursSpread : '') +
+    '.<br>הוסף שומר, כבה מיוחדות, או הארך משמרת — או בנה ותראה חלופה בלי מיוחדות.</div>';
+}
 function renderSmartBuilder(){
   var el = $("#smartBuilderBody");
   if (!el) return;
@@ -5325,6 +5447,7 @@ function renderSmartBuilder(){
     '<p class="muted small">למשל בוקר עם שני שומרים: 08:00–12:00 ועוד 12:00–14:00, ראשון עד חמישי. כבוי עד שתפעיל — השיבוץ הוגן בתור מסתובב, בלי לשבור את הלופ ובלי כפילות.</p>' +
     '<div id="sbSpecials"></div>' +
     '<button type="button" class="btn secondary block" id="sbAddSpecial">+ הוסף משמרת מיוחדת</button>' +
+    '<div id="sbLoadWarn"></div>' +
     '<button class="btn block" id="sbBuild" style="margin-top:12px">בנה לי שמירות</button>' +
     '<div id="sbPreview" style="margin-top:14px"></div>';
   $("#sbNames").value = draft.names || memberNames || "";
@@ -5338,7 +5461,7 @@ function renderSmartBuilder(){
     /* טיוטה ישנה (ריקות או בלי לופ) נבנית מחדש בלופ קבוע */
     if (!sbPreview.loopOrder || sbPreview.slots.some(function(s){ return !s.who; }) ||
         ((draft.specials || []).some(function(d){ return d.enabled; }) && !sbPreview.specialCount) ||
-        sbPreviewHasAdjacentSpecial(sbPreview)){
+        sbPreviewHasAdjacentSpecial(sbPreview) || !sbPreview.load){
       var rebuiltStart = new Date($("#sbStart").value).getTime();
       if (isFinite(rebuiltStart) && sbNamesList().length)
         sbPreview = buildSmartSchedule({
@@ -5360,9 +5483,10 @@ function renderSmartBuilder(){
   });
   sbRenderNoNight();
   sbRenderPreview();
-  $("#sbNames").addEventListener("input", function(){ sbRenderNoNight(); sbSaveDraft(); });
+  sbUpdateLoadWarning();
+  $("#sbNames").addEventListener("input", function(){ sbRenderNoNight(); sbSaveDraft(); sbUpdateLoadWarning(); });
   ["sbPositions", "sbShiftHours", "sbStart", "sbDays", "sbRest"].forEach(function(id){
-    document.getElementById(id).addEventListener("input", sbSaveDraft);
+    document.getElementById(id).addEventListener("input", function(){ sbSaveDraft(); sbUpdateLoadWarning(); });
   });
   $("#sbBuild").addEventListener("click", function(){
     var names = sbNamesList();
@@ -10879,7 +11003,7 @@ function urlBase64ToUint8Array(base64){
 /* חותמת הגרסה: בכל עדכון שעולה לאתר (GitHub Pages) חייבים להחליף את
    המחרוזת הזו — ככה האפליקציה אצל החיילים מזהה שיש גרסה חדשה ומציעה
    להם לעדכן בלחיצה, באותו קישור ובאותו אייקון. */
-var APP_BUILD = "2027-01-02-smart-builder-no-8h";
+var APP_BUILD = "2027-01-02-smart-builder-load";
 var pendingBuild = null, updateChecking = false, lastUpdateCheckAt = 0;
 function showUpdateBar(build){
   if (window.self !== window.top) return;
