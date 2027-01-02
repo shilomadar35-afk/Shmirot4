@@ -826,6 +826,13 @@ input[type="datetime-local"]{direction:ltr;text-align:right}
 .sb-pos{color:var(--muted);font-size:13px;white-space:nowrap}
 .sb-empty{color:#fda4af}
 .sb-relaxed{display:block;color:#fbbf24;font-size:12px;font-weight:700;margin-top:2px}
+.sb-special{border:1px dashed var(--gold,#fbbf24);border-radius:14px;padding:12px;margin:10px 0}
+.sb-special.off{opacity:.55}
+.sb-days{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.sb-daychip{display:inline-flex;align-items:center;gap:4px;padding:7px 10px;border:1px solid var(--line);border-radius:999px;font-weight:700;cursor:pointer;min-height:40px}
+.sb-daychip input{width:18px;height:18px}
+.sb-badge{color:var(--gold,#fbbf24);font-size:12px;font-weight:800;white-space:nowrap}
+.sb-row.special{border-color:var(--gold,#fbbf24)}
 #sbNames{width:100%;box-sizing:border-box}
 .cycle-grid .field{margin-bottom:4px;min-width:0}
 .cycle-grid .wide{grid-column:1/-1}
@@ -4596,6 +4603,31 @@ function sbIsNight(startMs, endMs){
   }
   return false;
 }
+function sbIsNightShift(startMs, endMs){
+  /* משמרת לילה לעניין העדפה רכה בלבד: חפיפה עם 20:00–08:00, כולל
+     משמרת שמסתיימת בחצות (20:00–00:00) או בבוקר. */
+  var d = new Date(startMs); d.setHours(0, 0, 0, 0);
+  for (var i = -1; i < 3; i++){
+    var nStart = d.getTime() + i * 86400000 + 20 * 3600000;
+    var nEnd = nStart + 12 * 3600000;
+    if (startMs < nEnd && nStart < endMs) return true;
+  }
+  return false;
+}
+function sbNightMorningViolation(intervals, startMs){
+  /* העדפה רכה בלבד, לא איסור: בצה"ל אם צריך, מי שירד בלילה עולה
+     גם בבוקר. מעדיפים לא בניקוד, אבל משבצים בלי אזהרה.
+     בוקר = התחלה 06:00–14:00; לילה קודם = משמרת לילה בחלון
+     שמתחיל ב־20:00 שלפני אותו בוקר ומסתיימת לפניו. */
+  var h = new Date(startMs).getHours();
+  if (h < 6 || h >= 14) return false;
+  var day = new Date(startMs); day.setHours(0, 0, 0, 0);
+  var windowStart = day.getTime() - 4 * 3600000; /* 20:00 בערב שלפני */
+  return intervals.some(function(iv){
+    return iv.end <= startMs && iv.end > windowStart &&
+      iv.start < startMs && sbIsNightShift(iv.start, iv.end);
+  });
+}
 function buildSmartSchedule(opts){
   var names = (opts.names || []).map(function(n){ return String(n).trim(); })
     .filter(Boolean);
@@ -4633,6 +4665,7 @@ function buildSmartSchedule(opts){
       if (night && noNight[who]) cost += 1000;
       var clash = st.intervals.some(function(iv){ return iv.start < slot.endMs && slot.startMs < iv.end; });
       if (clash) cost += 5000;
+      if (sbNightMorningViolation(st.intervals, slot.startMs)) cost += 30; /* העדפה רכה */
       if (st.lastEnd > -Infinity && slot.startMs - st.lastEnd < restMs)
         cost += 500 + (restMs - (slot.startMs - st.lastEnd)) / 3600000 * 20;
       st.lastEnd = Math.max(st.lastEnd, slot.endMs);
@@ -4652,7 +4685,7 @@ function buildSmartSchedule(opts){
   }
   var stats = {};
   names.forEach(function(n){
-    stats[n] = { name:n, hours:0, nights:0, weekend:0, count:0, relaxed:0, lastEnd:-Infinity, intervals:[] };
+    stats[n] = { name:n, hours:0, nights:0, weekend:0, count:0, relaxed:0, specialCount:0, specialHours:0, lastEnd:-Infinity, intervals:[] };
   });
   var unfilled = 0, relaxedCount = 0;
   slots.forEach(function(slot, i){
@@ -4682,18 +4715,102 @@ function buildSmartSchedule(opts){
     st.lastEnd = Math.max(st.lastEnd, slot.endMs);
     st.intervals.push({ start: slot.startMs, end: slot.endMs });
   });
+
+  /* משמרות מיוחדות מעל לופ הבסיס: לא שוברים את הלופ, משבצים בתור
+     מסתובב הוגן לפי שעות מיוחדות, בלי כפילות עם משמרת בסיס באותו
+     זמן לאותו אדם. לילה ואז בוקר היא העדפה רכה בניקוד בלבד:
+     אם צריך, משבצים בלי אזהרה. אין ריקות. */
+  var specialDefs = (opts.specials || []).filter(function(d){ return d && d.enabled; });
+  var specialSlots = [];
+  var rangeEndMs = startMs + totalMs;
+  var firstDay = new Date(startMs); firstDay.setHours(0,0,0,0);
+  for (var dd = 0; dd <= days + 1; dd++){
+    var dayMs = firstDay.getTime() + dd * 86400000;
+    if (dayMs >= rangeEndMs) break;
+    var dowD = new Date(dayMs).getDay();
+    specialDefs.forEach(function(def){
+      if ((def.days || []).indexOf(dowD) < 0) return;
+      function parseHM(v){ var m = String(v||"").match(/^(\d{1,2}):(\d{2})$/);
+        return m ? (+m[1]) * 3600000 + (+m[2]) * 60000 : null; }
+      var sOff = parseHM(def.start), eOff = parseHM(def.end);
+      if (sOff == null || eOff == null) return;
+      var sMs = dayMs + sOff, eMs = dayMs + eOff;
+      if (eMs <= sMs) eMs += 86400000;
+      if (sMs < startMs || sMs >= rangeEndMs) return;
+      var cnt = Math.max(1, Math.min(10, Math.round(def.count || 1)));
+      for (var k = 0; k < cnt; k++)
+        specialSlots.push({ startMs: sMs, endMs: eMs, position: 1, who: null,
+          special: true, label: String(def.label || "מיוחדת").slice(0, 30) });
+    });
+  }
+  specialSlots.sort(function(a,b){ return a.startMs - b.startMs || a.endMs - b.endMs; });
+  specialSlots.forEach(function(slot){
+    if (!names.length){ unfilled++; slots.push(slot); return; }
+    var durH = (slot.endMs - slot.startMs) / 3600000;
+    var night = sbIsNight(slot.startMs, slot.endMs);
+    var best = null, bestCost = Infinity, bestFlags = null;
+    names.forEach(function(n){
+      var st = stats[n];
+      var clash = st.intervals.some(function(iv){ return iv.start < slot.endMs && slot.startMs < iv.end; });
+      var gapBefore = Infinity, prevNight = false, gapAfter = Infinity;
+      st.intervals.forEach(function(iv){
+        if (iv.end <= slot.startMs && slot.startMs - iv.end < gapBefore){
+          gapBefore = slot.startMs - iv.end; prevNight = sbIsNight(iv.start, iv.end);
+        }
+        if (iv.start >= slot.endMs && iv.start - slot.endMs < gapAfter)
+          gapAfter = iv.start - slot.endMs;
+      });
+      var restViolation = !clash && gapBefore > 0 && gapBefore < restMs; /* gap 0 = המשך ישיר, לא הפרת מנוחה */
+      var nightMorning = sbNightMorningViolation(st.intervals, slot.startMs);
+      var sameDayLabel = specialSlots.some(function(o){
+        return o !== slot && o.who === n && o.label === slot.label &&
+          new Date(o.startMs).toDateString() === new Date(slot.startMs).toDateString();
+      });
+      var cost = st.specialHours * 1000 + st.specialCount * 300 + st.hours * 20 +
+        st.nights * 10;
+      if (clash) cost += 1000000;
+      if (nightMorning) cost += 5000; /* העדפה רכה בניקוד: מעדיפים לא, אבל אם צריך משבצים בלי אזהרה */
+      if (restViolation) cost += 4000 + (restMs - gapBefore) / 3600000 * 100;
+      if (night && noNight[n]) cost += 5000;
+      if (sameDayLabel) cost += 2000;
+      if (cost < bestCost){
+        bestCost = cost; best = n;
+        bestFlags = { clash: clash, rest: restViolation,
+          night: night && !!noNight[n],
+          restGapHours: isFinite(gapBefore) ? Math.round(gapBefore / 360000) / 10 : null };
+      }
+    });
+    slot.who = best;
+    var bst = stats[best];
+    if (bestFlags && (bestFlags.clash || bestFlags.rest || bestFlags.night)){
+      slot.relaxed = bestFlags; relaxedCount++; bst.relaxed++;
+    }
+    bst.hours += durH; bst.count++;
+    bst.specialCount++; bst.specialHours += durH;
+    if (night) bst.nights++;
+    var dowS = new Date(slot.startMs).getDay();
+    if (dowS === 5 || dowS === 6) bst.weekend++;
+    bst.lastEnd = Math.max(bst.lastEnd, slot.endMs);
+    bst.intervals.push({ start: slot.startMs, end: slot.endMs });
+    slots.push(slot);
+  });
+  slots.sort(function(a,b){
+    return a.startMs - b.startMs || (a.special ? 1 : 0) - (b.special ? 1 : 0) ||
+      a.position - b.position;
+  });
   function spreadOf(key){
     var a = names.map(function(n){ return stats[n][key]; });
     return a.length ? Math.max.apply(null,a) - Math.min.apply(null,a) : 0;
   }
-  var fairness = 100 - spreadOf('count') * 10 - spreadOf('nights') * 8 -
+  var fairness = 100 - spreadOf('count') * 10 - spreadOf('nights') * 8 - spreadOf('specialHours') * 4 -
     spreadOf('weekend') * 3 -
     (slots.length ? unfilled / slots.length * 60 + relaxedCount / slots.length * 20 : 0);
   fairness = Math.max(0, Math.min(100, Math.round(fairness)));
   return { slots: slots, stats: stats, names: names, positions: positions,
     shiftHours: shiftMs / 3600000, days: days, restHours: restMs / 3600000,
     startMs: startMs, unfilled: unfilled, relaxed: relaxedCount, fairness: fairness,
-    loopOrder: names.slice(), loopOffset: bestOffset };
+    loopOrder: names.slice(), loopOffset: bestOffset, specials: specialDefs,
+    specialCount: specialSlots.length };
 }
 function sbDraft(){
   try { return JSON.parse(localStorage.getItem(SB_DRAFT_KEY) || "null"); }
@@ -4710,7 +4827,7 @@ function sbSaveDraft(){
       names: namesEl.value, positions: $("#sbPositions").value,
       shiftHours: $("#sbShiftHours").value, start: $("#sbStart").value,
       days: $("#sbDays").value, restHours: $("#sbRest").value,
-      noNight: noNight, preview: sbPreview
+      noNight: noNight, specials: sbReadSpecials(), preview: sbPreview
     }));
   } catch(e){}
 }
@@ -4730,6 +4847,71 @@ function sbMemberMatch(name){
   return bundle.members.filter(function(m){
     return norm(m.display_name) === norm(name);
   })[0] || null;
+}
+
+var SB_WEEKDAYS = ["א׳","ב׳","ג׳","ד׳","ה׳","ו׳","ש׳"];
+function sbDefaultSpecials(){
+  return [
+    { enabled:false, label:"בוקר", start:"08:00", end:"12:00", days:[0,1,2,3,4], count:1 },
+    { enabled:false, label:"בוקר", start:"12:00", end:"14:00", days:[0,1,2,3,4], count:1 }
+  ];
+}
+var sbSpecials = null;
+function sbReadSpecials(){
+  var cards = $$("[data-sb-special]");
+  if (!cards.length) return sbSpecials || sbDefaultSpecials();
+  sbSpecials = cards.map(function(card){
+    var days = [];
+    $$("[data-sb-sp-day]", card).forEach(function(cb){
+      if (cb.checked) days.push(+cb.dataset.sbSpDay);
+    });
+    return {
+      enabled: $("[data-sb-sp-on]", card).checked,
+      label: $("[data-sb-sp-label]", card).value.trim().slice(0,30) || "מיוחדת",
+      start: $("[data-sb-sp-start]", card).value,
+      end: $("[data-sb-sp-end]", card).value,
+      days: days,
+      count: Math.max(1, Math.min(10, Math.round(+$("[data-sb-sp-count]", card).value || 1)))
+    };
+  });
+  return sbSpecials;
+}
+function sbRenderSpecials(){
+  var box = $("#sbSpecials"); if (!box) return;
+  if (!sbSpecials) sbSpecials = sbDefaultSpecials();
+  box.innerHTML = sbSpecials.map(function(sp, i){
+    return '<div class="sb-special' + (sp.enabled ? "" : " off") + '" data-sb-special="' + i + '">' +
+      '<label class="toggle"><input type="checkbox" data-sb-sp-on' + (sp.enabled ? " checked" : "") +
+      '> משמרת מיוחדת פעילה</label>' +
+      '<div class="cycle-grid">' +
+      '<label class="field"><span>תווית</span><input type="text" data-sb-sp-label maxlength="30" value="' + esc(sp.label) + '"></label>' +
+      '<label class="field"><span>שומרים נדרשים</span><input type="number" data-sb-sp-count min="1" max="10" step="1" inputmode="numeric" value="' + sp.count + '"></label>' +
+      '<label class="field"><span>מתחילה</span><input type="time" data-sb-sp-start value="' + esc(sp.start) + '"></label>' +
+      '<label class="field"><span>מסתיימת</span><input type="time" data-sb-sp-end value="' + esc(sp.end) + '"></label>' +
+      '</div>' +
+      '<div class="sb-days" role="group" aria-label="ימי שבוע">' +
+      SB_WEEKDAYS.map(function(d, dow){
+        return '<label class="sb-daychip"><input type="checkbox" data-sb-sp-day="' + dow + '"' +
+          ((sp.days || []).indexOf(dow) >= 0 ? " checked" : "") + '> ' + d + '</label>';
+      }).join("") + '</div>' +
+      '<button type="button" class="btn danger small-btn" data-sb-sp-remove="' + i + '">הסר מיוחדת</button>' +
+      '</div>';
+  }).join("");
+  $$("[data-sb-special] input", box).forEach(function(inp){
+    inp.addEventListener("input", function(){ sbReadSpecials(); sbSaveDraft(); });
+    inp.addEventListener("change", function(){ sbReadSpecials(); sbSaveDraft();
+      var card = inp.closest("[data-sb-special]");
+      if (inp.hasAttribute("data-sb-sp-on") && card)
+        card.classList.toggle("off", !inp.checked);
+    });
+  });
+  $$("[data-sb-sp-remove]", box).forEach(function(btn){
+    btn.addEventListener("click", function(){
+      sbReadSpecials();
+      sbSpecials.splice(+btn.dataset.sbSpRemove, 1);
+      sbRenderSpecials(); sbSaveDraft();
+    });
+  });
 }
 function sbRenderNoNight(){
   var box = $("#sbNoNight"); if (!box) return;
@@ -4772,7 +4954,8 @@ function sbRenderPreview(){
   var statsHtml = r.names.map(function(n){
     var s = r.stats[n];
     return '<div class="sb-stat"><b>' + esc(n) + '</b><span>' +
-      s.count + ' שמירות · ' + s.hours + ' שע׳ · ' + s.nights + ' לילות' + (s.weekend ? ' · ' + s.weekend + ' סופ״ש' : '') + '</span></div>';
+      s.count + ' שמירות · ' + s.hours + ' שע׳ · ' + s.nights + ' לילות' +
+      (s.specialCount ? ' · מיוחדות ' + s.specialCount + ' (' + s.specialHours + ' שע׳)' : '') + (s.weekend ? ' · ' + s.weekend + ' סופ״ש' : '') + '</span></div>';
   }).join("");
   var daysHtml = Object.keys(byDay).map(function(day){
     return '<h4 class="sb-day">' + esc(day) + '</h4>' + byDay[day].map(function(s){
@@ -4783,12 +4966,13 @@ function sbRenderPreview(){
         if (s.relaxed.rest && !s.relaxed.clash) parts.push("מנוחה קוצרה" +
           (s.relaxed.restGapHours != null ? " ל־" + s.relaxed.restGapHours + " שע׳" : "") +
           " כדי לא להשאיר משמרת ריקה");
-        if (s.relaxed.clash) parts.push("אותו שומר בשתי עמדות באותו זמן — יותר עמדות משומרים");
+        if (s.relaxed.clash) parts.push(s.special ? "כפילות עם משמרת אחרת באותו זמן — לא היה שומר פנוי" : "אותו שומר בשתי עמדות באותו זמן — יותר עמדות משומרים");
         why = '<span class="sb-relaxed">⚠ אילוץ הורכך: ' + esc(parts.join(" · ")) + '</span>';
       }
-      return '<div class="sb-row"><span class="sb-when">' + sbFmtTime(s.startMs) +
+      return '<div class="sb-row' + (s.special ? ' special' : '') + '"><span class="sb-when">' + sbFmtTime(s.startMs) +
         ' ← ' + sbFmtTime(s.endMs) + '</span>' +
-        (r.positions > 1 ? '<span class="sb-pos">עמדה ' + s.position + '</span>' : "") +
+        (s.special ? '<span class="sb-badge">⭐ מיוחדת · ' + esc(s.label || "") + '</span>' : "") +
+        (r.positions > 1 && !s.special ? '<span class="sb-pos">עמדה ' + s.position + '</span>' : "") +
         '<b class="' + (s.who ? "" : "sb-empty") + '">' +
         esc(s.who || "לא שובץ — אין שומרים בלוח") +
         (s.replaces && s.who ? ' <span class="muted small">מחליף את ' + esc(s.replaces) + '</span>' : '') +
@@ -4809,6 +4993,9 @@ function sbRenderPreview(){
   } else {
     publishNote = '<p class="muted small">עוד אין סבב משותף: ההחלה תהיה מקומית בלבד. כדי שכולם יראו, צור סבב במסך הקהילה, הזמן את החברים עם הקוד, ואז פרסם מכאן.</p>';
   }
+  if (r.specialCount)
+    publishNote += '<p class="muted small">משמרות מיוחדות (' + r.specialCount +
+      ') חופפות בזמן ללופ הבסיס, והלוח המשותף תומך כרגע בשומר אחד לכל שעה — הן יוחלו מקומית ולא יפורסמו לשרת עד שינוי סכימה.</p>';
   box.innerHTML =
     '<div class="sb-fair"><b>ציון הוגנות: ' + r.fairness + '/100</b>' +
     (r.unfilled ? '<span class="sb-miss"> · ' + r.unfilled + ' משמרות בלי כיסוי</span>'
@@ -4867,7 +5054,7 @@ function sbApply(btn){
       var rangeStart = r.startMs, rangeEnd = r.startMs + r.days * 86400000;
       var rows = [], skipped = 0;
       r.slots.forEach(function(s){
-        if (!s.who) return;
+        if (!s.who || s.special) return;
         var m = sbMemberMatch(s.who);
         if (!m){ skipped++; return; }
         rows.push({ rotation_id: rid, assignee_id: m.user_id,
@@ -4946,6 +5133,10 @@ function renderSmartBuilder(){
     '<label class="field"><span>מספר ימים</span><input type="number" id="sbDays" min="1" max="14" step="1" inputmode="numeric" value="2"></label>' +
     '<label class="field"><span>מנוחה מינימלית (שעות)</span><input type="number" id="sbRest" min="0" max="48" step="0.5" inputmode="decimal" value="8"></label>' +
     '</div>' +
+    '<h4 class="sb-day">משמרות מיוחדות מעל הלופ</h4>' +
+    '<p class="muted small">למשל בוקר עם שני שומרים: 08:00–12:00 ועוד 12:00–14:00, ראשון עד חמישי. כבוי עד שתפעיל — השיבוץ הוגן בתור מסתובב, בלי לשבור את הלופ ובלי כפילות.</p>' +
+    '<div id="sbSpecials"></div>' +
+    '<button type="button" class="btn secondary block" id="sbAddSpecial">+ הוסף משמרת מיוחדת</button>' +
     '<button class="btn block" id="sbBuild" style="margin-top:12px">בנה לי שמירות</button>' +
     '<div id="sbPreview" style="margin-top:14px"></div>';
   $("#sbNames").value = draft.names || memberNames || "";
@@ -4957,17 +5148,27 @@ function renderSmartBuilder(){
   if (draft.preview && draft.preview.slots){
     sbPreview = draft.preview;
     /* טיוטה ישנה (ריקות או בלי לופ) נבנית מחדש בלופ קבוע */
-    if (!sbPreview.loopOrder || sbPreview.slots.some(function(s){ return !s.who; })){
+    if (!sbPreview.loopOrder || sbPreview.slots.some(function(s){ return !s.who; }) ||
+        ((draft.specials || []).some(function(d){ return d.enabled; }) && !sbPreview.specialCount) ||
+        sbPreview.slots.some(function(s){ return s.relaxed && (s.relaxed.nightMorning || s.relaxed.adjacent); })){
       var rebuiltStart = new Date($("#sbStart").value).getTime();
       if (isFinite(rebuiltStart) && sbNamesList().length)
         sbPreview = buildSmartSchedule({
           names: sbNamesList(), positions: +$("#sbPositions").value,
           shiftHours: +$("#sbShiftHours").value, startMs: rebuiltStart,
           days: +$("#sbDays").value, restHours: +$("#sbRest").value,
-          noNight: draft.noNight || {}
+          noNight: draft.noNight || {}, specials: draft.specials || []
         });
     }
   }
+  sbSpecials = draft.specials ? draft.specials : sbDefaultSpecials();
+  sbRenderSpecials();
+  $("#sbAddSpecial").addEventListener("click", function(){
+    sbReadSpecials();
+    sbSpecials.push({ enabled:true, label:"מיוחדת", start:"08:00", end:"12:00",
+      days:[0,1,2,3,4], count:1 });
+    sbRenderSpecials(); sbSaveDraft();
+  });
   sbRenderNoNight();
   sbRenderPreview();
   $("#sbNames").addEventListener("input", function(){ sbRenderNoNight(); sbSaveDraft(); });
@@ -4987,7 +5188,7 @@ function renderSmartBuilder(){
       names: names, positions: +$("#sbPositions").value,
       shiftHours: +$("#sbShiftHours").value, startMs: startMs,
       days: +$("#sbDays").value, restHours: +$("#sbRest").value,
-      noNight: noNight
+      noNight: noNight, specials: sbReadSpecials()
     });
     sbSaveDraft();
     sbRenderPreview();
@@ -10489,7 +10690,7 @@ function urlBase64ToUint8Array(base64){
 /* חותמת הגרסה: בכל עדכון שעולה לאתר (GitHub Pages) חייבים להחליף את
    המחרוזת הזו — ככה האפליקציה אצל החיילים מזהה שיש גרסה חדשה ומציעה
    להם לעדכן בלחיצה, באותו קישור ובאותו אייקון. */
-var APP_BUILD = "2027-01-02-smart-builder-loop";
+var APP_BUILD = "2027-01-02-smart-builder-soft-night-morning";
 var pendingBuild = null, updateChecking = false, lastUpdateCheckAt = 0;
 function showUpdateBar(build){
   if (window.self !== window.top) return;
