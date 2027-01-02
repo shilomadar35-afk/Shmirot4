@@ -4103,10 +4103,35 @@ function isOwner(){
   var ad = (session && session.user && session.user.app_metadata) || {};
   return ad.admin === true || ad.role === "admin" || ad.role === "owner";
 }
+function oauthName(md){
+  md = md || {};
+  var n = String(md.full_name || md.name || "").trim().slice(0, 40);
+  return n || "";
+}
 function myName(){
-  if (session && session.user && session.user.user_metadata && session.user.user_metadata.display_name)
-    return session.user.user_metadata.display_name;
+  if (session && session.user && session.user.user_metadata){
+    if (session.user.user_metadata.display_name)
+      return session.user.user_metadata.display_name;
+    var on = oauthName(session.user.user_metadata);
+    if (on) return on;
+  }
   return "אני";
+}
+/* שם אוטומטי מ-Google: אם אין שם בפרופיל, ממלאים מהחשבון ושומרים.
+   לא דורסים שם שהמשתמש מילא בעצמו. */
+var autoNameDoneFor = null;
+function ensureAutoName(profileName){
+  if (!session || !session.user) return;
+  var md = session.user.user_metadata || {};
+  if (md.display_name || profileName) return;
+  var on = oauthName(md);
+  if (!on || autoNameDoneFor === session.user.id) return;
+  autoNameDoneFor = session.user.id;
+  session.user.user_metadata = Object.assign({}, md, { display_name: on });
+  renderProfile(); tickHome();
+  putUserMetadata(function(m){ if (!m.display_name) m.display_name = on; })
+    .then(function(){ if (window.__upsertProfile) window.__upsertProfile(); })
+    .catch(function(){});
 }
 
 /* שמירת מצב האפליקציה בחשבון Supabase (metadata), בלי אחסון מקומי.
@@ -5967,10 +5992,10 @@ function renderProfile(){
     return;
   }
   var user = session.user, md = user.user_metadata || {};
-  var name = md.display_name || "לוחם על המשמר";
+  var name = md.display_name || oauthName(md) || "לוחם על המשמר";
   $("#profileName").textContent = name;
   $("#profileEmail").textContent = user.email || "";
-  $("#editName").value = md.display_name || "";
+  $("#editName").value = md.display_name || oauthName(md) || "";
   $("#editDischarge").value = state.discharge || md.discharge_date || "";
   var av = $("#profileAvatar");
   /* התמונה נשמרת במכשיר וב-Storage, לא ב-user_metadata: metadata נכנס
@@ -9008,6 +9033,7 @@ function syncRemoteProfile(){
   if (!session) return;
   rest("profiles", "GET", "id=eq." + myId() + "&select=*").then(function(rows){
     var p = rows[0];
+    ensureAutoName(p && p.display_name);
     if (p){
       if (p.display_name && !(session.user.user_metadata || {}).display_name){
         session.user.user_metadata = Object.assign({}, session.user.user_metadata || {}, { display_name: p.display_name });
@@ -9881,7 +9907,7 @@ function urlBase64ToUint8Array(base64){
 /* חותמת הגרסה: בכל עדכון שעולה לאתר (GitHub Pages) חייבים להחליף את
    המחרוזת הזו — ככה האפליקציה אצל החיילים מזהה שיש גרסה חדשה ומציעה
    להם לעדכן בלחיצה, באותו קישור ובאותו אייקון. */
-var APP_BUILD = "2027-01-01-og-image";
+var APP_BUILD = "2027-01-02-auto-name";
 var pendingBuild = null, updateChecking = false, lastUpdateCheckAt = 0;
 function showUpdateBar(build){
   if (window.self !== window.top) return;
