@@ -825,6 +825,7 @@ input[type="datetime-local"]{direction:ltr;text-align:right}
 .sb-when{font-variant-numeric:tabular-nums;font-weight:800;white-space:nowrap}
 .sb-pos{color:var(--muted);font-size:13px;white-space:nowrap}
 .sb-empty{color:#fda4af}
+.sb-relaxed{display:block;color:#fbbf24;font-size:12px;font-weight:700;margin-top:2px}
 #sbNames{width:100%;box-sizing:border-box}
 .cycle-grid .field{margin-bottom:4px;min-width:0}
 .cycle-grid .wide{grid-column:1/-1}
@@ -4614,27 +4615,57 @@ function buildSmartSchedule(opts){
   names.forEach(function(n){
     stats[n] = { name: n, hours: 0, nights: 0, count: 0, lastEnd: -Infinity, intervals: [] };
   });
-  var unfilled = 0;
+  var unfilled = 0, relaxedCount = 0;
+  /* כלל ברזל של שילה: אין דבר כזה משמרת ריקה — מישהו מאיתנו שומר.
+     אם האילוצים חוסמים את כולם, מרככים בהדרגה: קודם מנוחה
+     (75% ← 50% ← 25% ← בלי), אחר כך זמינות לילה, ובסוף גם
+     כפילות עמדות אם יש יותר עמדות משומרים. בכל שלב בוחרים את
+     הכי פחות עמוס/הכי הוגן, ומסמנים בלוח מה הורכך ולמה. */
+  var tiers = [
+    { rest: 1,    night: false, clash: false },
+    { rest: 0.75, night: false, clash: false },
+    { rest: 0.5,  night: false, clash: false },
+    { rest: 0.25, night: false, clash: false },
+    { rest: 0,    night: false, clash: false },
+    { rest: 0,    night: true,  clash: false },
+    { rest: 0,    night: true,  clash: true }
+  ];
   slots.forEach(function(slot){
     var night = sbIsNight(slot.startMs, slot.endMs);
-    var best = null, bestScore = null;
-    names.forEach(function(n, idx){
-      var s = stats[n];
-      if (night && noNight[n]) return;
-      var clash = s.intervals.some(function(iv){
-        return iv.start < slot.endMs && slot.startMs < iv.end;
+    var best = null, bestScore = null, bestRelaxed = null;
+    for (var ti = 0; ti < tiers.length && !best; ti++){
+      var tier = tiers[ti];
+      names.forEach(function(n, idx){
+        var s = stats[n];
+        var nightViolation = night && !!noNight[n];
+        if (nightViolation && !tier.night) return;
+        var clash = s.intervals.some(function(iv){
+          return iv.start < slot.endMs && slot.startMs < iv.end;
+        });
+        if (clash && !tier.clash) return;
+        var restGap = s.lastEnd > -Infinity ? slot.startMs - s.lastEnd : Infinity;
+        if (!tier.clash && restGap < restMs * tier.rest) return;
+        var restViolation = restGap < restMs;
+        var restDeficitH = restViolation ? (restMs - restGap) / 3600000 : 0;
+        var score = s.hours * 10 + s.nights * (night ? 25 : 6) + s.count * 0.1 + idx * 0.001 +
+          (nightViolation ? 500 : 0) + (clash ? 1000 : 0) + restDeficitH * 20;
+        if (bestScore === null || score < bestScore){
+          best = n; bestScore = score;
+          bestRelaxed = (restViolation || nightViolation || clash) ? {
+            rest: restViolation, night: nightViolation, clash: clash,
+            restGapHours: isFinite(restGap) ? Math.round(restGap / 360000) / 10 : null
+          } : null;
+        }
       });
-      if (clash) return;
-      if (s.lastEnd > -Infinity && slot.startMs - s.lastEnd < restMs) return;
-      var score = s.hours * 10 + s.nights * 6 + s.count * 0.1 + idx * 0.001;
-      if (bestScore === null || score < bestScore){ best = n; bestScore = score; }
-    });
+    }
     if (!best){ unfilled++; return; }
     slot.who = best;
+    if (bestRelaxed){ slot.relaxed = bestRelaxed; relaxedCount++; }
     var bs = stats[best];
     bs.hours += shiftMs / 3600000;
     bs.count++;
     if (night) bs.nights++;
+    if (bestRelaxed) bs.relaxed = (bs.relaxed || 0) + 1;
     bs.lastEnd = Math.max(bs.lastEnd, slot.endMs);
     bs.intervals.push({ start: slot.startMs, end: slot.endMs });
   });
@@ -4642,11 +4673,11 @@ function buildSmartSchedule(opts){
   var nightsArr = names.map(function(n){ return stats[n].nights; });
   function spread(a){ return a.length ? Math.max.apply(null, a) - Math.min.apply(null, a) : 0; }
   var fairness = 100 - spread(hoursArr) * 4 - spread(nightsArr) * 8 -
-    (slots.length ? unfilled / slots.length * 60 : 0);
+    (slots.length ? unfilled / slots.length * 60 + relaxedCount / slots.length * 25 : 0);
   fairness = Math.max(0, Math.min(100, Math.round(fairness)));
   return { slots: slots, stats: stats, names: names, positions: positions,
     shiftHours: shiftMs / 3600000, days: days, restHours: restMs / 3600000,
-    startMs: startMs, unfilled: unfilled, fairness: fairness };
+    startMs: startMs, unfilled: unfilled, relaxed: relaxedCount, fairness: fairness };
 }
 function sbDraft(){
   try { return JSON.parse(localStorage.getItem(SB_DRAFT_KEY) || "null"); }
@@ -4729,11 +4760,21 @@ function sbRenderPreview(){
   }).join("");
   var daysHtml = Object.keys(byDay).map(function(day){
     return '<h4 class="sb-day">' + esc(day) + '</h4>' + byDay[day].map(function(s){
+      var why = "";
+      if (s.relaxed){
+        var parts = [];
+        if (s.relaxed.night) parts.push("שובץ ללילה למרות שסומן לא זמין בלילה — לא היה שומר אחר");
+        if (s.relaxed.rest && !s.relaxed.clash) parts.push("מנוחה קוצרה" +
+          (s.relaxed.restGapHours != null ? " ל־" + s.relaxed.restGapHours + " שע׳" : "") +
+          " כדי לא להשאיר משמרת ריקה");
+        if (s.relaxed.clash) parts.push("אותו שומר בשתי עמדות באותו זמן — יותר עמדות משומרים");
+        why = '<span class="sb-relaxed">⚠ אילוץ הורכך: ' + esc(parts.join(" · ")) + '</span>';
+      }
       return '<div class="sb-row"><span class="sb-when">' + sbFmtTime(s.startMs) +
         ' ← ' + sbFmtTime(s.endMs) + '</span>' +
         (r.positions > 1 ? '<span class="sb-pos">עמדה ' + s.position + '</span>' : "") +
         '<b class="' + (s.who ? "" : "sb-empty") + '">' +
-        esc(s.who || "לא שובץ — אין שומר זמין") + '</b></div>';
+        esc(s.who || "לא שובץ — אין שומרים בלוח") + why + '</b></div>';
     }).join("");
   }).join("");
   var publishNote = "";
@@ -4752,7 +4793,9 @@ function sbRenderPreview(){
   }
   box.innerHTML =
     '<div class="sb-fair"><b>ציון הוגנות: ' + r.fairness + '/100</b>' +
-    (r.unfilled ? '<span class="sb-miss"> · ' + r.unfilled + ' משמרות בלי כיסוי — הוסף שומרים או הקטן מנוחה</span>' : '<span class="sb-ok"> · כיסוי מלא</span>') +
+    (r.unfilled ? '<span class="sb-miss"> · ' + r.unfilled + ' משמרות בלי כיסוי</span>'
+      : '<span class="sb-ok"> · כיסוי מלא — אף משמרת לא ריקה</span>') +
+    (r.relaxed ? '<span class="sb-relaxed">⚠ ב־' + r.relaxed + ' משמרות הורכך אילוץ כדי שמישהו ישמור — מסומן בלוח למה</span>' : "") +
     '</div>' + statsHtml + daysHtml + publishNote +
     '<button class="btn gold block" id="sbApply" style="margin-top:12px">החל על הסבב ופרסם לכולם</button>' +
     '<p class="muted small" style="margin-top:8px">שום דבר לא משתנה עד שתאשר. האישור מחליף את לוח היום, את הסבב האישי שלך אם אתה בלוח, ומפרסם לחברי הסבב המשותף.</p>';
@@ -4889,7 +4932,20 @@ function renderSmartBuilder(){
   $("#sbStart").value = draft.start || cycleInputValue(tomorrow.getTime());
   if (draft.days) $("#sbDays").value = draft.days;
   if (draft.restHours != null) $("#sbRest").value = draft.restHours;
-  if (draft.preview && draft.preview.slots) sbPreview = draft.preview;
+  if (draft.preview && draft.preview.slots){
+    sbPreview = draft.preview;
+    /* טיוטה ישנה עם משמרות ריקות נבנית מחדש — אין יותר משמרת ריקה */
+    if (sbPreview.slots.some(function(s){ return !s.who; })){
+      var rebuiltStart = new Date($("#sbStart").value).getTime();
+      if (isFinite(rebuiltStart) && sbNamesList().length)
+        sbPreview = buildSmartSchedule({
+          names: sbNamesList(), positions: +$("#sbPositions").value,
+          shiftHours: +$("#sbShiftHours").value, startMs: rebuiltStart,
+          days: +$("#sbDays").value, restHours: +$("#sbRest").value,
+          noNight: draft.noNight || {}
+        });
+    }
+  }
   sbRenderNoNight();
   sbRenderPreview();
   $("#sbNames").addEventListener("input", function(){ sbRenderNoNight(); sbSaveDraft(); });
@@ -10411,7 +10467,7 @@ function urlBase64ToUint8Array(base64){
 /* חותמת הגרסה: בכל עדכון שעולה לאתר (GitHub Pages) חייבים להחליף את
    המחרוזת הזו — ככה האפליקציה אצל החיילים מזהה שיש גרסה חדשה ומציעה
    להם לעדכן בלחיצה, באותו קישור ובאותו אייקון. */
-var APP_BUILD = "2027-01-02-smart-builder";
+var APP_BUILD = "2027-01-02-smart-builder-never-empty";
 var pendingBuild = null, updateChecking = false, lastUpdateCheckAt = 0;
 function showUpdateBar(build){
   if (window.self !== window.top) return;
