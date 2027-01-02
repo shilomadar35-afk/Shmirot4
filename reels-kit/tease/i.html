@@ -1,0 +1,18 @@
+<!doctype html><html dir=rtl><meta charset=utf8><link href="https://fonts.googleapis.com/css2?family=Heebo:wght@600;700;800;900&display=block" rel="stylesheet"><style>
+html{overflow:hidden}#w{position:fixed;left:0;top:0;width:1080px;height:1920px;overflow:hidden}*{box-sizing:border-box}body{margin:0;width:1080px;height:1920px;overflow:hidden;background:radial-gradient(circle at 50% 30%,#2b3a8f,#0b1030 65%,#05071a);font-family:Heebo,Rubik,sans-serif;color:#fff}
+#s{position:absolute;inset:0}#clk{position:absolute;top:190px;width:100%;text-align:center;font-weight:800;font-size:250px;line-height:1;direction:ltr}#dt{position:absolute;top:130px;width:100%;text-align:center;font-size:50px;font-weight:600;color:#cfd8ff}
+.n{position:absolute;right:70px;width:940px;height:190px;border-radius:48px;background:rgba(238,242,255,.96);color:#10173f;display:flex;align-items:center;padding:0 36px;gap:30px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.n svg{width:112px;flex:none}.n b{display:block;font-size:38px;color:#4a58a8;font-weight:700}.n span{font-size:54px;font-weight:800;white-space:nowrap}
+#big{position:absolute;inset:0;text-align:center;font-weight:900}#big div{position:absolute;width:100%;line-height:1}</style>
+<div id=w><div id=s><div id=dt>הסדרה של על המשמר</div><div id=clk>18:00</div><div id=L></div></div>
+<div id=big><div id=a style="top:560px;font-size:190px">פרק חדש</div><div id=b style="top:790px;font-size:230px;color:#ffd45e">כל יום</div><div id=c style="top:1060px;font-size:300px;color:#2bff9a;direction:ltr">18:00</div><div id=d style="top:1430px;font-size:120px;color:#5fe3f5">מתחילים מחר</div></div></div>
+<script>
+const logo='<svg viewBox="0 0 100 112"><path d="M50 4 94 26V72L50 108 6 72V26Z" fill="#121a4a" stroke="#ffc83d" stroke-width="8" stroke-linejoin="round"/><circle cx="50" cy="55" r="25" fill="none" stroke="#2bff9a" stroke-width="6"/><path d="M50 55V41M50 55 62 60" stroke="#ffc83d" stroke-width="6" stroke-linecap="round"/></svg>';
+const T=['מי עושה היום את הרשימה?','רגע, מתי אני עולה?','חבר׳ה, איפה הלוח?','אחי, תחליף אותי?','מי פה מלך השש בש?','מי מביא קפה?','יש לילות קשים','מי אכל את כל השקם?','כמה ימים נשארו לך?'];
+window.A=[.1,.75,1.2,1.5,1.75,1.95,2.12,2.27,2.4];const BIG=2.65,D0=window.D0||4.3;
+L.innerHTML=T.map((t,i)=>`<div class=n>${logo}<div><b>על המשמר · פרק ${i+1}</b><span>${t}</span></div></div>`).join('');const N=[...L.children];
+const cl=x=>Math.max(0,Math.min(1,x)),eb=x=>{x=cl(x);return 1+2.2*(x-1)**3+1.2*(x-1)**2},eo=x=>1-(1-cl(x))**3;
+window.draw=(t,ends)=>{const D=ends||D0;N.forEach((n,i)=>{const k=eb((t-A[i])/.28);let y=520;for(let j=i+1;j<9;j++)y+=148*eo((t-A[j])/.2);n.style.opacity=t<A[i]?0:cl((t-A[i])/.08);n.style.zIndex=i;n.style.transform=`translateY(${y-(1-k)*420}px) scale(${.8+.2*k}) rotate(${(1-k)*-7+(i%2?.9:-.9)}deg)`});
+let sh=0;A.forEach(a=>{const u=t-a;if(u>0&&u<.25)sh+=Math.sin(u*110)*10*(1-u/.25)});const o=eo((t-BIG)/.25);s.style.transform=`translateX(${sh}px) scale(${1+o*.5})`;s.style.opacity=1-o*.93;s.style.filter=o?`blur(${o*14}px)`:'';
+[[a,BIG],[b,BIG+.25],[c,BIG+.55],[d,D]].forEach(([e,q])=>{const k=eb((t-q)/.3);e.style.opacity=cl((t-q)/.1);e.style.transform=`scale(${2.2-1.2*k}) translateY(${Math.sin(t*3)*5}px)`;e.style.textShadow='0 10px 40px rgba(0,0,0,.6)'})};draw(0);
+</script></html>
