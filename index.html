@@ -4712,11 +4712,18 @@ function buildSmartSchedule(opts){
      את הקודם, שוב ושוב — כמו 4/8 של 3 מאבטחים. לא מערבבים סדר.
      בוחרים רק את נקודת ההתחלה בלופ שנותנת הכי מעט הפרות
      מנוחה/לילה ואיזון לילות/סופ"ש טוב ביותר; הסדר עצמו לא נשבר.
-     אין משמרת ריקה: אם אילוץ מופר בלופ, המשמרת מתמלאת ומסומנת. */
-  function evaluate(offset){
+     אין משמרת ריקה: אם אילוץ מופר בלופ, המשמרת מתמלאת ומסומנת.
+     חריג אחד: כשמספר המשמרות ביממה מתחלק במספר השומרים (למשל 6
+     שומרים, 4 שעות) הלופ "ננעל" ואותו אדם מקבל אותו לילה כל יום.
+     רק אז מקדימים את הלופ בכמה מקומות בכל יממה (dayShift). */
+  var perDay = 86400000 / shiftMs * positions;
+  function evaluate(offset, dayShift){
     var assign = slots.map(function(slot, i){
-      return names.length ? names[(offset + i) % names.length] : null;
+      return names.length
+        ? names[(offset + i + dayShift * Math.floor(i / perDay)) % names.length] : null;
     });
+    var broken = 0, tight = 0; /* הפרות כללים, ומנוחות של 4 שעות ומטה */
+    var nightHours = {}; /* שעת לילה -> כמה פעמים כל שומר קיבל אותה */
     var per = {};
     names.forEach(function(n){ per[n] = { count:0, nights:0, weekend:0, lastEnd:-Infinity, intervals:[] }; });
     var cost = 0;
@@ -4725,10 +4732,17 @@ function buildSmartSchedule(opts){
       var st = per[who];
       var night = sbIsNight(slot.startMs, slot.endMs);
       var dow = new Date(slot.startMs).getDay();
+      var clash = st.intervals.some(function(iv){ return iv.start < slot.endMs && slot.startMs < iv.end; });
       st.count++; if (night) st.nights++;
       if (dow === 5 || dow === 6) st.weekend++;
       if (night && noNight[who]) cost += 1000;
-      var clash = st.intervals.some(function(iv){ return iv.start < slot.endMs && slot.startMs < iv.end; });
+      if (night){
+        var hk = new Date(slot.startMs).getHours() * 60 + new Date(slot.startMs).getMinutes();
+        (nightHours[hk] = nightHours[hk] || {})[who] = (nightHours[hk][who] || 0) + 1;
+      }
+      if (st.lastEnd > -Infinity && slot.startMs - st.lastEnd <= 4 * 3600000) tight++;
+      if (clash || (night && noNight[who]) ||
+          (st.lastEnd > -Infinity && slot.startMs - st.lastEnd < restMs)) broken++;
       if (clash) cost += 5000;
       if (sbNightMorningViolation(st.intervals, slot.startMs)) cost += 30; /* העדפה רכה */
       if (st.lastEnd > -Infinity && slot.startMs - st.lastEnd < restMs)
@@ -4741,12 +4755,41 @@ function buildSmartSchedule(opts){
       return a.length ? Math.max.apply(null,a) - Math.min.apply(null,a) : 0;
     }
     cost += spread('count') * 300 + spread('nights') * 120 + spread('weekend') * 40;
-    return { assign: assign, cost: cost };
+    /* אי-איזון לילות בין מי שזמין בלילה: סך לילות, ואותה שעת לילה שוב ושוב */
+    var awake = names.filter(function(n){ return !noNight[n]; });
+    function gapOf(get){
+      var a = awake.map(get);
+      return a.length ? Math.max.apply(null,a) - Math.min.apply(null,a) : 0;
+    }
+    var nightGap = gapOf(function(n){ return per[n].nights; });
+    var repeatGap = 0, repeatCost = 0;
+    Object.keys(nightHours).forEach(function(h){
+      var g = gapOf(function(n){ return nightHours[h][n] || 0; });
+      repeatGap = Math.max(repeatGap, g);
+      repeatCost += Math.max(0, g - 1) * 120;
+    });
+    return { assign: assign, cost: cost, balancedCost: cost + repeatCost,
+      nightGap: Math.max(nightGap, repeatGap), broken: broken, tight: tight,
+      countGap: spread('count') };
   }
-  var bestOffset = 0, bestEval = null;
+  var bestOffset = 0, bestShift = 0, bestEval = null;
   for (var off = 0; off < Math.max(1, names.length); off++){
-    var ev = evaluate(off);
+    var ev = evaluate(off, 0);
     if (!bestEval || ev.cost < bestEval.cost){ bestEval = ev; bestOffset = off; }
+  }
+  if (bestEval.nightGap > 1 && names.length > 2 && Math.abs(perDay - Math.round(perDay)) < 1e-9){
+    perDay = Math.round(perDay);
+    var maxShift = Math.min(names.length - 1, 24);
+    var base = bestEval; /* הזזה לא באה על חשבון מנוחה, כללים או שוויון במספר השמירות */
+    /* תקרת עבודה ללוחות ענק, כדי שהטלפון לא ייתקע */
+    var budget = Math.floor(200000 / Math.max(1, slots.length));
+    for (var ds = 1; ds <= maxShift; ds++){
+      for (var so = 0; so < names.length && budget-- > 0; so++){
+        var se = evaluate(so, ds);
+        if (se.balancedCost < bestEval.balancedCost && se.broken <= base.broken &&
+            se.tight <= base.tight && se.countGap <= base.countGap){ bestEval = se; bestOffset = so; bestShift = ds; }
+      }
+    }
   }
   var stats = {};
   names.forEach(function(n){
@@ -5012,7 +5055,8 @@ function buildSmartSchedule(opts){
     startMs: startMs, endMs: endMs, rangeStartMs: startMs, rangeEndMs: endMs,
     rangeError: rangeError,
     unfilled: unfilled, relaxed: relaxedCount, fairness: fairness,
-    loopOrder: names.slice(), loopOffset: bestOffset, specials: specialDefs,
+    loopOrder: names.slice(), loopOffset: bestOffset, loopDayShift: bestShift,
+    nightGap: bestEval.nightGap, specials: specialDefs,
     specialCount: specialSlots.length, specificCount: specificSlots.length,
     specifics: specificDefs };
 }
@@ -5420,10 +5464,13 @@ function sbRenderPreview(){
     (r.unfilled ? r.unfilled + ' משמרות בלי כיסוי.'
       : (r.overload && r.overload.hoursSpread > r.shiftHours
           ? 'אף משמרת לא ריקה, אבל יש פער שעות של ' + r.overload.hoursSpread + ' בין השומרים.'
-          : 'כולם שומרים שווה ואף משמרת לא ריקה.')) +
+          : (r.nightGap > 1
+              ? 'השעות שוות, אבל הלילות לא מתחלקים שווה. שומר נוסף או אורך משמרת אחר יכולים לעזור.'
+              : 'כולם שומרים שווה ואף משמרת לא ריקה.'))) +
     '</div>' + loadHtml +
     (r.loopOrder && r.loopOrder.length > 1
-      ? '<p class="muted small">סדר הלופ: ' + r.loopOrder.map(esc).join(' ← ') + ' ← וחוזר חלילה.</p>' : '') +
+      ? '<p class="muted small">סדר הלופ: ' + r.loopOrder.map(esc).join(' ← ') + ' ← וחוזר חלילה.' +
+        (r.loopDayShift ? ' בכל יממה הלופ זז קצת, כדי שלא אותו אחד יעלה כל לילה.' : '') + '</p>' : '') +
     '<div class="sb-viewtoggle" role="group" aria-label="בחירת תצוגת לוח">' +
     '<button type="button" data-sb-view="day" aria-pressed="' + (sbViewMode !== "table") + '"' +
     (sbViewMode !== "table" ? ' class="on"' : '') + '>לפי יום</button>' +
@@ -11235,7 +11282,7 @@ function urlBase64ToUint8Array(base64){
 /* חותמת הגרסה: בכל עדכון שעולה לאתר (GitHub Pages) חייבים להחליף את
    המחרוזת הזו — ככה האפליקציה אצל החיילים מזהה שיש גרסה חדשה ומציעה
    להם לעדכן בלחיצה, באותו קישור ובאותו אייקון. */
-var APP_BUILD = "2027-01-02-welcome-builder";
+var APP_BUILD = "2027-01-02-fair-nights";
 var pendingBuild = null, updateChecking = false, lastUpdateCheckAt = 0;
 function showUpdateBar(build){
   if (window.self !== window.top) return;
@@ -19253,6 +19300,11 @@ window.__mishehuTest.ai={parseSse:aiParseSse,loadChats:aiLoadChats,saveChats:aiS
 #guestSignupModal .gsm-email{width:100%;min-height:54px;margin-top:10px;border:0;border-radius:16px;background:linear-gradient(135deg,#06b6d4,#2563eb);color:#fff;font-size:17px;font-weight:900;cursor:pointer}
 #guestSignupModal .gsm-stay{width:100%;margin-top:10px;padding:12px;border:1px solid rgba(125,211,252,.35);border-radius:14px;background:transparent;color:#cfeaff;font-size:15px;font-weight:700;cursor:pointer}
 #guestSignupModal .gsm-privacy{margin:14px 0 0;color:#99f6e4;font-size:13.5px;line-height:1.5;font-weight:700}
+#welcomeScreen .ws-guest{min-height:60px;margin-top:0;padding:16px 17px;border:0;border-radius:18px;background:linear-gradient(135deg,#22d3ee,#2dd4bf);color:#03202b;font-size:19px;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+#welcomeScreen .ws-google{min-height:50px;margin-top:10px;padding:11px 17px;font-size:16px;box-shadow:none}
+.inapp-note{display:none;margin:12px 0 0;padding:0 40px;color:#cfeaff;font-size:14px;line-height:1.5;text-align:center}
+.in-app-browser .inapp-note{display:block}
+.in-app-browser #wsGoogleBtn,.in-app-browser #ggSocial,.in-app-browser #gsmGoogleBtn{display:none!important}
 </style>
 <div id="welcomeScreen" role="dialog" aria-modal="true" aria-label="ברוכים הבאים לעל המשמר">
   <div class="ws-wrap">
@@ -19270,8 +19322,9 @@ window.__mishehuTest.ai={parseSse:aiParseSse,loadChats:aiLoadChats,saveChats:aiS
         </tbody>
       </table>
     </div>
+    <button type="button" class="ws-guest" id="wsGuestBtn">בנה סידור עכשיו, בלי הרשמה</button>
     <button type="button" class="ws-google" id="wsGoogleBtn"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.7-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.7-.4-3.9z"/></svg><span>המשך באמצעות Google</span></button>
-    <button type="button" class="ws-guest" id="wsGuestBtn">נסה את הבונה כאורח</button>
+    <p class="inapp-note">רוצה להיכנס עם Google? לוחצים על ⋯ למעלה ופותחים בדפדפן.</p>
     <button type="button" class="ws-join" id="wsJoinBtn">הרשמה עם אימייל — לשמירה ופרסום</button>
     <p class="ws-privacy">🔒 הסידור פרטי. רק מי שהזמנת רואה אותו.</p>
     <p class="ws-login">כבר יש לכם חשבון? <button type="button" id="wsLoginBtn">התחברו כאן</button>.</p>
@@ -19296,6 +19349,7 @@ window.__mishehuTest.ai={parseSse:aiParseSse,loadChats:aiLoadChats,saveChats:aiS
       </form>
       <button type="button" class="gg-forgot" id="ggForgot">שכחתי סיסמה</button>
       <button type="button" class="gg-guest" id="ggGuestBtn">כניסה כאורח 👀 לצפייה בלבד</button>
+      <p class="inapp-note">רוצה להיכנס עם Google? לוחצים על ⋯ למעלה ופותחים בדפדפן.</p>
       <div id="ggSocial"><button type="button" class="gg-guest gg-social gg-google" id="ggGoogleBtn"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.7-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.7-.4-3.9z"/></svg><span>המשך באמצעות Google</span></button>
       </div>
       <p class="gg-note">אורח יכול לנווט ולצפות בכל המסכים — בית, שמירות, זירה, קהילה, יש איתך ופרופיל. לשחק, לדבר עם הבוט ולבצע פעולות אפשר רק אחרי התחברות.<br>מתחברים פעם אחת: האפליקציה זוכרת אותך עד יציאה, והאייפון יכול לשמור את הסיסמה בסיסמאות אם תאשר.</p>
@@ -19327,6 +19381,12 @@ window.__mishehuTest.ai={parseSse:aiParseSse,loadChats:aiLoadChats,saveChats:aiS
   function isGuest(){ try { return localStorage.getItem(LS_GUEST) === "1"; } catch(e){ return false; } }
   function setGuest(on){ try { if (on) localStorage.setItem(LS_GUEST, "1"); else localStorage.removeItem(LS_GUEST); } catch(e){} }
   window.__ahmIsGuest = function(){ return !isLogged() && isGuest(); };
+  /* אורח שחוזר לאפליקציה לא עובר שוב בכפתור הכניסה */
+  if (window.__ahmIsGuest() && typeof renderSmartBuilder === "function") renderSmartBuilder();
+  /* דפדפן פנימי של אינסטגרם/פייסבוק/טיקטוק: Google חוסם שם התחברות,
+     ולכן מציגים בונה ואימייל, עם הסבר איך לפתוח בדפדפן רגיל. */
+  var inApp = /Instagram|FBAN|FBAV|FB_IAB|musical_ly|BytedanceWebview|TikTok/i.test(navigator.userAgent || "");
+  if (inApp) document.documentElement.classList.add("in-app-browser");
   /* מדידת משפך הרשמה אנונימית: אירוע + מקור כללי בלבד, פעם אחת לסשן
      לכל אירוע. בלי IP, בלי מיקום, בלי שם/אימייל/פרטים אישיים. */
   function funnel(eventName){
@@ -19429,8 +19489,10 @@ window.__mishehuTest.ai={parseSse:aiParseSse,loadChats:aiLoadChats,saveChats:aiS
   document.getElementById("ggGuestBtn").addEventListener("click", function(){
     funnel("guest_enter");
     setGuest(true); sync();
+    /* בלי זה הבונה ריק אצל אורח: הטופס נבנה רק אחרי התחברות */
+    if (typeof renderSmartBuilder === "function") renderSmartBuilder();
     if (typeof gotoScreen === "function") gotoScreen("home");
-    if (typeof toast === "function") toast("נכנסת כאורח 👀 אפשר להסתובב ולצפות בכל המסכים");
+    if (typeof toast === "function") toast("נכנסת בלי הרשמה 👀 אפשר לבנות סידור ולהסתובב בכל המסכים");
   });
   function oauth(provider){
     var err = document.getElementById("ggErr");
