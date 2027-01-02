@@ -5477,8 +5477,14 @@ function sbRenderPreview(){
     '<button type="button" data-sb-view="table" aria-pressed="' + (sbViewMode === "table") + '"' +
     (sbViewMode === "table" ? ' class="on"' : '') + '>טבלת סידור</button></div>' +
     (sbViewMode === "table" ? sbTableHtml(r) : statsHtml + daysHtml) + publishNote +
-    '<button class="btn gold block" id="sbApply" style="margin-top:12px">החל על הסבב ופרסם לכולם</button>' +
-    '<p class="muted small" style="margin-top:8px">שום דבר לא משתנה עד שתאשר. האישור מחליף את לוח היום, את הסבב האישי שלך אם אתה בלוח, ומפרסם לחברי הסבב המשותף.</p>';
+    '<button class="btn gold block" id="sbApply" style="margin-top:12px">' +
+    ((typeof window !== "undefined" && window.__ahmIsGuest && window.__ahmIsGuest())
+      ? 'הירשם כדי לשמור ולפרסם את הסידור'
+      : 'החל על הסבב ופרסם לכולם') + '</button>' +
+    '<p class="muted small" style="margin-top:8px">' +
+    ((typeof window !== "undefined" && window.__ahmIsGuest && window.__ahmIsGuest())
+      ? 'ראית את הערך? ההרשמה חינם ורק כדי לשמור, לשתף ולקבל תזכורות. הטבלה נשארת כאן.'
+      : 'שום דבר לא משתנה עד שתאשר. האישור מחליף את לוח היום, את הסבב האישי שלך אם אתה בלוח, ומפרסם לחברי הסבב המשותף.') + '</p>';
   var applyBtn = $("#sbApply");
   if (applyBtn) applyBtn.addEventListener("click", function(){ sbApply(applyBtn); });
   var noSpBtn = $("#sbNoSpecials");
@@ -5660,6 +5666,7 @@ function renderSmartBuilder(){
   var tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate() + 1);
   tomorrow.setHours(0, 0, 0, 0);
   el.innerHTML =
+    '<p class="muted small" style="margin:0 0 10px">שמות לדוגמה כבר בפנים — לחיצה אחת ויש טבלה הוגנת. אחר כך החלף לשמות של הסבב שלך.</p>' +
     '<label class="field"><span>שמות השומרים (שורה לכל שם)</span>' +
     '<textarea id="sbNames" rows="5" aria-label="שמות השומרים" placeholder="שילה&#10;יאיר&#10;דסלין"></textarea></label>' +
     '<div id="sbNoNight"></div>' +
@@ -5681,13 +5688,14 @@ function renderSmartBuilder(){
     '<div id="sbSpecifics"></div>' +
     '<button type="button" class="btn secondary block" id="sbAddSpecific">+ הוסף שמירה ספציפית</button>' +
     '<div id="sbLoadWarn"></div>' +
-    '<button class="btn block" id="sbBuild" style="margin-top:12px">בנה לי שמירות</button>' +
+    '<button class="btn block" id="sbBuild" style="margin-top:12px">בנה לי סידור הוגן עכשיו</button>' +
     '<div id="sbPreview" style="margin-top:14px"></div>';
-  $("#sbNames").value = draft.names || memberNames || "";
+  $("#sbNames").value = draft.names || memberNames ||
+    "דני\nיוסי\nנועה\nאיתי\nרון";
   if (draft.positions) $("#sbPositions").value = draft.positions;
   if (draft.shiftHours) $("#sbShiftHours").value = draft.shiftHours;
   $("#sbStart").value = draft.start || cycleInputValue(tomorrow.getTime());
-  if (draft.days) $("#sbDays").value = draft.days;
+  $("#sbDays").value = draft.days || 7;
   if (draft.end){
     $("#sbEnd").value = draft.end;
   } else {
@@ -5786,6 +5794,21 @@ function renderSmartBuilder(){
     sbRenderPreview();
     toast("הלוח נבנה ✓ ציון הוגנות " + sbPreview.fairness + "/100");
   });
+  /* ערך לפני הרשמה: טבלה מוכנה מיד, בלי להקליד כלום */
+  if (!sbPreview && sbNamesList().length >= 2){
+    var autoStart = new Date($("#sbStart").value).getTime();
+    var autoEnd = new Date($("#sbEnd").value).getTime();
+    if (isFinite(autoStart) && isFinite(autoEnd) &&
+        !sbValidateRange(autoStart, autoEnd, +$("#sbShiftHours").value)){
+      sbPreview = buildSmartSchedule({
+        names: sbNamesList(), positions: +$("#sbPositions").value,
+        shiftHours: +$("#sbShiftHours").value, startMs: autoStart, endMs: autoEnd,
+        days: +$("#sbDays").value, restHours: +$("#sbRest").value,
+        noNight: {}, specials: sbReadSpecials(), specifics: sbReadSpecifics()
+      });
+      sbRenderPreview();
+    }
+  }
 }
 
 function renderPersonalCycle(){
@@ -11282,7 +11305,7 @@ function urlBase64ToUint8Array(base64){
 /* חותמת הגרסה: בכל עדכון שעולה לאתר (GitHub Pages) חייבים להחליף את
    המחרוזת הזו — ככה האפליקציה אצל החיילים מזהה שיש גרסה חדשה ומציעה
    להם לעדכן בלחיצה, באותו קישור ובאותו אייקון. */
-var APP_BUILD = "2027-01-02-fair-nights";
+var APP_BUILD = "2027-01-02-guest-one-click";
 var pendingBuild = null, updateChecking = false, lastUpdateCheckAt = 0;
 function showUpdateBar(build){
   if (window.self !== window.top) return;
