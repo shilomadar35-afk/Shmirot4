@@ -1,0 +1,28 @@
+<!doctype html><html dir="rtl"><meta charset="utf-8"><link href="https://fonts.googleapis.com/css2?family=Heebo:wght@500;700;900&display=block" rel="stylesheet">
+<style>*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;font-family:Heebo;color:#fff;background:radial-gradient(900px 800px at 85% 8%,#0b4a63,transparent),linear-gradient(#04101f,#020617)}
+.s{position:absolute;inset:0;opacity:0}.h{position:absolute;left:70px;right:70px;text-align:center;font-weight:900;line-height:1.15}
+.b{position:absolute;font-size:50px;font-weight:500;padding:26px 40px;border-radius:38px;max-width:760px;line-height:1.3}
+.r{right:80px;background:#1b2a4a;border-bottom-right-radius:8px}.l{left:80px;background:#0e5a4c;border-bottom-left-radius:8px}
+img{display:block}.card{position:absolute;left:60px;width:960px}.y{color:#ffd45e}.c{color:#5fe3f5}
+.lab{position:absolute;right:80px;font-size:42px;font-weight:700;color:#a9c3e6}
+#tap{position:absolute;width:110px;height:110px;border-radius:50%;background:#fff8;border:5px solid #fff;opacity:0}#ta,#ap{border-radius:44px}#bu{border-radius:52px}</style>
+<div class="s" id="s1"><div class="h" style="top:270px;font-size:100px">כל ערב<br><span class="y">אותו ויכוח</span></div>
+<div class="b r" style="top:620px">מי עולה בשתיים בלילה?</div><div class="b l" style="top:780px">לא אני, עליתי אתמול</div><div class="b r" style="top:940px">גם אני עליתי אתמול 🙃</div><div class="b l" style="top:1100px">אז מי סידר את הרשימה הזאת?!</div></div>
+<div class="s" id="s2"><div class="h" id="h2" style="top:290px;font-size:104px">שמים <span class="c">שמות</span></div><div class="lab" style="top:580px">שמות השומרים</div><img class="card" id="ta" style="top:650px"><img class="card" id="bu" src="cap/build.png" style="top:1060px"><div id="tap"></div></div>
+<div class="s" id="s3"><div class="h" style="top:270px;font-size:104px">ומקבלים <span class="c">לוח הוגן</span></div><div class="h" style="top:410px;font-size:50px;font-weight:700;color:#cfe3ff">לכולם אותו מספר שעות</div>
+<div class="card" id="tw" style="top:550px;left:40px;width:1000px;border-radius:26px;overflow:hidden;box-shadow:0 30px 90px #000a,0 0 0 2px #2b5d8a"><img src="cap/table.png" style="width:1000px"></div>
+<div class="h" id="f" style="top:1215px;font-size:62px">הוגנות <span class="y">100/100</span></div><img class="card" id="ap" src="cap/apply.png" style="top:1320px"><div class="h" id="ap2" style="top:1450px;font-size:42px;font-weight:700;color:#cfe3ff">מאשרים, וזה מגיע לסבב המשותף</div></div>
+<div class="s" id="s4"><img id="lg" src="cap/logo.png" style="position:absolute;top:360px;left:330px;width:420px;border-radius:84px"><div class="h" style="top:840px;font-size:140px">על המשמר</div><div class="h c" style="top:1020px;font-size:60px">האפליקציה של החיילים</div><div class="h" style="top:1180px;left:150px;right:150px;font-size:62px;background:#ffd45e;color:#1c1500;border-radius:50px;padding:26px">כרגע הכול בחינם</div><div class="h" style="top:1350px;font-size:50px;font-weight:700">בונים סידור בלי הרשמה<br>הקישור בפרופיל</div></div>
+<script>
+const $=q=>document.querySelector(q),cl=(x)=>Math.max(0,Math.min(1,x)),e=x=>1-Math.pow(1-cl(x),3);
+const pre=[];for(let i=0;i<=23;i++){const m=new Image();m.src=`cap/t${i}.png`;pre.push(m)}
+const pop=(el,t,t0)=>{const k=e((t-t0)/.35);el.style.opacity=k;el.style.transform=`translateY(${(1-k)*50}px)`};
+const sc=(id,t,a,b)=>{$(id).style.opacity=Math.min(a?cl((t-a)/.25):1,b?cl((b-t)/.25):1)};
+window.seek=t=>{sc('#s1',t,0,4.4);sc('#s2',t,4.4,9);sc('#s3',t,9,14.6);sc('#s4',t,14.6,0);
+document.querySelectorAll('.b').forEach((b,i)=>pop(b,t,.5+i*.75));
+const n=Math.round(cl((t-4.9)/2.5)*23);$('#ta').src=pre[n].src;
+const p=t>8.2&&t<8.45;$('#bu').style.transform=`scale(${p?.95:1})`;pop($('#bu'),t,7.3);if(p)$('#bu').style.transform='scale(.95)';
+const q=$('#tap');const m=e((t-7.7)/.5);q.style.left='485px';q.style.top=(1400-m*335)+'px';q.style.opacity=t>7.7&&t<8.8?.85:0;q.style.transform=`scale(${p?.75:1})`;
+pop($('#tw'),t,9.3);pop($('#f'),t,10.6);pop($('#ap'),t,11.7);pop($('#ap2'),t,12);
+const k=e((t-14.6)/.6);$('#lg').style.transform=`scale(${.8+.2*k})`;}
+</script></html>
