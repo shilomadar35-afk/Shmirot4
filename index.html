@@ -4827,6 +4827,96 @@ function hmOf(ms){
   var d = new Date(ms);
   return pad(d.getHours()) + ":" + pad(d.getMinutes());
 }
+/* ---------- מקור אמת אחד: מי שומר עכשיו ומי מחליף ----------
+   הבאג שתוקן (2.1.2027): ציר "הלילה בלוח" קרא מהלוח היומי (יאיר
+   00:00–04:00), אבל "המצב עכשיו"/"שומר עכשיו" התעלמו מהלוח היומי
+   כשהסבב האישי המתוארך פעיל והסתכלו רק על הלוח המשותף הריק —
+   ולכן הראו "אף אחד לא בשמירה". גם "מי מחליף אותי" חיפש רק בלוח
+   המשותף, לא מצא את יאיר, ובחר בטעות את השמירה הבאה שלי עצמי.
+   מעכשיו כל התצוגות עוברות דרך כאן: מועמדים בעלי שם מהלוח המשותף
+   ומהלוח היומי יחד (בחפיפה המשותף גובר), והסבב האישי המתוארך
+   קובע רק את השמירות שלי עצמי (myGuardStatus). */
+function namedGuardCandidates(fromMs){
+  var out = [], me = (typeof myId === "function") ? myId() : null;
+  if (typeof bundle !== "undefined" && bundle && bundle.rotation){
+    (bundle.shifts || []).forEach(function(sh){
+      var st = Date.parse(sh.starts_at), en = Date.parse(sh.ends_at);
+      if (!isFinite(st) || !isFinite(en) || en <= st) return;
+      var isMe = !!me && sh.assignee_id === me;
+      out.push({ startMs: st, endMs: en, isMe: isMe, source: "shared",
+        name: isMe ? "אתה" :
+          (typeof memberName === "function" ? memberName(sh.assignee_id) : "חייל") });
+    });
+  }
+  state.shifts.forEach(function(sh){
+    var occ = shiftOccurrence(sh, new Date(fromMs));
+    [-86400000, 0, 86400000, 172800000].forEach(function(off){
+      out.push({ startMs: occ.start.getTime() + off,
+        endMs: occ.end.getTime() + off, isMe: !!sh.mine, source: "local",
+        name: sh.mine ? "אתה" : sh.who });
+    });
+  });
+  return out.sort(function(a, b){
+    return a.startMs - b.startMs || a.endMs - b.endMs;
+  });
+}
+function guardCovering(cands, ms, excludeMe){
+  var best = null;
+  cands.forEach(function(c){
+    if (c.startMs > ms || c.endMs <= ms) return;
+    if (excludeMe && c.isMe) return;
+    if (!best || (c.source === "shared" && best.source !== "shared") ||
+        (c.source === best.source && c.startMs > best.startMs)) best = c;
+  });
+  return best;
+}
+/* מי שומר ברגע נתון: אני לפי הסבב האישי/המשותף, אחרת בעל השם בלוח */
+function currentGuardInfo(){
+  var now = Date.now(), gs = myGuardStatus();
+  if (gs.active)
+    return { name: "אתה", isMe: true, startMs: gs.active.startMs,
+             endMs: gs.active.endMs, source: gs.active.source };
+  return guardCovering(namedGuardCandidates(now), now, true);
+}
+/* המחליף בסיום שמירה: מי שמכסה את רגע הסיום, ואם אף אחד — הבא
+   שמתחיל אחריו. כשמחפשים מחליף שלי, השמירה הבאה שלי עצמי לעולם
+   לא נבחרת (זה היה הבאג: "מי מחליף אותי: אתה, יום א׳"). */
+function reliefAfterInfo(fromMs, excludeMe){
+  var cands = namedGuardCandidates(fromMs);
+  var cover = guardCovering(cands, fromMs, excludeMe);
+  if (cover) return cover;
+  var best = null;
+  cands.forEach(function(c){
+    if (c.startMs < fromMs) return;
+    if (excludeMe && c.isMe) return;
+    if (!best || c.startMs < best.startMs ||
+        (c.startMs === best.startMs && c.source === "shared" &&
+         best.source !== "shared")) best = c;
+  });
+  return best;
+}
+function reliefText(c){
+  if (!c) return "אין בסבב";
+  var now = new Date(), start = new Date(c.startMs);
+  var sameDay = start.getFullYear() === now.getFullYear() &&
+    start.getMonth() === now.getMonth() && start.getDate() === now.getDate();
+  var when = sameDay ? hmOf(c.startMs) + "–" + hmOf(c.endMs)
+    : (typeof fmtDT === "function" ? fmtDT(c.startMs) : hmOf(c.startMs));
+  return c.name + " · " + when;
+}
+/* שורת הסבב בבית: אותו מקור כמו ציר הלוח, לא רק הלוח המשותף */
+function rotationNowText(){
+  var now = Date.now(), cur = currentGuardInfo(), parts = [];
+  if (cur) parts.push("עכשיו בשמירה: " + cur.name + " עד " + hmOf(cur.endMs) +
+    " (נשארו " + fmtDur(cur.endMs - now) + ")");
+  else parts.push("אף אחד לא בשמירה כרגע לפי הלוח");
+  var nxt = reliefAfterInfo(cur ? cur.endMs : now, false);
+  if (nxt && (!cur || nxt.startMs !== cur.startMs || nxt.name !== cur.name))
+    parts.push("הבא: " + nxt.name + " ב־" +
+      (typeof fmtDT === "function" ? fmtDT(nxt.startMs) : hmOf(nxt.startMs)) +
+      " (בעוד " + fmtDur(Math.max(0, nxt.startMs - now)) + ")");
+  return parts.join(" · ");
+}
 /* חפיפה מעגלית ביממה (כולל חציית חצות משני הצדדים) */
 function localShiftsOverlap(a, b){
   var aS = toMin(a.start), aE = aS + shiftDurationMin(a);
@@ -4915,11 +5005,10 @@ function tickHome(){
     }
   }
 
-  /* מצב שמירה — סבב מתוארך פעיל גובר; אחרת סבב אישי ולוח משותף יחד */
-  var cur = personalCycleEnabled() ? null : currentShift();
+  /* מצב שמירה — מקור אחד (currentGuardInfo): אני לפי הסבב האישי,
+     אחרת מי שמכסה עכשיו בלוח המשותף או בלוח היומי כמו בציר הלוח */
   var gs = myGuardStatus();
-  var scur = (session && typeof bundle !== "undefined" && bundle && bundle.rotation &&
-              typeof curSharedShift === "function") ? curSharedShift() : null;
+  var cur = currentGuardInfo();
   var dot = $("#statusDot"), title = $("#statusTitle"), sub = $("#statusSub");
   if (gs.active){
     dot.className = "status-dot on";
@@ -4928,13 +5017,9 @@ function tickHome(){
       " · נשארו " + fmtDur(gs.active.endMs - now.getTime()) + guardSourceTag(gs, gs.active);
   } else if (cur){
     dot.className = "status-dot";
-    title.textContent = cur.who + " בשמירה עכשיו";
-    sub.innerHTML = '<span dir="ltr">' + cur.start + "–" + cur.end + '</span> · אתה במנוחה';
-  } else if (scur){
-    var sm = (bundle.members || []).filter(function(m){ return m.user_id === scur.assignee_id; })[0];
-    dot.className = "status-dot";
-    title.textContent = (sm ? sm.display_name : "חייל") + " בשמירה עכשיו";
-    sub.textContent = "עד " + hmOf(Date.parse(scur.ends_at)) + " · אתה במנוחה";
+    title.textContent = cur.name + " בשמירה עכשיו";
+    sub.innerHTML = '<span dir="ltr">' + hmOf(cur.startMs) + "–" + hmOf(cur.endMs) +
+      '</span> · אתה במנוחה';
   } else {
     dot.className = "status-dot";
     title.textContent = "אף אחד לא בשמירה לפי הסבב";
@@ -8076,7 +8161,9 @@ function updateSharedHome(){
     if (line.textContent) line.textContent = "";
     return;
   }
-  var text = "הלוח המשותף: " + sharedNowText();
+  /* בבית מציגים את הסבב כולו (משותף + לוח יומי), לא רק המשותף —
+     אחרת כשהמשותף ריק נכתב "אף אחד לא בשמירה" למרות שבלוח יש שומר */
+  var text = "הסבב: " + rotationNowText();
   if (line.textContent !== text) line.textContent = text;
 }
 
@@ -8991,23 +9078,16 @@ function renderNight(){
   var now = new Date();
   $("#nightClock").textContent = pad(now.getHours()) + ":" + pad(now.getMinutes());
   var gs = myGuardStatus();
-  var cur = (session && bundle.rotation) ? curSharedShift() : null;
-  var local = currentShift();
+  var cur = currentGuardInfo();
   if (gs.active){
     $("#nightWho").textContent = "אתה בשמירה עד " + hmOf(gs.active.endMs);
-    $("#nightNext").textContent = gs.next
-      ? "השמירה הבאה שלך ב־" + hmOf(gs.next.startMs) : "";
   } else if (cur){
-    $("#nightWho").textContent = memberName(cur.assignee_id) + " בשמירה עכשיו";
-    $("#nightNext").textContent = gs.next
-      ? "השמירה שלך ב־" + hmOf(gs.next.startMs) : "";
+    $("#nightWho").textContent = cur.name + " בשמירה עכשיו";
   } else {
-    $("#nightWho").textContent = local
-      ? local.who + " בשמירה עכשיו"
-      : "אף אחד לא בשמירה לפי הסבב";
-    $("#nightNext").textContent = gs.next
-      ? "השמירה הבאה שלך ב־" + hmOf(gs.next.startMs) : "";
+    $("#nightWho").textContent = "אף אחד לא בשמירה לפי הסבב";
   }
+  $("#nightNext").textContent = gs.next
+    ? "השמירה הבאה שלך ב־" + hmOf(gs.next.startMs) : "";
 }
 $("#nightBtn").addEventListener("click", function(){
   renderNight();
@@ -9907,7 +9987,7 @@ function urlBase64ToUint8Array(base64){
 /* חותמת הגרסה: בכל עדכון שעולה לאתר (GitHub Pages) חייבים להחליף את
    המחרוזת הזו — ככה האפליקציה אצל החיילים מזהה שיש גרסה חדשה ומציעה
    להם לעדכן בלחיצה, באותו קישור ובאותו אייקון. */
-var APP_BUILD = "2027-01-02-auto-name";
+var APP_BUILD = "2027-01-02-rotation-fix";
 var pendingBuild = null, updateChecking = false, lastUpdateCheckAt = 0;
 function showUpdateBar(build){
   if (window.self !== window.top) return;
@@ -11057,79 +11137,26 @@ function updateCommand(){
      הבאה היא המוקדמת מבין השניים. קודם הבית הסתכל רק על הלוח
      המשותף, ושמירה ישנה בלוח הסתירה שמירה פעילה בסבב האישי. */
   var gs = myGuardStatus();
-  var scur = (session && bundle.rotation) ? curSharedShift() : null;
-  var lcur = personalCycleEnabled() ? null : currentShift();
-  if (gs.active){
-    nowEl.textContent = "אתה עד " + hmOf(gs.active.endMs);
-  } else if (scur){
-    nowEl.textContent = (scur.assignee_id === me ? "אתה" : memberName(scur.assignee_id)) +
-      " עד " + hmOf(Date.parse(scur.ends_at));
-  } else if (lcur){
-    nowEl.textContent = (lcur.mine ? "אתה" : lcur.who) + " עד " + lcur.end;
+  var curGuard = currentGuardInfo();
+  if (curGuard){
+    nowEl.textContent = curGuard.name + " עד " + hmOf(curGuard.endMs);
   } else {
     nowEl.textContent = "אף אחד בסבב";
   }
   /* מי מחליף אותי: מי שעולה בסיום השמירה שלי — הנוכחית אם אני בשמירה,
      ואם לא, בסיום השמירה הבאה שלי. לא מי שמחליף את השומר הנוכחי.
-     שמירות שלי צמודות/חופפות (למשל 20:00–00:00 ואז 00:00–04:00) הן
-     שמירה אחת רצופה, והמחליף נמדד מסוף הרצף. רק אם אין לי שמירה
-     בכלל מוצג השומר הבא בסבב. */
+     משך השמירה הוא בדיוק כמו בכרטיס המצב (gs.next כמות שהוא, בלי
+     הארכה לשמירות צמודות — הארכה כזו הראתה 08:00–16:00 בבית מול
+     08:00–12:00 במצב). רק אם אין לי שמירה בכלל מוצג השומר הבא. */
   var myShift = gs.active || gs.next;
   var myEndMs = myShift ? myShift.endMs : null;
-  if (myShift){
-    var myCands = myGuardCandidates(), grew = true;
-    while (grew){
-      grew = false;
-      myCands.forEach(function(c){
-        if (c.startMs <= myEndMs && c.endMs > myEndMs){ myEndMs = c.endMs; grew = true; }
-      });
-    }
-  }
-  var reliefFrom = myShift ? myEndMs
-    : scur ? Date.parse(scur.ends_at)
-    : lcur ? shiftEndDate(lcur).getTime() : now;
+  var reliefFrom = myShift ? myEndMs : curGuard ? curGuard.endMs : now;
   var nextLabel = $("#commandNextLabel");
   if (nextLabel) nextLabel.textContent = myShift ? "מי מחליף אותי" : "השומר הבא";
-  /* מועמדים מהלוח המשותף ואז מהסבב האישי (בשוויון המשותף גובר).
-     המחליף הוא מי שנמצא בשמירה ברגע הסיום (גם אם התחיל לפניו בחפיפה),
-     ואם אף אחד לא שם — המוקדם ביותר שמתחיל אחרי הסיום. */
-  var reliefCands = [];
-  if (session && bundle.rotation){
-    sortedSharedShifts().forEach(function(sh){
-      var st = Date.parse(sh.starts_at), en = Date.parse(sh.ends_at);
-      if (!isFinite(st) || !isFinite(en) || en <= st) return;
-      var nm = sh.assignee_id === me ? "אתה" : memberName(sh.assignee_id);
-      reliefCands.push({ startMs: st, endMs: en, name: nm, isMe: sh.assignee_id === me,
-        text: nm + " · " + fmtDT(st) });
-    });
-  }
-  if (!personalCycleEnabled()){
-    state.shifts.forEach(function(sh){
-      var occ = shiftOccurrence(sh, new Date(reliefFrom));
-      [0, 86400000].forEach(function(off){
-        var st = occ.start.getTime() + off, en = occ.end.getTime() + off;
-        var nm = sh.mine ? "אתה" : sh.who;
-        var whenTxt = dayKey(st) === dayKey(now)
-          ? sh.start + "–" + sh.end
-          : fmtDT(st) + "–" + hmOf(en);
-        reliefCands.push({ startMs: st, endMs: en, name: nm, isMe: !!sh.mine,
-          text: nm + " · " + whenTxt });
-      });
-    });
-  }
-  var relief = null;
-  reliefCands.forEach(function(c){
-    if (c.startMs <= reliefFrom && c.endMs > reliefFrom && !(myShift && c.isMe)){
-      if (!relief || c.startMs > relief.startMs) relief = c;
-    }
-  });
-  if (!relief){
-    reliefCands.forEach(function(c){
-      if (c.startMs >= reliefFrom && c.startMs > now &&
-          (!relief || c.startMs < relief.startMs)) relief = c;
-    });
-  }
-  nextEl.textContent = relief ? relief.text : "אין בסבב";
+  /* מחליף מאותו מקור כמו ציר הלוח (משותף + יומי), והשמירה הבאה
+     שלי עצמי לעולם לא נבחרת כמחליפה שלי. */
+  var relief = reliefAfterInfo(reliefFrom, !!myShift);
+  nextEl.textContent = reliefText(relief);
   if (gs.active){
     label.textContent = "אתה בשמירה — מסתיימת בעוד";
     clock.textContent = fmtDur(gs.active.endMs - now);
