@@ -837,6 +837,21 @@ input[type="datetime-local"]{direction:ltr;text-align:right}
 .sb-daychip input{width:18px;height:18px}
 .sb-badge{color:var(--gold,#fbbf24);border:1px solid var(--gold,#fbbf24);border-radius:999px;padding:2px 8px;font-size:12px;font-weight:800;white-space:nowrap}
 .sb-row.special{border-color:var(--gold,#fbbf24)}
+.sb-viewtoggle{display:flex;gap:8px;margin:14px 0 4px}
+.sb-viewtoggle button{flex:1;min-height:48px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--text);font:inherit;font-weight:800;cursor:pointer;padding:10px 8px}
+.sb-viewtoggle button.on{background:var(--accent);border-color:var(--accent);color:#04211c}
+.sb-tablewrap{overflow:auto;-webkit-overflow-scrolling:touch;max-height:72dvh;border:1px solid var(--line);border-radius:14px;margin-top:12px}
+.sb-table{border-collapse:separate;border-spacing:0;min-width:100%}
+.sb-table th,.sb-table td{border-bottom:1px solid var(--line);border-inline-end:1px solid var(--line);padding:10px;vertical-align:top;text-align:center;min-width:118px;background:var(--card)}
+.sb-table thead th{position:sticky;top:0;z-index:3;background:var(--card2);font-size:15px;line-height:1.35}
+.sb-table thead th small{display:block;color:var(--muted);font-weight:700}
+.sb-table th.sb-namecol,.sb-table td.sb-namecol{position:sticky;inset-inline-start:0;z-index:2;background:var(--card2);text-align:start;min-width:112px;max-width:140px}
+.sb-table thead th.sb-namecol{z-index:4}
+.sb-table td.sb-namecol b{display:block;font-size:17px}
+.sb-table td.sb-namecol small{color:var(--muted);font-weight:700}
+.sb-cellshift{display:block;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.7}
+.sb-cellshift small{display:block;color:var(--gold,#fbbf24);font-size:12px;line-height:1.3}
+.sb-cellempty{color:var(--muted)}
 #sbNames{width:100%;box-sizing:border-box}
 .cycle-grid .field{margin-bottom:4px;min-width:0}
 .cycle-grid .wide{grid-column:1/-1}
@@ -4597,6 +4612,7 @@ function personalShiftOverlap(startMs, endMs, ignoreId){
    והחלה מקומית על לוח היום והסבב האישי שלי. */
 var SB_DRAFT_KEY = "ahm-smart-builder-v1";
 var sbPreview = null;
+var sbViewMode = "day"; /* day = לפי יום, table = טבלה לפי שומר */
 function sbIsNight(startMs, endMs){
   /* לילה = חפיפה עם 00:00–08:00 מקומי */
   var d = new Date(startMs); d.setHours(0, 0, 0, 0);
@@ -4831,7 +4847,7 @@ function sbSaveDraft(){
       names: namesEl.value, positions: $("#sbPositions").value,
       shiftHours: $("#sbShiftHours").value, start: $("#sbStart").value,
       days: $("#sbDays").value, restHours: $("#sbRest").value,
-      noNight: noNight, specials: sbReadSpecials(), preview: sbPreview
+      noNight: noNight, specials: sbReadSpecials(), preview: sbPreview, viewMode: sbViewMode
     }));
   } catch(e){}
 }
@@ -4946,6 +4962,46 @@ function sbFmtTime(ms){
   var d = new Date(ms);
   return pad(d.getHours()) + ":" + pad(d.getMinutes());
 }
+function sbTableHtml(r){
+  var dayKeys = [], dayMs = {};
+  r.slots.forEach(function(s){
+    var d = new Date(s.startMs); d.setHours(0,0,0,0);
+    var key = d.getFullYear() + "-" + (d.getMonth()+1) + "-" + d.getDate();
+    if (!dayMs[key]){ dayMs[key] = d.getTime(); dayKeys.push(key); }
+  });
+  dayKeys.sort(function(a,b){ return dayMs[a] - dayMs[b]; });
+  function keyOf(ms){
+    var d = new Date(ms);
+    return d.getFullYear() + "-" + (d.getMonth()+1) + "-" + d.getDate();
+  }
+  var head = '<tr><th class="sb-namecol" scope="col">שומר</th>' + dayKeys.map(function(key){
+    var d = new Date(dayMs[key]);
+    return '<th scope="col">' + esc(d.toLocaleDateString("he-IL",{weekday:"long"})) +
+      '<small>' + d.getDate() + '.' + (d.getMonth()+1) + '</small></th>';
+  }).join("") + '</tr>';
+  var body = r.names.map(function(name){
+    var st = r.stats[name] || {};
+    var cells = dayKeys.map(function(key){
+      var mine = r.slots.filter(function(s){
+        return s.who === name && keyOf(s.startMs) === key;
+      });
+      if (!mine.length) return '<td class="sb-cellempty" aria-label="לא שומר">—</td>';
+      return '<td>' + mine.map(function(s){
+        return '<span class="sb-cellshift"><span dir="ltr">' + sbFmtTime(s.startMs) +
+          '–' + sbFmtTime(s.endMs) + '</span>' +
+          (s.special ? '<small>⭐ ' + esc(s.label || "מיוחדת") + '</small>' : '') +
+          (!s.special && r.positions > 1 ? '<small>עמדה ' + s.position + '</small>' : '') +
+          (s.relaxed ? '<small>⚠ בדוק</small>' : '') + '</span>';
+      }).join("") + '</td>';
+    }).join("");
+    return '<tr><td class="sb-namecol"><b>' + esc(name) + '</b><small>' +
+      (st.count || 0) + ' שמירות · ' + (st.hours || 0) + ' שע׳</small></td>' + cells + '</tr>';
+  }).join("");
+  return '<div class="sb-tablewrap" role="region" aria-label="טבלת שמירות לפי שומר" tabindex="0">' +
+    '<table class="sb-table"><thead>' + head + '</thead><tbody>' + body +
+    '</tbody></table></div>' +
+    '<p class="muted small">⭐ = משמרת מיוחדת · — = לא שומר באותו יום. אפשר לגלול את הטבלה לצדדים.</p>';
+}
 function sbRenderPreview(){
   var box = $("#sbPreview"); if (!box) return;
   if (!sbPreview){ box.innerHTML = ""; return; }
@@ -5016,11 +5072,23 @@ function sbRenderPreview(){
     '</div>' +
     (r.loopOrder && r.loopOrder.length > 1
       ? '<p class="muted small">סדר הלופ: ' + r.loopOrder.map(esc).join(' ← ') + ' ← וחוזר חלילה.</p>' : '') +
-    statsHtml + daysHtml + publishNote +
+    '<div class="sb-viewtoggle" role="group" aria-label="בחירת תצוגת לוח">' +
+    '<button type="button" data-sb-view="day" aria-pressed="' + (sbViewMode !== "table") + '"' +
+    (sbViewMode !== "table" ? ' class="on"' : '') + '>לפי יום</button>' +
+    '<button type="button" data-sb-view="table" aria-pressed="' + (sbViewMode === "table") + '"' +
+    (sbViewMode === "table" ? ' class="on"' : '') + '>טבלה לפי שומר</button></div>' +
+    statsHtml + (sbViewMode === "table" ? sbTableHtml(r) : daysHtml) + publishNote +
     '<button class="btn gold block" id="sbApply" style="margin-top:12px">החל על הסבב ופרסם לכולם</button>' +
     '<p class="muted small" style="margin-top:8px">שום דבר לא משתנה עד שתאשר. האישור מחליף את לוח היום, את הסבב האישי שלך אם אתה בלוח, ומפרסם לחברי הסבב המשותף.</p>';
   var applyBtn = $("#sbApply");
   if (applyBtn) applyBtn.addEventListener("click", function(){ sbApply(applyBtn); });
+  $$("[data-sb-view]", box).forEach(function(btn){
+    btn.addEventListener("click", function(){
+      sbViewMode = btn.dataset.sbView === "table" ? "table" : "day";
+      sbSaveDraft();
+      sbRenderPreview();
+    });
+  });
 }
 function sbApply(btn){
   if (!sbPreview) return;
@@ -5172,6 +5240,7 @@ function renderSmartBuilder(){
         });
     }
   }
+  if (draft.viewMode === "table" || draft.viewMode === "day") sbViewMode = draft.viewMode;
   sbSpecials = draft.specials ? draft.specials : sbDefaultSpecials();
   sbRenderSpecials();
   $("#sbAddSpecial").addEventListener("click", function(){
@@ -10701,7 +10770,7 @@ function urlBase64ToUint8Array(base64){
 /* חותמת הגרסה: בכל עדכון שעולה לאתר (GitHub Pages) חייבים להחליף את
    המחרוזת הזו — ככה האפליקציה אצל החיילים מזהה שיש גרסה חדשה ומציעה
    להם לעדכן בלחיצה, באותו קישור ובאותו אייקון. */
-var APP_BUILD = "2027-01-02-smart-builder-simple";
+var APP_BUILD = "2027-01-02-smart-builder-table";
 var pendingBuild = null, updateChecking = false, lastUpdateCheckAt = 0;
 function showUpdateBar(build){
   if (window.self !== window.top) return;
