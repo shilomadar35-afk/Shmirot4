@@ -1,0 +1,6 @@
+const {chromium}=require('playwright');const http=require('http'),fs=require('fs'),path=require('path');
+const mt={'.js':'text/javascript','.html':'text/html','.json':'application/json','.png':'image/png'};
+http.createServer((q,r)=>{const f=path.join(__dirname,decodeURIComponent(q.url.split('?')[0]));try{const b=fs.readFileSync(f.endsWith('/')?f+'index.html':f);r.setHeader('content-type',mt[path.extname(f)]||'text/html');r.end(b)}catch(e){r.statusCode=404;r.end()}}).listen(8123,async()=>{
+const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:1080,height:1920}});p.on('console',m=>m.type()=='error'&&console.log(m.text().slice(0,300)));p.on('pageerror',e=>console.log('ERR',e.message));
+await p.goto('http://localhost:8123/');await p.waitForFunction('window.ready',{timeout:40000});const t0=Date.now();const T=process.argv[2].split(',').map(Number);
+for(const t of T){await p.evaluate(t=>seek(t),t);fs.writeFileSync(`st/${String(T.indexOf(t)).padStart(2,'0')}.jpg`,await p.screenshot({type:'jpeg',quality:85}))}console.log('ms/frame',(Date.now()-t0)/T.length);await b.close();process.exit()});
