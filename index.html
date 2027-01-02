@@ -2644,6 +2644,63 @@ html.mh-kb-open #screen-mishehu.active{top:var(--mh-vv-top);height:var(--mh-vv-h
 #screen-mishehu.active .mh-head{flex:0 0 auto}
 #screen-mishehu.active .mh-inputrow{flex:0 0 auto}
 </style>
+<style>
+/* ===== נגישות (2027-01-02) ===== */
+#a11yFab{position:fixed;inset-inline-start:0;top:42%;z-index:10001;width:52px;height:52px;border-radius:0 26px 26px 0;border:2px solid #fff;background:#0057b8;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 22px rgba(0,0,0,.55);padding:0}
+#a11yFab svg{width:34px;height:34px;display:block}
+#a11yFab:active{transform:scale(.96)}
+html.mh-chat-open #a11yFab{top:auto;bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+#a11yBack{position:fixed;inset:0;z-index:10002;background:rgba(2,6,23,.66);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+#a11yBack[hidden]{display:none!important}
+#a11yPanel{position:fixed;z-index:10003;inset-inline:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:520px;margin-inline:auto;max-height:min(82dvh,720px);overflow-y:auto;overscroll-behavior:contain;background:linear-gradient(180deg,#0d1b33,#081426);border:1px solid rgba(103,232,249,.45);border-radius:24px;padding:18px;box-shadow:0 24px 60px rgba(0,0,0,.65);color:var(--text)}
+#a11yPanel h3{margin:0;font-size:22px}
+.a11y-head{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.a11y-head h3{flex:1}
+.a11y-close{min-width:48px;min-height:48px;border-radius:14px;border:1px solid var(--line);background:rgba(255,255,255,.08);color:var(--text);font:inherit;font-size:20px;font-weight:900;cursor:pointer}
+.a11y-group{margin-top:16px}
+.a11y-group>b{display:block;font-size:17px;margin-bottom:8px}
+.a11y-seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.a11y-seg button,.a11y-toggle{min-height:52px;border-radius:14px;border:1.5px solid var(--line);background:rgba(255,255,255,.06);color:var(--text);font:inherit;font-weight:800;cursor:pointer;padding:10px 12px}
+.a11y-seg button[aria-pressed="true"]{background:linear-gradient(135deg,#22d3ee,#2dd4bf);color:#04202b;border-color:#a5f3fc}
+.a11y-toggle{width:100%;display:flex;align-items:center;gap:10px;text-align:right;margin-top:8px}
+.a11y-toggle .a11y-state{margin-inline-start:auto;flex:none;min-width:64px;text-align:center;border-radius:999px;padding:5px 10px;background:rgba(255,255,255,.1);font-size:14px}
+.a11y-toggle[aria-pressed="true"]{border-color:#67e8f9;background:rgba(34,211,238,.16)}
+.a11y-toggle[aria-pressed="true"] .a11y-state{background:#22d3ee;color:#04202b}
+.a11y-note{color:var(--muted);font-size:14px;line-height:1.6;margin:12px 0 0}
+.a11y-reset{width:100%;min-height:52px;margin-top:16px;border-radius:14px;border:1.5px solid rgba(253,186,116,.6);background:rgba(251,146,60,.14);color:#fed7aa;font:inherit;font-weight:900;cursor:pointer}
+/* גודל טקסט */
+html.a11y-text-1 .app{zoom:1.13}
+html.a11y-text-2 .app{zoom:1.27}
+html.a11y-text-1 body{font-size:18.5px}
+html.a11y-text-2 body{font-size:20.5px}
+/* ניגודיות גבוהה */
+html.a11y-contrast{--bg:#000;--bg2:#000;--card:#050505;--card2:#0a0a0a;--surface:#050505;--line:rgba(255,255,255,.55);--line-strong:rgba(255,255,255,.75);--text:#fff;--muted:#e5e7eb;--accent:#5eead4;--accent2:#a5f3fc}
+html.a11y-contrast body{background:#000!important}
+html.a11y-contrast .card,html.a11y-contrast nav.bottom{border-width:2px}
+html.a11y-contrast .muted,html.a11y-contrast .small,html.a11y-contrast .card p{color:#e5e7eb!important}
+/* הפחתת תנועה */
+html.a11y-motion *,html.a11y-motion *::before,html.a11y-motion *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+html.a11y-motion{scroll-behavior:auto!important}
+/* הדגשת כפתורים וקישורים */
+html.a11y-highlight button,html.a11y-highlight a,html.a11y-highlight [role="button"]{outline:2px solid #facc15!important;outline-offset:2px}
+html.a11y-highlight a{text-decoration:underline!important;text-underline-offset:3px}
+/* קריאה נוחה */
+html.a11y-reading body{line-height:1.85;letter-spacing:.015em}
+html.a11y-reading p,html.a11y-reading li{line-height:1.9!important}
+html.a11y-reading .card p{color:#eef6f1}
+/* בסיס נגישות */
+:focus-visible{outline:3px solid #67e8f9!important;outline-offset:3px;border-radius:6px}
+.btn,.set-row,.subnav button{min-height:48px}
+.link-btn{min-height:44px;display:inline-flex;align-items:center;padding-inline:8px}
+nav.bottom button{min-height:52px}
+</style>
+<script>
+/* נגישות: החלה מוקדמת לפני ציור כדי שלא יהיה הבהוב */
+(function(){try{var a=JSON.parse(localStorage.getItem("ahm-a11y-v1")||"null");if(!a)return;var h=document.documentElement;
+if(a.text===1)h.classList.add("a11y-text-1");if(a.text===2)h.classList.add("a11y-text-2");
+if(a.contrast)h.classList.add("a11y-contrast");if(a.motion)h.classList.add("a11y-motion");
+if(a.highlight)h.classList.add("a11y-highlight");if(a.reading)h.classList.add("a11y-reading");}catch(e){}})();
+</script>
 </head>
 <body>
 <div class="splash" id="splash" aria-hidden="true">
@@ -3378,7 +3435,7 @@ html.mh-kb-open #screen-mishehu.active{top:var(--mh-vv-top);height:var(--mh-vv-h
   <section class="screen" id="screen-profile">
     <h2 class="screen-title">פרופיל</h2>
     <p class="screen-sub">הפרופיל, ההישגים וההגדרות שלך.</p>
-    <div class="subnav" role="navigation" aria-label="קפיצה לחלק במסך"><button type="button" data-jump="authCard" class="on">חשבון</button><button type="button" data-jump="xpCard">הישגים</button><button type="button" data-jump="personalCard">הגדרות</button><button type="button" data-jump="shopCard" class="hidden" data-shop-admin-only>חנות</button><button type="button" data-jump="premiumCard">Premium</button></div>
+    <div class="subnav" role="navigation" aria-label="קפיצה לחלק במסך"><button type="button" data-jump="authCard" class="on">חשבון</button><button type="button" data-jump="xpCard">הישגים</button><button type="button" data-jump="personalCard">הגדרות</button><button type="button" data-jump="a11yCard">נגישות</button><button type="button" data-jump="shopCard" class="hidden" data-shop-admin-only>חנות</button><button type="button" data-jump="premiumCard">Premium</button></div>
 
     <div class="card" id="authCard">
       <h3>חשבון ו־Premium</h3>
@@ -3435,6 +3492,12 @@ html.mh-kb-open #screen-mishehu.active{top:var(--mh-vv-top);height:var(--mh-vv-h
     <div class="card" id="statsCard">
       <h3>היומן והסטטיסטיקות שלי</h3>
       <div id="statsBody"><div class="skel-wrap" role="status" aria-label="טוען"><div class="skel skel-line w60"></div><div class="skel skel-line"></div><div class="skel skel-line w40"></div></div></div>
+    </div>
+
+    <div class="card" id="a11yCard">
+      <h3>♿ נגישות</h3>
+      <p>התאם את האפליקציה לעיניים שלך. ההגדרות נשמרות במכשיר הזה וחלות מיד על כל המסכים. אפשר לפתוח את הנגישות גם מכפתור הנגישות הכחול בצד המסך, מכל מקום באפליקציה.</p>
+      <div class="a11y-controls"></div>
     </div>
 
     <div class="card" id="personalCard">
@@ -9987,7 +10050,7 @@ function urlBase64ToUint8Array(base64){
 /* חותמת הגרסה: בכל עדכון שעולה לאתר (GitHub Pages) חייבים להחליף את
    המחרוזת הזו — ככה האפליקציה אצל החיילים מזהה שיש גרסה חדשה ומציעה
    להם לעדכן בלחיצה, באותו קישור ובאותו אייקון. */
-var APP_BUILD = "2027-01-02-unique-visitors";
+var APP_BUILD = "2027-01-02-accessibility";
 var pendingBuild = null, updateChecking = false, lastUpdateCheckAt = 0;
 function showUpdateBar(build){
   if (window.self !== window.top) return;
@@ -19088,6 +19151,90 @@ html.mh-chat-open .nav-drawer-back,body.game-overlay-lock .nav-drawer-back{displ
     if (scr && scr.classList.contains("active") && document.visibilityState === "visible") load();
   }, 30000);
   setTimeout(load, 4000);
+})();
+</script>
+
+<button type="button" id="a11yFab" aria-label="פתח הגדרות נגישות" aria-haspopup="dialog" aria-expanded="false" aria-controls="a11yPanel"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><circle cx="12" cy="4.2" r="2.1"/><path d="M20.6 8.2c-.3-.5-.9-.7-1.4-.4-1.9 1-4.4 1.5-7.2 1.5s-5.3-.5-7.2-1.5c-.5-.3-1.1-.1-1.4.4-.3.5-.1 1.1.4 1.4 1.9 1 4.1 1.6 6.4 1.7v3.4l-2.3 5.6c-.2.6.1 1.2.6 1.4.6.2 1.2-.1 1.4-.6l2.1-5.2 2.1 5.2c.2.5.8.8 1.4.6.5-.2.8-.8.6-1.4l-2.3-5.6v-3.4c2.3-.1 4.5-.7 6.4-1.7.5-.3.7-.9.4-1.4z"/></svg></button>
+<div id="a11yBack" hidden></div>
+<section id="a11yPanel" role="dialog" aria-modal="true" aria-labelledby="a11yTitle" hidden>
+  <div class="a11y-head"><h3 id="a11yTitle">♿ נגישות</h3><button type="button" class="a11y-close" id="a11yClose" aria-label="סגור הגדרות נגישות">✕</button></div>
+  <p class="a11y-note" style="margin-top:0">ההגדרות חלות מיד ונשמרות במכשיר הזה.</p>
+  <div class="a11y-controls"></div>
+</section>
+
+<script>
+/* ===== נגישות: כפתור צף + מדור בפרופיל, הגדרות נשמרות במכשיר ===== */
+(function(){
+  var KEY="ahm-a11y-v1";
+  var def={text:0,contrast:false,motion:false,highlight:false,reading:false};
+  var prefs=null;
+  try{ prefs=JSON.parse(localStorage.getItem(KEY)||"null"); }catch(e){}
+  if(!prefs){ prefs=Object.assign({},def);
+    try{ if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches) prefs.motion=true; }catch(e){}
+  }
+  prefs=Object.assign({},def,prefs);
+  function apply(){
+    var h=document.documentElement;
+    h.classList.toggle("a11y-text-1",prefs.text===1);
+    h.classList.toggle("a11y-text-2",prefs.text===2);
+    h.classList.toggle("a11y-contrast",!!prefs.contrast);
+    h.classList.toggle("a11y-motion",!!prefs.motion);
+    h.classList.toggle("a11y-highlight",!!prefs.highlight);
+    h.classList.toggle("a11y-reading",!!prefs.reading);
+    try{ localStorage.setItem(KEY,JSON.stringify(prefs)); }catch(e){}
+    document.querySelectorAll("[data-a11y-text]").forEach(function(b){
+      b.setAttribute("aria-pressed", String(parseInt(b.getAttribute("data-a11y-text"),10)===prefs.text));
+    });
+    ["contrast","motion","highlight","reading"].forEach(function(k){
+      document.querySelectorAll('[data-a11y-toggle="'+k+'"]').forEach(function(b){
+        b.setAttribute("aria-pressed",String(!!prefs[k]));
+        var st=b.querySelector(".a11y-state"); if(st) st.textContent=prefs[k]?"מופעל":"כבוי";
+      });
+    });
+  }
+  function controlsHTML(){
+    return '<div class="a11y-group" role="group" aria-label="גודל טקסט"><b>גודל טקסט</b>'
+      +'<div class="a11y-seg">'
+      +'<button type="button" data-a11y-text="0" aria-pressed="false">רגיל</button>'
+      +'<button type="button" data-a11y-text="1" aria-pressed="false" style="font-size:18px">גדול</button>'
+      +'<button type="button" data-a11y-text="2" aria-pressed="false" style="font-size:21px">גדול מאוד</button>'
+      +'</div></div>'
+      +'<div class="a11y-group"><b>תצוגה ותנועה</b>'
+      +'<button type="button" class="a11y-toggle" data-a11y-toggle="contrast" aria-pressed="false"><span>ניגודיות גבוהה<small style="display:block;color:var(--muted);font-weight:600">טקסט בהיר וגבולות חזקים</small></span><span class="a11y-state">כבוי</span></button>'
+      +'<button type="button" class="a11y-toggle" data-a11y-toggle="motion" aria-pressed="false"><span>הפחתת אנימציות ותנועה<small style="display:block;color:var(--muted);font-weight:600">פחות תזוזות והבהובים</small></span><span class="a11y-state">כבוי</span></button>'
+      +'<button type="button" class="a11y-toggle" data-a11y-toggle="highlight" aria-pressed="false"><span>הדגשת כפתורים וקישורים<small style="display:block;color:var(--muted);font-weight:600">מסגרת צהובה סביב כל לחיץ</small></span><span class="a11y-state">כבוי</span></button>'
+      +'<button type="button" class="a11y-toggle" data-a11y-toggle="reading" aria-pressed="false"><span>קריאה נוחה<small style="display:block;color:var(--muted);font-weight:600">מרווח שורות גדול וטקסט ברור</small></span><span class="a11y-state">כבוי</span></button>'
+      +'</div>'
+      +'<button type="button" class="a11y-reset" data-a11y-reset>איפוס הגדרות נגישות</button>'
+      +'<p class="a11y-note">ההגדרות אישיות למכשיר הזה בלבד ולא משנות את החשבון או את הסבב.</p>';
+  }
+  document.querySelectorAll(".a11y-controls").forEach(function(c){ c.innerHTML=controlsHTML(); });
+  document.addEventListener("click",function(ev){
+    var t=ev.target.closest?ev.target.closest("[data-a11y-text],[data-a11y-toggle],[data-a11y-reset]"):null;
+    if(!t) return;
+    if(t.hasAttribute("data-a11y-text")) prefs.text=parseInt(t.getAttribute("data-a11y-text"),10)||0;
+    else if(t.hasAttribute("data-a11y-toggle")){ var k=t.getAttribute("data-a11y-toggle"); prefs[k]=!prefs[k]; }
+    else if(t.hasAttribute("data-a11y-reset")) prefs=Object.assign({},def);
+    apply();
+  });
+  var fab=document.getElementById("a11yFab"), back=document.getElementById("a11yBack"),
+      panel=document.getElementById("a11yPanel"), closeBtn=document.getElementById("a11yClose"), lastFocus=null;
+  function open(){ lastFocus=document.activeElement; back.hidden=false; panel.hidden=false;
+    fab.setAttribute("aria-expanded","true"); if(closeBtn) closeBtn.focus(); }
+  function close(){ back.hidden=true; panel.hidden=true; fab.setAttribute("aria-expanded","false");
+    if(lastFocus&&lastFocus.focus) lastFocus.focus(); }
+  if(fab) fab.addEventListener("click",open);
+  if(back) back.addEventListener("click",close);
+  if(closeBtn) closeBtn.addEventListener("click",close);
+  document.addEventListener("keydown",function(ev){ if(ev.key==="Escape"&&panel&&!panel.hidden) close(); });
+  /* alt לתמונות שנוצרות דינמית בלי alt */
+  function fixImgs(root){ (root||document).querySelectorAll("img:not([alt])").forEach(function(im){ im.alt=""; }); }
+  fixImgs(document);
+  try{ new MutationObserver(function(ms){ ms.forEach(function(m){ m.addedNodes.forEach(function(n){
+    if(n.nodeType===1){ if(n.tagName==="IMG"&&!n.hasAttribute("alt")) n.alt=""; if(n.querySelectorAll) fixImgs(n); } }); }); })
+    .observe(document.body,{childList:true,subtree:true}); }catch(e){}
+  apply();
+  window.__a11y={get:function(){return Object.assign({},prefs);},set:function(p){prefs=Object.assign({},def,p);apply();},open:open,close:close};
 })();
 </script>
 </body>
