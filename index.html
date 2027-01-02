@@ -840,18 +840,33 @@ input[type="datetime-local"]{direction:ltr;text-align:right}
 .sb-viewtoggle{display:flex;gap:8px;margin:14px 0 4px}
 .sb-viewtoggle button{flex:1;min-height:48px;border:1px solid var(--line);border-radius:999px;background:transparent;color:var(--text);font:inherit;font-weight:800;cursor:pointer;padding:10px 8px}
 .sb-viewtoggle button.on{background:var(--accent);border-color:var(--accent);color:#04211c}
-.sb-tablewrap{overflow:auto;-webkit-overflow-scrolling:touch;max-height:72dvh;border:1px solid var(--line);border-radius:14px;margin-top:12px}
-.sb-table{border-collapse:separate;border-spacing:0;min-width:100%}
-.sb-table th,.sb-table td{border-bottom:1px solid var(--line);border-inline-end:1px solid var(--line);padding:10px;vertical-align:top;text-align:center;min-width:118px;background:var(--card)}
-.sb-table thead th{position:sticky;top:0;z-index:3;background:var(--card2);font-size:15px;line-height:1.35}
-.sb-table thead th small{display:block;color:var(--muted);font-weight:700}
-.sb-table th.sb-namecol,.sb-table td.sb-namecol{position:sticky;inset-inline-start:0;z-index:2;background:var(--card2);text-align:start;min-width:112px;max-width:140px}
-.sb-table thead th.sb-namecol{z-index:4}
-.sb-table td.sb-namecol b{display:block;font-size:17px}
-.sb-table td.sb-namecol small{color:var(--muted);font-weight:700}
-.sb-cellshift{display:block;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.7}
-.sb-cellshift small{display:block;color:var(--gold,#fbbf24);font-size:12px;line-height:1.3}
-.sb-cellempty{color:var(--muted)}
+.sb-tablewrap{overflow-x:hidden;overflow-y:auto;max-height:72dvh;border:1px solid var(--line);border-radius:14px;margin:12px -10px 0;max-width:calc(100% + 20px);box-sizing:border-box}
+.sb-table{border-collapse:separate;border-spacing:0;width:100%;max-width:100%;table-layout:fixed;box-sizing:border-box}
+.sb-table th,.sb-table td{border-bottom:1px solid var(--line);border-inline-end:1px solid var(--line);padding:5px 1px;vertical-align:top;text-align:center;background:var(--card);box-sizing:border-box;overflow:hidden;overflow-wrap:anywhere}
+.sb-table thead th{position:sticky;top:0;z-index:3;background:var(--card2);font-size:12px;line-height:1.25}
+.sb-table thead th small{display:block;color:var(--muted);font-weight:700;font-size:10px}
+.sb-table th.sb-namecol,.sb-table td.sb-namecol{background:var(--card2);text-align:start}
+.sb-table td.sb-namecol b{display:block;font-size:13px;line-height:1.25;overflow-wrap:anywhere}
+.sb-table td.sb-namecol small{color:var(--muted);font-weight:700;font-size:10px;line-height:1.25}
+.sb-weektitle{margin:16px 0 6px;font-size:16px}
+.sb-cellshift{display:block;font-weight:800;font-variant-numeric:tabular-nums;font-size:10px;letter-spacing:-.2px;line-height:1.55;overflow-wrap:anywhere}
+.sb-cellshift .sb-star{color:var(--gold,#fbbf24);font-size:10px}
+.sb-cellshift .sb-warn{color:#fbbf24;font-size:10px}
+.sb-cellempty{color:var(--muted);font-size:11px}
+.sb-sidurtitle{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:14px 0 6px}
+.sb-sidurtitle b{font-size:16px}
+.sb-sidurtitle span{color:var(--muted);font-size:11px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sb-table th.sb-group{background:var(--accent);color:#04211c;font-size:11px;padding:6px 1px}
+.sb-table thead tr.sb-subhead th{top:29px;font-size:10px;font-variant-numeric:tabular-nums;padding:4px 1px}
+.sb-table th.sb-daycol,.sb-table td.sb-daycol{background:var(--card2);text-align:center}
+.sb-table td.sb-daycol b{display:block;font-size:11px;line-height:1.3}
+.sb-table td.sb-daycol small{color:var(--muted);font-weight:700;font-size:10px;font-variant-numeric:tabular-nums}
+.sb-cellname{display:block;font-weight:800;font-size:11px;line-height:1.35;overflow-wrap:anywhere}
+.sb-cellname .sb-star{color:var(--gold,#fbbf24);font-size:10px}
+.sb-cellname .sb-warn{color:#fbbf24;font-size:10px}
+.sb-celltime{display:block;color:var(--muted);font-weight:700;font-size:9px;line-height:1.4;font-variant-numeric:tabular-nums;letter-spacing:-.2px}
+.sb-cellentry{display:block;padding:1px 0}
+.sb-cellentry + .sb-cellentry{border-top:1px dashed var(--line);margin-top:2px;padding-top:3px}
 #sbNames{width:100%;box-sizing:border-box}
 .cycle-grid .field{margin-bottom:4px;min-width:0}
 .cycle-grid .wide{grid-column:1/-1}
@@ -4612,7 +4627,7 @@ function personalShiftOverlap(startMs, endMs, ignoreId){
    והחלה מקומית על לוח היום והסבב האישי שלי. */
 var SB_DRAFT_KEY = "ahm-smart-builder-v1";
 var sbPreview = null;
-var sbViewMode = "day"; /* day = לפי יום, table = טבלה לפי שומר */
+var sbViewMode = "table"; /* table = טבלת סידור שמירות (ברירת מחדל), day = לפי יום */
 function sbIsNight(startMs, endMs){
   /* לילה = חפיפה עם 00:00–08:00 מקומי */
   var d = new Date(startMs); d.setHours(0, 0, 0, 0);
@@ -4847,7 +4862,7 @@ function sbSaveDraft(){
       names: namesEl.value, positions: $("#sbPositions").value,
       shiftHours: $("#sbShiftHours").value, start: $("#sbStart").value,
       days: $("#sbDays").value, restHours: $("#sbRest").value,
-      noNight: noNight, specials: sbReadSpecials(), preview: sbPreview, viewMode: sbViewMode
+      noNight: noNight, specials: sbReadSpecials(), preview: sbPreview, viewMode: sbViewMode, viewMode2: sbViewMode
     }));
   } catch(e){}
 }
@@ -4962,7 +4977,24 @@ function sbFmtTime(ms){
   var d = new Date(ms);
   return pad(d.getHours()) + ":" + pad(d.getMinutes());
 }
+function sbShortTime(ms){
+  var d = new Date(ms), m = d.getMinutes();
+  return pad(d.getHours()) + (m ? ":" + pad(m) : "");
+}
 function sbTableHtml(r){
+  /* טבלת "סידור שמירות" כמו בקבוצה של שילה: שורות = ימים,
+     עמודות מקובצות לילה/יום/ערב, בכל תא שם השומר ושעות מתחתיו.
+     כל הטבלה נכנסת לרוחב המסך בלי גלילה אופקית. מעל 7 ימים
+     מחלקים לשבועות. משמרת נכנסת לעמודה לפי שעת ההתחלה שלה,
+     כך שמיוחדת 12:00-14:00 יושבת בעמודת 12-16 כמו בצילום. */
+  var colsDef = [
+    { group: "משמרות לילה", from: 0,  to: 4 },
+    { group: "משמרות לילה", from: 4,  to: 8 },
+    { group: "משמרות יום",   from: 8,  to: 12 },
+    { group: "משמרות יום",   from: 12, to: 16 },
+    { group: "משמרות ערב",  from: 16, to: 20 },
+    { group: "משמרות ערב",  from: 20, to: 24 }
+  ];
   var dayKeys = [], dayMs = {};
   r.slots.forEach(function(s){
     var d = new Date(s.startMs); d.setHours(0,0,0,0);
@@ -4974,33 +5006,82 @@ function sbTableHtml(r){
     var d = new Date(ms);
     return d.getFullYear() + "-" + (d.getMonth()+1) + "-" + d.getDate();
   }
-  var head = '<tr><th class="sb-namecol" scope="col">שומר</th>' + dayKeys.map(function(key){
-    var d = new Date(dayMs[key]);
-    return '<th scope="col">' + esc(d.toLocaleDateString("he-IL",{weekday:"long"})) +
-      '<small>' + d.getDate() + '.' + (d.getMonth()+1) + '</small></th>';
-  }).join("") + '</tr>';
-  var body = r.names.map(function(name){
-    var st = r.stats[name] || {};
-    var cells = dayKeys.map(function(key){
-      var mine = r.slots.filter(function(s){
-        return s.who === name && keyOf(s.startMs) === key;
-      });
-      if (!mine.length) return '<td class="sb-cellempty" aria-label="לא שומר">—</td>';
-      return '<td>' + mine.map(function(s){
-        return '<span class="sb-cellshift"><span dir="ltr">' + sbFmtTime(s.startMs) +
-          '–' + sbFmtTime(s.endMs) + '</span>' +
-          (s.special ? '<small>⭐ ' + esc(s.label || "מיוחדת") + '</small>' : '') +
-          (!s.special && r.positions > 1 ? '<small>עמדה ' + s.position + '</small>' : '') +
-          (s.relaxed ? '<small>⚠ בדוק</small>' : '') + '</span>';
-      }).join("") + '</td>';
+  function colOf(s){
+    var h = new Date(s.startMs).getHours() +
+      new Date(s.startMs).getMinutes() / 60;
+    for (var i = 0; i < colsDef.length; i++)
+      if (h >= colsDef[i].from && h < colsDef[i].to) return i;
+    return colsDef.length - 1;
+  }
+  function fmtRange(ms){
+    var d = new Date(ms);
+    return pad(d.getDate()) + "." + pad(d.getMonth() + 1) + "." + d.getFullYear();
+  }
+  var dowFull = ["ראשון","שני","שלישי","רביעי","חמישי","שישי","שבת"];
+  var weeks = [];
+  for (var w = 0; w < dayKeys.length; w += 7) weeks.push(dayKeys.slice(w, w + 7));
+  var html = weeks.map(function(week, wi){
+    var dayPct = 16, colPct = (100 - dayPct) / colsDef.length;
+    var cols = '<colgroup><col style="width:' + dayPct + '%">' +
+      colsDef.map(function(){ return '<col style="width:' + colPct + '%">'; }).join("") +
+      '</colgroup>';
+    var groupHead = '<tr><th class="sb-daycol" rowspan="2" scope="col">יום ותאריך</th>' +
+      '<th class="sb-group" colspan="2" scope="colgroup">משמרות לילה</th>' +
+      '<th class="sb-group" colspan="2" scope="colgroup">משמרות יום</th>' +
+      '<th class="sb-group" colspan="2" scope="colgroup">משמרות ערב</th></tr>';
+    var subHead = '<tr class="sb-subhead">' + colsDef.map(function(c){
+      return '<th scope="col"><span dir="ltr">' + pad(c.from) + ':00-' +
+        pad(c.to % 24) + ':00</span></th>';
+    }).join("") + '</tr>';
+    var body = week.map(function(key){
+      var d = new Date(dayMs[key]);
+      var cells = colsDef.map(function(c, ci){
+        var inCol = r.slots.filter(function(s){
+          return keyOf(s.startMs) === key && colOf(s) === ci;
+        }).sort(function(a,b){ return a.startMs - b.startMs || a.endMs - b.endMs; });
+        if (!inCol.length)
+          return '<td class="sb-cellempty" aria-label="אין שמירה">—</td>';
+        /* שני שומרים באותן שעות = תא אחד עם שני שמות, כמו בצילום */
+        var entries = [];
+        inCol.forEach(function(s){
+          var last = entries[entries.length - 1];
+          if (last && last.startMs === s.startMs && last.endMs === s.endMs){
+            if (s.who && last.names.indexOf(s.who) < 0) last.names.push(s.who);
+            last.special = last.special || s.special;
+            last.relaxed = last.relaxed || s.relaxed;
+          } else {
+            entries.push({ startMs: s.startMs, endMs: s.endMs,
+              names: s.who ? [s.who] : [], special: s.special, relaxed: s.relaxed });
+          }
+        });
+        return '<td>' + entries.map(function(e){
+          var shortNames = e.names.map(function(n){
+            return String(n).trim().split(/\s+/)[0] || n;
+          });
+          return '<span class="sb-cellentry">' +
+            '<span class="sb-cellname">' +
+            (shortNames.length ? esc(shortNames.join(" ו")) : "לא שובץ") +
+            (e.special ? ' <span class="sb-star" title="משמרת מיוחדת">★</span>' : '') +
+            (e.relaxed ? ' <span class="sb-warn" title="בדוק">⚠</span>' : '') +
+            '</span>' +
+            '<span class="sb-celltime" dir="ltr">' + sbFmtTime(e.startMs) +
+            '-' + sbFmtTime(e.endMs) + '</span></span>';
+        }).join("") + '</td>';
+      }).join("");
+      return '<tr><td class="sb-daycol"><b>' + dowFull[d.getDay()] + '</b>' +
+        '<small>' + pad(d.getDate()) + '.' + pad(d.getMonth() + 1) + '</small></td>' +
+        cells + '</tr>';
     }).join("");
-    return '<tr><td class="sb-namecol"><b>' + esc(name) + '</b><small>' +
-      (st.count || 0) + ' שמירות · ' + (st.hours || 0) + ' שע׳</small></td>' + cells + '</tr>';
+    var range = fmtRange(dayMs[week[0]]) + " - " + fmtRange(dayMs[week[week.length - 1]]);
+    return '<div class="sb-sidurtitle"><b>סידור שמירות' +
+      (weeks.length > 1 ? ' · שבוע ' + (wi + 1) : '') + '</b>' +
+      '<span dir="ltr">' + range + '</span></div>' +
+      '<div class="sb-tablewrap" role="region" aria-label="טבלת סידור שמירות שבועית">' +
+      '<table class="sb-table">' + cols + '<thead>' + groupHead + subHead +
+      '</thead><tbody>' + body + '</tbody></table></div>';
   }).join("");
-  return '<div class="sb-tablewrap" role="region" aria-label="טבלת שמירות לפי שומר" tabindex="0">' +
-    '<table class="sb-table"><thead>' + head + '</thead><tbody>' + body +
-    '</tbody></table></div>' +
-    '<p class="muted small">⭐ = משמרת מיוחדת · — = לא שומר באותו יום. אפשר לגלול את הטבלה לצדדים.</p>';
+  return html +
+    '<p class="muted small">★ = משמרת מיוחדת · — = אין שמירה באותן שעות.</p>';
 }
 function sbRenderPreview(){
   var box = $("#sbPreview"); if (!box) return;
@@ -5076,8 +5157,8 @@ function sbRenderPreview(){
     '<button type="button" data-sb-view="day" aria-pressed="' + (sbViewMode !== "table") + '"' +
     (sbViewMode !== "table" ? ' class="on"' : '') + '>לפי יום</button>' +
     '<button type="button" data-sb-view="table" aria-pressed="' + (sbViewMode === "table") + '"' +
-    (sbViewMode === "table" ? ' class="on"' : '') + '>טבלה לפי שומר</button></div>' +
-    statsHtml + (sbViewMode === "table" ? sbTableHtml(r) : daysHtml) + publishNote +
+    (sbViewMode === "table" ? ' class="on"' : '') + '>טבלת סידור</button></div>' +
+    (sbViewMode === "table" ? sbTableHtml(r) : statsHtml + daysHtml) + publishNote +
     '<button class="btn gold block" id="sbApply" style="margin-top:12px">החל על הסבב ופרסם לכולם</button>' +
     '<p class="muted small" style="margin-top:8px">שום דבר לא משתנה עד שתאשר. האישור מחליף את לוח היום, את הסבב האישי שלך אם אתה בלוח, ומפרסם לחברי הסבב המשותף.</p>';
   var applyBtn = $("#sbApply");
@@ -5240,7 +5321,7 @@ function renderSmartBuilder(){
         });
     }
   }
-  if (draft.viewMode === "table" || draft.viewMode === "day") sbViewMode = draft.viewMode;
+  if (draft.viewMode2 === "table" || draft.viewMode2 === "day") sbViewMode = draft.viewMode2;
   sbSpecials = draft.specials ? draft.specials : sbDefaultSpecials();
   sbRenderSpecials();
   $("#sbAddSpecial").addEventListener("click", function(){
@@ -10770,7 +10851,7 @@ function urlBase64ToUint8Array(base64){
 /* חותמת הגרסה: בכל עדכון שעולה לאתר (GitHub Pages) חייבים להחליף את
    המחרוזת הזו — ככה האפליקציה אצל החיילים מזהה שיש גרסה חדשה ומציעה
    להם לעדכן בלחיצה, באותו קישור ובאותו אייקון. */
-var APP_BUILD = "2027-01-02-smart-builder-table";
+var APP_BUILD = "2027-01-02-smart-builder-sidur-table";
 var pendingBuild = null, updateChecking = false, lastUpdateCheckAt = 0;
 function showUpdateBar(build){
   if (window.self !== window.top) return;
