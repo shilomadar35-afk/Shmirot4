@@ -2646,13 +2646,13 @@ html.mh-kb-open #screen-mishehu.active{top:var(--mh-vv-top);height:var(--mh-vv-h
 </style>
 <style>
 /* ===== נגישות (2027-01-02) ===== */
-#a11yFab{position:fixed;inset-inline-start:0;top:42%;z-index:10001;width:52px;height:52px;border-radius:0 26px 26px 0;border:2px solid #fff;background:#0057b8;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 22px rgba(0,0,0,.55);padding:0}
+#a11yFab{position:fixed;inset-inline-start:0;top:auto;bottom:calc(var(--nav-h,76px) + 18px + env(safe-area-inset-bottom,0px));z-index:10001;zoom:1;transform:translateZ(0);-webkit-transform:translateZ(0);will-change:transform;backface-visibility:hidden;-webkit-backface-visibility:hidden;width:52px;height:52px;border-radius:0 26px 26px 0;border:2px solid #fff;background:#0057b8;color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 22px rgba(0,0,0,.55);padding:0}
 #a11yFab svg{width:34px;height:34px;display:block}
 #a11yFab:active{transform:scale(.96)}
-html.mh-chat-open #a11yFab{top:auto;bottom:calc(120px + env(safe-area-inset-bottom,0px))}
-#a11yBack{position:fixed;inset:0;z-index:10002;background:rgba(2,6,23,.66);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+html.mh-chat-open #a11yFab{top:auto;bottom:calc(132px + env(safe-area-inset-bottom,0px))}
+#a11yBack{position:fixed;inset:0;z-index:10002;zoom:1;background:rgba(2,6,23,.66);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
 #a11yBack[hidden]{display:none!important}
-#a11yPanel{position:fixed;z-index:10003;inset-inline:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:520px;margin-inline:auto;max-height:min(82dvh,720px);overflow-y:auto;overscroll-behavior:contain;background:linear-gradient(180deg,#0d1b33,#081426);border:1px solid rgba(103,232,249,.45);border-radius:24px;padding:18px;box-shadow:0 24px 60px rgba(0,0,0,.65);color:var(--text)}
+#a11yPanel{position:fixed;z-index:10003;zoom:1;inset-inline:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:520px;margin-inline:auto;max-height:min(82dvh,720px);overflow-y:auto;overscroll-behavior:contain;background:linear-gradient(180deg,#0d1b33,#081426);border:1px solid rgba(103,232,249,.45);border-radius:24px;padding:18px;box-shadow:0 24px 60px rgba(0,0,0,.65);color:var(--text)}
 #a11yPanel h3{margin:0;font-size:22px}
 .a11y-head{display:flex;align-items:center;gap:10px;margin-bottom:6px}
 .a11y-head h3{flex:1}
@@ -10050,7 +10050,7 @@ function urlBase64ToUint8Array(base64){
 /* חותמת הגרסה: בכל עדכון שעולה לאתר (GitHub Pages) חייבים להחליף את
    המחרוזת הזו — ככה האפליקציה אצל החיילים מזהה שיש גרסה חדשה ומציעה
    להם לעדכן בלחיצה, באותו קישור ובאותו אייקון. */
-var APP_BUILD = "2027-01-02-accessibility";
+var APP_BUILD = "2027-01-02-a11y-fixed";
 var pendingBuild = null, updateChecking = false, lastUpdateCheckAt = 0;
 function showUpdateBar(build){
   if (window.self !== window.top) return;
@@ -19219,6 +19219,7 @@ html.mh-chat-open .nav-drawer-back,body.game-overlay-lock .nav-drawer-back{displ
   });
   var fab=document.getElementById("a11yFab"), back=document.getElementById("a11yBack"),
       panel=document.getElementById("a11yPanel"), closeBtn=document.getElementById("a11yClose"), lastFocus=null;
+  [fab,back,panel].forEach(function(el){ if(el && el.parentNode!==document.body) document.body.appendChild(el); });
   function open(){ lastFocus=document.activeElement; back.hidden=false; panel.hidden=false;
     fab.setAttribute("aria-expanded","true"); if(closeBtn) closeBtn.focus(); }
   function close(){ back.hidden=true; panel.hidden=true; fab.setAttribute("aria-expanded","false");
