@@ -4587,11 +4587,11 @@ function personalShiftOverlap(startMs, endMs, ignoreId){
 var SB_DRAFT_KEY = "ahm-smart-builder-v1";
 var sbPreview = null;
 function sbIsNight(startMs, endMs){
-  /* לילה = חפיפה עם 00:00–06:00 מקומי */
+  /* לילה = חפיפה עם 00:00–08:00 מקומי */
   var d = new Date(startMs); d.setHours(0, 0, 0, 0);
   for (var i = -1; i < 3; i++){
     var nStart = d.getTime() + i * 86400000;
-    var nEnd = nStart + 6 * 3600000;
+    var nEnd = nStart + 8 * 3600000;
     if (startMs < nEnd && nStart < endMs) return true;
   }
   return false;
@@ -4611,73 +4611,89 @@ function buildSmartSchedule(opts){
     for (var p = 1; p <= positions; p++)
       slots.push({ startMs: t, endMs: t + shiftMs, position: p, who: null });
   }
+  /* כלל הלופ של שילה: סדר שומרים קבוע, כל משמרת הבא בתור מחליף
+     את הקודם, שוב ושוב — כמו 4/8 של 3 מאבטחים. לא מערבבים סדר.
+     בוחרים רק את נקודת ההתחלה בלופ שנותנת הכי מעט הפרות
+     מנוחה/לילה ואיזון לילות/סופ"ש טוב ביותר; הסדר עצמו לא נשבר.
+     אין משמרת ריקה: אם אילוץ מופר בלופ, המשמרת מתמלאת ומסומנת. */
+  function evaluate(offset){
+    var assign = slots.map(function(slot, i){
+      return names.length ? names[(offset + i) % names.length] : null;
+    });
+    var per = {};
+    names.forEach(function(n){ per[n] = { count:0, nights:0, weekend:0, lastEnd:-Infinity, intervals:[] }; });
+    var cost = 0;
+    slots.forEach(function(slot, i){
+      var who = assign[i]; if (!who) return;
+      var st = per[who];
+      var night = sbIsNight(slot.startMs, slot.endMs);
+      var dow = new Date(slot.startMs).getDay();
+      st.count++; if (night) st.nights++;
+      if (dow === 5 || dow === 6) st.weekend++;
+      if (night && noNight[who]) cost += 1000;
+      var clash = st.intervals.some(function(iv){ return iv.start < slot.endMs && slot.startMs < iv.end; });
+      if (clash) cost += 5000;
+      if (st.lastEnd > -Infinity && slot.startMs - st.lastEnd < restMs)
+        cost += 500 + (restMs - (slot.startMs - st.lastEnd)) / 3600000 * 20;
+      st.lastEnd = Math.max(st.lastEnd, slot.endMs);
+      st.intervals.push({ start: slot.startMs, end: slot.endMs });
+    });
+    function spread(key){
+      var a = names.map(function(n){ return per[n][key]; });
+      return a.length ? Math.max.apply(null,a) - Math.min.apply(null,a) : 0;
+    }
+    cost += spread('count') * 300 + spread('nights') * 120 + spread('weekend') * 40;
+    return { assign: assign, cost: cost };
+  }
+  var bestOffset = 0, bestEval = null;
+  for (var off = 0; off < Math.max(1, names.length); off++){
+    var ev = evaluate(off);
+    if (!bestEval || ev.cost < bestEval.cost){ bestEval = ev; bestOffset = off; }
+  }
   var stats = {};
   names.forEach(function(n){
-    stats[n] = { name: n, hours: 0, nights: 0, count: 0, lastEnd: -Infinity, intervals: [] };
+    stats[n] = { name:n, hours:0, nights:0, weekend:0, count:0, relaxed:0, lastEnd:-Infinity, intervals:[] };
   });
   var unfilled = 0, relaxedCount = 0;
-  /* כלל ברזל של שילה: אין דבר כזה משמרת ריקה — מישהו מאיתנו שומר.
-     אם האילוצים חוסמים את כולם, מרככים בהדרגה: קודם מנוחה
-     (75% ← 50% ← 25% ← בלי), אחר כך זמינות לילה, ובסוף גם
-     כפילות עמדות אם יש יותר עמדות משומרים. בכל שלב בוחרים את
-     הכי פחות עמוס/הכי הוגן, ומסמנים בלוח מה הורכך ולמה. */
-  var tiers = [
-    { rest: 1,    night: false, clash: false },
-    { rest: 0.75, night: false, clash: false },
-    { rest: 0.5,  night: false, clash: false },
-    { rest: 0.25, night: false, clash: false },
-    { rest: 0,    night: false, clash: false },
-    { rest: 0,    night: true,  clash: false },
-    { rest: 0,    night: true,  clash: true }
-  ];
-  slots.forEach(function(slot){
-    var night = sbIsNight(slot.startMs, slot.endMs);
-    var best = null, bestScore = null, bestRelaxed = null;
-    for (var ti = 0; ti < tiers.length && !best; ti++){
-      var tier = tiers[ti];
-      names.forEach(function(n, idx){
-        var s = stats[n];
-        var nightViolation = night && !!noNight[n];
-        if (nightViolation && !tier.night) return;
-        var clash = s.intervals.some(function(iv){
-          return iv.start < slot.endMs && slot.startMs < iv.end;
-        });
-        if (clash && !tier.clash) return;
-        var restGap = s.lastEnd > -Infinity ? slot.startMs - s.lastEnd : Infinity;
-        if (!tier.clash && restGap < restMs * tier.rest) return;
-        var restViolation = restGap < restMs;
-        var restDeficitH = restViolation ? (restMs - restGap) / 3600000 : 0;
-        var score = s.hours * 10 + s.nights * (night ? 25 : 6) + s.count * 0.1 + idx * 0.001 +
-          (nightViolation ? 500 : 0) + (clash ? 1000 : 0) + restDeficitH * 20;
-        if (bestScore === null || score < bestScore){
-          best = n; bestScore = score;
-          bestRelaxed = (restViolation || nightViolation || clash) ? {
-            rest: restViolation, night: nightViolation, clash: clash,
-            restGapHours: isFinite(restGap) ? Math.round(restGap / 360000) / 10 : null
-          } : null;
-        }
-      });
+  slots.forEach(function(slot, i){
+    var who = bestEval ? bestEval.assign[i] : null;
+    if (!who){ unfilled++; return; }
+    slot.who = who;
+    /* מי מחליף את מי: השומר הקודם באותה עמדה */
+    for (var j = i - 1; j >= 0; j--){
+      if (slots[j].position === slot.position && slots[j].who){ slot.replaces = slots[j].who; break; }
     }
-    if (!best){ unfilled++; return; }
-    slot.who = best;
-    if (bestRelaxed){ slot.relaxed = bestRelaxed; relaxedCount++; }
-    var bs = stats[best];
-    bs.hours += shiftMs / 3600000;
-    bs.count++;
-    if (night) bs.nights++;
-    if (bestRelaxed) bs.relaxed = (bs.relaxed || 0) + 1;
-    bs.lastEnd = Math.max(bs.lastEnd, slot.endMs);
-    bs.intervals.push({ start: slot.startMs, end: slot.endMs });
+    var st = stats[who];
+    var night = sbIsNight(slot.startMs, slot.endMs);
+    var dow = new Date(slot.startMs).getDay();
+    var nightViolation = night && !!noNight[who];
+    var clash = st.intervals.some(function(iv){ return iv.start < slot.endMs && slot.startMs < iv.end; });
+    var restGap = st.lastEnd > -Infinity ? slot.startMs - st.lastEnd : Infinity;
+    var restViolation = restGap < restMs;
+    if (restViolation || nightViolation || clash){
+      slot.relaxed = { rest: restViolation, night: nightViolation, clash: clash,
+        restGapHours: isFinite(restGap) ? Math.round(restGap / 360000) / 10 : null };
+      relaxedCount++; st.relaxed++;
+    }
+    st.hours += shiftMs / 3600000;
+    st.count++;
+    if (night) st.nights++;
+    if (dow === 5 || dow === 6) st.weekend++;
+    st.lastEnd = Math.max(st.lastEnd, slot.endMs);
+    st.intervals.push({ start: slot.startMs, end: slot.endMs });
   });
-  var hoursArr = names.map(function(n){ return stats[n].hours; });
-  var nightsArr = names.map(function(n){ return stats[n].nights; });
-  function spread(a){ return a.length ? Math.max.apply(null, a) - Math.min.apply(null, a) : 0; }
-  var fairness = 100 - spread(hoursArr) * 4 - spread(nightsArr) * 8 -
-    (slots.length ? unfilled / slots.length * 60 + relaxedCount / slots.length * 25 : 0);
+  function spreadOf(key){
+    var a = names.map(function(n){ return stats[n][key]; });
+    return a.length ? Math.max.apply(null,a) - Math.min.apply(null,a) : 0;
+  }
+  var fairness = 100 - spreadOf('count') * 10 - spreadOf('nights') * 8 -
+    spreadOf('weekend') * 3 -
+    (slots.length ? unfilled / slots.length * 60 + relaxedCount / slots.length * 20 : 0);
   fairness = Math.max(0, Math.min(100, Math.round(fairness)));
   return { slots: slots, stats: stats, names: names, positions: positions,
     shiftHours: shiftMs / 3600000, days: days, restHours: restMs / 3600000,
-    startMs: startMs, unfilled: unfilled, relaxed: relaxedCount, fairness: fairness };
+    startMs: startMs, unfilled: unfilled, relaxed: relaxedCount, fairness: fairness,
+    loopOrder: names.slice(), loopOffset: bestOffset };
 }
 function sbDraft(){
   try { return JSON.parse(localStorage.getItem(SB_DRAFT_KEY) || "null"); }
@@ -4722,7 +4738,7 @@ function sbRenderNoNight(){
   $$("[data-sb-nonight]").forEach(function(cb){ if (cb.checked) prev[cb.dataset.sbNonight] = true; });
   var names = sbNamesList();
   if (!names.length){ box.innerHTML = ""; return; }
-  box.innerHTML = '<div class="muted small" style="margin:8px 0 6px">מי לא זמין בלילה (00:00–06:00)?</div>' +
+  box.innerHTML = '<div class="muted small" style="margin:8px 0 6px">מי לא זמין בלילה (00:00–08:00)?</div>' +
     '<div class="sb-nonight">' + names.map(function(n){
       var on = prev[n] || (draft.noNight && draft.noNight[n]);
       var matched = sbMemberMatch(n);
@@ -4756,7 +4772,7 @@ function sbRenderPreview(){
   var statsHtml = r.names.map(function(n){
     var s = r.stats[n];
     return '<div class="sb-stat"><b>' + esc(n) + '</b><span>' +
-      s.count + ' שמירות · ' + s.hours + ' שע׳ · ' + s.nights + ' לילות</span></div>';
+      s.count + ' שמירות · ' + s.hours + ' שע׳ · ' + s.nights + ' לילות' + (s.weekend ? ' · ' + s.weekend + ' סופ״ש' : '') + '</span></div>';
   }).join("");
   var daysHtml = Object.keys(byDay).map(function(day){
     return '<h4 class="sb-day">' + esc(day) + '</h4>' + byDay[day].map(function(s){
@@ -4774,7 +4790,9 @@ function sbRenderPreview(){
         ' ← ' + sbFmtTime(s.endMs) + '</span>' +
         (r.positions > 1 ? '<span class="sb-pos">עמדה ' + s.position + '</span>' : "") +
         '<b class="' + (s.who ? "" : "sb-empty") + '">' +
-        esc(s.who || "לא שובץ — אין שומרים בלוח") + why + '</b></div>';
+        esc(s.who || "לא שובץ — אין שומרים בלוח") +
+        (s.replaces && s.who ? ' <span class="muted small">מחליף את ' + esc(s.replaces) + '</span>' : '') +
+        why + '</b></div>';
     }).join("");
   }).join("");
   var publishNote = "";
@@ -4796,7 +4814,11 @@ function sbRenderPreview(){
     (r.unfilled ? '<span class="sb-miss"> · ' + r.unfilled + ' משמרות בלי כיסוי</span>'
       : '<span class="sb-ok"> · כיסוי מלא — אף משמרת לא ריקה</span>') +
     (r.relaxed ? '<span class="sb-relaxed">⚠ ב־' + r.relaxed + ' משמרות הורכך אילוץ כדי שמישהו ישמור — מסומן בלוח למה</span>' : "") +
-    '</div>' + statsHtml + daysHtml + publishNote +
+    '</div>' +
+    (r.loopOrder && r.loopOrder.length > 1
+      ? '<p class="muted small">סדר הלופ הקבוע: ' + r.loopOrder.map(esc).join(' ← ') +
+        ' ← וחוזר חלילה. כל אחד מחליף את הקודם בתור.</p>' : '') +
+    statsHtml + daysHtml + publishNote +
     '<button class="btn gold block" id="sbApply" style="margin-top:12px">החל על הסבב ופרסם לכולם</button>' +
     '<p class="muted small" style="margin-top:8px">שום דבר לא משתנה עד שתאשר. האישור מחליף את לוח היום, את הסבב האישי שלך אם אתה בלוח, ומפרסם לחברי הסבב המשותף.</p>';
   var applyBtn = $("#sbApply");
@@ -4934,8 +4956,8 @@ function renderSmartBuilder(){
   if (draft.restHours != null) $("#sbRest").value = draft.restHours;
   if (draft.preview && draft.preview.slots){
     sbPreview = draft.preview;
-    /* טיוטה ישנה עם משמרות ריקות נבנית מחדש — אין יותר משמרת ריקה */
-    if (sbPreview.slots.some(function(s){ return !s.who; })){
+    /* טיוטה ישנה (ריקות או בלי לופ) נבנית מחדש בלופ קבוע */
+    if (!sbPreview.loopOrder || sbPreview.slots.some(function(s){ return !s.who; })){
       var rebuiltStart = new Date($("#sbStart").value).getTime();
       if (isFinite(rebuiltStart) && sbNamesList().length)
         sbPreview = buildSmartSchedule({
@@ -10467,7 +10489,7 @@ function urlBase64ToUint8Array(base64){
 /* חותמת הגרסה: בכל עדכון שעולה לאתר (GitHub Pages) חייבים להחליף את
    המחרוזת הזו — ככה האפליקציה אצל החיילים מזהה שיש גרסה חדשה ומציעה
    להם לעדכן בלחיצה, באותו קישור ובאותו אייקון. */
-var APP_BUILD = "2027-01-02-smart-builder-never-empty";
+var APP_BUILD = "2027-01-02-smart-builder-loop";
 var pendingBuild = null, updateChecking = false, lastUpdateCheckAt = 0;
 function showUpdateBar(build){
   if (window.self !== window.top) return;
