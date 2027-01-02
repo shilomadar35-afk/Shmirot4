@@ -9987,7 +9987,7 @@ function urlBase64ToUint8Array(base64){
 /* חותמת הגרסה: בכל עדכון שעולה לאתר (GitHub Pages) חייבים להחליף את
    המחרוזת הזו — ככה האפליקציה אצל החיילים מזהה שיש גרסה חדשה ומציעה
    להם לעדכן בלחיצה, באותו קישור ובאותו אייקון. */
-var APP_BUILD = "2027-01-02-rotation-fix";
+var APP_BUILD = "2027-01-02-unique-visitors";
 var pendingBuild = null, updateChecking = false, lastUpdateCheckAt = 0;
 function showUpdateBar(build){
   if (window.self !== window.top) return;
@@ -14157,13 +14157,16 @@ setTimeout(function(){ loadArena(true); }, 350);
     d = (d && typeof d === "object") ? d : {};
     var c = (d.content && typeof d.content === "object") ? d.content : {};
     var v = (d.visits && typeof d.visits === "object") ? d.visits : {};
-    var html = '<div class="admin-sec">כניסות לאפליקציה — כולל מי שרק פתח את הקישור</div>' +
+    var html = '<div class="admin-sec">אנשים ייחודיים שנכנסו — כל מכשיר נספר פעם אחת</div>' +
       '<div class="admin-grid">' +
-      stat("כניסות היום", v.visits_today, "live") +
-      stat("כניסות ב־7 ימים", v.visits_7d) +
-      stat("סה״כ כניסות", v.visits_total) +
+      stat("אנשים היום", v.unique_today, "live") +
+      stat("אנשים ב־7 ימים", v.unique_7d) +
+      stat("סה״כ אנשים", v.unique_total) +
       stat("סה״כ משתמשים רשומים", d.users_total) +
       '</div>' +
+      '<p class="muted small" style="margin:8px 0 0;line-height:1.55">חדשים היום: <b>' +
+      num(v.unique_new_today) + '</b> · כניסות כוללות (כולל חוזרות מאותו מכשיר): היום ' +
+      num(v.visits_today) + ' · 7 ימים ' + num(v.visits_7d) + ' · סה״כ ' + num(v.visits_total) + '</p>' +
       '<div class="admin-grid">' +
       stat("מחוברים עכשיו", d.online_now, "live") +
       stat("נכנסו היום", d.active_today) +
@@ -14248,7 +14251,7 @@ setTimeout(function(){ loadArena(true); }, 350);
         vsrc.map(function(x){ return esc(x.source || "ישיר") + " (" + num(x.count) + ")"; }).join(" · ") + '</p>';
     }
     html += '<p class="muted small" style="margin:16px 0 0;line-height:1.55">' +
-      'כניסות נספרות פעם אחת לכל פתיחת אפליקציה, גם בלי הרשמה, בלי IP, בלי מיקום ובלי פרטים אישיים. ' +
+      'אנשים ייחודיים נספרים פעם אחת לכל מכשיר, גם אם נכנס מיליון פעמים. מזהה אנונימי במכשיר בלבד, בלי שם, בלי IP, בלי מיקום ובלי פרטים אישיים. ' +
       'משתמשים רשומים נספרים בנפרד.</p>';
     body.innerHTML = html;
     var t = new Date();
@@ -18393,13 +18396,30 @@ window.__mishehuTest.ai={parseSse:aiParseSse,loadChats:aiLoadChats,saveChats:aiS
     src = q.get("utm_source") || q.get("src") || null;
     if (src && !/^[A-Za-z0-9._-]{1,40}$/.test(src)) src = null;
   } catch(e){}
+  function rpcVisit(fn, payload){
+    try {
+      fetch(SUPABASE_URL + "/rest/v1/rpc/" + fn, {
+        method: "POST",
+        headers: { "apikey": SUPABASE_KEY, "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+        keepalive: true
+      }).catch(function(){});
+    } catch(e){}
+  }
+  rpcVisit("record_visit", { p_source: src });
+  /* מבקר ייחודי: מזהה אנונימי קבוע במכשיר, נספר פעם אחת בלבד */
   try {
-    fetch(SUPABASE_URL + "/rest/v1/rpc/record_visit", {
-      method: "POST",
-      headers: { "apikey": SUPABASE_KEY, "Content-Type": "application/json" },
-      body: JSON.stringify({ p_source: src }),
-      keepalive: true
-    }).catch(function(){});
+    var vid = null;
+    try { vid = localStorage.getItem("ahm-visitor-id"); } catch(e){}
+    if (!vid || !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(vid)){
+      vid = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() :
+        "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function(c){
+          var r = Math.random() * 16 | 0, v = c === "x" ? r : (r & 0x3 | 0x8);
+          return v.toString(16);
+        });
+      try { localStorage.setItem("ahm-visitor-id", vid); } catch(e){}
+    }
+    rpcVisit("record_unique_visit", { p_visitor_id: vid, p_source: src });
   } catch(e){}
 })();
 </script>
