@@ -4783,7 +4783,9 @@ function buildSmartSchedule(opts){
     if (!names.length){ unfilled++; slots.push(slot); return; }
     var durH = (slot.endMs - slot.startMs) / 3600000;
     var night = sbIsNight(slot.startMs, slot.endMs);
-    var best = null, bestCost = Infinity, bestFlags = null;
+    var best = null, bestTier = null, bestFlags = null;
+    var slotDay = new Date(slot.startMs); slotDay.setHours(0,0,0,0);
+    var morningEnd = slotDay.getTime() + 14 * 3600000;
     names.forEach(function(n){
       var st = stats[n];
       var clash = st.intervals.some(function(iv){ return iv.start < slot.endMs && slot.startMs < iv.end; });
@@ -4795,7 +4797,17 @@ function buildSmartSchedule(opts){
         if (iv.start >= slot.endMs && iv.start - slot.endMs < gapAfter)
           gapAfter = iv.start - slot.endMs;
       });
-      var restViolation = !clash && gapBefore > 0 && gapBefore < restMs; /* gap 0 = המשך ישיר, לא הפרת מנוחה */
+      /* רצף ישיר (למשל 04:00-08:00 ואז מיוחדת 08:00-12:00 = 8 שעות)
+         הוא דרגה קשיחה מעל הוגנות: אם יש שומר אחר פנוי, לעולם לא
+         משבצים את מי ששומר במשמרת הצמודה לפני/אחרי. מתחת לזה,
+         מעדיפים מי שלא שומר באותו בוקר בכלל. רק אם אין ברירה
+         משבצים רצף, והוא מסומן באזהרה. */
+      var adjacent = gapBefore === 0 || gapAfter === 0;
+      var sameMorning = slot.startMs < morningEnd && st.intervals.some(function(iv){
+        return iv.start < morningEnd && iv.end > slotDay.getTime() &&
+          !(iv.start < slot.endMs && slot.startMs < iv.end);
+      });
+      var restViolation = !clash && gapBefore > 0 && gapBefore < restMs;
       var nightMorning = sbNightMorningViolation(st.intervals, slot.startMs);
       var sameDayLabel = specialSlots.some(function(o){
         return o !== slot && o.who === n && o.label === slot.label &&
@@ -4803,21 +4815,28 @@ function buildSmartSchedule(opts){
       });
       var cost = st.specialHours * 1000 + st.specialCount * 300 + st.hours * 20 +
         st.nights * 10;
-      if (clash) cost += 1000000;
       if (nightMorning) cost += 5000; /* העדפה רכה בניקוד: מעדיפים לא, אבל אם צריך משבצים בלי אזהרה */
       if (restViolation) cost += 4000 + (restMs - gapBefore) / 3600000 * 100;
       if (night && noNight[n]) cost += 5000;
       if (sameDayLabel) cost += 2000;
-      if (cost < bestCost){
-        bestCost = cost; best = n;
-        bestFlags = { clash: clash, rest: restViolation,
+      var tier = [clash ? 1 : 0, adjacent ? 1 : 0, sameMorning ? 1 : 0, cost];
+      var better = !bestTier;
+      if (bestTier){
+        for (var ti = 0; ti < tier.length; ti++){
+          if (tier[ti] < bestTier[ti]){ better = true; break; }
+          if (tier[ti] > bestTier[ti]) break;
+        }
+      }
+      if (better){
+        bestTier = tier; best = n;
+        bestFlags = { clash: clash, rest: restViolation, adjacent: adjacent,
           night: night && !!noNight[n],
           restGapHours: isFinite(gapBefore) ? Math.round(gapBefore / 360000) / 10 : null };
       }
     });
     slot.who = best;
     var bst = stats[best];
-    if (bestFlags && (bestFlags.clash || bestFlags.rest || bestFlags.night)){
+    if (bestFlags && (bestFlags.clash || bestFlags.rest || bestFlags.night || bestFlags.adjacent)){
       slot.relaxed = bestFlags; relaxedCount++; bst.relaxed++;
     }
     bst.hours += durH; bst.count++;
@@ -4846,6 +4865,14 @@ function buildSmartSchedule(opts){
     startMs: startMs, unfilled: unfilled, relaxed: relaxedCount, fairness: fairness,
     loopOrder: names.slice(), loopOffset: bestOffset, specials: specialDefs,
     specialCount: specialSlots.length };
+}
+function sbPreviewHasAdjacentSpecial(preview){
+  if (!preview || !preview.slots) return false;
+  return preview.slots.some(function(s){
+    return s.special && s.who && preview.slots.some(function(o){
+      return o !== s && o.who === s.who && (o.endMs === s.startMs || o.startMs === s.endMs);
+    });
+  });
 }
 function sbDraft(){
   try { return JSON.parse(localStorage.getItem(SB_DRAFT_KEY) || "null"); }
@@ -5120,6 +5147,7 @@ function sbRenderPreview(){
         if (s.relaxed.night) parts.push("שובץ ללילה למרות שסומן לא זמין בלילה");
         if (s.relaxed.rest && !s.relaxed.clash) parts.push("מנוחה קוצרה כדי לא להשאיר משמרת ריקה");
         if (s.relaxed.clash) parts.push("כפילות באותו זמן — לא היה שומר פנוי");
+        if (s.relaxed.adjacent) parts.push("רצף שמירות צמוד — לא היה שומר אחר פנוי, בדוק ידנית");
         why = '<span class="sb-relaxed">⚠ ' + esc(parts.join(" · ")) + '</span>';
       }
       return '<div class="sb-row' + (s.special ? ' special' : '') + '">' +
@@ -5310,7 +5338,7 @@ function renderSmartBuilder(){
     /* טיוטה ישנה (ריקות או בלי לופ) נבנית מחדש בלופ קבוע */
     if (!sbPreview.loopOrder || sbPreview.slots.some(function(s){ return !s.who; }) ||
         ((draft.specials || []).some(function(d){ return d.enabled; }) && !sbPreview.specialCount) ||
-        sbPreview.slots.some(function(s){ return s.relaxed && (s.relaxed.nightMorning || s.relaxed.adjacent); })){
+        sbPreviewHasAdjacentSpecial(sbPreview)){
       var rebuiltStart = new Date($("#sbStart").value).getTime();
       if (isFinite(rebuiltStart) && sbNamesList().length)
         sbPreview = buildSmartSchedule({
@@ -10851,7 +10879,7 @@ function urlBase64ToUint8Array(base64){
 /* חותמת הגרסה: בכל עדכון שעולה לאתר (GitHub Pages) חייבים להחליף את
    המחרוזת הזו — ככה האפליקציה אצל החיילים מזהה שיש גרסה חדשה ומציעה
    להם לעדכן בלחיצה, באותו קישור ובאותו אייקון. */
-var APP_BUILD = "2027-01-02-smart-builder-sidur-table";
+var APP_BUILD = "2027-01-02-smart-builder-no-8h";
 var pendingBuild = null, updateChecking = false, lastUpdateCheckAt = 0;
 function showUpdateBar(build){
   if (window.self !== window.top) return;
