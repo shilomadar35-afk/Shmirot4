@@ -812,6 +812,20 @@ input[type="datetime-local"]{direction:ltr;text-align:right}
 .cycle-head h3{margin-bottom:4px}
 .cycle-status{flex:0 0 auto;margin-top:2px}
 .cycle-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#screen-guards #smartBuilderCard{order:10}
+.sb-nonight{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.sb-chip{display:inline-flex;align-items:center;gap:6px;padding:9px 12px;border:1px solid var(--line);border-radius:999px;font-weight:700;cursor:pointer;min-height:44px}
+.sb-chip input{width:20px;height:20px}
+.sb-ok{color:var(--accent);font-size:12px}
+.sb-miss{color:#fda4af;font-size:12px}
+.sb-fair{font-size:17px;margin-bottom:10px}
+.sb-stat{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.sb-day{margin:16px 0 6px}
+.sb-row{display:flex;gap:10px;align-items:center;padding:8px 10px;margin-bottom:6px;border:1px solid var(--line);border-radius:12px}
+.sb-when{font-variant-numeric:tabular-nums;font-weight:800;white-space:nowrap}
+.sb-pos{color:var(--muted);font-size:13px;white-space:nowrap}
+.sb-empty{color:#fda4af}
+#sbNames{width:100%;box-sizing:border-box}
 .cycle-grid .field{margin-bottom:4px;min-width:0}
 .cycle-grid .wide{grid-column:1/-1}
 .cycle-presets{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 12px}
@@ -2909,10 +2923,16 @@ if(a.highlight)h.classList.add("a11y-highlight");if(a.reading)h.classList.add("a
   <section class="screen" id="screen-guards">
     <h2 class="screen-title">שמירות</h2>
     <p class="screen-sub">מי שומר ומתי — הלוח של היום, החלפות ואישור קימה.</p>
-    <div class="subnav" role="navigation" aria-label="קפיצה לחלק במסך"><button type="button" data-jump="personalCycleCard" class="on">הסבב שלי</button><button type="button" data-jump="boardCard">הלוח</button><button type="button" data-jump="calendarCard">לוח שנה</button><button type="button" data-jump="swapCard">החלפות</button><button type="button" data-jump="wakeCard">כלים</button></div>
+    <div class="subnav" role="navigation" aria-label="קפיצה לחלק במסך"><button type="button" data-jump="personalCycleCard" class="on">הסבב שלי</button><button type="button" data-jump="smartBuilderCard">בונה חכם</button><button type="button" data-jump="boardCard">הלוח</button><button type="button" data-jump="calendarCard">לוח שנה</button><button type="button" data-jump="swapCard">החלפות</button><button type="button" data-jump="wakeCard">כלים</button></div>
 
     <div class="card" id="personalCycleCard">
       <div id="personalCycleBody"><div class="muted">טוען את הסבב האישי…</div></div>
+    </div>
+
+    <div class="card" id="smartBuilderCard">
+      <h3>בונה שמירות חכם</h3>
+      <p>המפקד לא צריך לשבור את הראש: שים שמות וכללים, והאלגוריתם בונה לוח הוגן — מי עולה מתי, עם מנוחה ואיזון לילות. תצוגה מקדימה קודם, ורק באישור שלך זה מתפרסם לכל חברי הסבב.</p>
+      <div id="smartBuilderBody"></div>
     </div>
 
     <div class="card" id="calendarCard">
@@ -4557,6 +4577,346 @@ function personalShiftOverlap(startMs, endMs, ignoreId){
     return sh.id !== ignoreId && sh.startMs < endMs && startMs < sh.endMs;
   })[0] || null;
 }
+/* ---------- בונה שמירות חכם ----------
+   המפקד מזין שמות וכללים, האלגוריתם בונה לוח הוגן: איזון שעות
+   ולילות, בלי כפילות באותו זמן, מנוחה מינימלית, ציון הוגנות.
+   תצוגה מקדימה בלבד עד אישור מפורש. באישור: פרסום לסבב המשותף
+   (חברי הסבב הרשומים רואים את הלוח והשמירות שלהם + התראה),
+   והחלה מקומית על לוח היום והסבב האישי שלי. */
+var SB_DRAFT_KEY = "ahm-smart-builder-v1";
+var sbPreview = null;
+function sbIsNight(startMs, endMs){
+  /* לילה = חפיפה עם 00:00–06:00 מקומי */
+  var d = new Date(startMs); d.setHours(0, 0, 0, 0);
+  for (var i = -1; i < 3; i++){
+    var nStart = d.getTime() + i * 86400000;
+    var nEnd = nStart + 6 * 3600000;
+    if (startMs < nEnd && nStart < endMs) return true;
+  }
+  return false;
+}
+function buildSmartSchedule(opts){
+  var names = (opts.names || []).map(function(n){ return String(n).trim(); })
+    .filter(Boolean);
+  var positions = Math.max(1, Math.min(10, Math.round(opts.positions || 1)));
+  var shiftMs = Math.max(0.25, Math.min(24, +opts.shiftHours || 4)) * 3600000;
+  var days = Math.max(1, Math.min(14, Math.round(opts.days || 1)));
+  var restMs = Math.max(0, Math.min(48, +opts.restHours || 0)) * 3600000;
+  var startMs = +opts.startMs;
+  var noNight = opts.noNight || {};
+  var slots = [];
+  var totalMs = days * 86400000;
+  for (var t = startMs; t + shiftMs <= startMs + totalMs; t += shiftMs){
+    for (var p = 1; p <= positions; p++)
+      slots.push({ startMs: t, endMs: t + shiftMs, position: p, who: null });
+  }
+  var stats = {};
+  names.forEach(function(n){
+    stats[n] = { name: n, hours: 0, nights: 0, count: 0, lastEnd: -Infinity, intervals: [] };
+  });
+  var unfilled = 0;
+  slots.forEach(function(slot){
+    var night = sbIsNight(slot.startMs, slot.endMs);
+    var best = null, bestScore = null;
+    names.forEach(function(n, idx){
+      var s = stats[n];
+      if (night && noNight[n]) return;
+      var clash = s.intervals.some(function(iv){
+        return iv.start < slot.endMs && slot.startMs < iv.end;
+      });
+      if (clash) return;
+      if (s.lastEnd > -Infinity && slot.startMs - s.lastEnd < restMs) return;
+      var score = s.hours * 10 + s.nights * 6 + s.count * 0.1 + idx * 0.001;
+      if (bestScore === null || score < bestScore){ best = n; bestScore = score; }
+    });
+    if (!best){ unfilled++; return; }
+    slot.who = best;
+    var bs = stats[best];
+    bs.hours += shiftMs / 3600000;
+    bs.count++;
+    if (night) bs.nights++;
+    bs.lastEnd = Math.max(bs.lastEnd, slot.endMs);
+    bs.intervals.push({ start: slot.startMs, end: slot.endMs });
+  });
+  var hoursArr = names.map(function(n){ return stats[n].hours; });
+  var nightsArr = names.map(function(n){ return stats[n].nights; });
+  function spread(a){ return a.length ? Math.max.apply(null, a) - Math.min.apply(null, a) : 0; }
+  var fairness = 100 - spread(hoursArr) * 4 - spread(nightsArr) * 8 -
+    (slots.length ? unfilled / slots.length * 60 : 0);
+  fairness = Math.max(0, Math.min(100, Math.round(fairness)));
+  return { slots: slots, stats: stats, names: names, positions: positions,
+    shiftHours: shiftMs / 3600000, days: days, restHours: restMs / 3600000,
+    startMs: startMs, unfilled: unfilled, fairness: fairness };
+}
+function sbDraft(){
+  try { return JSON.parse(localStorage.getItem(SB_DRAFT_KEY) || "null"); }
+  catch(e){ return null; }
+}
+function sbSaveDraft(){
+  var namesEl = $("#sbNames"); if (!namesEl) return;
+  var noNight = {};
+  $$("[data-sb-nonight]").forEach(function(cb){
+    if (cb.checked) noNight[cb.dataset.sbNonight] = true;
+  });
+  try {
+    localStorage.setItem(SB_DRAFT_KEY, JSON.stringify({
+      names: namesEl.value, positions: $("#sbPositions").value,
+      shiftHours: $("#sbShiftHours").value, start: $("#sbStart").value,
+      days: $("#sbDays").value, restHours: $("#sbRest").value,
+      noNight: noNight, preview: sbPreview
+    }));
+  } catch(e){}
+}
+function sbNamesList(){
+  var el = $("#sbNames");
+  if (!el) return [];
+  var seen = {}, out = [];
+  el.value.split(/\n|,/).forEach(function(n){
+    n = n.trim().slice(0, 40);
+    if (n && !seen[n]){ seen[n] = 1; out.push(n); }
+  });
+  return out;
+}
+function sbMemberMatch(name){
+  if (typeof bundle === "undefined" || !bundle || !bundle.members) return null;
+  var norm = function(s){ return String(s || "").trim().toLowerCase(); };
+  return bundle.members.filter(function(m){
+    return norm(m.display_name) === norm(name);
+  })[0] || null;
+}
+function sbRenderNoNight(){
+  var box = $("#sbNoNight"); if (!box) return;
+  var draft = sbDraft() || {};
+  var prev = {};
+  $$("[data-sb-nonight]").forEach(function(cb){ if (cb.checked) prev[cb.dataset.sbNonight] = true; });
+  var names = sbNamesList();
+  if (!names.length){ box.innerHTML = ""; return; }
+  box.innerHTML = '<div class="muted small" style="margin:8px 0 6px">מי לא זמין בלילה (00:00–06:00)?</div>' +
+    '<div class="sb-nonight">' + names.map(function(n){
+      var on = prev[n] || (draft.noNight && draft.noNight[n]);
+      var matched = sbMemberMatch(n);
+      return '<label class="sb-chip"><input type="checkbox" data-sb-nonight="' + esc(n) + '"' +
+        (on ? " checked" : "") + '> ' + esc(n) +
+        (typeof bundle !== "undefined" && bundle && bundle.rotation
+          ? (matched ? ' <span class="sb-ok">בסבב ✓</span>' : ' <span class="sb-miss">לא בסבב</span>')
+          : "") + '</label>';
+    }).join("") + '</div>';
+  $$("[data-sb-nonight]", box).forEach(function(cb){
+    cb.addEventListener("change", sbSaveDraft);
+  });
+}
+function sbFmtDay(ms){
+  return new Date(ms).toLocaleDateString("he-IL",
+    { weekday: "long", day: "numeric", month: "numeric" });
+}
+function sbFmtTime(ms){
+  var d = new Date(ms);
+  return pad(d.getHours()) + ":" + pad(d.getMinutes());
+}
+function sbRenderPreview(){
+  var box = $("#sbPreview"); if (!box) return;
+  if (!sbPreview){ box.innerHTML = ""; return; }
+  var r = sbPreview;
+  var byDay = {};
+  r.slots.forEach(function(s){
+    var key = sbFmtDay(s.startMs);
+    (byDay[key] = byDay[key] || []).push(s);
+  });
+  var statsHtml = r.names.map(function(n){
+    var s = r.stats[n];
+    return '<div class="sb-stat"><b>' + esc(n) + '</b><span>' +
+      s.count + ' שמירות · ' + s.hours + ' שע׳ · ' + s.nights + ' לילות</span></div>';
+  }).join("");
+  var daysHtml = Object.keys(byDay).map(function(day){
+    return '<h4 class="sb-day">' + esc(day) + '</h4>' + byDay[day].map(function(s){
+      return '<div class="sb-row"><span class="sb-when">' + sbFmtTime(s.startMs) +
+        ' ← ' + sbFmtTime(s.endMs) + '</span>' +
+        (r.positions > 1 ? '<span class="sb-pos">עמדה ' + s.position + '</span>' : "") +
+        '<b class="' + (s.who ? "" : "sb-empty") + '">' +
+        esc(s.who || "לא שובץ — אין שומר זמין") + '</b></div>';
+    }).join("");
+  }).join("");
+  var publishNote = "";
+  if (typeof bundle !== "undefined" && bundle && bundle.rotation){
+    var matched = r.names.filter(function(n){ return sbMemberMatch(n); }).length;
+    publishNote = '<p class="muted small">בפרסום: ' + matched + ' מתוך ' + r.names.length +
+      ' שמות תואמים לחברי הסבב המשותף ויראו את השמירות שלהם עם התראה.' +
+      (matched < r.names.length
+        ? ' שמות שלא בסבב לא יפורסמו — הזמן אותם להצטרף עם קוד הסבב, וודא שהשם זהה.'
+        : "") +
+      (r.positions > 1
+        ? ' הלוח המשותף תומך כרגע בשומר אחד לכל שעה, אז פרסום מלא אפשרי בעמדה אחת.'
+        : "") + '</p>';
+  } else {
+    publishNote = '<p class="muted small">עוד אין סבב משותף: ההחלה תהיה מקומית בלבד. כדי שכולם יראו, צור סבב במסך הקהילה, הזמן את החברים עם הקוד, ואז פרסם מכאן.</p>';
+  }
+  box.innerHTML =
+    '<div class="sb-fair"><b>ציון הוגנות: ' + r.fairness + '/100</b>' +
+    (r.unfilled ? '<span class="sb-miss"> · ' + r.unfilled + ' משמרות בלי כיסוי — הוסף שומרים או הקטן מנוחה</span>' : '<span class="sb-ok"> · כיסוי מלא</span>') +
+    '</div>' + statsHtml + daysHtml + publishNote +
+    '<button class="btn gold block" id="sbApply" style="margin-top:12px">החל על הסבב ופרסם לכולם</button>' +
+    '<p class="muted small" style="margin-top:8px">שום דבר לא משתנה עד שתאשר. האישור מחליף את לוח היום, את הסבב האישי שלך אם אתה בלוח, ומפרסם לחברי הסבב המשותף.</p>';
+  var applyBtn = $("#sbApply");
+  if (applyBtn) applyBtn.addEventListener("click", function(){ sbApply(applyBtn); });
+}
+function sbApply(btn){
+  if (!sbPreview) return;
+  if (!armConfirm(btn, "בטוח? יחליף את הלוח ויפרסם — לחץ שוב")) return;
+  var r = sbPreview;
+  var done = busyBtn(btn, "מחיל ומפרסם…");
+  if (!done) return;
+  /* החלה מקומית: לוח היום מהיום הראשון של התוכנית */
+  var dayEnd = r.startMs + 86400000;
+  var me = myName();
+  var todaySlots = r.slots.filter(function(s){
+    return s.startMs < dayEnd && s.who;
+  }).slice(0, 60);
+  if (todaySlots.length){
+    state.shifts = todaySlots.map(function(s){
+      return { id: uid(), who: s.who, start: sbFmtTime(s.startMs),
+        end: sbFmtTime(s.endMs), mine: s.who === me || s.who === "אני" };
+    });
+  }
+  /* הסבב האישי שלי אם אני בלוח */
+  var mySlots = r.slots.filter(function(s){ return s.who === me || s.who === "אני"; });
+  if (mySlots.length){
+    var until = new Date(r.startMs + r.days * 86400000);
+    state.personalCycle = {
+      enabled: true, anchorStartMs: mySlots[0].startMs,
+      durationMin: Math.round(r.shiftHours * 60),
+      restMin: Math.round(r.restHours * 60), firstRestMin: null,
+      untilDate: until.getFullYear() + "-" + pad(until.getMonth() + 1) + "-" + pad(until.getDate()),
+      shifts: mySlots.map(function(s){
+        return { id: uid(), startMs: s.startMs, endMs: s.endMs };
+      })
+    };
+  }
+  refreshPersonalCycleViews();
+  /* פרסום לסבב המשותף */
+  var publish = Promise.resolve({ published: 0, skipped: 0, note: "" });
+  if (session && typeof bundle !== "undefined" && bundle && bundle.rotation &&
+      r.positions === 1){
+    publish = loadShared(true).then(function(){
+      if (!bundle.rotation) return { published: 0, skipped: 0, note: "הסבב המשותף לא נטען" };
+      var rid = bundle.rotation.id;
+      var rangeStart = r.startMs, rangeEnd = r.startMs + r.days * 86400000;
+      var rows = [], skipped = 0;
+      r.slots.forEach(function(s){
+        if (!s.who) return;
+        var m = sbMemberMatch(s.who);
+        if (!m){ skipped++; return; }
+        rows.push({ rotation_id: rid, assignee_id: m.user_id,
+          starts_at: iso(s.startMs), ends_at: iso(s.endMs),
+          created_by: myId(), updated_by: myId() });
+      });
+      if (!rows.length)
+        return { published: 0, skipped: skipped, note: "אף שם לא תואם לחבר בסבב" };
+      var overlapping = bundle.shifts.filter(function(sh){
+        return Date.parse(sh.starts_at) < rangeEnd &&
+          rangeStart < Date.parse(sh.ends_at) &&
+          Date.parse(sh.ends_at) > Date.now();
+      });
+      var chain = Promise.resolve();
+      if (overlapping.length){
+        chain = rest("shared_shifts", "DELETE",
+          "rotation_id=eq." + rid + "&id=in.(" + overlapping.map(function(sh){
+            return encodeURIComponent(sh.id);
+          }).join(",") + ")");
+      }
+      return chain.then(function(){
+        return rest("shared_shifts", "POST", "", rows);
+      }).then(function(inserted){
+        return notifyMembers("board", "לוח שמירות חדש פורסם",
+          myName() + " בנה לוח שמירות חכם ופרסם אותו — בדוק מתי אתה עולה")
+          .then(function(){
+            return { published: inserted.length, skipped: skipped, note: "" };
+          });
+      });
+    }).catch(function(err){
+      return { published: 0, skipped: 0, note: err.message || "הפרסום נכשל" };
+    });
+  } else if (r.positions > 1){
+    publish = Promise.resolve({ published: 0, skipped: 0,
+      note: "הלוח המשותף תומך בשומר אחד לשעה — לא פורסם" });
+  }
+  publish.then(function(res){
+    lastSharedLoad = 0;
+    return loadShared(true).then(function(){ return res; });
+  }).then(function(res){
+    done();
+    if (res.published)
+      toast("פורסם לכולם ✓ " + res.published + " שמירות בלוח המשותף" +
+        (res.skipped ? " · " + res.skipped + " דולגו (לא בסבב)" : ""));
+    else
+      toast("הוחל מקומית ✓" + (res.note ? " · " + res.note : ""));
+    sbSaveDraft();
+  }).catch(function(){ done(); toast("הוחל מקומית ✓ הפרסום לא הושלם"); });
+}
+function renderSmartBuilder(){
+  var el = $("#smartBuilderBody");
+  if (!el) return;
+  if (el.dataset.ready){
+    var namesEl = $("#sbNames");
+    if (namesEl && !namesEl.value.trim() && typeof bundle !== "undefined" &&
+        bundle && bundle.members && bundle.members.length)
+      namesEl.value = bundle.members.map(function(m){ return m.display_name; }).join("\n");
+    sbRenderNoNight();
+    return;
+  }
+  el.dataset.ready = "1";
+  var draft = sbDraft() || {};
+  var memberNames = (typeof bundle !== "undefined" && bundle && bundle.members &&
+    bundle.members.length)
+    ? bundle.members.map(function(m){ return m.display_name; }).join("\n") : "";
+  var tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate() + 1);
+  tomorrow.setHours(0, 0, 0, 0);
+  el.innerHTML =
+    '<label class="field"><span>שמות השומרים (שורה לכל שם)</span>' +
+    '<textarea id="sbNames" rows="5" aria-label="שמות השומרים" placeholder="שילה&#10;יאיר&#10;דסלין"></textarea></label>' +
+    '<div id="sbNoNight"></div>' +
+    '<div class="cycle-grid">' +
+    '<label class="field"><span>מספר עמדות</span><input type="number" id="sbPositions" min="1" max="10" step="1" inputmode="numeric" value="1"></label>' +
+    '<label class="field"><span>אורך משמרת (שעות)</span><input type="number" id="sbShiftHours" min="0.25" max="24" step="0.25" inputmode="decimal" value="4"></label>' +
+    '<label class="field wide"><span>מתחיל ב־</span><input type="datetime-local" id="sbStart" aria-label="תחילת הלוח"></label>' +
+    '<label class="field"><span>מספר ימים</span><input type="number" id="sbDays" min="1" max="14" step="1" inputmode="numeric" value="2"></label>' +
+    '<label class="field"><span>מנוחה מינימלית (שעות)</span><input type="number" id="sbRest" min="0" max="48" step="0.5" inputmode="decimal" value="8"></label>' +
+    '</div>' +
+    '<button class="btn block" id="sbBuild" style="margin-top:12px">בנה לי שמירות</button>' +
+    '<div id="sbPreview" style="margin-top:14px"></div>';
+  $("#sbNames").value = draft.names || memberNames || "";
+  if (draft.positions) $("#sbPositions").value = draft.positions;
+  if (draft.shiftHours) $("#sbShiftHours").value = draft.shiftHours;
+  $("#sbStart").value = draft.start || cycleInputValue(tomorrow.getTime());
+  if (draft.days) $("#sbDays").value = draft.days;
+  if (draft.restHours != null) $("#sbRest").value = draft.restHours;
+  if (draft.preview && draft.preview.slots) sbPreview = draft.preview;
+  sbRenderNoNight();
+  sbRenderPreview();
+  $("#sbNames").addEventListener("input", function(){ sbRenderNoNight(); sbSaveDraft(); });
+  ["sbPositions", "sbShiftHours", "sbStart", "sbDays", "sbRest"].forEach(function(id){
+    document.getElementById(id).addEventListener("input", sbSaveDraft);
+  });
+  $("#sbBuild").addEventListener("click", function(){
+    var names = sbNamesList();
+    if (names.length < 2){ toast("צריך לפחות שני שומרים"); return; }
+    var startMs = new Date($("#sbStart").value).getTime();
+    if (!isFinite(startMs)){ toast("בחר שעת התחלה"); return; }
+    var noNight = {};
+    $$("[data-sb-nonight]").forEach(function(cb){
+      if (cb.checked) noNight[cb.dataset.sbNonight] = true;
+    });
+    sbPreview = buildSmartSchedule({
+      names: names, positions: +$("#sbPositions").value,
+      shiftHours: +$("#sbShiftHours").value, startMs: startMs,
+      days: +$("#sbDays").value, restHours: +$("#sbRest").value,
+      noNight: noNight
+    });
+    sbSaveDraft();
+    sbRenderPreview();
+    toast("הלוח נבנה ✓ ציון הוגנות " + sbPreview.fairness + "/100");
+  });
+}
+
 function renderPersonalCycle(){
   var el = $("#personalCycleBody");
   if (!el) return;
@@ -6170,7 +6530,7 @@ function afterLogin(user, msg){
   hideAlert("#profileAlert"); hideAlert("#authAlert");
   loadStateFromUser(user);
   if (state.discharge) $("#dischargeInput").value = state.discharge;
-  renderPersonalCycle(); renderShifts(); renderFriends(); renderWake(); renderProfile(); tickHome();
+  renderPersonalCycle(); renderSmartBuilder(); renderShifts(); renderFriends(); renderWake(); renderProfile(); tickHome();
   if (msg) toast(msg);
 }
 var authBusy = false;
@@ -6800,6 +7160,7 @@ function loadShared(force){
     if (sharedFlight === flight) sharedFlight = null;
     if (!stillMine()) return;
     renderShared(); renderWall(); renderNotifs(); renderStoriesRow();
+    if (typeof renderSmartBuilder === "function") renderSmartBuilder();
     renderChallenge(); renderAchievements(); renderHistory(); updateSharedHome(); renderWeekly();
     if (typeof renderUpgrade === "function") renderUpgrade();
     if (typeof loadCommunity === "function") loadCommunity(false);
@@ -9328,7 +9689,7 @@ function clearUserCache(){
   $("#payBtn").textContent = "התשלום ייפתח בקרוב"; $("#payBtn").disabled = true;
   $("#restoreStatus").textContent = "";
   hideAlert("#profileAlert"); hideAlert("#authAlert");
-  renderPersonalCycle(); renderShifts(); renderFriends(); renderWake(); renderTourney();
+  renderPersonalCycle(); renderSmartBuilder(); renderShifts(); renderFriends(); renderWake(); renderTourney();
   renderShared(); renderWall(); renderNotifs(); renderStoriesRow();
   renderChallenge(); renderAchievements(); renderHistory(); renderWeekly(); tickHome();
   renderPushStatus();
@@ -10050,7 +10411,7 @@ function urlBase64ToUint8Array(base64){
 /* חותמת הגרסה: בכל עדכון שעולה לאתר (GitHub Pages) חייבים להחליף את
    המחרוזת הזו — ככה האפליקציה אצל החיילים מזהה שיש גרסה חדשה ומציעה
    להם לעדכן בלחיצה, באותו קישור ובאותו אייקון. */
-var APP_BUILD = "2027-01-02-a11y-fixed";
+var APP_BUILD = "2027-01-02-smart-builder";
 var pendingBuild = null, updateChecking = false, lastUpdateCheckAt = 0;
 function showUpdateBar(build){
   if (window.self !== window.top) return;
