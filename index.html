@@ -4750,7 +4750,7 @@ function buildSmartSchedule(opts){
   }
   var stats = {};
   names.forEach(function(n){
-    stats[n] = { name:n, hours:0, nights:0, weekend:0, count:0, relaxed:0, specialCount:0, specialHours:0, lastEnd:-Infinity, intervals:[] };
+    stats[n] = { name:n, hours:0, nights:0, weekend:0, count:0, relaxed:0, specialCount:0, specialHours:0, specificCount:0, specificHours:0, lastEnd:-Infinity, intervals:[] };
   });
   var unfilled = 0, relaxedCount = 0;
   slots.forEach(function(slot, i){
@@ -4878,6 +4878,81 @@ function buildSmartSchedule(opts){
     bst.intervals.push({ start: slot.startMs, end: slot.endMs });
     slots.push(slot);
   });
+  /* שמירות ספציפיות חד-פעמיות עם זמן מוקצב (למשל משמרת ראשונה
+     14:00-16:00 ומשמרת אחרונה 12:00-14:00 בסבבים): תאריך, שעת
+     התחלה וסיום מדויקות, ושומר ספציפי או "אוטומטי הוגן". נכנסות
+     לטבלה כשמירה רגילה בלי סימון, נספרות בסטטיסטיקה ובעומס,
+     ובלי כפילות לאותו שומר כשאפשר. */
+  var specificDefs = (opts.specifics || []).filter(function(d){ return d && d.date; });
+  var specificSlots = [];
+  specificDefs.forEach(function(def){
+    var dm = String(def.date).match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    function parseHM2(v){ var m = String(v||"").match(/^(\d{1,2}):(\d{2})$/);
+      return m ? (+m[1]) * 3600000 + (+m[2]) * 60000 : null; }
+    var sOff = parseHM2(def.start), eOff = parseHM2(def.end);
+    if (!dm || sOff == null || eOff == null || rangeError) return;
+    var dayMs = new Date(+dm[1], +dm[2] - 1, +dm[3]).getTime();
+    var sMs = dayMs + sOff, eMs = dayMs + eOff;
+    if (eMs <= sMs) eMs += 86400000;
+    specificSlots.push({ startMs: sMs, endMs: eMs, position: 1, who: null,
+      specific: true, fixedWho: String(def.who || "").trim() });
+  });
+  /* שומר ספציפי נקבע קודם, כדי שהאוטומטי ההוגן יאזן סביבו */
+  specificSlots.sort(function(a,b){
+    return (b.fixedWho ? 1 : 0) - (a.fixedWho ? 1 : 0) ||
+      a.startMs - b.startMs || a.endMs - b.endMs;
+  });
+  specificSlots.forEach(function(slot){
+    if (!names.length){ unfilled++; slots.push(slot); return; }
+    var durH = (slot.endMs - slot.startMs) / 3600000;
+    var night = sbIsNight(slot.startMs, slot.endMs);
+    var candidates = (slot.fixedWho && names.indexOf(slot.fixedWho) >= 0)
+      ? [slot.fixedWho] : names;
+    var best = null, bestTier = null, bestFlags = null;
+    candidates.forEach(function(n){
+      var st = stats[n];
+      var clash = st.intervals.some(function(iv){ return iv.start < slot.endMs && slot.startMs < iv.end; });
+      var gapBefore = Infinity, gapAfter = Infinity;
+      st.intervals.forEach(function(iv){
+        if (iv.end <= slot.startMs) gapBefore = Math.min(gapBefore, slot.startMs - iv.end);
+        if (iv.start >= slot.endMs) gapAfter = Math.min(gapAfter, iv.start - slot.endMs);
+      });
+      var adjacent = gapBefore === 0 || gapAfter === 0;
+      var restViolation = !clash && gapBefore > 0 && gapBefore < restMs;
+      var cost = st.hours * 1000 + st.specificHours * 500 + st.count * 100 + st.nights * 10;
+      if (sbNightMorningViolation(st.intervals, slot.startMs)) cost += 5000;
+      if (restViolation) cost += 4000;
+      if (night && noNight[n]) cost += 5000;
+      var tier = [clash ? 1 : 0, adjacent ? 1 : 0, cost];
+      var better = !bestTier;
+      if (bestTier){
+        for (var ti = 0; ti < tier.length; ti++){
+          if (tier[ti] < bestTier[ti]){ better = true; break; }
+          if (tier[ti] > bestTier[ti]) break;
+        }
+      }
+      if (better){
+        bestTier = tier; best = n;
+        bestFlags = { clash: clash, rest: restViolation, adjacent: adjacent,
+          night: night && !!noNight[n],
+          restGapHours: isFinite(gapBefore) ? Math.round(gapBefore / 360000) / 10 : null };
+      }
+    });
+    slot.who = best;
+    delete slot.fixedWho;
+    var bst = stats[best];
+    if (bestFlags && (bestFlags.clash || bestFlags.rest || bestFlags.night || bestFlags.adjacent)){
+      slot.relaxed = bestFlags; relaxedCount++; bst.relaxed++;
+    }
+    bst.hours += durH; bst.count++;
+    bst.specificCount++; bst.specificHours += durH;
+    if (night) bst.nights++;
+    var dowP = new Date(slot.startMs).getDay();
+    if (dowP === 5 || dowP === 6) bst.weekend++;
+    bst.lastEnd = Math.max(bst.lastEnd, slot.endMs);
+    bst.intervals.push({ start: slot.startMs, end: slot.endMs });
+    slots.push(slot);
+  });
   slots.sort(function(a,b){
     return a.startMs - b.startMs || (a.special ? 1 : 0) - (b.special ? 1 : 0) ||
       a.position - b.position;
@@ -4886,7 +4961,7 @@ function buildSmartSchedule(opts){
     var a = names.map(function(n){ return stats[n][key]; });
     return a.length ? Math.max.apply(null,a) - Math.min.apply(null,a) : 0;
   }
-  var fairness = 100 - spreadOf('count') * 10 - spreadOf('nights') * 8 - spreadOf('specialHours') * 4 -
+  var fairness = 100 - spreadOf('count') * 10 - spreadOf('nights') * 8 - spreadOf('specialHours') * 4 - spreadOf('specificHours') * 4 -
     spreadOf('weekend') * 3 -
     (slots.length ? unfilled / slots.length * 60 + relaxedCount / slots.length * 20 : 0);
   fairness = rangeError ? 0 : Math.max(0, Math.min(100, Math.round(fairness)));
@@ -4938,7 +5013,8 @@ function buildSmartSchedule(opts){
     rangeError: rangeError,
     unfilled: unfilled, relaxed: relaxedCount, fairness: fairness,
     loopOrder: names.slice(), loopOffset: bestOffset, specials: specialDefs,
-    specialCount: specialSlots.length };
+    specialCount: specialSlots.length, specificCount: specificSlots.length,
+    specifics: specificDefs };
 }
 function sbPreviewHasAdjacentSpecial(preview){
   if (!preview || !preview.slots) return false;
@@ -4964,7 +5040,7 @@ function sbSaveDraft(){
       shiftHours: $("#sbShiftHours").value, start: $("#sbStart").value,
       end: $("#sbEnd") ? $("#sbEnd").value : "",
       days: $("#sbDays").value, restHours: $("#sbRest").value,
-      noNight: noNight, specials: sbReadSpecials(), preview: sbPreview, viewMode: sbViewMode, viewMode2: sbViewMode
+      noNight: noNight, specials: sbReadSpecials(), specifics: sbReadSpecifics(), preview: sbPreview, viewMode: sbViewMode, viewMode2: sbViewMode
     }));
   } catch(e){}
 }
@@ -5047,6 +5123,55 @@ function sbRenderSpecials(){
       sbReadSpecials();
       sbSpecials.splice(+btn.dataset.sbSpRemove, 1);
       sbRenderSpecials(); sbSaveDraft();
+    });
+  });
+}
+var sbSpecifics = null;
+function sbReadSpecifics(){
+  var cards = $$("[data-sb-specific]");
+  if (!cards.length) return sbSpecifics || [];
+  sbSpecifics = cards.map(function(card){
+    return {
+      date: $("[data-sb-pc-date]", card).value,
+      start: $("[data-sb-pc-start]", card).value,
+      end: $("[data-sb-pc-end]", card).value,
+      who: $("[data-sb-pc-who]", card).value
+    };
+  });
+  return sbSpecifics;
+}
+function sbRenderSpecifics(){
+  var box = $("#sbSpecifics"); if (!box) return;
+  if (!sbSpecifics) sbSpecifics = [];
+  var names = sbNamesList();
+  if (!sbSpecifics.length){
+    box.innerHTML = '<p class="muted small">אין שמירות ספציפיות. הוסף למשל משמרת ראשונה 14:00–16:00 או אחרונה 12:00–14:00.</p>';
+    return;
+  }
+  box.innerHTML = sbSpecifics.map(function(sp, i){
+    var opts = '<option value=""' + (!sp.who ? " selected" : "") + '>אוטומטי הוגן</option>' +
+      names.map(function(n){
+        return '<option value="' + esc(n) + '"' + (sp.who === n ? " selected" : "") + '>' + esc(n) + '</option>';
+      }).join("");
+    return '<div class="sb-special" data-sb-specific="' + i + '">' +
+      '<div class="cycle-grid">' +
+      '<label class="field"><span>תאריך</span><input type="date" data-sb-pc-date value="' + esc(sp.date || "") + '"></label>' +
+      '<label class="field"><span>שומר</span><select data-sb-pc-who aria-label="שומר לשמירה הספציפית">' + opts + '</select></label>' +
+      '<label class="field"><span>מתחילה</span><input type="time" data-sb-pc-start value="' + esc(sp.start || "14:00") + '"></label>' +
+      '<label class="field"><span>מסתיימת</span><input type="time" data-sb-pc-end value="' + esc(sp.end || "16:00") + '"></label>' +
+      '</div>' +
+      '<button type="button" class="btn danger small-btn" data-sb-pc-remove="' + i + '">מחק שמירה ספציפית</button>' +
+      '</div>';
+  }).join("");
+  $$("[data-sb-specific] input, [data-sb-specific] select", box).forEach(function(inp){
+    inp.addEventListener("input", function(){ sbReadSpecifics(); sbSaveDraft(); });
+    inp.addEventListener("change", function(){ sbReadSpecifics(); sbSaveDraft(); });
+  });
+  $$("[data-sb-pc-remove]", box).forEach(function(btn){
+    btn.addEventListener("click", function(){
+      sbReadSpecifics();
+      sbSpecifics.splice(+btn.dataset.sbPcRemove, 1);
+      sbRenderSpecifics(); sbSaveDraft();
     });
   });
 }
@@ -5262,6 +5387,9 @@ function sbRenderPreview(){
   } else {
     publishNote = '<p class="muted small">עוד אין סבב משותף: ההחלה תהיה מקומית בלבד. כדי שכולם יראו, צור סבב במסך הקהילה, הזמן את החברים עם הקוד, ואז פרסם מכאן.</p>';
   }
+  if (r.specificCount)
+    publishNote += '<p class="muted small">שמירות ספציפיות (' + r.specificCount +
+      ') מופיעות בטבלה כשמירה רגילה ונספרות בעומס.</p>';
   if (r.specialCount)
     publishNote += '<p class="muted small">משמרות מיוחדות (' + r.specialCount +
       ') חופפות בזמן ללופ הבסיס, והלוח המשותף תומך כרגע בשומר אחד לכל שעה — הן יוחלו מקומית ולא יפורסמו לשרת עד שינוי סכימה.</p>';
@@ -5324,7 +5452,7 @@ function sbRenderPreview(){
       names: sbNamesList(), positions: +$("#sbPositions").value,
       shiftHours: +$("#sbShiftHours").value, startMs: startMs2, endMs: endMs2,
       days: +$("#sbDays").value, restHours: +$("#sbRest").value,
-      noNight: noNight2, specials: []
+      noNight: noNight2, specials: [], specifics: sbReadSpecifics()
     });
     sbSaveDraft(); sbRenderPreview(); sbUpdateLoadWarning();
     toast("נבנה בלי מיוחדות ✓ הוגנות " + sbPreview.fairness + "/100");
@@ -5379,9 +5507,11 @@ function sbApply(btn){
       var rid = bundle.rotation.id;
       var rangeStart = r.startMs,
         rangeEnd = isFinite(r.endMs) ? r.endMs : r.startMs + r.days * 86400000;
-      var rows = [], skipped = 0;
+      var rows = [], skipped = 0, seenStart = {};
       r.slots.forEach(function(s){
         if (!s.who || s.special) return;
+        if (seenStart[s.startMs]){ skipped++; return; }
+        seenStart[s.startMs] = 1;
         var m = sbMemberMatch(s.who);
         if (!m){ skipped++; return; }
         rows.push({ rotation_id: rid, assignee_id: m.user_id,
@@ -5446,13 +5576,13 @@ function sbUpdateLoadWarning(){
     box.innerHTML = '<div class="sb-rangeerror" role="alert">⚠ ' + esc(rangeErr) + '</div>';
     return;
   }
-  if (names.length < 2 || !specials.length){ box.innerHTML = ""; return; }
+  if (names.length < 2 || (!specials.length && !sbReadSpecifics().length)){ box.innerHTML = ""; return; }
   var sim = buildSmartSchedule({
     names: names, positions: +($("#sbPositions") || {}).value || 1,
     shiftHours: +($("#sbShiftHours") || {}).value || 4, startMs: startMs, endMs: endMs,
     days: +($("#sbDays") || {}).value || 1,
     restHours: +($("#sbRest") || {}).value || 0,
-    noNight: {}, specials: specials
+    noNight: {}, specials: specials, specifics: sbReadSpecifics()
   });
   if (!sim.overload || !sim.overload.active){ box.innerHTML = ""; return; }
   box.innerHTML = '<div class="sb-loadwarn" role="alert">⚠ עם ' + names.length +
@@ -5499,6 +5629,10 @@ function renderSmartBuilder(){
     '<p class="muted small">למשל בוקר עם שני שומרים: 08:00–12:00 ועוד 12:00–14:00, ראשון עד חמישי. כבוי עד שתפעיל — השיבוץ הוגן בתור מסתובב, בלי לשבור את הלופ ובלי כפילות.</p>' +
     '<div id="sbSpecials"></div>' +
     '<button type="button" class="btn secondary block" id="sbAddSpecial">+ הוסף משמרת מיוחדת</button>' +
+    '<h4 class="sb-day">שמירות ספציפיות עם זמן מוקצב</h4>' +
+    '<p class="muted small">שמירה חד־פעמית בתאריך ושעות מדויקות — למשל משמרת ראשונה 14:00–16:00 ומשמרת אחרונה 12:00–14:00. בחר שומר ספציפי או אוטומטי הוגן; היא נכנסת לטבלה כשמירה רגילה ונספרת בעומס.</p>' +
+    '<div id="sbSpecifics"></div>' +
+    '<button type="button" class="btn secondary block" id="sbAddSpecific">+ הוסף שמירה ספציפית</button>' +
     '<div id="sbLoadWarn"></div>' +
     '<button class="btn block" id="sbBuild" style="margin-top:12px">בנה לי שמירות</button>' +
     '<div id="sbPreview" style="margin-top:14px"></div>';
@@ -5526,7 +5660,8 @@ function renderSmartBuilder(){
     /* טיוטה ישנה (ריקות או בלי לופ) נבנית מחדש בלופ קבוע */
     if (!sbPreview.loopOrder || sbPreview.slots.some(function(s){ return !s.who; }) ||
         ((draft.specials || []).some(function(d){ return d.enabled; }) && !sbPreview.specialCount) ||
-        sbPreviewHasAdjacentSpecial(sbPreview) || !sbPreview.load || !sbPreview.endMs){
+        sbPreviewHasAdjacentSpecial(sbPreview) || !sbPreview.load || !sbPreview.endMs ||
+        ((draft.specifics || []).length && !sbPreview.specificCount)){
       var rebuiltStart = new Date($("#sbStart").value).getTime();
       var rebuiltEnd = new Date($("#sbEnd").value).getTime();
       if (isFinite(rebuiltStart) && isFinite(rebuiltEnd) &&
@@ -5536,13 +5671,22 @@ function renderSmartBuilder(){
           names: sbNamesList(), positions: +$("#sbPositions").value,
           shiftHours: +$("#sbShiftHours").value, startMs: rebuiltStart, endMs: rebuiltEnd,
           days: +$("#sbDays").value, restHours: +$("#sbRest").value,
-          noNight: draft.noNight || {}, specials: draft.specials || []
+          noNight: draft.noNight || {}, specials: draft.specials || [],
+          specifics: draft.specifics || []
         });
     }
   }
   if (draft.viewMode2 === "table" || draft.viewMode2 === "day") sbViewMode = draft.viewMode2;
   sbSpecials = draft.specials ? draft.specials : sbDefaultSpecials();
   sbRenderSpecials();
+  sbSpecifics = draft.specifics || [];
+  sbRenderSpecifics();
+  $("#sbAddSpecific").addEventListener("click", function(){
+    sbReadSpecifics();
+    var baseDate = ($("#sbStart").value || "").slice(0, 10);
+    sbSpecifics.push({ date: baseDate, start: "14:00", end: "16:00", who: "" });
+    sbRenderSpecifics(); sbSaveDraft();
+  });
   $("#sbAddSpecial").addEventListener("click", function(){
     sbReadSpecials();
     sbSpecials.push({ enabled:true, label:"מיוחדת", start:"08:00", end:"12:00",
@@ -5552,7 +5696,7 @@ function renderSmartBuilder(){
   sbRenderNoNight();
   sbRenderPreview();
   sbUpdateLoadWarning();
-  $("#sbNames").addEventListener("input", function(){ sbRenderNoNight(); sbSaveDraft(); sbUpdateLoadWarning(); });
+  $("#sbNames").addEventListener("input", function(){ sbReadSpecifics(); sbRenderNoNight(); sbRenderSpecifics(); sbSaveDraft(); sbUpdateLoadWarning(); });
   ["sbPositions", "sbShiftHours", "sbStart", "sbEnd", "sbDays", "sbRest"].forEach(function(id){
     document.getElementById(id).addEventListener("input", function(){
       /* מספר הימים והטווח מסונכרנים: שינוי התחלה/סיום מעדכן ימים,
@@ -5589,7 +5733,7 @@ function renderSmartBuilder(){
       names: names, positions: +$("#sbPositions").value,
       shiftHours: +$("#sbShiftHours").value, startMs: startMs, endMs: endMs,
       days: +$("#sbDays").value, restHours: +$("#sbRest").value,
-      noNight: noNight, specials: sbReadSpecials()
+      noNight: noNight, specials: sbReadSpecials(), specifics: sbReadSpecifics()
     });
     sbSaveDraft();
     sbRenderPreview();
@@ -11091,7 +11235,7 @@ function urlBase64ToUint8Array(base64){
 /* חותמת הגרסה: בכל עדכון שעולה לאתר (GitHub Pages) חייבים להחליף את
    המחרוזת הזו — ככה האפליקציה אצל החיילים מזהה שיש גרסה חדשה ומציעה
    להם לעדכן בלחיצה, באותו קישור ובאותו אייקון. */
-var APP_BUILD = "2027-01-02-smart-builder-end-range";
+var APP_BUILD = "2027-01-02-smart-builder-specifics";
 var pendingBuild = null, updateChecking = false, lastUpdateCheckAt = 0;
 function showUpdateBar(build){
   if (window.self !== window.top) return;
