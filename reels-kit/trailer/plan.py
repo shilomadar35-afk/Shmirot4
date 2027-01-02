@@ -1,9 +1,8 @@
 import json,numpy as np,soundfile as sf
-P='/home/user/voice/p/';F=[('0d_32',0,1.89),('1a_21',.06,2.42),('2d_31',.08,2.38),('3a_12',.07,1.76),('4a_11',.04,1.48),('5a_21',.07,2.24),('6b_21',.05,3.0),('7b_23',.09,1.44),('8d_34',.07,1.68)]
-rate=1.12;take={str(i):dict(f=P+f+'.wav',a=a,e=e) for i,(f,a,e) in enumerate(F)};json.dump(take,open('takes.json','w'))
-D=[(e-a)/rate for _,a,e in F]
+rate=1.0;take={str(i):json.load(open(f'/home/user/voice/t1/{i}.json')) for i in range(9)};json.dump(take,open('takes.json','w'))
+F=[(take[str(i)]['f'],take[str(i)]['a'],take[str(i)]['e']) for i in range(9)];D=[e-a for _,a,e in F]
 def gap(i,lo,hi):
-    f,a,e=F[i];x,r=sf.read(P+f+'.wav');x=x[int(a*r):int(e*r)];w=int(.04*r);en=np.array([np.abs(x[j:j+w]).mean() for j in range(0,len(x)-w,w//4)]);n=len(en);s=en[int(lo*n):int(hi*n)];k=int(lo*n)+int(np.argmin(np.convolve(s,np.ones(9)/9,'same')));th=en.max()*.15
+    f,a,e=F[i];x,r=sf.read(f);x=x[int(a*r):int(e*r)];w=int(.04*r);en=np.array([np.abs(x[j:j+w]).mean() for j in range(0,len(x)-w,w//4)]);n=len(en);s=en[int(lo*n):int(hi*n)];k=int(lo*n)+int(np.argmin(np.convolve(s,np.ones(9)/9,'same')));th=en.max()*.15
     while k<n-1 and en[k]<th:k+=1
     return k*(w//4)/r/rate
 v=[.5];c=[0]

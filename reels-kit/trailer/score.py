@@ -59,11 +59,11 @@ for i in range(3):add(fxb,X[8]+i*.5,tick(1900),.16)
 take=json.load(open(sys.argv[1]))
 for i,t0 in enumerate(TL['vo']):
     x,r=sf.read(take[str(i)]['f']);a,e=take[str(i)]['a'],take[str(i)]['e'];x=x[int(a*r):int(e*r)]
-    x=resample_poly(x,R,int(r*TL['rate']));x=flt(x,110,'high');x=x/(np.sqrt(np.mean(x**2))+1e-9)*.12;x=x-flt(x,230)*.45+flt(x,2600,'high')*.45;x=np.tanh(x*1.3)/1.3
+    x=resample_poly(x,R,r);x=flt(x,70,'high');x=x/(np.sqrt(np.mean(x**2))+1e-9)*.13
     f=int(.01*R);x[:f]*=np.linspace(0,1,f);x[-f:]*=np.linspace(1,0,f);j=int(t0*R);vo[j:j+len(x)]+=x
-env=np.convolve(np.abs(vo),np.ones(4800)/4800,'same');duck=1-.68*np.clip(env/.05,0,1)
+env=np.convolve(np.abs(vo),np.ones(4800)/4800,'same');duck=1-.8*np.clip(env/.05,0,1)
 t=T(.9);ir=rng.standard_normal((len(t),2))*np.exp(-7*t)[:,None];ir/=np.sqrt((ir**2).sum(0))
-bed=mus*.8+fxb*.75;wet=np.stack([fftconvolve(fxb[:,c],ir[:,c])[:N] for c in(0,1)],1);bed=(bed+wet*.10)*duck[:,None]
+bed=mus*.8+fxb*.75;wet=np.stack([fftconvolve(fxb[:,c],ir[:,c])[:N] for c in(0,1)],1);bed=(bed)*duck[:,None]
 vw=np.stack([fftconvolve(vo,ir[:,c])[:N] for c in(0,1)],1)
 y=bed*.62+vo[:,None]*1.75;y=np.tanh(y[:n]*1.15);y[-2400:]*=np.linspace(1,0,2400)[:,None]
 sf.write('mix.wav',y/np.abs(y).max()*.89,R);sf.write('vo.wav',vo[:n],R)
